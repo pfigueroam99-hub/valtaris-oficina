@@ -1,0 +1,41 @@
+# ==========================================================
+# Valtaris · configuración de la oficina de análisis
+# Para sumar un activo: copia un bloque [[activos]] y cambia los símbolos.
+# Para sumar un agente: crea su archivo en valtaris/agents/ y añade su nombre a "agentes".
+# ==========================================================
+
+[cuenta]
+# Capital de referencia para calcular lotes en los avisos de Telegram.
+# Si prefieres no dejarlo en el repositorio, crea la variable VALTARIS_CAPITAL en GitHub.
+capital_usd = 500
+riesgo_pct = 0.5          # riesgo máximo por operación (0,5% a 1%)
+tope_pct = 20             # tamaño máximo de la posición, % del capital
+perdida_diaria_max_pct = 3
+posiciones_max = 1
+
+[[activos]]
+id = "ETH"
+nombre = "Ethereum"
+activo_xtb = "ETHEREUM"            # nombre del CFD en xStation
+binance = "ETHUSDT"
+coinbase = "ETH-USD"
+tradingview = "BINANCE:ETHUSDT"
+unidades_por_lote = 1              # revisa en el ticket de XTB cuánto es 1 lote
+lote_min = 0.01
+temporalidad = "15m"
+contexto = "1h"
+agentes = ["bollinger", "tendencia", "momentum", "volatilidad"]
+
+# Ejemplo para sumar Bitcoin: quita los # de las líneas de abajo.
+# [[activos]]
+# id = "BTC"
+# nombre = "Bitcoin"
+# activo_xtb = "BITCOIN"
+# binance = "BTCUSDT"
+# coinbase = "BTC-USD"
+# tradingview = "BINANCE:BTCUSDT"
+# unidades_por_lote = 1
+# lote_min = 0.01
+# temporalidad = "15m"
+# contexto = "1h"
+# agentes = ["bollinger", "tendencia", "momentum", "volatilidad"]

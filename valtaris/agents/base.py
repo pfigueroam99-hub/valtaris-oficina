@@ -1,0 +1,78 @@
+"""Interfaz común de los agentes.
+
+Un agente recibe el mercado (velas ya cerradas) y devuelve una Opinion.
+Tipos de agente:
+  - "principal": estrategia validada con backtest. Es la única que puede abrir operaciones.
+  - "contexto": da una opinión de dirección que sube o baja la confianza.
+  - "filtro":    no da dirección; puede vetar ("VETO") o pedir precaución.
+Todo es determinista: mismas velas, misma respuesta. No hay IA decidiendo.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field, asdict
+from typing import Any
+
+from ..data import Candle
+
+# Recomendaciones posibles
+COMPRAR, VENDER, NADA = "COMPRAR", "VENDER", "NADA"
+MANTENER, CERRAR = "MANTENER", "CERRAR"
+OK, PRECAUCION, VETO = "OK", "PRECAUCION", "VETO"
+
+
+@dataclass
+class Market:
+    asset: dict
+    candles: dict[str, list[Candle]]   # {"15m": [...], "1h": [...]}
+    tf: str                            # temporalidad principal
+    ctx_tf: str                        # temporalidad de contexto
+    now_ms: int
+
+    @property
+    def main(self) -> list[Candle]:
+        return self.candles[self.tf]
+
+    @property
+    def price(self) -> float:
+        return self.main[-1].c
+
+
+@dataclass
+class Opinion:
+    agent: str
+    name: str
+    role: str
+    kind: str
+    rec: str
+    why: str
+    entry: float | None = None
+    sl: float | None = None
+    tp: float | None = None
+    direction: int = 0          # 1 alcista, -1 bajista, 0 neutral (sesgo, aunque rec sea NADA)
+    signal: bool = False        # True solo si hay entrada nueva en la última vela cerrada
+    metrics: dict[str, Any] = field(default_factory=dict)
+    extra: dict[str, Any] = field(default_factory=dict)  # datos para el gráfico, no se muestran
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+def n(x: float) -> str:
+    """Número con formato español: 2.949,24"""
+    return f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+class Agent:
+    key = "base"
+    name = "Agente"
+    role = ""
+    kind = "contexto"
+
+    def __init__(self, params: dict | None = None):
+        self.params = {**getattr(self, "defaults", {}), **(params or {})}
+
+    def analyze(self, m: Market) -> Opinion:  # pragma: no cover - se implementa en cada agente
+        raise NotImplementedError
+
+    def opinion(self, rec: str, why: str, **kw) -> Opinion:
+        return Opinion(agent=self.key, name=self.name, role=self.role, kind=self.kind, rec=rec, why=why, **kw)
