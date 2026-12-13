@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -18,7 +19,16 @@ def telegram(text: str) -> bool:
     try:
         with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data=data, timeout=20) as r:
             return json.loads(r.read()).get("ok", False)
-    except Exception as e:  # nunca imprimir la URL: lleva el token
+    except urllib.error.HTTPError as e:  # nunca imprimir la URL: lleva el token
+        try:
+            desc = json.loads(e.read()).get("description", "")
+        except Exception:
+            desc = ""
+        hint = {401: "el token está mal copiado", 400: "el chat id está mal o no le has escrito al bot",
+                403: "el bot está bloqueado o no le has escrito"}.get(e.code, "")
+        print(f"[aviso] Telegram respondió {e.code}: {desc} {('-> ' + hint) if hint else ''}")
+        return False
+    except Exception as e:
         print(f"[aviso] Telegram falló: {type(e).__name__}")
         return False
 
