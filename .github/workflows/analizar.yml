@@ -4,7 +4,12 @@ on:
   schedule:
     # Un minuto después de cada cierre de vela de 15 m (hora UTC). GitHub puede retrasarlo unos minutos.
     - cron: "1,16,31,46 * * * *"
-  workflow_dispatch: {}      # botón "Run workflow" para probar a mano
+  workflow_dispatch:         # botón "Run workflow" para probar a mano
+    inputs:
+      prueba_telegram:
+        description: "Solo enviar un mensaje de prueba a Telegram"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["config.toml", "valtaris/**", "run.py"]
@@ -32,7 +37,8 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           VALTARIS_CAPITAL: ${{ vars.VALTARIS_CAPITAL }}
-        run: python run.py
+        run: |
+          if [ "${{ inputs.prueba_telegram }}" = "true" ]; then python run.py --prueba-telegram; else python run.py; fi
       - name: Guardar resultados para el panel
         run: |
           git config user.name "valtaris-bot"

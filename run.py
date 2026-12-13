@@ -71,7 +71,12 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sin-avisos", action="store_true")
     ap.add_argument("--demo", action="store_true")
+    ap.add_argument("--prueba-telegram", action="store_true", help="envía un mensaje de prueba y termina")
     args = ap.parse_args()
+    if args.prueba_telegram:
+        ok = notify.telegram("Valtaris: prueba de avisos OK. Desde ahora te escribo cuando haya COMPRAR, VENDER o CERRAR.")
+        print("Telegram:", "enviado" if ok else "NO enviado (revisa TELEGRAM_TOKEN y TELEGRAM_CHAT_ID)")
+        return 0 if ok else 1
 
     cfg = tomllib.loads((ROOT / "config.toml").read_text())
     account = dict(cfg["cuenta"])
