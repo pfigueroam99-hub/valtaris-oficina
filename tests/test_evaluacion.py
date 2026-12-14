@@ -42,6 +42,26 @@ class Modelo(unittest.TestCase):
 
 
 class Historia(unittest.TestCase):
+    def test_histdata_por_anio_y_cache(self):
+        import io, tempfile, zipfile
+        from unittest import mock
+
+        def zipped(form):
+            y = int(form["date"])
+            rows = [f"{y}0105 {h:02d}0000;100;101;99;100.5;0" for h in range(24)]
+            b = io.BytesIO()
+            with zipfile.ZipFile(b, "w") as z:
+                z.writestr("DAT_ASCII_M1.csv", "\n".join(rows))
+            return b.getvalue()
+        page = b'<input type="hidden" name="tk" id="tk" value="abc" />'
+        with mock.patch.object(historia, "_get", return_value=page), \
+             mock.patch.object(historia, "_post", side_effect=lambda u, f, r: zipped(f)) as post:
+            tmp = Path(tempfile.mkdtemp())
+            k = historia.histdata_file("XAUUSD", 2024)
+            self.assertEqual(k[0].t, 1704412800000 + 5 * 3_600_000)   # 2024-01-05 00:00 EST = 05:00 UTC
+            historia.load({"id": "T", "histdata": "XAUUSD"}, 3, tmp)
+            self.assertGreaterEqual(post.call_count, 3)
+
     def test_escala_dukascopy(self):
         self.assertEqual(historia.scale_for(2650123, 2700), 1000)
         self.assertEqual(historia.scale_for(108450, 1.09), 100000)

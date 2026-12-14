@@ -1,6 +1,8 @@
 """Historial largo de velas de 15 m (2 a 5 años) para el backtest largo y el walk-forward.
 
 Fuentes gratis y sin clave:
+  - HistData.com: velas de 1 minuto en un archivo por año (oro, plata, Brent, WTI, S&P 500). Es la más rápida:
+    unas 6 descargas por activo para 5 años. Horario EST fijo (UTC−5, sin cambio de hora).
   - Dukascopy (banco suizo): velas de 1 minuto por día para oro, plata, petróleo, S&P 500 y divisas.
     Archivo por día comprimido con LZMA; cada vela son 24 bytes (hora, apertura, cierre, mínimo, máximo, volumen).
   - Binance (espejo data-api.binance.vision) para cripto.
@@ -15,7 +17,10 @@ import gzip
 import io
 import lzma
 import math
+import re
 import struct
+import urllib.parse
+import zipfile
 import sys
 import time
 import urllib.error
@@ -117,6 +122,99 @@ def binance(symbol: str, start_ms: int, end_ms: int) -> list[Candle]:
     return out
 
 
+# ---------- HistData.com ----------
+HD_PAGE = "https://www.histdata.com/download-free-forex-historical-data/?/ascii/1-minute-bar-quotes/{pair}/{period}"
+HD_GET = "https://www.histdata.com/get.php"
+EST_MS = 5 * 3_600_000
+
+
+def _post(url: str, form: dict, referer: str) -> bytes:
+    body = urllib.parse.urlencode(form).encode()
+    headers = {**UA, "Referer": referer, "Content-Type": "application/x-www-form-urlencoded"}
+    for i in range(4):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, data=body, headers=headers), timeout=120) as r:
+                return r.read()
+        except Exception:
+            if i == 3:
+                raise
+            time.sleep(3 * 2 ** i)
+    return b""
+
+
+def histdata_file(pair: str, year: int, month: int | None = None) -> list[Candle]:
+    """Un año (o un mes, para el año en curso) de velas de 1 minuto, pasadas a UTC."""
+    period = f"{year}/{month}" if month else f"{year}"
+    page = HD_PAGE.format(pair=pair.lower(), period=period)
+    html = _get(page).decode("utf-8", "replace")
+    tk = re.search(r'id="tk"\s+value="([^"]+)"', html) or re.search(r'name="tk"[^>]*value="([^"]+)"', html)
+    if not tk:
+        raise RuntimeError(f"HistData no tiene {pair} {period}")
+    form = {"tk": tk.group(1), "date": str(year), "datemonth": f"{year}{month:02d}" if month else str(year),
+            "platform": "ASCII", "timeframe": "M1", "fxpair": pair.upper()}
+    raw = _post(HD_GET, form, page)
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        name = next(n for n in z.namelist() if n.lower().endswith(".csv"))
+        text = z.read(name).decode("utf-8", "replace")
+    out = []
+    for line in text.splitlines():   # 20230102 180000;1825.38;1826.03;1825.38;1825.98;0
+        p = line.strip().split(";")
+        if len(p) < 5:
+            continue
+        try:
+            t = int(datetime.strptime(p[0], "%Y%m%d %H%M%S").replace(tzinfo=timezone.utc).timestamp() * 1000) + EST_MS
+            o, h, l, c = (float(x) for x in p[1:5])
+        except ValueError:
+            continue
+        out.append(Candle(t, o, h, l, c, t + 59_999))
+    return out
+
+
+def _months(candles: list[Candle]) -> dict[tuple[int, int], int]:
+    days: dict[tuple[int, int], set] = {}
+    for k in candles:
+        d = datetime.fromtimestamp(k.t / 1000, timezone.utc)
+        days.setdefault((d.year, d.month), set()).add(d.day)
+    return {m: len(v) for m, v in days.items()}
+
+
+def _load_histdata(asset: dict, path: Path, cached: list[Candle], want_from: int, now: datetime,
+                   ref_price: float | None, deadline: float | None) -> list[Candle]:
+    pair, have = asset["histdata"], _months(cached)
+    merged = {k.t: k for k in cached}
+    start = datetime.fromtimestamp(want_from / 1000, timezone.utc)
+    for y in range(start.year, now.year + 1):
+        if y < now.year:
+            full = [m for m in range(1, 13) if have.get((y, m), 0) >= 15 or (y == start.year and m < start.month)]
+            if len(full) == 12:
+                continue
+            jobs = [(y, None)]
+        else:
+            jobs = [(y, m) for m in range(1, now.month) if have.get((y, m), 0) < 15]
+        for yy, mm in jobs:
+            if deadline and time.time() > deadline:
+                raise RuntimeError(f"descarga a medias (falta {yy}): se acabó el tiempo, la próxima corrida sigue")
+            try:
+                one = histdata_file(pair, yy, mm)
+            except Exception as e:
+                if mm:   # el mes recién terminado a veces aún no está publicado
+                    print(f"[aviso] HistData {pair} {yy}-{mm}: {e}", file=sys.stderr)
+                    continue
+                raise
+            merged.update({k.t: k for k in resample(one, 15)})
+            _write(path, [merged[t] for t in sorted(merged)])
+    # Lo más reciente (el mes en curso) no está en HistData: se completa con Dukascopy, si se puede.
+    if asset.get("dukascopy") and merged:
+        last = max(merged)
+        try:
+            tail = dukascopy(asset["dukascopy"], datetime.fromtimestamp(last / 1000, timezone.utc).date(), now.date(),
+                             ref_price or merged[last].c)
+            merged.update({k.t: k for k in tail if k.t > last - DAY_MS})
+        except Exception as e:
+            print(f"[aviso] Dukascopy (días recientes) {asset['id']}: {e}", file=sys.stderr)
+    return [merged[t] for t in sorted(merged) if t >= want_from]
+
+
 # ---------- caché local ----------
 
 def _read(path: Path) -> list[Candle]:
@@ -146,7 +244,10 @@ def load(asset: dict, years: float, folder: Path, ref_price: float | None = None
     # Si la caché empieza tarde, se vuelve a bajar todo; si no, solo desde el último día guardado.
     since = cached[-1].t - DAY_MS if cached and cached[0].t <= want_from + 7 * DAY_MS else want_from
     keep = [k for k in cached if k.t < since] if since != want_from else []
-    if asset.get("dukascopy"):
+    if asset.get("histdata"):
+        src = "HistData"
+        keep, new = [], _load_histdata(asset, path, cached, want_from, now, ref_price, deadline)
+    elif asset.get("dukascopy"):
         src = "Dukascopy"
         ref = ref_price or (cached[-1].c if cached else None)
         if ref is None:
@@ -168,7 +269,7 @@ def load(asset: dict, years: float, folder: Path, ref_price: float | None = None
         src = "Binance"
         new = binance(asset["binance"], since, int(now.timestamp() * 1000))
     else:
-        raise RuntimeError("sin fuente de historial largo (agrega 'dukascopy' o 'binance' en config.toml)")
+        raise RuntimeError("sin fuente de historial largo (agrega 'histdata', 'dukascopy' o 'binance' en config.toml)")
     merged = {k.t: k for k in keep}
     merged.update({k.t: k for k in new})
     candles = [merged[t] for t in sorted(merged)]
