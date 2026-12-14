@@ -1,0 +1,150 @@
+"""Historial largo de velas de 15 m (2 a 5 años) para el backtest largo y el walk-forward.
+
+Fuentes gratis y sin clave:
+  - Dukascopy (banco suizo): velas de 1 minuto por día para oro, plata, petróleo, S&P 500 y divisas.
+    Archivo por día comprimido con LZMA; cada vela son 24 bytes (hora, apertura, cierre, mínimo, máximo, volumen).
+  - Binance (espejo data-api.binance.vision) para cripto.
+
+Lo descargado se guarda en datos/historia/<ID>_15m.csv.gz y la próxima vez solo se baja lo nuevo.
+GitHub Actions guarda esa carpeta en su caché, así que no se sube al repositorio.
+"""
+from __future__ import annotations
+
+import csv
+import gzip
+import io
+import lzma
+import math
+import struct
+import sys
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+from .data import Candle, resample
+
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
+DUKA = "https://datafeed.dukascopy.com/datafeed/{sym}/{y}/{m:02d}/{d:02d}/BID_candles_min_1.bi5"
+DAY_MS = 86_400_000
+
+
+def _get(url: str, tries: int = 4) -> bytes:
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return b""
+            if i == tries - 1:
+                raise
+        except Exception:
+            if i == tries - 1:
+                raise
+        time.sleep(1.5 * (i + 1))
+    return b""
+
+
+def dukascopy_day(sym: str, day: date) -> list[tuple]:
+    """Velas de 1 minuto de un día, en enteros sin escalar: (t_ms, o, h, l, c)."""
+    raw = _get(DUKA.format(sym=sym, y=day.year, m=day.month - 1, d=day.day))   # el mes empieza en 0
+    if not raw:
+        return []
+    data = lzma.decompress(raw)
+    base = int(datetime(day.year, day.month, day.day, tzinfo=timezone.utc).timestamp() * 1000)
+    out = []
+    for i in range(0, len(data) - 23, 24):
+        t, o, c, lo, hi, _v = struct.unpack(">5if", data[i:i + 24])
+        out.append((base + t * 1000, o, hi, lo, c))
+    return out
+
+
+def scale_for(raw_price: float, ref_price: float) -> float:
+    """Dukascopy guarda precios como enteros (oro ×1000, divisas ×100000…). Elige la potencia de 10
+    que deja el precio más cerca del precio de referencia actual."""
+    best, err = 1.0, math.inf
+    for k in range(0, 7):
+        e = abs(math.log10(raw_price / 10 ** k) - math.log10(ref_price))
+        if e < err:
+            best, err = 10.0 ** k, e
+    return best
+
+
+def dukascopy(sym: str, start: date, end: date, ref_price: float, workers: int = 12) -> list[Candle]:
+    days = [start + timedelta(d) for d in range((end - start).days + 1)]
+    days = [d for d in days if d.weekday() != 5]          # el sábado no hay mercado
+    with ThreadPoolExecutor(workers) as ex:
+        chunks = list(ex.map(lambda d: dukascopy_day(sym, d), days))
+    rows = [r for ch in chunks for r in ch]
+    if not rows:
+        return []
+    div = scale_for(rows[-1][4], ref_price)
+    one = [Candle(t, o / div, h / div, l / div, c / div, t + 59_999) for t, o, h, l, c in rows]
+    # Dukascopy rellena minutos sin operaciones con velas planas: se quitan para no inventar movimiento.
+    one = [k for k in one if not (k.o == k.h == k.l == k.c)] or one
+    return resample(one, 15)
+
+
+def binance(symbol: str, start_ms: int, end_ms: int) -> list[Candle]:
+    import json
+    out, t = [], start_ms
+    while t < end_ms:
+        rows = json.loads(_get(f"https://data-api.binance.vision/api/v3/klines?symbol={symbol}&interval=15m&limit=1000&startTime={t}"))
+        if not rows:
+            break
+        out += [Candle(r[0], float(r[1]), float(r[2]), float(r[3]), float(r[4]), r[6]) for r in rows]
+        t = rows[-1][0] + 900_000
+    return out
+
+
+# ---------- caché local ----------
+
+def _read(path: Path) -> list[Candle]:
+    if not path.exists():
+        return []
+    with gzip.open(path, "rt") as f:
+        return [Candle(int(r[0]), float(r[1]), float(r[2]), float(r[3]), float(r[4]), int(r[0]) + 899_999) for r in csv.reader(f)]
+
+
+def _write(path: Path, candles: list[Candle]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    for k in candles:
+        w.writerow([k.t, f"{k.o:.6g}", f"{k.h:.6g}", f"{k.l:.6g}", f"{k.c:.6g}"])
+    with gzip.open(path, "wt") as f:
+        f.write(buf.getvalue())
+
+
+def load(asset: dict, years: float, folder: Path, ref_price: float | None = None) -> tuple[str, list[Candle]]:
+    """Devuelve (fuente, velas de 15 m cerradas) de los últimos `years` años, usando y actualizando la caché."""
+    path = folder / f"{asset['id']}_15m.csv.gz"
+    now = datetime.now(timezone.utc)
+    want_from = int((now - timedelta(days=365.25 * years)).timestamp() * 1000)
+    cached = [k for k in _read(path) if k.t >= want_from]
+    # Si la caché empieza tarde, se vuelve a bajar todo; si no, solo desde el último día guardado.
+    since = cached[-1].t - DAY_MS if cached and cached[0].t <= want_from + 7 * DAY_MS else want_from
+    keep = [k for k in cached if k.t < since] if since != want_from else []
+    if asset.get("dukascopy"):
+        src = "Dukascopy"
+        ref = ref_price or (cached[-1].c if cached else None)
+        if ref is None:
+            raise RuntimeError("no hay precio de referencia para escalar los datos de Dukascopy")
+        new = dukascopy(asset["dukascopy"], datetime.fromtimestamp(since / 1000, timezone.utc).date(), now.date(), ref)
+    elif asset.get("binance"):
+        src = "Binance"
+        new = binance(asset["binance"], since, int(now.timestamp() * 1000))
+    else:
+        raise RuntimeError("sin fuente de historial largo (agrega 'dukascopy' o 'binance' en config.toml)")
+    merged = {k.t: k for k in keep}
+    merged.update({k.t: k for k in new})
+    candles = [merged[t] for t in sorted(merged)]
+    now_ms = int(now.timestamp() * 1000)
+    candles = [k for k in candles if k.ct < now_ms]
+    if candles:
+        _write(path, candles)
+    print(f"historia {asset['id']}: {len(candles)} velas desde {src} ({len(new)} nuevas)", file=sys.stderr)
+    return src, candles

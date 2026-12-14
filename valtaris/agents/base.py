@@ -29,6 +29,7 @@ class Market:
     now_ms: int
     macro: dict = field(default_factory=dict)   # cotizaciones generales (DXY, tasas, VIX, bolsas)
     news: list = field(default_factory=list)    # titulares recientes del activo
+    sentiment: dict = field(default_factory=dict)  # informe COT del activo (ver valtaris/cot.py)
 
     @property
     def main(self) -> list[Candle]:

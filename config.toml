@@ -31,10 +31,12 @@ tradingview = "TVC:GOLD"
 noticias = "precio del oro"
 unidades_por_lote = 100        # onzas
 lote_min = 0.01
+dukascopy = "XAUUSD"     # historial largo (años) para evaluar.py
+cot = "088691"           # código CFTC del futuro (informe COT)
 coste_pct = 0.03
 temporalidad = "15m"
 contexto = "1h"
-agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental"]
+agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental", "sentimiento"]
 
 [[activos]]
 id = "PLATA"
@@ -47,10 +49,12 @@ tradingview = "TVC:SILVER"
 noticias = "precio de la plata"
 unidades_por_lote = 5000       # onzas (verifícalo en xStation)
 lote_min = 0.01
+dukascopy = "XAGUSD"     # historial largo (años) para evaluar.py
+cot = "084691"           # código CFTC del futuro (informe COT)
 coste_pct = 0.06
 temporalidad = "15m"
 contexto = "1h"
-agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental"]
+agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental", "sentimiento"]
 
 [[activos]]
 id = "BRENT"
@@ -63,10 +67,12 @@ tradingview = "TVC:UKOIL"
 noticias = "petróleo Brent OPEP"
 unidades_por_lote = 1000       # barriles (verifícalo en xStation)
 lote_min = 0.01
+dukascopy = "BRENTCMDUSD"     # historial largo (años) para evaluar.py
+cot = "06765T"           # código CFTC del futuro (informe COT)
 coste_pct = 0.06
 temporalidad = "15m"
 contexto = "1h"
-agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental"]
+agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental", "sentimiento"]
 
 [[activos]]
 id = "WTI"
@@ -79,10 +85,12 @@ tradingview = "TVC:USOIL"
 noticias = "petróleo WTI precio"
 unidades_por_lote = 1000
 lote_min = 0.01
+dukascopy = "LIGHTCMDUSD"     # historial largo (años) para evaluar.py
+cot = "067651"           # código CFTC del futuro (informe COT)
 coste_pct = 0.06
 temporalidad = "15m"
 contexto = "1h"
-agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental"]
+agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental", "sentimiento"]
 
 [[activos]]
 id = "USDCLP"
@@ -96,10 +104,11 @@ tradingview = "FX_IDC:USDCLP"
 noticias = "dólar en Chile peso chileno"
 unidades_por_lote = 100000     # dólares por lote (verifícalo en xStation)
 lote_min = 0.01
+dukascopy = "USDCLP"     # historial largo (años) para evaluar.py
 coste_pct = 0.05
 temporalidad = "15m"
 contexto = "1h"
-agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental"]
+agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental", "sentimiento"]
 
 [[activos]]
 id = "BTC"
@@ -112,10 +121,11 @@ tradingview = "BINANCE:BTCUSDT"
 noticias = "Bitcoin precio"
 unidades_por_lote = 1
 lote_min = 0.01
+cot = "133741"           # código CFTC del futuro (informe COT)
 coste_pct = 0.15
 temporalidad = "15m"
 contexto = "1h"
-agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental"]
+agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental", "sentimiento"]
 
 [[activos]]
 id = "SP500"
@@ -128,10 +138,17 @@ tradingview = "FOREXCOM:SPXUSD"
 noticias = "S&P 500 Wall Street"
 unidades_por_lote = 50         # USD por punto (verifícalo en xStation)
 lote_min = 0.01
+dukascopy = "USA500IDXUSD"     # historial largo (años) para evaluar.py
+cot = "13874A"           # código CFTC del futuro (informe COT)
 coste_pct = 0.02
 temporalidad = "15m"
 contexto = "1h"
-agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental"]
+agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental", "sentimiento"]
+
+# ---------- Evaluación larga (evaluar.py, cada domingo) ----------
+# Backtest de varios años, walk-forward (12 meses para ajustar, 3 para probar) y modelo predictivo.
+[evaluacion]
+anios = 5
 
 # ---------- Panorama de mercado (cotizaciones CNBC, gratis) ----------
 [mercado]

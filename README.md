@@ -13,7 +13,14 @@ valtaris/agents/          un archivo por agente, todos con la misma interfaz
 valtaris/risk.py          tamaño de posición y reglas de riesgo
 valtaris/consensus.py     decisión final
 valtaris/notify.py        avisos de Telegram
+valtaris/registro.py      registro de la demo: sigue cada señal hasta su salida real
+valtaris/cot.py           informe COT de la CFTC (posición de los especuladores)
+evaluar.py                evaluación larga: backtest de años, walk-forward y modelo predictivo
+valtaris/historia.py      historial de 5 años (Dukascopy y Binance, gratis)
+valtaris/evaluacion.py    backtest largo y walk-forward
+valtaris/modelo.py        modelo predictivo simple (filtro), solo se aprueba si gana fuera de muestra
 docs/index.html           panel web (GitHub Pages)
+docs/rendimiento.html     página de rendimiento: demo en vivo, backtest de años, modelo y COT
 docs/data/                último análisis, historial de señales y estado
 .github/workflows/        el programador que lo ejecuta cada 15 minutos
 ```
@@ -27,6 +34,7 @@ docs/data/                último análisis, historial de señales y estado
 | Momentum | contexto | RSI 14 y giro del MACD. Si va en contra, baja la confianza. |
 | Volatilidad | filtro | Veta si el ATR supera 2,2 veces lo habitual o si los datos están desfasados. |
 | Fundamental | contexto | Dólar (DXY), tasas de EE. UU., VIX, bolsas y tono de los titulares de 48 h. Da un sesgo, nunca abre operaciones. |
+| Sentimiento (COT) | contexto | Posición neta de fondos y especuladores en futuros (CFTC, semanal). Solo da sesgo en los extremos, al revés de la masa. |
 | Riesgo | reglas | 0,5% de riesgo por operación, tope del 20% del capital y lote mínimo de XTB. En el panel también aplica el −3% diario y el máximo de 1 posición. |
 
 ## Validación por activo
@@ -34,11 +42,26 @@ Cada día se corre un backtest de 90 días de la estrategia principal en cada ac
 Si un activo no tiene al menos 15 operaciones y profit factor 1,2, sus señales salen como
 "solo observación" y no se piden órdenes. Así nunca se opera una regla que no funcionó en ese mercado.
 
+## Medir el rendimiento (página "Rendimiento" del panel)
+1. **Demo en vivo:** cada señal de Bollinger (operable o de observación) se anota sola en `docs/data/senales.json`
+   y se sigue vela a vela hasta el stop o la vuelta a la media. `docs/data/forward.json` resume por semana y por activo,
+   en R y en % de la cuenta. Es la prueba que manda.
+2. **Evaluación larga** (`evaluar.py`, cada domingo en *Actions → Evaluación larga*): 5 años de velas de 15 m por activo,
+   resultado año por año y walk-forward (ajusta con 12 meses, prueba en los 3 siguientes). Un activo "pasa" con
+   profit factor ≥ 1,2 y ≥ 30 operaciones en total y fuera de muestra, y la mitad de los años en positivo.
+3. **Modelo predictivo:** regresión lineal que estima el resultado de cada señal. Se aprueba solo si, fuera de muestra,
+   sube el profit factor sin ganar menos R que tomar todas las señales. Hoy solo se informa: no cambia las decisiones.
+
+La validación que bloquea señales en vivo sigue siendo el backtest de 90 días. La evaluación larga es informativa
+hasta que decidas usarla como filtro.
+
 ## Fuentes (todas gratis y sin clave)
 - Oro, petróleo, divisas, tasas e índices: CNBC (algunos minutos de retraso en índices).
 - Ethereum: Binance, y si falla, Coinbase.
 - Chile: Banco Central vía mindicador.cl (dólar observado, UF, UTM, TPM, IPC, Imacec, cobre).
 - Noticias: Google Noticias (RSS).
+- Historial de años: Dukascopy (velas de 1 minuto) y Binance.
+- Posicionamiento: CFTC (publicreporting.cftc.gov), informe COT semanal.
 - En el panel: widgets de TradingView (cinta de precios en vivo, gráfico y calendario económico).
 - El IPSA no tiene fuente gratuita estable: se muestra el ETF ECH como referencia de Chile.
 
@@ -74,6 +97,7 @@ Si un activo no tiene al menos 15 operaciones y profit factor 1,2, sus señales 
 ## Probar en tu PC
 ```
 python run.py --demo          # datos simulados, sin internet
+python evaluar.py --demo      # evaluación larga con velas simuladas
 python run.py --sin-avisos    # datos reales, sin Telegram
 python -m unittest discover -s tests
 ```

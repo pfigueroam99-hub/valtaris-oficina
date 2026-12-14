@@ -5,8 +5,9 @@ from .tendencia import Tendencia
 from .momentum import Momentum
 from .volatilidad import Volatilidad
 from .fundamental import Fundamental
+from .sentimiento import Sentimiento
 
-REGISTRY: dict[str, type[Agent]] = {a.key: a for a in (Bollinger, Tendencia, Momentum, Volatilidad, Fundamental)}
+REGISTRY: dict[str, type[Agent]] = {a.key: a for a in (Bollinger, Tendencia, Momentum, Volatilidad, Fundamental, Sentimiento)}
 
 
 def build(keys: list[str], params: dict | None = None) -> list[Agent]:

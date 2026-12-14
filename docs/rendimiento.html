@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valtaris Trading Group · Rendimiento de los analistas</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dde3e9,#0b121c);--panel:light-dark(#fff,#132033);--ink:light-dark(#0D1A2E,#f2f5f9);--mute:light-dark(#4d5761,#9aa5b0);--line:light-dark(#c3ccd6,#24364d);--soft:light-dark(#eef2f6,#1a2a40);--buy:#0f8a4a;--sell:#e8251a;--warn:#c77700;--bar:#0D1A2E;--gold:#C99A4B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.15;margin:0}
+h2{font-size:22px}h3{font-size:17px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px 40px}
+.topbar{background:var(--bar);color:#fff;border-bottom:3px solid var(--gold)}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-block:12px}
+.brand{display:flex;gap:12px;align-items:center}.mark{width:60px;height:32px}
+.brand b{display:block;font:700 22px/1 "Inter Tight",sans-serif;letter-spacing:.14em}.brand span{display:block;font:600 12px/1.4 Inter;letter-spacing:.32em;color:var(--gold);margin-top:3px}
+.back{color:#fff;font-weight:600;text-decoration:none;border:1px solid #ffffff55;border-radius:8px;padding:10px 14px}
+section{margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sub{color:var(--mute);font-size:14px}
+.intro p{margin:6px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.tile{background:var(--soft);border-radius:10px;padding:10px 12px}.tile span{display:block;font-size:13px;color:var(--mute)}.tile b{font:700 24px "Inter Tight",sans-serif}
+.pos{color:var(--buy)}.neg{color:var(--sell)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-weight:700;font-size:12px;padding:2px 9px;border-radius:99px;color:#fff;background:#68737d;white-space:nowrap}
+.tag.ok{background:var(--buy)}.tag.no{background:var(--sell)}.tag.mid{background:var(--warn)}
+details{margin-top:6px}summary{cursor:pointer;font-weight:600;font-size:14px}
+.bars{display:flex;align-items:center;gap:2px;height:120px;margin:10px 0 4px;border-bottom:1px solid var(--line);position:relative}
+.bars .col{flex:1 1 0;height:100%;position:relative}
+.bars .b{position:absolute;left:15%;right:15%;border-radius:4px}
+.bars .col:hover .b{outline:2px solid var(--ink)}
+.meter{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--buy) 0 10%,var(--soft) 10% 90%,var(--sell) 90%);margin:8px 0 2px}
+.meter i{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:var(--ink);transform:translateX(-2px)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.empty{padding:14px;background:var(--soft);border-radius:10px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <div class="brand"><svg class="mark" viewBox="0 0 188 100" aria-hidden="true"><polygon points="0,0 51,0 114,100 65,100" fill="#0670A8"/><polygon points="43,0 51,0 114,100 104,100" fill="#2A8CC4"/><polygon points="139,0 188,0 120,100 112,100 96,64" fill="#B0883A"/><polygon points="139,0 156,0 104,77 96,64" fill="#D6AA60"/></svg><div><b>VALTARIS</b><span>RENDIMIENTO</span></div></div>
+  <a class="back" href="./">← Volver a la oficina</a>
+</div></div>
+<main class="wrap">
+
+<section class="card intro">
+  <h1 style="font-size:28px">¿Los analistas funcionan de verdad?</h1>
+  <p>Aquí se mide la estrategia principal (reversión Bollinger 3σ) con tres pruebas, de la más importante a la menos:</p>
+  <p><b>1. La demo en vivo.</b> Cada señal queda anotada sola y se sigue hasta su salida real. Es la prueba que no se puede "acomodar".<br>
+  <b>2. El backtest de años.</b> Las mismas reglas sobre hasta 5 años de velas de 15 minutos, año por año, y un <i>walk-forward</i>: se ajusta con 12 meses y se prueba en los 3 meses siguientes, que el ajuste nunca vio.<br>
+  <b>3. El modelo predictivo.</b> Un filtro que intenta adivinar qué señales van a salir bien. Solo se usa si le gana a las reglas en datos que nunca vio.</p>
+  <p class="sub">Resultados en R: 1 R es lo que arriesgas hasta el stop. Con 0,5% de riesgo por operación, +10 R son +5% de la cuenta. Rentabilidades pasadas no aseguran las futuras.</p>
+</section>
+
+<section class="card">
+  <h2>1 · Demo en vivo (desde que se activó el registro)</h2>
+  <p class="sub" id="fwSub"></p>
+  <div id="fw"></div>
+</section>
+
+<section class="card">
+  <h2>2 · Backtest largo y walk-forward</h2>
+  <p class="sub" id="evSub"></p>
+  <div id="ev"></div>
+</section>
+
+<section class="card">
+  <h2>3 · Modelo predictivo vs reglas</h2>
+  <p class="sub">Regresión lineal sobre datos conocidos al entrar (cuánto se salió de la banda, ADX, RSI, volatilidad, tendencia mayor, hora). Se entrena solo con operaciones ya cerradas y se prueba en los 3 meses siguientes. Para aprobarse tiene que subir el profit factor y no ganar menos R que tomar todas las señales.</p>
+  <div id="md"></div>
+</section>
+
+<section class="card">
+  <h2>Sentimiento · informe COT</h2>
+  <p class="sub">Posición neta de fondos y especuladores grandes en los futuros de EE. UU. (CFTC, semanal). El índice va de 0 a 100 frente a los últimos 3 años. Sobre 90 o bajo 10 es un extremo: la masa ya está de un lado y el riesgo de giro sube. Es contexto, nunca abre operaciones.</p>
+  <div id="cot" class="grid2"></div>
+</section>
+
+<p class="sub" style="margin-top:18px">Valtaris Trading Group · uso interno. Decisiones por reglas fijas, ejecución manual en XTB. No es asesoramiento financiero.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=(v,d=2)=>v==null||isNaN(v)?'–':Number(v).toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=(v,d=1)=>v==null?'–':(v>0?'+':'')+f(v,d);
+const cls=v=>v>0?'pos':v<0?'neg':'';
+const TZ='America/Santiago';
+const dt=ms=>new Date(ms).toLocaleString('es-CL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:TZ});
+let cfg={};try{cfg=JSON.parse(localStorage.getItem('valtarisCfg2')||'{}')||{}}catch(e){}
+const capital=Number(cfg.capital)||10000000, moneda=cfg.moneda||'CLP';
+const money=pct=>pct==null?'–':(pct>0?'+':'')+(capital*pct/100).toLocaleString('es-CL',{maximumFractionDigits:0})+' '+moneda;
+async function get(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+const pf=s=>s.profit_factor!=null?f(s.profit_factor):(s.resultado_r>0?'∞':'–');
+
+function tiles(s,title){return `<h3 style="margin-top:12px">${esc(title)}</h3><div class="tiles">
+ <div class="tile"><span>Operaciones cerradas</span><b>${s.operaciones}</b></div>
+ <div class="tile"><span>Aciertos</span><b>${s.aciertos_pct==null?'–':f(s.aciertos_pct,0)+'%'}</b></div>
+ <div class="tile"><span>Profit factor</span><b>${pf(s)}</b></div>
+ <div class="tile"><span>Resultado</span><b class="${cls(s.resultado_r)}">${sg(s.resultado_r)} R</b></div>
+ <div class="tile"><span>Efecto en la cuenta</span><b class="${cls(s.cuenta_pct)}">${sg(s.cuenta_pct,2)}%</b></div>
+ <div class="tile"><span>En tu cuenta demo</span><b class="${cls(s.cuenta_pct)}" style="font-size:19px">${money(s.cuenta_pct)}</b></div></div>`}
+
+function weekBars(rows){
+  rows=[...rows].reverse().slice(-26);if(!rows.length)return'';
+  const mx=Math.max(1,...rows.map(r=>Math.abs(r.resultado_r)));
+  return `<div class="bars" role="img" aria-label="Resultado por semana en R">${rows.map(r=>{const h=Math.abs(r.resultado_r)/mx*50;const pos=r.resultado_r>=0;
+   return `<div class="col" title="${esc(r.semana)}: ${sg(r.resultado_r)} R en ${r.operaciones} operaciones"><div class="b" style="background:var(--${pos?'buy':'sell'});${pos?`bottom:50%;height:${h}%`:`top:50%;height:${h}%`}"></div></div>`}).join('')}</div><p class="sub">Resultado por semana en R (todas las señales). Pasa el dedo o el mouse por una barra para ver el detalle.</p>`}
+
+function renderFw(d){
+  const sub=$('fwSub');
+  if(!d){sub.textContent='Todavía no hay registro. Se llena solo cada 15 minutos desde que se activa.';$('fw').innerHTML='';return}
+  sub.textContent=`Actualizado ${dt(d.generado_ms)}. "Validadas" son las que el panel te pidió ejecutar; "observación" son señales de activos sin validar o bloqueadas por riesgo (no se ejecutan, pero se miden igual). Montos en ${moneda} con capital ${capital.toLocaleString('es-CL')} y ${f(d.riesgo_pct,1)}% de riesgo por operación.`;
+  let h=tiles(d.validadas,'Señales validadas (las que se operan)')+tiles(d.observacion,'Señales de observación (no se operan)');
+  h+=weekBars(d.por_semana||[]);
+  h+=`<h3 style="margin-top:14px">Por semana</h3><div class="scroll"><table><thead><tr><th>Semana</th><th class="n">Ops</th><th class="n">Aciertos</th><th class="n">Resultado</th><th class="n">Validadas</th><th class="n">Cuenta (validadas)</th></tr></thead><tbody>${(d.por_semana||[]).map(w=>`<tr><td>${esc(w.semana)}</td><td class="n">${w.operaciones}</td><td class="n">${w.aciertos_pct==null?'–':f(w.aciertos_pct,0)+'%'}</td><td class="n ${cls(w.resultado_r)}">${sg(w.resultado_r)} R</td><td class="n ${cls(w.validadas.resultado_r)}">${w.validadas.operaciones} · ${sg(w.validadas.resultado_r)} R</td><td class="n ${cls(w.validadas.cuenta_pct)}">${money(w.validadas.cuenta_pct)}</td></tr>`).join('')||'<tr><td colspan="6">Sin operaciones cerradas todavía.</td></tr>'}</tbody></table></div>`;
+  h+=`<h3 style="margin-top:14px">Por activo: demo vs lo que prometía el backtest</h3><div class="scroll"><table><thead><tr><th>Activo</th><th class="n">Ops</th><th class="n">Aciertos</th><th class="n">Media por op. (demo)</th><th class="n">Media por op. (backtest 90 días)</th><th class="n">Total</th></tr></thead><tbody>${(d.por_activo||[]).map(a=>`<tr><td>${esc(a.activo)}</td><td class="n">${a.operaciones}</td><td class="n">${a.aciertos_pct==null?'–':f(a.aciertos_pct,0)+'%'}</td><td class="n ${cls(a.resultado_r)}">${a.operaciones?sg(a.resultado_r/a.operaciones,2)+' R':'–'}</td><td class="n">${a.backtest_media_r==null?'–':sg(a.backtest_media_r,2)+' R'}</td><td class="n ${cls(a.resultado_r)}">${sg(a.resultado_r)} R</td></tr>`).join('')||'<tr><td colspan="6">Sin operaciones cerradas todavía.</td></tr>'}</tbody></table></div><p class="sub">Con menos de 30 operaciones la demo todavía dice poco: es normal que se aleje del backtest al principio.</p>`;
+  const ab=d.abiertas||[];
+  h+=`<h3 style="margin-top:14px">Abiertas ahora</h3>${ab.length?`<div class="scroll"><table><thead><tr><th>Desde</th><th>Activo</th><th>Lado</th><th>Tipo</th><th class="n">Entrada</th><th class="n">Stop</th><th class="n">Ahora</th></tr></thead><tbody>${ab.map(s=>`<tr><td>${dt(s.fecha_ms)}</td><td>${esc(s.activo)}</td><td>${s.lado>0?'Compra':'Venta'}</td><td>${s.validada?'<span class="tag ok">validada</span>':'<span class="tag">observación</span>'}</td><td class="n">${f(s.entrada)}</td><td class="n">${f(s.stop)}</td><td class="n ${cls(s.r_abierta)}">${sg(s.r_abierta,2)} R</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No hay señales abiertas.</div>'}`;
+  $('fw').innerHTML=h;
+}
+
+function renderEv(e){
+  const A=Object.entries((e||{}).activos||{});
+  if(!A.length){$('evSub').textContent='La evaluación larga todavía no se ha corrido. Corre sola cada domingo (o en GitHub: Actions → Evaluación larga → Run workflow).';return}
+  $('evSub').textContent=`Calculado ${dt(e.generado_ms)} con hasta ${e.anios_pedidos} años de historial (Dukascopy y Binance) y el spread de cada activo. Para pasar se exige profit factor ≥ ${f(e.reglas.min_profit_factor,1)} con ≥ ${e.reglas.min_operaciones} operaciones, también fuera de muestra, y la mitad de los años en positivo.`;
+  let h=`<div class="scroll"><table><thead><tr><th>Activo</th><th>Período</th><th class="n">Ops</th><th class="n">Aciertos</th><th class="n">Profit factor</th><th class="n">Total</th><th class="n">Peor racha</th><th class="n">Años +</th><th class="n">Fuera de muestra (reglas fijas)</th><th class="n">Fuera de muestra (ajustando)</th><th>Resultado</th></tr></thead><tbody>`;
+  for(const [id,a] of A){
+    if(a.error){h+=`<tr><td>${esc(a.nombre)}</td><td colspan="10" class="sub">Sin datos: ${esc(a.error)}</td></tr>`;continue}
+    const t=a.total,wf=a.walk_forward,fx=wf.fuera_de_muestra_fija,op=wf.fuera_de_muestra_ajustada;
+    h+=`<tr><td><b>${esc(a.nombre)}</b><div class="sub">${esc(a.fuente)}</div></td><td style="white-space:nowrap">${esc(a.desde)}<br>${esc(a.hasta)}<div class="sub">${f(a.anios,1)} años</div></td><td class="n">${t.operaciones}</td><td class="n">${f(t.aciertos_pct,0)}%</td><td class="n">${pf(t)}</td><td class="n ${cls(t.resultado_r)}">${sg(t.resultado_r)} R</td><td class="n neg">${f(t.max_caida_r,1)} R</td><td class="n">${a.anios_positivos}/${a.por_anio.length}</td><td class="n">${pf(fx)} <span class="sub">(${fx.operaciones})</span></td><td class="n">${pf(op)} <span class="sub">(${op.operaciones})</span></td><td>${a.validada_larga?'<span class="tag ok">PASA</span>':'<span class="tag no">NO PASA</span>'}</td></tr>
+    <tr><td colspan="11" style="border-bottom:2px solid var(--line)"><div style="font-size:14px">${esc(a.veredicto)}</div><details><summary>Año por año, mejores parámetros y ventanas</summary>
+    <div class="grid2" style="margin-top:8px"><div><table><thead><tr><th>Año</th><th class="n">Ops</th><th class="n">PF</th><th class="n">R</th></tr></thead><tbody>${a.por_anio.map(y=>`<tr><td>${y.anio}</td><td class="n">${y.operaciones}</td><td class="n">${pf(y)}</td><td class="n ${cls(y.resultado_r)}">${sg(y.resultado_r)}</td></tr>`).join('')}</tbody></table></div>
+    <div><table><thead><tr><th>Parámetros (todo el período)</th><th class="n">Ops</th><th class="n">PF</th><th class="n">R</th></tr></thead><tbody>${a.rejilla.slice(0,6).map(g=>`<tr><td>${esc(g.parametros)}</td><td class="n">${g.operaciones}</td><td class="n">${pf(g)}</td><td class="n ${cls(g.resultado_r)}">${sg(g.resultado_r)}</td></tr>`).join('')}</tbody></table><p class="sub">Ojo: el mejor del pasado casi nunca es el mejor del futuro. Por eso manda la columna "fuera de muestra".</p></div></div>
+    <div class="scroll"><table><thead><tr><th>Prueba</th><th>Parámetros elegidos con los 12 meses previos</th><th class="n">R ajustando</th><th class="n">R reglas fijas</th></tr></thead><tbody>${wf.ventanas.map(w=>`<tr><td>${esc(w.desde)} a ${esc(w.hasta)}</td><td>${esc(w.parametros)}</td><td class="n ${cls(w.r_ajustada)}">${sg(w.r_ajustada)} <span class="sub">(${w.ops_ajustada})</span></td><td class="n ${cls(w.r_fija)}">${sg(w.r_fija)} <span class="sub">(${w.ops_fija})</span></td></tr>`).join('')}</tbody></table></div></details></td></tr>`;
+  }
+  $('ev').innerHTML=h+'</tbody></table></div>';
+  // Modelo
+  $('md').innerHTML=`<div class="scroll"><table><thead><tr><th>Activo</th><th class="n">Sin filtro (reglas)</th><th class="n">Con filtro (modelo)</th><th>Resultado</th></tr></thead><tbody>${A.filter(([,a])=>!a.error).map(([id,a])=>{const m=a.modelo,s=m.sin_filtro,c=m.con_filtro;
+   return `<tr><td><b>${esc(a.nombre)}</b></td><td class="n">PF ${pf(s)} · ${s.operaciones} ops · <span class="${cls(s.resultado_r)}">${sg(s.resultado_r)} R</span></td><td class="n">PF ${pf(c)} · ${c.operaciones} ops · <span class="${cls(c.resultado_r)}">${sg(c.resultado_r)} R</span></td><td>${m.aprobado?'<span class="tag ok">LE GANA</span>':'<span class="tag no">NO LE GANA</span>'}<div class="sub">${esc(m.veredicto)}</div>${m.pesos&&m.pesos.length?`<div class="sub">Lo que más pesa: ${m.pesos.slice(0,3).map(p=>esc(p.dato)+' ('+(p.peso>0?'+':'−')+')').join(', ')}</div>`:''}</td></tr>`}).join('')}</tbody></table></div>`;
+}
+
+function renderCot(c,names){
+  const ids=Object.keys(c||{});
+  if(!ids.length){$('cot').innerHTML='<div class="empty">Sin datos COT todavía. Se actualizan en la próxima pasada de análisis.</div>';return}
+  $('cot').innerHTML=ids.map(id=>{const x=c[id],i=x.indice_cot;const lab=i>=90?'<span class="tag no">muy comprados</span>':i<=10?'<span class="tag ok">muy vendidos</span>':'<span class="tag">sin extremo</span>';
+   return `<div class="tile" style="background:var(--soft)"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:17px">${esc(names[id]||id)}</b>${lab}</div>
+   <div class="meter" role="img" aria-label="Índice COT ${f(i,0)} de 100"><i style="left:${Math.max(0,Math.min(100,i))}%"></i></div>
+   <div class="sub" style="display:flex;justify-content:space-between"><span>0 vendidos</span><span>índice ${f(i,0)}</span><span>100 comprados</span></div>
+   <p style="margin:6px 0 0;font-size:14px">Neto ${f(x.neto,0)} contratos (${sg(x.neto_pct_oi,1)}% del interés abierto), ${x.cambio_semana>=0?'+':''}${f(x.cambio_semana,0)} en la semana. Informe del ${esc(x.fecha)}.</p></div>`}).join('');
+}
+
+(async()=>{
+  const [fw,ev,cot,ul]=await Promise.all(['forward','evaluacion','cot','ultimo'].map(n=>get('data/'+n+'.json').catch(()=>null)));
+  const names=Object.fromEntries(((ul||{}).activos||[]).map(a=>[a.id,a.nombre]));
+  renderFw(fw);renderEv(ev);renderCot(cot,names);
+})();
+</script>
+</body>
