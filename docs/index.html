@@ -244,7 +244,7 @@ footer{color:var(--mute);font-size:13px;margin:22px 0 14px}
 </section>
 
 <section class="card">
-  <h2 style="margin-bottom:10px">Historial de señales</h2>
+  <div class="colh" style="margin-bottom:10px"><h2>Historial de señales</h2><a href="rendimiento.html" style="font-weight:600">Ver rendimiento: demo en vivo, backtest de años y modelo →</a></div>
   <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Activo</th><th>Decisión</th><th>Entrada</th><th>Stop</th><th>TP</th><th>Motivo</th></tr></thead><tbody id="hist"></tbody></table></div>
 </section>
 
@@ -261,7 +261,7 @@ const cls=x=>x>0?'up':x<0?'dn':'';
 const TZ='America/Santiago';
 const tm=ms=>new Date(ms).toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ});
 const LABEL={PRECAUCION:'PRECAUCIÓN'};
-const PEOPLE={bollinger:['RV','Analista de reversión','#0f8a4a'],tendencia:['TD','Analista de tendencia','#1d5fbf'],momentum:['MO','Analista de momentum','#7a4cc2'],volatilidad:['VO','Analista de volatilidad','#c77700'],fundamental:['FU','Analista fundamental','#0e7c86'],riesgo:['RG','Gestor de riesgo','#e8251a']};
+const PEOPLE={bollinger:['RV','Analista de reversión','#0f8a4a'],tendencia:['TD','Analista de tendencia','#1d5fbf'],momentum:['MO','Analista de momentum','#7a4cc2'],volatilidad:['VO','Analista de volatilidad','#c77700'],fundamental:['FU','Analista fundamental','#0e7c86'],riesgo:['RG','Gestor de riesgo','#e8251a'],sentimiento:['SE','Analista de sentimiento','#5b6b7c']};
 let data=null,hist=[],sel=null,live={},tvSym='',feedKey='';
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -356,7 +356,7 @@ function render(){
   $('vLevels').innerHTML=showLv?[['Entrada',adj(cs.entry)],['Stop loss',adj(cs.sl)],['Take profit*',adj(cs.tp)]].map(([n,v])=>`<div><span>${n}</span><b>${esc(f(v))}</b></div>`).join('')+(sz?`<div><span>Lotes XTB</span><b>${sz.lots.toFixed(2)}</b></div><div><span>Riesgo</span><b>${esc(money(sz.risk,c))}</b></div><div><span>Ajuste XTB</span><b>${off?esc((off>0?'+':'')+f(off)):'ninguno'}</b></div>`:''):'';
   $('vWhy').innerHTML=esc(why)+(showLv?' <span style="opacity:.85">*El take profit es la media de Bollinger y se mueve: llegará CERRAR cuando el precio vuelva a ella.</span>':'')+(showLv&&dec==='NO OPERAR'?`<br><span class="obs">Niveles solo de observación: no ejecutar</span>`:'');
   // Técnico
-  const tech=a.agentes.filter(o=>o.agent!=='fundamental').map(o=>{
+  const tech=a.agentes.filter(o=>o.agent!=='fundamental'&&o.agent!=='sentimiento').map(o=>{
     if(o.agent==='riesgo'){const t=`<p>${esc(riskText(a,c,sz))}</p>`;return agentCard({...o,why:''},adj,t)}
     return agentCard(o,adj)}).join('');
   const bt=a.backtest;
@@ -368,7 +368,8 @@ function render(){
   const fuCard=fu?agentCard({...fu,why:fac.length?fu.why.split(':')[0]+'.':fu.why},adj,fac.length?`<ul class="factors">${fac.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''):'<div class="card">Sin analista fundamental para este activo.</div>';
   const nw=a.noticias||[];
   const news=`<article class="card"><h3>Noticias</h3><ul class="news">${nw.length?nw.map(h=>`<li><span class="dot ${h.tono>0?'up':h.tono<0?'dn':''}" title="${h.tono>0?'tono alcista':h.tono<0?'tono bajista':'neutral'}"></span><div><a href="${esc(/^https?:/.test(h.url||'')?h.url:'#')}" target="_blank" rel="noopener">${esc(h.titulo)}</a><small>${esc(h.fuente)}${h.ms?' · '+esc(new Date(h.ms).toLocaleString('es-CL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:TZ})):''}</small></div></li>`).join(''):'<li><span></span><div class="sub">Sin titulares en las últimas 48 horas.</div></li>'}</ul><p class="sub" style="margin:8px 0 0">Punto verde o rojo: tono alcista o bajista según palabras clave. Es contexto, no una señal.</p></article>`;
-  $('fund').innerHTML=fuCard+news;
+  const se=a.agentes.find(o=>o.agent==='sentimiento');
+  $('fund').innerHTML=fuCard+(se?agentCard(se,adj):'')+news;
   const age=(Date.now()-data.generado_ms)/60000;
   $('status').textContent=`${a.fuente} · ${f(price)} · vela de las ${tm(a.vela_cerrada_ms)}`;
   $('age').innerHTML=`análisis de hace ${Math.round(age)} min`+(age>40?' · <span style="color:#ff8a80;font-weight:600">desactualizado, no operes</span>':'');

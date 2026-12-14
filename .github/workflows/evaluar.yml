@@ -1,0 +1,50 @@
+name: Evaluación larga
+# Cada domingo: backtest de 5 años por activo, walk-forward y modelo predictivo.
+# Escribe docs/data/evaluacion.json (lo muestra el panel en rendimiento.html).
+# El historial descargado se guarda en la caché de GitHub, así la semana siguiente solo baja lo nuevo.
+
+on:
+  workflow_dispatch:
+    inputs:
+      anios:
+        description: "Años de historial (2 a 5)"
+        default: "5"
+  schedule:
+    - cron: "30 5 * * 0"     # domingo 05:30 UTC (madrugada en Chile, mercados cerrados)
+  push:
+    branches: [main]
+    paths: ["valtaris/evaluacion.py", "valtaris/modelo.py", "valtaris/historia.py", "evaluar.py"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: evaluar
+  cancel-in-progress: false
+
+jobs:
+  evaluar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pruebas
+        run: python -m unittest discover -s tests -q
+      - name: Recuperar historial guardado
+        uses: actions/cache@v4
+        with:
+          path: datos/historia
+          key: historia-${{ github.run_id }}
+          restore-keys: historia-
+      - name: Evaluar
+        run: python evaluar.py --anios "${{ inputs.anios || '5' }}"
+      - name: Guardar resultados para el panel
+        run: |
+          git config user.name "valtaris-bot"
+          git config user.email "valtaris-bot@users.noreply.github.com"
+          git add docs/data/evaluacion.json
+          git diff --cached --quiet || git commit -m "Evaluación larga $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
