@@ -31,7 +31,7 @@ DUKA = "https://datafeed.dukascopy.com/datafeed/{sym}/{y}/{m:02d}/{d:02d}/BID_ca
 DAY_MS = 86_400_000
 
 
-def _get(url: str, tries: int = 4) -> bytes:
+def _get(url: str, tries: int = 6) -> bytes:
     for i in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
@@ -44,7 +44,7 @@ def _get(url: str, tries: int = 4) -> bytes:
         except Exception:
             if i == tries - 1:
                 raise
-        time.sleep(1.5 * (i + 1))
+        time.sleep(2 ** i)   # 1, 2, 4, 8, 16 s: Dukascopy corta (503) si se le pide muy rápido
     return b""
 
 
@@ -73,12 +73,29 @@ def scale_for(raw_price: float, ref_price: float) -> float:
     return best
 
 
-def dukascopy(sym: str, start: date, end: date, ref_price: float, workers: int = 12) -> list[Candle]:
+MAX_FALLIDOS = 0.03   # si falla más del 3% de los días de un tramo, se corta (los datos quedarían con huecos)
+
+
+def dukascopy(sym: str, start: date, end: date, ref_price: float, workers: int = 4) -> list[Candle]:
     days = [start + timedelta(d) for d in range((end - start).days + 1)]
     days = [d for d in days if d.weekday() != 5]          # el sábado no hay mercado
+
+    def one(d):
+        try:
+            return dukascopy_day(sym, d)
+        except Exception:
+            return None
+
     with ThreadPoolExecutor(workers) as ex:
-        chunks = list(ex.map(lambda d: dukascopy_day(sym, d), days))
-    rows = [r for ch in chunks for r in ch]
+        chunks = list(ex.map(one, days))
+    for i, ch in enumerate(chunks):          # segundo intento, de a uno y con calma, para los días que fallaron
+        if ch is None:
+            time.sleep(3)
+            chunks[i] = one(days[i])
+    failed = sum(1 for ch in chunks if ch is None)
+    if days and failed > max(3, MAX_FALLIDOS * len(days)):
+        raise RuntimeError(f"Dukascopy no respondió {failed} de {len(days)} días")
+    rows = [r for ch in chunks if ch for r in ch]
     if not rows:
         return []
     div = scale_for(rows[-1][4], ref_price)
@@ -133,7 +150,16 @@ def load(asset: dict, years: float, folder: Path, ref_price: float | None = None
         ref = ref_price or (cached[-1].c if cached else None)
         if ref is None:
             raise RuntimeError("no hay precio de referencia para escalar los datos de Dukascopy")
-        new = dukascopy(asset["dukascopy"], datetime.fromtimestamp(since / 1000, timezone.utc).date(), now.date(), ref)
+        # Por tramos de 60 días, guardando la caché después de cada uno: si Dukascopy se corta a mitad,
+        # la próxima corrida sigue desde donde quedó en vez de empezar de cero.
+        new, day, last = [], datetime.fromtimestamp(since / 1000, timezone.utc).date(), now.date()
+        while day <= last:
+            to = min(day + timedelta(59), last)
+            new += dukascopy(asset["dukascopy"], day, to, ref)
+            part = {k.t: k for k in keep}
+            part.update({k.t: k for k in new})
+            _write(path, [part[t] for t in sorted(part)])
+            day = to + timedelta(1)
     elif asset.get("binance"):
         src = "Binance"
         new = binance(asset["binance"], since, int(now.timestamp() * 1000))
