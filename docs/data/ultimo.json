@@ -1,5 +1,5 @@
 {
- "generado_ms": 1797246983506,
+ "generado_ms": 1797246961443,
  "usdclp": 1027.09,
  "cuenta": {
   "moneda": "CLP",
@@ -13,9 +13,9 @@
   "contexto": "Arrancamos con nervios en el mercado (VIX 23,53). El dólar global (DXY) va +0,25% y el dólar en Chile cotiza 1.027,09 pesos (+0,44%). S&P 500 +0,28%, tasa 10 años EE. UU. 4,89%.",
   "foco": [
    "Oro: 3.708,70 (-1,14% en el día), tendencia lateral, sesgo fundamental neutral. Decisión: no operar.",
-   "Plata: 42,86 (-2,24% en el día), tendencia bajista, sesgo fundamental neutral. Decisión: no operar.",
-   "Petróleo Brent: 85,93 (+1,32% en el día), tendencia bajista, sesgo fundamental neutral. Decisión: no operar.",
-   "Petróleo WTI: 78,30 (+1,37% en el día), tendencia bajista, sesgo fundamental bajista. Decisión: no operar.",
+   "Plata: 42,86 (-2,25% en el día), tendencia bajista, sesgo fundamental neutral. Decisión: no operar.",
+   "Petróleo Brent: 85,93 (+1,33% en el día), tendencia bajista, sesgo fundamental bajista. Decisión: no operar.",
+   "Petróleo WTI: 78,30 (+1,39% en el día), tendencia bajista, sesgo fundamental bajista. Decisión: no operar.",
    "Dólar / peso chileno: 1.027,09 (+0,44% en el día), tendencia lateral, sesgo fundamental alcista. Decisión: no operar.",
    "Bitcoin: 46.877,13 (s/d en el día), tendencia bajista, sesgo fundamental neutral. Decisión: no operar.",
    "S&P 500: 7.152,50 (+0,28% en el día), tendencia bajista, sesgo fundamental neutral. Decisión: no operar."
@@ -24,7 +24,9 @@
   "cierre": "Seguimos vigilando cada 15 minutos. Si aparece una señal validada, llega por Telegram."
  },
  "mercado": {
-  "errores": [],
+  "errores": [
+   "mindicador: TimeoutError"
+  ],
   "divisas": [
    {
     "id": "usdclp",
@@ -40,10 +42,10 @@
     "id": "dxy",
     "nombre": "ICE U.S. Dollar Index",
     "cnbc": ".DXY",
-    "precio": 105.772,
-    "cambio": 0.266,
+    "precio": 105.769,
+    "cambio": 0.263,
     "cambio_pct": 0.25,
-    "hora": "2026-12-14T06:16:23.000-0500",
+    "hora": "2026-12-14T06:16:00.000-0500",
     "estado": "REG_MKT"
    },
    {
@@ -53,7 +55,7 @@
     "precio": 1.0755,
     "cambio": -0.0027,
     "cambio_pct": -0.2504,
-    "hora": "2026-12-14T06:16:00.000-0500",
+    "hora": "2026-12-14T06:15:00.000-0500",
     "estado": "REG_MKT"
    },
    {
@@ -70,9 +72,9 @@
     "id": "usdmxn",
     "nombre": "US Dollar/Mexican Peso FX Spot Rate",
     "cnbc": "MXN=",
-    "precio": 19.9519,
-    "cambio": 0.1369,
-    "cambio_pct": 0.69,
+    "precio": 19.95,
+    "cambio": 0.135,
+    "cambio_pct": 0.68,
     "hora": "2026-12-14T06:16:00.000-0500",
     "estado": "REG_MKT"
    },
@@ -80,10 +82,10 @@
     "id": "usdjpy",
     "nombre": "USD/JPY",
     "cnbc": "JPY=",
-    "precio": 161.95,
-    "cambio": 0.57,
-    "cambio_pct": 0.35,
-    "hora": "2026-12-14T06:16:00.000-0500",
+    "precio": 161.97,
+    "cambio": 0.59,
+    "cambio_pct": 0.37,
+    "hora": "2026-12-14T06:15:00.000-0500",
     "estado": "REG_MKT"
    }
   ],
@@ -92,20 +94,20 @@
     "id": "us10y",
     "nombre": "U.S. 10 Year Treasury",
     "cnbc": "US10Y",
-    "precio": 4.887,
-    "cambio": 0.004,
-    "cambio_pct": 0.0819,
-    "hora": "2026-12-14T06:16:17.000-0500",
+    "precio": 4.891,
+    "cambio": 0.008,
+    "cambio_pct": 0.1638,
+    "hora": "2026-12-14T06:15:45.000-0500",
     "estado": "REG_MKT"
    },
    {
     "id": "us2y",
     "nombre": "U.S. 2 Year Treasury",
     "cnbc": "US2Y",
-    "precio": 4.768,
-    "cambio": 0.011,
-    "cambio_pct": -0.0234,
-    "hora": "2026-12-14T06:16:16.000-0500",
+    "precio": 4.77,
+    "cambio": 0.013,
+    "cambio_pct": -0.0273,
+    "hora": "2026-12-14T06:15:40.000-0500",
     "estado": "REG_MKT"
    },
    {
@@ -115,7 +117,7 @@
     "precio": 23.53,
     "cambio": 0.28,
     "cambio_pct": 1.2,
-    "hora": "2026-12-14T06:16:16.000-0500",
+    "hora": "2026-12-14T06:16:01.000-0500",
     "estado": "REG_MKT"
    }
   ],
@@ -127,17 +129,17 @@
     "precio": 3701.2,
     "cambio": -42.5,
     "cambio_pct": -1.14,
-    "hora": "2026-12-14T06:06:20.000-0500",
+    "hora": "2026-12-14T06:05:58.000-0500",
     "estado": "REG_MKT"
    },
    {
     "id": "plata",
     "nombre": "Silver COMEX (Mar'27)",
     "cnbc": "@SI.1",
-    "precio": 42.705,
-    "cambio": -0.977,
-    "cambio_pct": -2.24,
-    "hora": "2026-12-14T06:06:06.000-0500",
+    "precio": 42.7,
+    "cambio": -0.982,
+    "cambio_pct": -2.25,
+    "hora": "2026-12-14T06:05:58.000-0500",
     "estado": "REG_MKT"
    },
    {
@@ -154,20 +156,20 @@
     "id": "brent",
     "nombre": "ICE Brent Crude (Feb'27)",
     "cnbc": "@LCO.1",
-    "precio": 85.89,
-    "cambio": 1.12,
-    "cambio_pct": 1.32,
-    "hora": "2026-12-14T12:06:21.000+0100",
+    "precio": 85.9,
+    "cambio": 1.13,
+    "cambio_pct": 1.33,
+    "hora": "2026-12-14T12:06:00.000+0100",
     "estado": "REG_MKT"
    },
    {
     "id": "wti",
     "nombre": "WTI Crude (Jan'27)",
     "cnbc": "@CL.1",
-    "precio": 78.26,
-    "cambio": 1.06,
-    "cambio_pct": 1.37,
-    "hora": "2026-12-14T06:06:18.000-0500",
+    "precio": 78.27,
+    "cambio": 1.07,
+    "cambio_pct": 1.39,
+    "hora": "2026-12-14T06:05:56.000-0500",
     "estado": "REG_MKT"
    }
   ],
@@ -293,9 +295,9 @@
     "tz": "Europe/London",
     "abre": "08:00",
     "cierra": "16:30",
-    "precio": 10785.1,
-    "cambio": -5.82,
-    "cambio_pct": -0.05,
+    "precio": 10784.81,
+    "cambio": -6.11,
+    "cambio_pct": -0.06,
     "hora": "2026-12-14T11:01:00.000+0000",
     "estado": "REG_MKT"
    },
@@ -307,8 +309,8 @@
     "tz": "Europe/Berlin",
     "abre": "09:00",
     "cierra": "17:30",
-    "precio": 25301.61,
-    "cambio": -13.99,
+    "precio": 25300.42,
+    "cambio": -15.18,
     "cambio_pct": -0.06,
     "hora": "2026-12-14T12:01:00.000+0100",
     "estado": "REG_MKT"
@@ -321,10 +323,10 @@
     "tz": "Europe/Paris",
     "abre": "09:00",
     "cierra": "17:30",
-    "precio": 8235.9,
-    "cambio": 5.61,
+    "precio": 8236.03,
+    "cambio": 5.74,
     "cambio_pct": 0.07,
-    "hora": "2026-12-14T12:01:15.000+0100",
+    "hora": "2026-12-14T12:00:45.000+0100",
     "estado": "REG_MKT"
    },
    {
@@ -335,10 +337,10 @@
     "tz": "Europe/Berlin",
     "abre": "09:00",
     "cierra": "17:30",
-    "precio": 6081.12,
-    "cambio": 5.69,
+    "precio": 6081.18,
+    "cambio": 5.75,
     "cambio_pct": 0.09,
-    "hora": "2026-12-14T11:01:00.000+0000",
+    "hora": "2026-12-14T11:00:00.000+0000",
     "estado": "REG_MKT"
    },
    {
@@ -426,62 +428,7 @@
     "estado": "REG_MKT"
    }
   ],
-  "chile": {
-   "dolar": {
-    "nombre": "Dólar observado",
-    "valor": 1031.2,
-    "unidad": "Pesos",
-    "fecha": "2026-12-14T03:00:00.000Z"
-   },
-   "euro": {
-    "nombre": "Euro",
-    "valor": 1111.33,
-    "unidad": "Pesos",
-    "fecha": "2026-12-14T03:00:00.000Z"
-   },
-   "uf": {
-    "nombre": "UF",
-    "valor": 41542,
-    "unidad": "Pesos",
-    "fecha": "2026-12-14T03:00:00.000Z"
-   },
-   "utm": {
-    "nombre": "UTM",
-    "valor": 72802,
-    "unidad": "Pesos",
-    "fecha": "2026-12-01T03:00:00.000Z"
-   },
-   "tpm": {
-    "nombre": "Tasa de política monetaria",
-    "valor": 4.5,
-    "unidad": "Porcentaje",
-    "fecha": "2026-12-14T03:00:00.000Z"
-   },
-   "ipc": {
-    "nombre": "IPC mensual",
-    "valor": -0.2,
-    "unidad": "Porcentaje",
-    "fecha": "2025-12-01T03:00:00.000Z"
-   },
-   "imacec": {
-    "nombre": "Imacec",
-    "valor": -1.7,
-    "unidad": "Porcentaje",
-    "fecha": "2026-10-01T03:00:00.000Z"
-   },
-   "libra_cobre": {
-    "nombre": "Cobre (USD/lb)",
-    "valor": 5.48,
-    "unidad": "Dólar",
-    "fecha": "2026-12-14T03:00:00.000Z"
-   },
-   "tasa_desempleo": {
-    "nombre": "Desempleo",
-    "valor": 9.98,
-    "unidad": "Porcentaje",
-    "fecha": "2026-10-01T03:00:00.000Z"
-   }
-  },
+  "chile": {},
   "macro": {
    "usdclp": {
     "nombre": "US Dollar/Chilean Peso FX Spot Rate",
@@ -493,10 +440,10 @@
    },
    "dxy": {
     "nombre": "ICE U.S. Dollar Index",
-    "precio": 105.772,
-    "cambio": 0.266,
+    "precio": 105.769,
+    "cambio": 0.263,
     "cambio_pct": 0.25,
-    "hora": "2026-12-14T06:16:23.000-0500",
+    "hora": "2026-12-14T06:16:00.000-0500",
     "estado": "REG_MKT"
    },
    "eurusd": {
@@ -504,7 +451,7 @@
     "precio": 1.0755,
     "cambio": -0.0027,
     "cambio_pct": -0.2504,
-    "hora": "2026-12-14T06:16:00.000-0500",
+    "hora": "2026-12-14T06:15:00.000-0500",
     "estado": "REG_MKT"
    },
    "usdbrl": {
@@ -517,34 +464,34 @@
    },
    "usdmxn": {
     "nombre": "US Dollar/Mexican Peso FX Spot Rate",
-    "precio": 19.9519,
-    "cambio": 0.1369,
-    "cambio_pct": 0.69,
+    "precio": 19.95,
+    "cambio": 0.135,
+    "cambio_pct": 0.68,
     "hora": "2026-12-14T06:16:00.000-0500",
     "estado": "REG_MKT"
    },
    "usdjpy": {
     "nombre": "USD/JPY",
-    "precio": 161.95,
-    "cambio": 0.57,
-    "cambio_pct": 0.35,
-    "hora": "2026-12-14T06:16:00.000-0500",
+    "precio": 161.97,
+    "cambio": 0.59,
+    "cambio_pct": 0.37,
+    "hora": "2026-12-14T06:15:00.000-0500",
     "estado": "REG_MKT"
    },
    "us10y": {
     "nombre": "U.S. 10 Year Treasury",
-    "precio": 4.887,
-    "cambio": 0.004,
-    "cambio_pct": 0.0819,
-    "hora": "2026-12-14T06:16:17.000-0500",
+    "precio": 4.891,
+    "cambio": 0.008,
+    "cambio_pct": 0.1638,
+    "hora": "2026-12-14T06:15:45.000-0500",
     "estado": "REG_MKT"
    },
    "us2y": {
     "nombre": "U.S. 2 Year Treasury",
-    "precio": 4.768,
-    "cambio": 0.011,
-    "cambio_pct": -0.0234,
-    "hora": "2026-12-14T06:16:16.000-0500",
+    "precio": 4.77,
+    "cambio": 0.013,
+    "cambio_pct": -0.0273,
+    "hora": "2026-12-14T06:15:40.000-0500",
     "estado": "REG_MKT"
    },
    "vix": {
@@ -552,7 +499,7 @@
     "precio": 23.53,
     "cambio": 0.28,
     "cambio_pct": 1.2,
-    "hora": "2026-12-14T06:16:16.000-0500",
+    "hora": "2026-12-14T06:16:01.000-0500",
     "estado": "REG_MKT"
    },
    "oro": {
@@ -560,15 +507,15 @@
     "precio": 3701.2,
     "cambio": -42.5,
     "cambio_pct": -1.14,
-    "hora": "2026-12-14T06:06:20.000-0500",
+    "hora": "2026-12-14T06:05:58.000-0500",
     "estado": "REG_MKT"
    },
    "plata": {
     "nombre": "Silver COMEX (Mar'27)",
-    "precio": 42.705,
-    "cambio": -0.977,
-    "cambio_pct": -2.24,
-    "hora": "2026-12-14T06:06:06.000-0500",
+    "precio": 42.7,
+    "cambio": -0.982,
+    "cambio_pct": -2.25,
+    "hora": "2026-12-14T06:05:58.000-0500",
     "estado": "REG_MKT"
    },
    "cobre": {
@@ -581,18 +528,18 @@
    },
    "brent": {
     "nombre": "ICE Brent Crude (Feb'27)",
-    "precio": 85.89,
-    "cambio": 1.12,
-    "cambio_pct": 1.32,
-    "hora": "2026-12-14T12:06:21.000+0100",
+    "precio": 85.9,
+    "cambio": 1.13,
+    "cambio_pct": 1.33,
+    "hora": "2026-12-14T12:06:00.000+0100",
     "estado": "REG_MKT"
    },
    "wti": {
     "nombre": "WTI Crude (Jan'27)",
-    "precio": 78.26,
-    "cambio": 1.06,
-    "cambio_pct": 1.37,
-    "hora": "2026-12-14T06:06:18.000-0500",
+    "precio": 78.27,
+    "cambio": 1.07,
+    "cambio_pct": 1.39,
+    "hora": "2026-12-14T06:05:56.000-0500",
     "estado": "REG_MKT"
    },
    "spx": {
@@ -661,34 +608,34 @@
    },
    "ftse": {
     "nombre": "FTSE 100",
-    "precio": 10785.1,
-    "cambio": -5.82,
-    "cambio_pct": -0.05,
+    "precio": 10784.81,
+    "cambio": -6.11,
+    "cambio_pct": -0.06,
     "hora": "2026-12-14T11:01:00.000+0000",
     "estado": "REG_MKT"
    },
    "dax": {
     "nombre": "Germany DAX",
-    "precio": 25301.61,
-    "cambio": -13.99,
+    "precio": 25300.42,
+    "cambio": -15.18,
     "cambio_pct": -0.06,
     "hora": "2026-12-14T12:01:00.000+0100",
     "estado": "REG_MKT"
    },
    "cac": {
     "nombre": "CAC 40 Index",
-    "precio": 8235.9,
-    "cambio": 5.61,
+    "precio": 8236.03,
+    "cambio": 5.74,
     "cambio_pct": 0.07,
-    "hora": "2026-12-14T12:01:15.000+0100",
+    "hora": "2026-12-14T12:00:45.000+0100",
     "estado": "REG_MKT"
    },
    "stoxx": {
     "nombre": "Euro STOXX 50 Index",
-    "precio": 6081.12,
-    "cambio": 5.69,
+    "precio": 6081.18,
+    "cambio": 5.75,
     "cambio_pct": 0.09,
-    "hora": "2026-12-14T11:01:00.000+0000",
+    "hora": "2026-12-14T11:00:00.000+0000",
     "estado": "REG_MKT"
    },
    "nikkei": {
@@ -1236,7 +1183,7 @@
       "atr_pct": 0.204267,
       "atr_pct_habitual": 0.264013,
       "ratio": 0.773702,
-      "antiguedad_min": 1.391783
+      "antiguedad_min": 1.024067
      },
      "extra": {}
     },
@@ -2079,7 +2026,7 @@
       "atr_pct": 0.402129,
       "atr_pct_habitual": 0.46624,
       "ratio": 0.862493,
-      "antiguedad_min": 1.391783
+      "antiguedad_min": 1.024067
      },
      "extra": {}
     },
@@ -2089,7 +2036,7 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje +0): el dólar (DXY) sube +0.25%, lo que suele pesar sobre las materias primas; VIX en 23.5: hay miedo y se busca refugio.",
+     "why": "Sin sesgo fundamental claro (puntaje -1): el dólar (DXY) sube +0.25%, lo que suele pesar sobre las materias primas; VIX en 23.5: hay miedo y se busca refugio; titulares mayormente bajistas (-3).",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -2102,7 +2049,8 @@
      "extra": {
       "factores": [
        "▼ el dólar (DXY) sube +0.25%, lo que suele pesar sobre las materias primas",
-       "▲ VIX en 23.5: hay miedo y se busca refugio"
+       "▲ VIX en 23.5: hay miedo y se busca refugio",
+       "▼ titulares mayormente bajistas (-3)"
       ]
      }
     },
@@ -2366,7 +2314,64 @@
     "veredicto": "Validada: 55 operaciones, profit factor 1.46.",
     "calculado_ms": 1797246313707
    },
-   "noticias": [],
+   "noticias": [
+    {
+     "titulo": "Zona Fría: las facturas de gas aumentaron un 46% en Mar del Plata tras el recorte de subsidios",
+     "fuente": "El Marplatense",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNODZCbEFqbWY5ekRQQTIyNVNQWVczcVN2aTBIYzE5SV94MC1OWXcwQ2VOSEJLeUV2Q1JLeVFoSy1qUVk2ZjhIcWdVTTVBbUVFcFFDVmcxMnJCY2ZzTVA0QkRaRGoyRURjZVFSTWkwMjlJck9PV1BfajhHbHFBM1ZxV3VPd0FmdVh4eHdxd0c3cFNPTHB5dkF1dEtiaUl4QW5wRVdrRTVWR3A3Z1d3cEFZRDRlVHFrOTYtdnRla0hCbw?oc=5",
+     "ms": 1797246000000,
+     "tono": 0
+    },
+    {
+     "titulo": "Los precios del oro, tanto a nivel nacional como internacional, cayeron.",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8wR2E5RllaQzIxQTRkVWNLY3NRdFU0TFlYUkloMVI4TzZHMUxMSjR5TUlucGJ0M2ppTnZTWHRXU2ZwZm1YSnJsVHJZOFI2LXgtSE9QaTY3ZVZtTVc0ZkY2TkhDTkhLRGNQSURYTlQ1N2U?oc=5",
+     "ms": 1797243797000,
+     "tono": 0
+    },
+    {
+     "titulo": "Silver price today: Silver falls, according to FXStreet data",
+     "fuente": "tmgm.com",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQWVBzRFJreHFnOXZRVTc0b1UxWmhVbkxpd0laU1dla2ZFb0pBTTU3VWtReVdCYVJIYWNJSFdOVVJ2eDJVemdSNEFaUE5vTFNQbVZDN3JjcGU0cU9IZWdrVnRvakVxQUxEV0IxUjFQS3JEbjdyQzhlMERjWi1nVkJ1Q0hBNl9NblVqdWc5SzhSOFh3M00zVTV0WUJVM0pMWWNpWVhWS1N3RzN5MmpaSWtrWTNsVUt1LTJvMGRiRW1jNnBEUQ?oc=5",
+     "ms": 1797242462000,
+     "tono": -1
+    },
+    {
+     "titulo": "Precio de la Plata hoy: cae el 14 de diciembre",
+     "fuente": "FXStreet",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNR1VHMkhvdWRRTjlsejBDTWJPbUVyUWpKOGkwMi1DUUNxMWRlUWwwenBicFRQWFhHdnVmRmJ0QTV0a2lnUGdiZkNoeGx3elhNbEJIWWMwRXlzeGZsSFMyVG05aUU1SzZqS2djRldtenVwMG1DQVdoZzM4LWJNa2QwdlhZQkU2NkZOTWh6UnlNVjVzZ3BKRjVSNDM2U0ktLUVRdEVz?oc=5",
+     "ms": 1797241002000,
+     "tono": -1
+    },
+    {
+     "titulo": "El precio de la plata sigue cayendo y pierde el nivel de los 43 dólares",
+     "fuente": "XTB.com",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPeGw1T2dGajVRakp0X0FNQkljUkFiUzlPbThKaWNfQURLSXFsNDFjQjAwNHRXcW1Uakd4dnlLZVJFNDBtcTBuT1VMbVY2WUpzNjNvaE9wbEVZaV9xc01URzg0c3pfQ3ozUGJzbllqWXNFb29SaWlSb1BtVklEc2xOd0RrSG9jZnJMakhsMmY3a1dzZElnWmlRWTZhekFIUy00NF84eTB0UDBldVJONVdNREh2Y3k?oc=5",
+     "ms": 1797239531000,
+     "tono": -1
+    },
+    {
+     "titulo": "Alojamiento, comida y playa: cuánto cuesta realmente veranear en la Costa atlántica",
+     "fuente": "Contexto Tucumán",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPSktoeXhLUmFfcGFQNXk2Mmw0QmFRVWxjUWY4aVhwZTBVd1VVaXJFZUx5Z2xpdDJoSEN3eVNrZVBxMnFBeE9DUkQ2dTJuYTdCMUgzN0pZX2sySm9DQ1RLX0FER2tCU2xlM19FZ3Y1ME9rT05ObTNCOGZjblZyM0pjMF9TZ01maHduSUg5S19jOGwwdEtxM25scUhfSjFtOC1QeEl2RVN6clRkNC03QW5uQjc3bnY4eThLMkFLZURfLV9nQjRwUXBRYjFB?oc=5",
+     "ms": 1797239520000,
+     "tono": 0
+    },
+    {
+     "titulo": "Cuánto cuesta un gramo de oro en España, hoy lunes 14 de diciembre",
+     "fuente": "Infobae",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQd016LXlmVUpxV0hreWZnOTJkaVpjckVhRjlrQmI2R0paUTR0YjBlcFdkVGNfZXdXZG9pUEQ3NGlFdzd6ZFpHQVBuWlRSMzhmdjJHQWd5WnFxRm5mMlpIbFpsd0gzalN0N0dvYzJyODB6eDhHWURnXzlSVW9ydGhObmZmYUs5MXJLbHJERG1wUmUxNnR4S2dVMEMxSmxqVFhMN0Z5V2ZoMll4WUYz0gHHAUFVX3lxTE5UYkh3cHZaSHdKTldNMXcwdENxUVdfS08zTmpPdmozMGNRaXg2czMyODRXbVVaQ0ZJWlI2TUVPdk1UYnRXOGRGWUl4VzgxSGNyYlJHRjRUZmc1UklHV1JOck9ieVYzdFU5eC1sbDJ4T3ZOY3VfR1JobDdLajJYdnl3TTV5NTVjNWxzd1VSR2hJQkd1MU9KTFRYN3dTVjBRZFVHamlZa1lxa0FlSkVwVlRvMUU5RFdGcW1Jd3RBUUtqZ20xSVI5YU0?oc=5",
+     "ms": 1797237960000,
+     "tono": 0
+    },
+    {
+     "titulo": "Previsión del Precio de la Plata: El XAG/USD se desploma por debajo de 43$ mientras las apuestas por una Fed de línea dura siguen siendo predominantes",
+     "fuente": "FXStreet",
+     "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxOaUJFNFJ5SDVCMjJobWtIYWQ5NHBhejlrVzZYa0FJTHpCUUFmMm9zR1hQNFBUR0RCVk9KdFRIRmYtSjlVRjhTVDZ2b2MzbXhMZV9kTDhkamRmeUxwakd6aWNsREpUdE0wekk5bGN6eVJzSm1mWEQ5YzV2NW1SbktJM2lUNnUzN0Zzc25BQm92Q1YwZVVUVDNhMk1qelA4QjlXRFA4UURwZFRfWWNwSUs4SzVZcUVicE1rUzFwVTJsT2pDNzlRaGVzZE84WWxOQngxQzJOcFAyMzRUdUlLLWV4a0Z5UjJFRVlSV0psOENGZTU5bC1NbVY4aFdNcTZJa1RBMm5PSjcwOHdINGV4Ni10ak4xMWpwQUZLbGc?oc=5",
+     "ms": 1797237166000,
+     "tono": 0
+    }
+   ],
    "estrategias": [],
    "sesiones": "Mejor horario para la reversión: Asia (21:00–04:00 hora Chile), 24 operaciones con +11,8 R en 90 días. Más movimiento: Londres + Nueva York (09:00–13:00)."
   },
@@ -2388,7 +2393,7 @@
    "vela_cerrada_ms": 1797246900000,
    "consenso": {
     "decision": "NO OPERAR",
-    "why": "La estrategia principal no tiene señal. ADX 25.2 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal. (Tendencia dice vender: solo contexto, sin backtest, no abre operaciones.)",
+    "why": "La estrategia principal no tiene señal. ADX 25.2 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal. (Tendencia dice vender, Fundamental dice vender: solo contexto, sin backtest, no abre operaciones.)",
     "confianza": null
    },
    "agentes": [
@@ -2864,7 +2869,7 @@
       "atr_pct": 0.319523,
       "atr_pct_habitual": 0.306823,
       "ratio": 1.041391,
-      "antiguedad_min": 1.391783
+      "antiguedad_min": 1.024067
      },
      "extra": {}
     },
@@ -2873,8 +2878,8 @@
      "name": "Fundamental",
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
-     "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje -1): el dólar (DXY) sube +0.25%, lo que suele pesar sobre las materias primas.",
+     "rec": "VENDER",
+     "why": "Sesgo fundamental bajista (puntaje -2): el dólar (DXY) sube +0.25%, lo que suele pesar sobre las materias primas; titulares mayormente bajistas (-2).",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -2886,7 +2891,8 @@
      },
      "extra": {
       "factores": [
-       "▼ el dólar (DXY) sube +0.25%, lo que suele pesar sobre las materias primas"
+       "▼ el dólar (DXY) sube +0.25%, lo que suele pesar sobre las materias primas",
+       "▼ titulares mayormente bajistas (-2)"
       ]
      }
     },
@@ -3648,7 +3654,7 @@
       "atr_pct": 0.303499,
       "atr_pct_habitual": 0.311133,
       "ratio": 0.975466,
-      "antiguedad_min": 1.391783
+      "antiguedad_min": 1.024067
      },
      "extra": {}
     },
@@ -3658,7 +3664,7 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "VENDER",
-     "why": "Sesgo fundamental bajista (puntaje -2): el dólar (DXY) sube +0.25%, lo que suele pesar sobre las materias primas; titulares mayormente bajistas (-2).",
+     "why": "Sesgo fundamental bajista (puntaje -2): el dólar (DXY) sube +0.25%, lo que suele pesar sobre las materias primas; titulares mayormente bajistas (-3).",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -3666,12 +3672,12 @@
      "signal": false,
      "metrics": {
       "puntaje": -2,
-      "tono_noticias": -2
+      "tono_noticias": -3
      },
      "extra": {
       "factores": [
        "▼ el dólar (DXY) sube +0.25%, lo que suele pesar sobre las materias primas",
-       "▼ titulares mayormente bajistas (-2)"
+       "▼ titulares mayormente bajistas (-3)"
       ]
      }
     },
@@ -3951,13 +3957,6 @@
      "tono": 0
     },
     {
-     "titulo": "Precio del petróleo hoy: Brent a $85.71 tras negación de EE.UU. sobre minas en Irán",
-     "fuente": "FinanceFeeds",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPQ0NzVGNGNjhCUlROM3B0ZmNNM1NFcEIzR0dWNGJZZEs1NFFmcmtkNWNVVmxIdHdxSWxYa3JGMHRpTXZxLVBPRjJyZ2tCSkJVMElzQ3Z0YXQ5Y3BqWThKZFZYZGl1ZjNQbzNCTUJLdTJHYlRxclp1NWxzU3lZcGstOUlUbkZMRnp5UUpmRkdKN1c2REdTYUR1XzZXcDFKQ2FaOXZxQ0ZYOXFTbjg?oc=5",
-     "ms": 1797240512000,
-     "tono": 0
-    },
-    {
      "titulo": "El petróleo abrió la semana en alza: el Brent cotiza a US$85,48 y el WTI a US$77,80",
      "fuente": "Diario Neuquino",
      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWnVUVHNpU1p1WVZfTmdoT0ZLSVQ4alhNY2NrelI5VWVqa1FDWU1qUkVpUTFpUlM3QkI5REpzSVFvTElVN1RDWEtoMzlQQ1dPX1pBOGNHaE94S21ROWhhSGUwcjNHUmpaSDI5dE1vWjkyeDM0TXVyOElUTGcxbjlHRmN3anpSc3VnUWdJM21PLXo3T0V6SXJYR3dXUk1CQ1lmRmxzVWNId3hFc2RQUUE?oc=5",
@@ -3991,6 +3990,13 @@
      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNV1NQUmpObWpHelRla2lyTUlCN2dtU0RJVXhYYWpQSC1DSGVPYXJBeEM1V0luZzIxMjNOaGlHdm9aR0RHTjY0TFRJdnhrVzBTSVZJWUJUSHlBa05XRk9DYlFuRTFHSTFsYUh3cllKZEhFNGNwemJoQzRaUlh3b3IzT2hXbFY2eWNJaHc?oc=5",
      "ms": 1797236471000,
      "tono": 0
+    },
+    {
+     "titulo": "El petróleo rebota un 0,5% pero el mercado ya teme un exceso de oferta",
+     "fuente": "Euribor.com.es",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNWEp4eDJCTElBUFhBSmVOU0czZm94ZTRnVVpQdWpwNkJBTy1RS29JYmdSN09zS19ZbEN0RFhFMWhBSkRnMzd6MmJNdWNtRW1TUGtmenB0VUl2em9KeWp3dUZJNmYzZ1JIZjI5ZXQzbHpvS2tUN1dDTGpjdlNuaW9QNGtR?oc=5",
+     "ms": 1797236458000,
+     "tono": -1
     }
    ],
    "estrategias": [],
@@ -4490,7 +4496,7 @@
       "atr_pct": 0.193154,
       "atr_pct_habitual": 0.181609,
       "ratio": 1.06357,
-      "antiguedad_min": 1.391783
+      "antiguedad_min": 1.024067
      },
      "extra": {}
     },
@@ -5118,7 +5124,7 @@
       "atr_pct": 0.378073,
       "atr_pct_habitual": 0.313792,
       "ratio": 1.204854,
-      "antiguedad_min": 1.391783
+      "antiguedad_min": 1.024067
      },
      "extra": {}
     },
@@ -5961,7 +5967,7 @@
       "atr_pct": 0.135363,
       "atr_pct_habitual": 0.165554,
       "ratio": 0.817635,
-      "antiguedad_min": 1.391783
+      "antiguedad_min": 1.024067
      },
      "extra": {}
     },
