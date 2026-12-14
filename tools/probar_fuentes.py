@@ -4,17 +4,10 @@ UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/1
 def get(u):
     with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=20) as r:
         return r.read().decode("utf-8", "replace")
-def probe(label, u, n=160):
-    try: print("OK ", label, get(u)[:n].replace("\n", " | "))
-    except Exception as e: print("ERR", label, type(e).__name__, str(e)[:80])
-for s in ["xauusd","cl.f","cb.f","usdclp","^spx","^dax","^nkx","^ipsa","^bvp","^ukx","^hsi","dx.f","^vix","10usy.b"]:
-    probe("stooq " + s, f"https://stooq.com/q/l/?s={urllib.parse.quote(s)}&f=sd2t2ohlcp&h&e=csv")
-probe("stooq intraday xauusd", "https://stooq.com/q/d/l/?s=xauusd&i=15", 300)
-probe("stooq intraday cl.f", "https://stooq.com/q/a2/d/?s=cl.f&i=15", 200)
-syms = "@GC.1|@CL.1|@LCO.1|CLP=|.DXY|.VIX|US10Y|.SPX|.IPSA|.GDAXI|.N225|.FTSE|.BVSP"
-probe("cnbc", "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=" + urllib.parse.quote(syms) + "&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1", 600)
-probe("cnbc bars GC", "https://ts-api.cnbc.com/harmony/app/bars/@GC.1/15M/20261201000000/20261214000000/adjusted/EST5EDT.json", 300)
-probe("yahoo spark", "https://query1.finance.yahoo.com/v7/finance/spark?symbols=GC%3DF&range=1d&interval=15m")
-probe("binance paxg", "https://data-api.binance.vision/api/v3/klines?symbol=PAXGUSDT&interval=15m&limit=2")
-probe("frankfurter", "https://api.frankfurter.app/latest?from=USD&to=EUR,JPY,BRL,MXN")
-probe("er-api", "https://open.er-api.com/v6/latest/USD", 200)
+for iv in ["15M","15","15m","5M","1H","60M","1D"]:
+    try: print("BARS", iv, get(f"https://ts-api.cnbc.com/harmony/app/bars/@GC.1/{iv}/20261210000000/20261214030000/adjusted/EST5EDT.json")[:220])
+    except Exception as e: print("BARS ERR", iv, e)
+syms = ["@GC.1","@CL.1","@LCO.1","@SI.1","@HG.1","CLP=","EUR=","JPY=","BRL=","MXN=",".DXY",".VIX","US10Y","US2Y",".SPX",".IXIC",".DJI",".GSPTSE",".BVSP",".MXX",".IPSA",".MERV",".FTSE",".GDAXI",".FCHI",".STOXX50E",".N225",".HSI",".SSEC",".KS11",".AXJO",".BSESN",".SPIPSA"]
+u = "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=" + urllib.parse.quote("|".join(syms)) + "&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1"
+j = json.loads(get(u))["FormattedQuoteResult"]["FormattedQuote"]
+for q in j: print("Q", q.get("symbol"), q.get("code"), q.get("name"), q.get("last"), q.get("change_pct"), q.get("last_time"), q.get("curmktstatus"))
