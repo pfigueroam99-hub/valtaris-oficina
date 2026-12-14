@@ -90,7 +90,7 @@ def analyze_asset(asset: dict, account: dict, now_ms: int, demo: bool, macro: di
     last = m.main[-1]
     return {
         "id": asset["id"], "nombre": asset.get("nombre", asset["id"]), "activo_xtb": asset.get("activo_xtb", asset["id"]),
-        "perfil": asset.get("perfil"), "tradingview": asset.get("tradingview"), "binance": asset.get("binance"),
+        "perfil": asset.get("perfil"), "tradingview": asset.get("tradingview"), "binance": asset.get("binance"), "cnbc": asset.get("cnbc"),
         "unidades_por_lote": asset.get("unidades_por_lote", 1), "lote_min": asset.get("lote_min", 0.01),
         "fuente": src, "temporalidad": tf, "precio_fuente": last.c, "vela_cerrada_ms": last.ct + 1,
         "consenso": decide(principal, others, risk, validation),

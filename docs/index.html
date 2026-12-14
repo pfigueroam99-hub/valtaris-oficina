@@ -161,7 +161,7 @@ footer{color:var(--mute);font-size:13px;margin:22px 0 14px}
 </section>
 
 <section class="card">
-  <div class="colh"><h2>Bolsas del mundo</h2><span class="sub">variación del día · estado según horario local</span></div>
+  <div class="colh"><h2>Bolsas del mundo</h2><span class="sub">variación del día, se actualiza cada minuto · estado según horario local</span></div>
   <div class="heat" id="heat"></div>
   <p class="sub" id="heatNote"></p>
   <h3 style="margin:16px 0 4px">Horarios en hora de Chile</h3>
@@ -231,12 +231,30 @@ function fillAssetCfg(a){const s=load('valtarisAsset',{})[a.id]||{};$('xtb').val
 /* ---------- Datos ---------- */
 async function getJSON(u){const r=await fetch(u+(u.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
 async function livePrice(a){if(!a.binance)return null;for(const h of['api.binance.com','data-api.binance.vision']){try{const j=await getJSON(`https://${h}/api/v3/ticker/price?symbol=${a.binance}`);if(j.price)return +j.price}catch(e){}}return null}
+/* Cotizaciones en vivo cada minuto, directo desde CNBC (permite lectura desde el navegador) */
+const CNBC='https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1&symbols=';
+const num=x=>x==null||x===''?null:x==='UNCH'?0:parseFloat(String(x).replace(/[,%+]/g,''));
+let liveAt=0;
+async function liveQuotes(){
+  if(!data)return;const m=data.mercado||{};
+  const rows=Object.values(m).filter(Array.isArray).flat();
+  const syms=[...new Set([...rows.map(r=>r.cnbc),...data.activos.map(a=>a.cnbc)].filter(Boolean))];
+  const q={};
+  for(let i=0;i<syms.length;i+=20){try{const j=await getJSON(CNBC+encodeURIComponent(syms.slice(i,i+20).join('|')));
+    (j.FormattedQuoteResult?.FormattedQuote||[]).forEach(x=>{if(String(x.code)==='0')q[x.symbol]={precio:num(x.last),cambio_pct:num(x.change_pct),cambio:num(x.change)}})}catch(e){}}
+  if(!Object.keys(q).length)return;
+  rows.forEach(r=>{if(q[r.cnbc])Object.assign(r,q[r.cnbc])});
+  data.activos.forEach(a=>{if(a.cnbc&&q[a.cnbc]?.precio)live[a.id]=q[a.cnbc].precio});
+  liveAt=Date.now();renderMarkets();render()}
+let clAt=0;
+async function liveChile(){if(!data||Date.now()-clAt<600000)return;try{const j=await getJSON('https://mindicador.cl/api');const ch=data.mercado.chile||{};
+  Object.keys(ch).forEach(k=>{if(j[k])Object.assign(ch[k],{valor:j[k].valor,fecha:j[k].fecha})});clAt=Date.now();renderMarkets()}catch(e){}}
+async function minute(){await Promise.all(data?data.activos.filter(a=>a.binance).map(async a=>{const p=await livePrice(a);if(p)live[a.id]=p}):[]);await liveQuotes();await liveChile();render()}
 async function refresh(){
   try{data=await getJSON('data/ultimo.json')}catch(e){$('age').innerHTML='<span class="err">sin análisis publicado</span>';return}
   try{hist=await getJSON('data/historial.json')}catch(e){hist=[]}
   if(!data.activos.some(a=>a.id===sel))sel=data.activos[0]?.id;
-  await Promise.all(data.activos.map(async a=>{const p=await livePrice(a);if(p)live[a.id]=p}));
-  renderAll()}
+  renderAll();minute()}
 
 /* ---------- Riesgo con la cuenta local ---------- */
 function sizeLocal(entry,sl,c){const dist=Math.abs(entry-sl),q=Math.min(c.capital*c.riesgo/100/dist,c.capital*c.tope/100/entry);
@@ -309,7 +327,7 @@ function renderMarkets(){
   const tile=(r,d=2)=>`<div class="tile"><small>${esc(r.nombre)}</small><b>${esc(f(r.precio,d))}</b><span class="chg ${cls(r.cambio_pct)}">${esc(pct(r.cambio_pct))}</span></div>`;
   $('fx').innerHTML=[...(m.divisas||[]),...(m.tasas||[]),...(m.materias||[])].map(r=>tile(r,r.precio>5000?0:r.precio<20?3:2)).join('')||'<p class="sub">Sin datos.</p>';
   $('cl').innerHTML=Object.values(m.chile||{}).map(r=>`<div class="tile"><small>${esc(r.nombre)}</small><b>${esc(r.unidad==='Porcentaje'?f(r.valor,1)+'%':f(r.valor,r.valor>5000?0:2))}</b><span class="sub">${esc(r.fecha?new Date(r.fecha).toLocaleDateString('es-CL',{timeZone:'UTC'}):'')}</span></div>`).join('')||'<p class="sub">Sin datos del Banco Central.</p>';
-  $('mkAge').textContent=m.errores?.length?'faltan: '+m.errores.join(', '):'actualizado '+tm(data.generado_ms);
+  $('mkAge').textContent=liveAt?'en vivo · '+tm(liveAt):(m.errores?.length?'faltan: '+m.errores.join(', '):'actualizado '+tm(data.generado_ms));
   const b=m.bolsas||[];
   $('heat').innerHTML=b.map(r=>{const st=status(r),v=r.cambio_pct??0,al=Math.min(Math.abs(v)/2,1);
     const bg=v>0?`rgba(15,138,74,${.5+al*.5})`:v<0?`rgba(232,37,26,${.5+al*.5})`:'#68737d';
@@ -353,7 +371,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-id]
 $('refresh').addEventListener('click',refresh);
 function tick(){$('clk').textContent=new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ})+' en Chile';if(data&&new Date().getSeconds()===0)renderSched()}
 tick();setInterval(tick,1000);
-refresh();setInterval(refresh,60000);
+refresh();setInterval(minute,60000);setInterval(refresh,5*60000);
 }
 </script>
 </body>
