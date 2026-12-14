@@ -42,9 +42,11 @@ def message(asset: dict, res: dict, panel_url: str | None) -> str:
     d = c["decision"]
     lines = [f"{d} {name} ({n(res['precio_fuente'])} en {res['fuente']})"]
     if d in ("COMPRAR", "VENDER"):
-        s = c["size"]
+        s = c.get("size") or {}
+        tam = (f"Tamaño {s['lotes']:.2f} lotes · riesgo {fmt(s['riesgo_usd'])} USD" if s.get("lotes") is not None
+               else "Tamaño: calcúlalo en el panel con tu capital")
         lines += [f"Entrada {fmt(c['entry'])} | Stop {fmt(c['sl'])} | TP {fmt(c['tp'])} (media, se mueve)",
-                  f"Tamaño {s['lotes']:.2f} lotes · riesgo {fmt(s['riesgo_usd'])} USD · confianza {c['confianza']}",
+                  f"{tam} · confianza {c['confianza']}",
                   "Pon el stop en el ticket ANTES de confirmar. Ajusta niveles a la diferencia de precio con XTB.",
                   "No entres si hoy ya pierdes 3% o tienes otra posición abierta."]
     lines.append(c["why"])

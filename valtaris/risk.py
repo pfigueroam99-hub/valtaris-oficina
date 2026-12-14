@@ -16,14 +16,15 @@ BLOQUEADO = "BLOQUEADO"
 def size(entry: float, sl: float, account: dict, asset: dict) -> dict:
     dist = abs(entry - sl)
     capital = account["capital_usd"]
-    q_risk = capital * account["riesgo_pct"] / 100 / dist
-    q_cap = capital * account["tope_pct"] / 100 / entry
+    conv = 1 / entry if asset.get("moneda_precio") == "CLP" else 1.0   # pasa ganancias en pesos a dólares
+    q_risk = capital * account["riesgo_pct"] / 100 / (dist * conv)
+    q_cap = capital * account["tope_pct"] / 100 / (entry * conv)
     q = min(q_risk, q_cap)
     per_lot = asset.get("unidades_por_lote", 1)
     lots = math.floor(q / per_lot * 100) / 100
     units = lots * per_lot
-    return {"lotes": lots, "unidades": units, "nocional_usd": units * entry, "riesgo_usd": units * dist,
-            "riesgo_pct_real": 100 * units * dist / capital if capital else 0, "limitado_por_tope": q_cap < q_risk,
+    return {"lotes": lots, "unidades": units, "nocional_usd": units * entry * conv, "riesgo_usd": units * dist * conv,
+            "riesgo_pct_real": 100 * units * dist * conv / capital if capital else 0, "limitado_por_tope": q_cap < q_risk,
             "distancia_stop": dist}
 
 
@@ -35,6 +36,9 @@ def evaluate(principal: Opinion, filters: list[Opinion], account: dict, asset: d
     if not principal.signal:
         rec = BLOQUEADO if blocks else OK
         return Opinion(rec=rec, why=" ".join(blocks) or "Reglas en orden. Esperando señal de la estrategia principal.", **base)
+    if account.get("capital_usd", 0) <= 0:
+        why = " ".join(blocks) if blocks else "Señal dentro de las reglas. Calcula los lotes en el panel con tu capital."
+        return Opinion(rec=BLOQUEADO if blocks else OK, why=why, **base)
     s = size(principal.entry, principal.sl, account, asset)
     if s["lotes"] < asset.get("lote_min", 0.01):
         blocks.append(f"El tamaño correcto ({s['lotes']:.2f} lotes) queda bajo el mínimo de XTB ({asset.get('lote_min')}). "

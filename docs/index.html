@@ -23,7 +23,7 @@ a{color:inherit}
 .mark{width:60px;height:32px;flex:none}
 .brand .word{display:block;font:700 22px/1 "Inter Tight",sans-serif;letter-spacing:.14em}.brand .tg{display:block;font:600 12px/1.4 Inter,sans-serif;letter-spacing:.32em;color:var(--gold);margin-top:3px}
 .clock{font:600 15px Inter;color:#dfe5ea;text-align:right}.clock small{display:block;color:#aab4be;font-weight:400;font-size:13px}
-button,input{font:inherit;font-size:16px}
+button,input,select{font:inherit;font-size:16px}
 button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-weight:600;cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .topbar button{background:#fff;color:#0b0d0f;border:0}
@@ -99,7 +99,7 @@ section{margin-top:18px}
 @media(max-width:600px){.row,.hours{grid-template-columns:96px minmax(0,1fr) 78px}}
 form{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
-input{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input,select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:500}
 .scroll{overflow-x:auto}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
@@ -109,6 +109,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 /* Oficina ilustrada */
 :root{--floor:light-dark(#cfd6df,#14233a);--wall:light-dark(#eef2f6,#1b2d47);--glass:light-dark(rgba(6,112,168,.08),rgba(42,140,196,.12));--wood:light-dark(#b98b5e,#8a6644);--woodf:light-dark(#8f6943,#6a4d33);--woods:light-dark(#7a5838,#5a4029);--carpet:light-dark(#b9c3cf,#1b2a40);--carpet2:light-dark(#aab5c3,#22344f);--wallA:light-dark(#eef2f6,#22354f);--wallB:light-dark(#e2e8ef,#1c2d44)}
 .vbtn{background:var(--gold);color:#0D1A2E;border:0}
+.seg2{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg2 button{border:0;border-radius:0}
+.odetail{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:12px}
+.dcard{background:var(--soft);border-radius:10px;padding:12px}.dcard .h{display:flex;gap:10px;align-items:center;margin-bottom:6px}.dcard p{margin:6px 0 0;font-size:15px}
+.dcard.speaking{outline:3px solid var(--gold)}
 .say{margin-left:auto;min-height:24px;min-width:26px;padding:0 6px;font-size:11px;border-radius:6px;background:var(--soft);border:1px solid var(--line)}
 .boss-b .say{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
 .ob{transform:translateY(-100%)}
@@ -142,8 +146,9 @@ footer{color:var(--mute);font-size:13px;margin:22px 0 14px}
 
 <main class="wrap">
 <section class="card">
-  <div class="colh"><h2>La oficina</h2><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" id="voiceBtn" class="vbtn">▶ Escuchar a la oficina</button><nav class="tabs" id="otabs" aria-label="Activo que mira la oficina" style="margin:0"></nav></div></div>
+  <div class="colh"><h2>La oficina</h2><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><div class="seg2" role="group" aria-label="Nivel de detalle"><button type="button" id="mResumen" aria-pressed="true">Resumen</button><button type="button" id="mDetalle" aria-pressed="false">Detalle</button></div><button type="button" id="voiceBtn" class="vbtn">▶ Escuchar a la oficina</button><nav class="tabs" id="otabs" aria-label="Activo que mira la oficina" style="margin:0"></nav></div></div>
   <div class="oscroll"><div class="office" id="office"><svg id="officeSvg" viewBox="0 0 1160 830" role="img" aria-label="Oficina de Valtaris Trading Group con el jefe de mesa y seis analistas en sus escritorios"></svg><div id="bubbles"></div></div></div>
+  <div id="odetail" class="odetail" hidden></div>
   <p class="sub" style="margin:8px 0 0">Toca a un analista para ver su análisis completo, o "voz" para escucharlo. En el teléfono, desliza la oficina hacia los lados. Las voces usan las de tu navegador y no suenan solas.</p>
 </section>
 
@@ -209,7 +214,8 @@ footer{color:var(--mute);font-size:13px;margin:22px 0 14px}
   <div class="card">
     <h2 style="margin-bottom:10px">Tu cuenta XTB</h2>
     <form id="cfg">
-      <label>Capital (USD)<input id="capital" type="number" min="0" step="1" value="500"></label>
+      <label>Moneda de la cuenta<select id="moneda"><option value="CLP">Pesos chilenos (CLP)</option><option value="USD">Dólares (USD)</option></select></label>
+      <label>Capital<input id="capital" type="number" min="0" step="1" placeholder="escribe tu saldo"></label>
       <label>Riesgo por operación (%)<input id="riesgo" type="number" min="0.1" max="1" step="0.1" value="0.5"></label>
       <label>Tamaño máximo (% capital)<input id="tope" type="number" min="1" max="2000" step="1" value="20"></label>
       <label>Resultado de hoy (%)<input id="pnlHoy" type="number" step="0.1" value="0"></label>
@@ -250,12 +256,14 @@ const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 sel=load('valtarisSel',null);
 
 /* ---------- Cuenta local ---------- */
-const G=['capital','riesgo','tope','pnlHoy','abiertas'];
-const g0=load('valtarisCfg',{});G.forEach(id=>{if(g0[id]!==undefined&&g0[id]!=='')$(id).value=g0[id]});
-$('cfg').addEventListener('input',()=>{const o={};G.forEach(id=>o[id]=$(id).value);save('valtarisCfg',o);render()});
+const G=['moneda','capital','riesgo','tope','pnlHoy','abiertas'];
+const g0=load('valtarisCfg2',{});G.forEach(id=>{if(g0[id]!==undefined&&g0[id]!=='')$(id).value=g0[id]});
+$('cfg').addEventListener('input',()=>{const o={};G.forEach(id=>o[id]=$(id).value);save('valtarisCfg2',o);render()});
 $('acfg').addEventListener('input',()=>{const all=load('valtarisAsset',{});all[sel]={xtb:$('xtb').value,upl:$('upl').value,lmin:$('lmin').value};save('valtarisAsset',all);render()});
 ['cfg','acfg'].forEach(id=>$(id).addEventListener('submit',e=>e.preventDefault()));
-function cfg(a){const o={};G.forEach(id=>o[id]=parseFloat($(id).value)||0);const s=load('valtarisAsset',{})[a.id]||{};
+function rate(){const r=(data?.mercado?.divisas||[]).find(x=>x.id==='usdclp');return r?.precio||data?.usdclp||950}
+const money=(usd,c)=>c.moneda==='CLP'?f(usd*rate(),0)+' CLP':f(usd)+' USD';
+function cfg(a){const o={};G.forEach(id=>o[id]=parseFloat($(id).value)||0);o.moneda=$('moneda').value;o.capUsd=o.moneda==='CLP'?o.capital/rate():o.capital;const s=load('valtarisAsset',{})[a.id]||{};
   o.xtb=parseFloat(s.xtb)||0;o.upl=parseFloat(s.upl)||a.unidades_por_lote;o.lmin=isNaN(parseFloat(s.lmin))?a.lote_min:parseFloat(s.lmin);return o}
 function fillAssetCfg(a){const s=load('valtarisAsset',{})[a.id]||{};$('xtb').value=s.xtb||'';$('upl').value=s.upl||a.unidades_por_lote;$('lmin').value=s.lmin||a.lote_min;$('assetCfgT').textContent=`Ajustes de ${a.nombre} (${a.activo_xtb})`}
 
@@ -284,15 +292,24 @@ async function minute(){await Promise.all(data?data.activos.filter(a=>a.binance)
 async function refresh(){
   try{data=await getJSON('data/ultimo.json')}catch(e){$('age').innerHTML='<span class="err">sin análisis publicado</span>';return}
   try{hist=await getJSON('data/historial.json')}catch(e){hist=[]}
+  try{CUSTOM=new Set(await getJSON('personajes/lista.json'))}catch(e){}
   if(!data.activos.some(a=>a.id===sel))sel=data.activos[0]?.id;
   renderAll();minute()}
 
 /* ---------- Riesgo con la cuenta local ---------- */
-function sizeLocal(entry,sl,c){const dist=Math.abs(entry-sl),q=Math.min(c.capital*c.riesgo/100/dist,c.capital*c.tope/100/entry);
+function sizeLocal(entry,sl,c,a){const dist=Math.abs(entry-sl),cv=a&&a.moneda_precio==='CLP'?1/entry:1;
+  const q=Math.min(c.capUsd*c.riesgo/100/(dist*cv),c.capUsd*c.tope/100/(entry*cv));
   const lots=Math.floor(q/c.upl*100)/100,u=lots*c.upl;
-  const capMin=Math.max(c.lmin*c.upl*dist/(c.riesgo/100),c.lmin*c.upl*entry/(c.tope/100));
-  return {lots,usd:u*entry,risk:u*dist,capMin}}
+  const capMin=Math.max(c.lmin*c.upl*dist*cv/(c.riesgo/100),c.lmin*c.upl*entry*cv/(c.tope/100));
+  return {lots,usd:u*entry*cv,risk:u*dist*cv,capMin,minRisk:c.lmin*c.upl*dist*cv}}
 
+function riskText(a,c,sz){
+  const per=money(c.capUsd*c.riesgo/100,c);
+  let t=`Con tu capital de ${money(c.capUsd,c)} y riesgo de ${f(c.riesgo,1)}%, lo máximo que puedes perder por operación es ${per}.`;
+  if(sz){t+=sz.lots>=c.lmin?` Para estos niveles: ${sz.lots.toFixed(2)} lotes de ${a.activo_xtb}, riesgo ${money(sz.risk,c)}.`:` Para estos niveles el lote mínimo (${c.lmin}) ya arriesga ${money(sz.minRisk,c)}, más de lo que permiten tus reglas. Necesitarías unos ${money(sz.capMin,c)}.`}
+  else{const bb=a.agentes.find(o=>o.agent==='bollinger'),m=bb?.metrics||{},p=live[a.id]??a.precio_fuente;
+    if(m.atr){const z=sizeLocal(p,p-1.5*m.atr,c,a);t+=z.lots>=c.lmin?` Hoy una operación típica en ${a.activo_xtb} sería de ${z.lots.toFixed(2)} lotes.`:` Hoy una operación típica en ${a.activo_xtb} con el lote mínimo arriesga ${money(z.minRisk,c)}: no alcanza con tus reglas. Necesitarías unos ${money(z.capMin,c)}.`}}
+  return t}
 /* ---------- Jefe ---------- */
 function renderBoss(){const j=data.jefe||{};
   $('bTitle').textContent=j.titular||'';$('bCtx').textContent=j.contexto||'';
@@ -314,21 +331,21 @@ function render(){
   if(!a)return;
   const c=cfg(a),cs=a.consenso,price=live[a.id]??a.precio_fuente,off=c.xtb>0?c.xtb-price:0,adj=x=>x==null?x:x+off;
   let dec=cs.decision,why=cs.why,blocks=[],sz=null;
-  if(cs.entry!=null)sz=sizeLocal(adj(cs.entry),adj(cs.sl),c);
+  if(cs.entry!=null)sz=sizeLocal(adj(cs.entry),adj(cs.sl),c,a);
   if((dec==='COMPRAR'||dec==='VENDER')&&sz){
     if(c.pnlHoy<=-3)blocks.push(`Hoy llevas ${c.pnlHoy}%: límite diario de −3% alcanzado.`);
     if(c.abiertas>=1)blocks.push(`Ya tienes ${c.abiertas} posición abierta (máximo 1).`);
-    if(sz.lots<c.lmin)blocks.push(`Con tu capital el tamaño (${sz.lots.toFixed(2)} lotes) queda bajo el mínimo (${c.lmin}). Con tus reglas necesitas unos ${f(sz.capMin,0)} USD.`);
+    if(sz.lots<c.lmin)blocks.push(`Con tu capital el tamaño (${sz.lots.toFixed(2)} lotes) queda bajo el mínimo (${c.lmin}). Con tus reglas necesitas unos ${money(sz.capMin,c)}.`);
     if(blocks.length){why=`Había señal de ${dec.toLowerCase()}, pero tus reglas la bloquean: ${blocks.join(' ')}`;dec='NO OPERAR'}}
   $('verdict').className='card verdict '+dec.replace(' ','_');
   $('vLbl').textContent=`Consenso · ${a.activo_xtb} en XTB · fuente ${a.fuente}`;
   $('vTitle').textContent=`${dec} ${a.nombre}`;
   const showLv=cs.entry!=null&&(dec!=='NO OPERAR'||cs.observacion||blocks.length);
-  $('vLevels').innerHTML=showLv?[['Entrada',adj(cs.entry)],['Stop loss',adj(cs.sl)],['Take profit*',adj(cs.tp)]].map(([n,v])=>`<div><span>${n}</span><b>${esc(f(v))}</b></div>`).join('')+(sz?`<div><span>Lotes XTB</span><b>${sz.lots.toFixed(2)}</b></div><div><span>Riesgo USD</span><b>${esc(f(sz.risk))}</b></div><div><span>Ajuste XTB</span><b>${off?esc((off>0?'+':'')+f(off)):'ninguno'}</b></div>`:''):'';
+  $('vLevels').innerHTML=showLv?[['Entrada',adj(cs.entry)],['Stop loss',adj(cs.sl)],['Take profit*',adj(cs.tp)]].map(([n,v])=>`<div><span>${n}</span><b>${esc(f(v))}</b></div>`).join('')+(sz?`<div><span>Lotes XTB</span><b>${sz.lots.toFixed(2)}</b></div><div><span>Riesgo</span><b>${esc(money(sz.risk,c))}</b></div><div><span>Ajuste XTB</span><b>${off?esc((off>0?'+':'')+f(off)):'ninguno'}</b></div>`:''):'';
   $('vWhy').innerHTML=esc(why)+(showLv?' <span style="opacity:.85">*El take profit es la media de Bollinger y se mueve: llegará CERRAR cuando el precio vuelva a ella.</span>':'')+(showLv&&dec==='NO OPERAR'?`<br><span class="obs">Niveles solo de observación: no ejecutar</span>`:'');
   // Técnico
   const tech=a.agentes.filter(o=>o.agent!=='fundamental').map(o=>{
-    if(o.agent==='riesgo'){const t=sz?`<p>Con tu capital: ${sz.lots.toFixed(2)} lotes, unos ${f(sz.usd)} USD, riesgo ${f(sz.risk)} USD. Para operar el lote mínimo con tus reglas necesitas unos ${f(sz.capMin,0)} USD.</p>`:'';return agentCard(o,adj,t)}
+    if(o.agent==='riesgo'){const t=`<p>${esc(riskText(a,c,sz))}</p>`;return agentCard({...o,why:''},adj,t)}
     return agentCard(o,adj)}).join('');
   const bt=a.backtest;
   const btCard=bt?`<article class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3>Backtest de la estrategia</h3><span class="tag ${bt.validada?'OK':'VETO'}">${bt.validada?'VALIDADA':'NO VALIDADA'}</span></div><p style="margin:8px 0 0;font-size:15px">${esc(bt.veredicto)}</p>${bt.operaciones!=null?`<div class="bt"><div>Operaciones<b>${bt.operaciones}</b></div><div>Aciertos<b>${f(bt.aciertos_pct,0)}%</b></div><div>Profit factor<b>${f(bt.profit_factor)}</b></div><div>Resultado<b>${f(bt.resultado_r,1)} R</b></div><div>Caída máx.<b>${f(bt.max_caida_r,1)} R</b></div><div>Días<b>${f(bt.dias,0)}</b></div></div><p class="sub" style="margin:8px 0 0">1 R = lo que arriesgas hasta el stop. Incluye un coste de ${f(bt.coste_pct)}% por operación.</p>`:''}</article>`:'';
@@ -433,17 +450,20 @@ function head(cx,cy,L,k){ // cabeza grande de caricatura, mirando al frente
   return `<radialGradient id="${id}" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".35" stop-color="${L.skin}" stop-opacity="0"/></radialGradient>
    <circle cx="${cx-21}" cy="${cy+3}" r="5" fill="${L.skin}"/><circle cx="${cx+21}" cy="${cy+3}" r="5" fill="${L.skin}"/>
    <ellipse cx="${cx}" cy="${cy}" rx="21" ry="22" fill="${L.skin}"/><ellipse cx="${cx}" cy="${cy}" rx="21" ry="22" fill="url(#${id})"/><ellipse cx="${cx}" cy="${cy}" rx="21" ry="22" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
-   ${hair}
+   ${hair}<ellipse cx="${cx-6}" cy="${cy-17}" rx="12" ry="6" fill="url(#hairHi)"/>
    <ellipse cx="${cx-8}" cy="${cy+2}" rx="4" ry="5" fill="#fff"/><ellipse cx="${cx+8}" cy="${cy+2}" rx="4" ry="5" fill="#fff"/>
    <circle cx="${cx-7.4}" cy="${cy+3}" r="2.4" fill="#222"/><circle cx="${cx+8.6}" cy="${cy+3}" r="2.4" fill="#222"/><circle cx="${cx-6.8}" cy="${cy+2.2}" r=".8" fill="#fff"/><circle cx="${cx+9.2}" cy="${cy+2.2}" r=".8" fill="#fff"/>
    <path d="M${cx-12} ${cy-6}q4-3 8 0M${cx+4} ${cy-6}q4-3 8 0" stroke="${L.hair}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
    <circle cx="${cx-13}" cy="${cy+11}" r="3.5" fill="#f08a7e" opacity=".35"/><circle cx="${cx+13}" cy="${cy+11}" r="3.5" fill="#f08a7e" opacity=".35"/>
-   <path d="M${cx} ${cy+4}q2 4 -1 6" stroke="rgba(0,0,0,.25)" stroke-width="1.4" fill="none"/>
+   <ellipse cx="${cx}" cy="${cy+8}" rx="3.2" ry="2.4" fill="rgba(160,80,50,.25)"/><ellipse cx="${cx-1}" cy="${cy+7}" rx="1.2" ry=".8" fill="#fff" opacity=".5"/>
    <g class="mouth" style="transform-origin:${cx}px ${cy+13}px"><path d="M${cx-6} ${cy+12}q6 6 12 0z" fill="#8c3b32"/></g>${gl}`}
+let CUSTOM=new Set();
 function analyst(key,X,Y,k){const L=LOOK[key]||LOOK.bollinger,s=S/18;
-  return `<g transform="translate(${X.toFixed(1)},${Y.toFixed(1)}) scale(${s})" data-ag="${key}" class="who" style="cursor:pointer">
+  if(CUSTOM.has(key))return `<g transform="translate(${X.toFixed(1)},${Y.toFixed(1)}) scale(${s})" data-ag="${key}" class="who" style="cursor:pointer" filter="url(#ds)"><image href="personajes/${key}.png" x="-62" y="-170" width="124" height="150" preserveAspectRatio="xMidYMax meet"/></g>`;
+  return `<g transform="translate(${X.toFixed(1)},${Y.toFixed(1)}) scale(${s*1.08})" data-ag="${key}" class="who" style="cursor:pointer" filter="url(#ds)">
    <rect x="-24" y="-118" width="48" height="66" rx="12" fill="#2c3440"/><rect x="-24" y="-118" width="48" height="66" rx="12" fill="url(#chairG)"/>
-   <path d="M-30 -40q0-34 30-36q30 2 30 36z" fill="${L.shirt}"/><path d="M-30 -40q0-34 30-36q30 2 30 36z" fill="url(#shade)"/>
+   <path d="M-32 -40q0-36 32-38q32 2 32 38z" fill="${L.shirt}"/><path d="M-32 -40q0-36 32-38q32 2 32 38z" fill="url(#cloth)"/><path d="M-32 -40q0-36 32-38q32 2 32 38z" fill="url(#shade)"/>
+   <path d="M-30 -48q-8 6 -6 14M30 -48q8 6 6 14" stroke="rgba(0,0,0,.18)" stroke-width="3" fill="none" stroke-linecap="round"/>
    <path d="M-8 -75l8 10l8-10z" fill="#fff" opacity=".9"/>${L.tie?`<path d="M0 -66l-4 4l4 20l4-20z" fill="${L.tie}"/>`:''}
    <rect x="-6" y="-84" width="12" height="10" fill="${L.skin}"/>
    <g transform="translate(0,-104)">${head(0,0,L,k)}
@@ -451,11 +471,12 @@ function analyst(key,X,Y,k){const L=LOOK[key]||LOOK.bollinger,s=S/18;
    <rect x="-28" y="-6" width="9" height="15" rx="4" fill="#1b1f24"/><rect x="19" y="-6" width="9" height="15" rx="4" fill="#1b1f24"/>
    <path d="M-23 8q2 12 14 13" fill="none" stroke="#1b1f24" stroke-width="2.2"/><circle cx="-8" cy="21" r="2.6" fill="#1b1f24"/></g></g>`}
 function boss(X,Y,dec){const s=S/18,L={skin:'#f1c6a2',hair:'#e6e6e6'};
-  return `<g transform="translate(${X.toFixed(1)},${Y.toFixed(1)}) scale(${s*1.08})" data-ag="jefe" class="who" style="cursor:pointer">
+  if(CUSTOM.has('jefe'))return `<g transform="translate(${X.toFixed(1)},${Y.toFixed(1)}) scale(${s})" data-ag="jefe" class="who" style="cursor:pointer" filter="url(#ds)"><image href="personajes/jefe.png" x="-80" y="-200" width="160" height="205" preserveAspectRatio="xMidYMax meet"/></g>`;
+  return `<g transform="translate(${X.toFixed(1)},${Y.toFixed(1)}) scale(${s*1.08})" data-ag="jefe" class="who" style="cursor:pointer" filter="url(#ds)">
    <ellipse cx="0" cy="2" rx="26" ry="7" fill="rgba(0,0,0,.18)"/>
    <rect x="-15" y="-58" width="13" height="58" rx="4" fill="#2b3240"/><rect x="2" y="-58" width="13" height="58" rx="4" fill="#2b3240"/>
    <ellipse cx="-9" cy="0" rx="10" ry="4" fill="#111"/><ellipse cx="9" cy="0" rx="10" ry="4" fill="#111"/>
-   <path d="M-26 -55q0-46 26-48q26 2 26 48z" fill="#a9c8ea"/><path d="M-20 -55l2-40q18-8 36 0l2 40z" fill="#4b5563"/><path d="M-26 -55q0-46 26-48q26 2 26 48z" fill="url(#shade)"/>
+   <path d="M-26 -55q0-46 26-48q26 2 26 48z" fill="#a9c8ea"/><path d="M-26 -55q0-46 26-48q26 2 26 48z" fill="url(#cloth)"/><path d="M-20 -55l2-40q18-8 36 0l2 40z" fill="#4b5563"/><path d="M-26 -55q0-46 26-48q26 2 26 48z" fill="url(#shade)"/>
    <path d="M0 -98l-4 5l4 28l4-28z" fill="#C99A4B"/>
    <path d="M22 -90q22 0 26 30" fill="none" stroke="#a9c8ea" stroke-width="11" stroke-linecap="round"/><circle cx="48" cy="-58" r="6" fill="${L.skin}"/>
    <path d="M-22 -92q-22-12 -40 -44" fill="none" stroke="#a9c8ea" stroke-width="11" stroke-linecap="round"/><circle cx="-62" cy="-138" r="6.5" fill="${L.skin}"/><path d="M-64 -142l-9-10" stroke="${L.skin}" stroke-width="4.5" stroke-linecap="round"/>
@@ -473,7 +494,7 @@ function scene(a){
   const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o])),dec=a.consenso.decision;
   let g=`<defs><linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
    <linearGradient id="chairG" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
-   <pattern id="carpet" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="var(--carpet)"/><circle cx="2" cy="2" r=".9" fill="var(--carpet2)"/><circle cx="6" cy="6" r=".9" fill="var(--carpet2)"/></pattern></defs>`;
+   <filter id="ds" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0D1A2E" flood-opacity=".28"/></filter><radialGradient id="hairHi" cx=".35" cy=".25" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient><pattern id="carpet" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="var(--carpet)"/><circle cx="2" cy="2" r=".9" fill="var(--carpet2)"/><circle cx="6" cy="6" r=".9" fill="var(--carpet2)"/></pattern></defs>`;
   g+=poly([[0,0,0],[40,0,0],[40,26,0],[0,26,0]],'url(#carpet)');
   g+=poly([[0,0,0],[40,0,0],[40,0,10],[0,0,10]],'var(--wallA)')+poly([[0,0,0],[0,26,0],[0,26,10],[0,0,10]],'var(--wallB)');
   [[13,17.5],[19.5,24]].forEach(([a1,b1])=>{g+=poly([[0,a1,3],[0,b1,3],[0,b1,7],[0,a1,7]],'#9fd0ef','opacity=".75"')+poly([[0,(a1+b1)/2,3],[0,(a1+b1)/2,7]],'none','stroke="#fff" stroke-width="2"')});
@@ -504,11 +525,11 @@ function scene(a){
 function renderOffice(){
   if(!data)return;const a=data.activos.find(x=>x.id===sel);if(!a)return;
   $('otabs').innerHTML=data.activos.map(x=>`<button type="button" data-id="${esc(x.id)}" aria-pressed="${x.id===sel}">${esc(x.nombre)}</button>`).join('');
-  const c=cfg(a),cs=a.consenso,sz=cs.entry!=null?sizeLocal(cs.entry,cs.sl,c):null;
+  const c=cfg(a),cs=a.consenso,sz=cs.entry!=null?sizeLocal(cs.entry,cs.sl,c,a):null;
   const {svg,pos}=scene(a);$('officeSvg').setAttribute('viewBox',`0 0 ${VW} ${VH}`);$('officeSvg').innerHTML=svg;
   const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o]));
   const at=([X,Y],w)=>`left:${(X/VW*100-w/2).toFixed(2)}%;top:${(Y/VH*100).toFixed(2)}%;width:${w}%`;
-  speechQueue=[{k:'jefe',text:`Jefe de mesa. ${a.nombre}: ${cs.decision.toLowerCase()}. ${bossLine(cs)}`},...Object.keys(pos).filter(k=>k!=='jefe'&&ag[k]).map(k=>({k,text:`${PEOPLE[k][1]}. ${shortMsg(ag[k],k==='riesgo'?sz:null,a)}`}))];
+  const det=mode==='detalle';speechQueue=[{k:'jefe',text:`Jefe de mesa. ${a.nombre}: ${cs.decision.toLowerCase()}. ${det?detailMsg('jefe',a,c,sz):bossLine(cs)}`},...Object.keys(pos).filter(k=>k!=='jefe'&&ag[k]).map(k=>({k,text:`${PEOPLE[k][1]}. ${det?detailMsg(k,a,c,sz):shortMsg(ag[k],k==='riesgo'?sz:null,a)}`}))];renderDetail(a,c,sz);
   $('bubbles').innerHTML=`<div class="ob boss-b" data-ag="jefe" style="${at(pos.jefe,20)}"><div class="t"><b>Jefe de mesa</b><span class="tag ${esc(cs.decision)}">${esc(cs.decision)}</span><button type="button" class="say" data-say="jefe" aria-label="Escuchar al jefe de mesa">▶</button></div><div class="m">${esc(bossLine(cs))}</div></div>`+
     Object.keys(pos).filter(k=>k!=='jefe'&&ag[k]).map(k=>{const o=ag[k];return `<div class="ob" data-ag="${k}" style="${at(pos[k],16.5)}"><div class="t"><b>${esc((x=>x[0].toUpperCase()+x.slice(1))(PEOPLE[k][1].replace('Analista de ','').replace('Analista ','').replace('Gestor de ','')))}</b><span class="tag ${esc(o.rec)}">${esc(LABEL[o.rec]||o.rec)}</span><button type="button" class="say" data-say="${k}" aria-label="Escuchar a ${esc(PEOPLE[k][1])}">▶</button></div><div class="m">${esc(shortMsg(o,k==='riesgo'?sz:null,a))}</div></div>`}).join('');
   markSpeaking()}
@@ -520,7 +541,7 @@ const VOICE={jefe:{pitch:.75,rate:.95},bollinger:{pitch:1.05,rate:1.05},tendenci
 const ORDER=['jefe','bollinger','tendencia','momentum','fundamental','volatilidad','riesgo'];
 function loadVoices(){if(!('speechSynthesis' in window))return;voices=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));voices.sort((a,b)=>(/CL|419|MX|US/.test(b.lang)?1:0)-(/CL|419|MX|US/.test(a.lang)?1:0))}
 if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
-function markSpeaking(){document.querySelectorAll('#office [data-ag]').forEach(el=>el.classList.toggle('speaking',el.dataset.ag===speaking))}
+function markSpeaking(){document.querySelectorAll('#office [data-ag],#odetail [data-ag]').forEach(el=>el.classList.toggle('speaking',el.dataset.ag===speaking))}
 function say(items){if(!('speechSynthesis' in window)){$('voiceBtn').textContent='Tu navegador no tiene voces';return}
   speechSynthesis.cancel();let i=0;
   const next=()=>{if(i>=items.length){speaking=null;markSpeaking();$('voiceBtn').textContent='▶ Escuchar a la oficina';return}
@@ -534,11 +555,34 @@ function goAgent(k){const el=k==='jefe'?document.querySelector('.boss'):$('ag-'+
 $('office').addEventListener('click',e=>{const sb=e.target.closest('[data-say]');if(sb){const it=speechQueue.find(x=>x.k===sb.dataset.say);if(it)say([it]);return}const t=e.target.closest('[data-ag]');if(t)goAgent(t.dataset.ag)});
 $('otabs').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;sel=b.dataset.id;save('valtarisSel',sel);fillAssetCfg(data.activos.find(x=>x.id===sel));render()});
 
+
+/* ---------- Detalle de cada analista ---------- */
+let mode=load('valtarisModo','resumen');
+function detailMsg(k,a,c,sz){
+  const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o])),o=ag[k]||{},m=o.metrics||{},cs=a.consenso,bt=a.backtest||{};
+  switch(k){
+    case 'jefe':return `${data.jefe?.contexto||''} En ${a.nombre} la decisión es ${cs.decision.toLowerCase()}. ${cs.why} ${bt.veredicto?'Backtest de 90 días: '+bt.veredicto:''}`;
+    case 'bollinger':return `${o.why} Bandas de Bollinger de 15 minutos: superior ${f(m.banda_sup)}, media ${f(m.media)}, inferior ${f(m.banda_inf)}. ADX ${f(m.adx,1)}: bajo 25 el mercado está en rango, que es cuando esta estrategia funciona. ATR ${f(m.atr)}, así que el stop iría a unos ${f(1.5*(m.atr||0))} de la entrada. Compraría si una vela cierra bajo ${f(m.banda_inf)} y vendería si cierra sobre ${f(m.banda_sup)}, siempre con ADX bajo 25.`;
+    case 'tendencia':{const e1=m.ema50,e2=m.ema200;return `${o.why} En velas de 1 hora la media de 50 está en ${f(e1)} y la de 200 en ${f(e2)}, con ADX ${f(m.adx,1)}. Para llamar tendencia firme necesito el precio sobre la EMA 50, la EMA 50 sobre la 200 (o al revés para bajista) y ADX de 20 o más. Mi opinión es contexto: sube o baja la confianza de la mesa, pero no abre operaciones.`}
+    case 'momentum':return `RSI de 14 periodos en ${f(m.rsi,1)}: bajo 35 es sobreventa y sobre 65 sobrecompra. El histograma del MACD está en ${f(m.macd_hist)} y antes estaba en ${f(m.macd_hist_prev)}, así que el impulso ${m.macd_hist>m.macd_hist_prev?'mejora':'empeora'}. ${o.why} Doy señal solo cuando hay extremo de RSI y además el MACD gira.`;
+    case 'volatilidad':return `El rango medio de cada vela (ATR) es ${f(m.atr_pct)}% del precio, contra ${f(m.atr_pct_habitual)}% habitual: ${f(m.ratio,1)} veces lo normal. Sobre 1,6 veces pido precaución y sobre 2,2 veto la entrada, porque el spread se abre y los stops saltan. Los datos tienen ${f(m.antiguedad_min,0)} minutos. ${o.why}`;
+    case 'fundamental':return `${o.why} Esto mide el contexto macro y el tono de las noticias de las últimas 48 horas. No abre operaciones: solo me dice si el viento sopla a favor o en contra.`;
+    case 'riesgo':return riskText(a,c,sz)+` Reglas de la casa: stop puesto siempre antes de confirmar, máximo ${f(c.riesgo,1)}% de riesgo por operación, máximo una posición abierta y se deja de operar si el día va −3%.`;
+  }return o.why||''}
+function renderDetail(a,c,sz){
+  const box=$('odetail');box.hidden=mode!=='detalle';if(mode!=='detalle')return;
+  box.innerHTML=['jefe','bollinger','tendencia','momentum','fundamental','volatilidad','riesgo'].filter(k=>k==='jefe'||a.agentes.some(o=>o.agent===k)).map(k=>{
+    const p=k==='jefe'?['JM','Jefe de mesa','#C99A4B']:PEOPLE[k];const rec=k==='jefe'?a.consenso.decision:a.agentes.find(o=>o.agent===k).rec;
+    return `<article class="dcard" data-ag="${k}" id="dc-${k}"><div class="h"><div class="av" style="background:${p[2]}">${p[0]}</div><b>${esc(p[1])}</b><span class="tag ${esc(rec)}" style="margin-left:auto">${esc(LABEL[rec]||rec)}</span><button type="button" class="say" data-say="${k}" aria-label="Escuchar a ${esc(p[1])}">▶</button></div><p>${esc(detailMsg(k,a,c,sz))}</p></article>`}).join('')}
+function setMode(m){mode=m;save('valtarisModo',m);$('mResumen').setAttribute('aria-pressed',m==='resumen');$('mDetalle').setAttribute('aria-pressed',m==='detalle');render()}
+$('mResumen').addEventListener('click',()=>setMode('resumen'));$('mDetalle').addEventListener('click',()=>setMode('detalle'));
+$('odetail').addEventListener('click',e=>{const sb=e.target.closest('[data-say]');if(sb){const it=speechQueue.find(x=>x.k===sb.dataset.say);if(it)say([it])}});
+
 function renderAll(){renderBoss();const a=data.activos.find(x=>x.id===sel);if(a)fillAssetCfg(a);render();renderFeed();renderMarkets();renderHist()}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;sel=b.dataset.id;save('valtarisSel',sel);fillAssetCfg(data.activos.find(x=>x.id===sel));render()});
 $('refresh').addEventListener('click',refresh);
 function tick(){$('clk').textContent=new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ})+' en Chile';if(data&&new Date().getSeconds()===0)renderSched()}
-tick();setInterval(tick,1000);
+tick();setInterval(tick,1000);$('mResumen').setAttribute('aria-pressed',mode==='resumen');$('mDetalle').setAttribute('aria-pressed',mode==='detalle');
 refresh();setInterval(minute,60000);setInterval(refresh,5*60000);
 }
 </script>

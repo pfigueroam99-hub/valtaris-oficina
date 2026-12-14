@@ -91,6 +91,7 @@ def analyze_asset(asset: dict, account: dict, now_ms: int, demo: bool, macro: di
     return {
         "id": asset["id"], "nombre": asset.get("nombre", asset["id"]), "activo_xtb": asset.get("activo_xtb", asset["id"]),
         "perfil": asset.get("perfil"), "tradingview": asset.get("tradingview"), "binance": asset.get("binance"), "cnbc": asset.get("cnbc"),
+        "macro_id": asset.get("macro_id"), "moneda_precio": asset.get("moneda_precio", "USD"),
         "unidades_por_lote": asset.get("unidades_por_lote", 1), "lote_min": asset.get("lote_min", 0.01),
         "fuente": src, "temporalidad": tf, "precio_fuente": last.c, "vela_cerrada_ms": last.ct + 1,
         "consenso": decide(principal, others, risk, validation),
@@ -113,13 +114,17 @@ def main() -> int:
     cfg = tomllib.loads((ROOT / "config.toml").read_text())
     account = dict(cfg["cuenta"])
     if os.environ.get("VALTARIS_CAPITAL"):
-        account["capital_usd"] = float(os.environ["VALTARIS_CAPITAL"])
+        account["capital"] = float(os.environ["VALTARIS_CAPITAL"])
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     panel_url = os.environ.get("PANEL_URL") or (
         f"https://{repo.split('/')[0]}.github.io/{repo.split('/')[1]}/" if "/" in repo else None)
 
     now_ms = int(time.time() * 1000)
     mercado = demo_market(cfg.get("mercado", {})) if args.demo else markets.snapshot(cfg.get("mercado", {}))
+    usdclp = ((mercado.get("macro") or {}).get("usdclp") or {}).get("precio") or 950.0
+    if "capital_usd" not in account:
+        cap = float(account.get("capital", 0))
+        account["capital_usd"] = cap / usdclp if account.get("moneda", "USD") == "CLP" else cap
     tests = get_backtests(cfg, now_ms, args.demo)
     state = store.read(OUT / "estado.json", {})
     history = store.read(OUT / "historial.json", [])
@@ -155,7 +160,8 @@ def main() -> int:
             state[res["id"]] = key
 
     store.write(OUT / "ultimo.json", store.clean({
-        "generado_ms": now_ms, "cuenta": {k: v for k, v in account.items() if k != "capital_usd"},
+        "generado_ms": now_ms, "usdclp": usdclp,
+        "cuenta": {k: v for k, v in account.items() if k not in ("capital_usd", "capital")},
         "jefe": jefe.resumen(results, mercado), "mercado": mercado, "activos": results, "errores": errors}))
     store.write(OUT / "historial.json", history[-store.MAX_HISTORY:])
     store.write(OUT / "estado.json", state)

@@ -12,7 +12,7 @@ from valtaris import indicators as ta, notify, store  # noqa: E402
 
 ASSET = {"id": "ETH", "nombre": "Ethereum", "activo_xtb": "ETHEREUM", "unidades_por_lote": 1, "lote_min": 0.01,
          "temporalidad": "15m", "contexto": "1h", "agentes": ["bollinger", "tendencia", "momentum", "volatilidad"]}
-ACCOUNT = {"capital_usd": 500, "riesgo_pct": 0.5, "tope_pct": 20, "perdida_diaria_max_pct": 3, "posiciones_max": 1}
+ACCOUNT = {"capital_usd": 500, "capital": 500, "moneda": "USD", "riesgo_pct": 0.5, "tope_pct": 20, "perdida_diaria_max_pct": 3, "posiciones_max": 1}
 
 
 class Indicadores(unittest.TestCase):
@@ -80,3 +80,12 @@ class Validacion(unittest.TestCase):
         k = run.demo_candles("15m", 3000, int(time.time() * 1000), False)
         r = backtest.run(k, 0.1)
         self.assertIn("validada", r)
+
+
+class Pesos(unittest.TestCase):
+    def test_usdclp_en_pesos(self):
+        from valtaris.risk import size
+        s = size(1000.0, 990.0, {"capital_usd": 10000, "riesgo_pct": 0.5, "tope_pct": 2000}, {"moneda_precio": "CLP", "unidades_por_lote": 100000})
+        # 0,5% de 10.000 USD = 50 USD de riesgo; 10 pesos de stop sobre 1000 = 1% -> 5.000 USD de nocional
+        self.assertAlmostEqual(s["riesgo_usd"], 50, delta=5)
+        self.assertAlmostEqual(s["nocional_usd"], 5000, delta=500)

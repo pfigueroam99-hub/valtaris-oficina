@@ -4,29 +4,50 @@
 # ==========================================================
 
 [cuenta]
-# Capital de referencia para los avisos de Telegram (el panel usa el tuyo, guardado en tu equipo).
-# Si no quieres dejarlo aquí, crea la variable VALTARIS_CAPITAL en GitHub.
-capital_usd = 500
+# Tu cuenta XTB es en pesos chilenos. El servidor la convierte a dólares con el USD/CLP del momento.
+# El monto NO va aquí (el repositorio es público): créalo como variable VALTARIS_CAPITAL en GitHub
+# (Settings → Secrets and variables → Actions → Variables). Si no existe, los avisos no calculan lotes
+# y el panel los calcula con el capital que escribas en tu equipo.
+moneda = "CLP"
+capital = 0
 riesgo_pct = 0.5          # riesgo máximo por operación (0,5% a 1%)
 tope_pct = 20             # tamaño máximo de la posición, % del capital
 perdida_diaria_max_pct = 3
 posiciones_max = 1
 
 # ---------- Activos que analiza la mesa ----------
-# unidades_por_lote y lote_min: revísalos en el ticket de xStation (pueden cambiar).
-# coste_pct: spread aproximado de ida y vuelta para el backtest.
+# activo_xtb: nombre exacto en xStation. unidades_por_lote y lote_min: revísalos en el ticket.
+# moneda_precio: en qué moneda cotiza (USDCLP cotiza en pesos). coste_pct: spread aproximado para el backtest.
+# macro_id: qué cotización del panorama de mercado le corresponde (para la variación del día).
 
 [[activos]]
 id = "ORO"
 nombre = "Oro"
 activo_xtb = "GOLD"
-perfil = "oro"
-cnbc = "@GC.1"                 # futuro COMEX (el CFD de XTB va algo distinto: usa el ajuste del panel)
+perfil = "metal"
+cnbc = "@GC.1"
+macro_id = "oro"
 tradingview = "TVC:GOLD"
 noticias = "precio del oro"
-unidades_por_lote = 100        # onzas por lote
+unidades_por_lote = 100        # onzas
 lote_min = 0.01
 coste_pct = 0.03
+temporalidad = "15m"
+contexto = "1h"
+agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental"]
+
+[[activos]]
+id = "PLATA"
+nombre = "Plata"
+activo_xtb = "SILVER"
+perfil = "metal"
+cnbc = "@SI.1"
+macro_id = "plata"
+tradingview = "TVC:SILVER"
+noticias = "precio de la plata"
+unidades_por_lote = 5000       # onzas (verifícalo en xStation)
+lote_min = 0.01
+coste_pct = 0.06
 temporalidad = "15m"
 contexto = "1h"
 agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental"]
@@ -37,9 +58,10 @@ nombre = "Petróleo Brent"
 activo_xtb = "OIL"
 perfil = "petroleo"
 cnbc = "@LCO.1"
+macro_id = "brent"
 tradingview = "TVC:UKOIL"
 noticias = "petróleo Brent OPEP"
-unidades_por_lote = 1000       # barriles por lote (verifícalo en xStation)
+unidades_por_lote = 1000       # barriles (verifícalo en xStation)
 lote_min = 0.01
 coste_pct = 0.06
 temporalidad = "15m"
@@ -52,6 +74,7 @@ nombre = "Petróleo WTI"
 activo_xtb = "OIL.WTI"
 perfil = "petroleo"
 cnbc = "@CL.1"
+macro_id = "wti"
 tradingview = "TVC:USOIL"
 noticias = "petróleo WTI precio"
 unidades_por_lote = 1000
@@ -62,17 +85,50 @@ contexto = "1h"
 agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental"]
 
 [[activos]]
-id = "ETH"
-nombre = "Ethereum"
-activo_xtb = "ETHEREUM"
+id = "USDCLP"
+nombre = "Dólar / peso chileno"
+activo_xtb = "USDCLP"
+perfil = "usdclp"
+cnbc = "CLP="
+macro_id = "usdclp"
+moneda_precio = "CLP"
+tradingview = "FX_IDC:USDCLP"
+noticias = "dólar en Chile peso chileno"
+unidades_por_lote = 100000     # dólares por lote (verifícalo en xStation)
+lote_min = 0.01
+coste_pct = 0.05
+temporalidad = "15m"
+contexto = "1h"
+agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental"]
+
+[[activos]]
+id = "BTC"
+nombre = "Bitcoin"
+activo_xtb = "BITCOIN"
 perfil = "cripto"
-binance = "ETHUSDT"
-coinbase = "ETH-USD"
-tradingview = "BINANCE:ETHUSDT"
-noticias = "Ethereum precio"
+binance = "BTCUSDT"
+coinbase = "BTC-USD"
+tradingview = "BINANCE:BTCUSDT"
+noticias = "Bitcoin precio"
 unidades_por_lote = 1
 lote_min = 0.01
 coste_pct = 0.15
+temporalidad = "15m"
+contexto = "1h"
+agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental"]
+
+[[activos]]
+id = "SP500"
+nombre = "S&P 500"
+activo_xtb = "US500"
+perfil = "indice"
+cnbc = "@SP.1"
+macro_id = "spx"
+tradingview = "FOREXCOM:SPXUSD"
+noticias = "S&P 500 Wall Street"
+unidades_por_lote = 50         # USD por punto (verifícalo en xStation)
+lote_min = 0.01
+coste_pct = 0.02
 temporalidad = "15m"
 contexto = "1h"
 agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental"]

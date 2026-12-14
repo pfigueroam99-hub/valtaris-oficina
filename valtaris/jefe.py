@@ -29,7 +29,7 @@ def resumen(activos: list[dict], mercado: dict) -> dict:
         tec = next((o for o in a["agentes"] if o["agent"] == "tendencia"), None)
         bias = {1: "alcista", -1: "bajista"}.get((fund or {}).get("direction"), "neutral")
         tend = {1: "alcista", -1: "bajista"}.get((tec or {}).get("direction"), "lateral")
-        foco.append(f"{a['nombre']}: {n(a['precio_fuente'])} ({_pct(macro.get(a['id'].lower()))} en el día), "
+        foco.append(f"{a['nombre']}: {n(a['precio_fuente'])} ({_pct(macro.get(a.get('macro_id') or ''))} en el día), "
                     f"tendencia {tend}, sesgo fundamental {bias}. Decisión: {d.lower()}.")
     vix = (macro.get("vix") or {}).get("precio")
     tono = ("con nervios en el mercado" if vix and vix >= 22 else "con el mercado tranquilo" if vix and vix <= 15 else "con volatilidad normal")
