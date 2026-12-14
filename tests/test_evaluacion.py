@@ -32,6 +32,19 @@ class Evaluacion(unittest.TestCase):
         self.assertLess(r["desde"], w["desde"])
 
 
+class ValidacionLarga(unittest.TestCase):
+    def test_bloquea_si_pierde_en_anios(self):
+        import run
+        bt = {"validada": True, "veredicto": "Validada"}
+        ev_ = {"activos": {"ORO": {"validada_larga": False, "anios": 5, "total": {"operaciones": 954, "profit_factor": 0.7, "resultado_r": -207}},
+                           "WTI": {"error": "sin datos"}, "BTC": {"validada_larga": True, "total": {}}}}
+        self.assertFalse(run.apply_long(bt, ev_, "ORO")["validada"])
+        self.assertIn("954", run.apply_long(bt, ev_, "ORO")["veredicto"])
+        self.assertTrue(run.apply_long(bt, ev_, "WTI")["validada"])     # sin resultado largo: manda el de 90 días
+        self.assertTrue(run.apply_long(bt, ev_, "BTC")["validada"])
+        self.assertTrue(run.apply_long(bt, {}, "ORO")["validada"])
+
+
 class Modelo(unittest.TestCase):
     def test_ridge_aprende_una_relacion_simple(self):
         rnd = random.Random(1)

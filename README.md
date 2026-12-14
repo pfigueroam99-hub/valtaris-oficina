@@ -63,8 +63,8 @@ Si un activo no tiene al menos 15 operaciones y profit factor 1,2, sus señales 
 3. **Modelo predictivo:** regresión lineal que estima el resultado de cada señal. Se aprueba solo si, fuera de muestra,
    sube el profit factor sin ganar menos R que tomar todas las señales. Hoy solo se informa: no cambia las decisiones.
 
-La validación que bloquea señales en vivo sigue siendo el backtest de 90 días. La evaluación larga es informativa
-hasta que decidas usarla como filtro.
+Un activo solo puede pedir COMPRAR o VENDER si pasa el backtest de 90 días **y** no lo reprueba la evaluación
+de 5 años. Si el activo todavía no tiene resultado largo (descarga pendiente), manda el de 90 días.
 
 ## La mesa (página "Mesa" del panel)
 - **Bitácora:** anotas cada orden que pones en XTB (activo, lotes, entrada, stop, la señal que seguiste) y la cierras con el precio

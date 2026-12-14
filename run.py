@@ -117,6 +117,22 @@ def analyze_asset(asset: dict, account: dict, now_ms: int, demo: bool, macro: di
     }
 
 
+def apply_long(validation: dict | None, long_eval: dict | None, asset_id: str) -> dict | None:
+    """Regla de Pato (14-12-2026): si el backtest de 5 años dice que la estrategia pierde en este activo,
+    sus señales salen como solo observación aunque los últimos 90 días hayan sido buenos.
+    Si la evaluación larga todavía no tiene resultado para el activo, manda el backtest de 90 días."""
+    lv = ((long_eval or {}).get("activos") or {}).get(asset_id) or {}
+    if not validation or "error" in lv or "validada_larga" not in lv or lv["validada_larga"]:
+        return validation
+    t = lv.get("total") or {}
+    pf = t.get("profit_factor")
+    return {**validation, "validada": False, "bloqueada_por_backtest_largo": True,
+            "veredicto": (f"No validada en {lv.get('anios', 5):g} años: {t.get('operaciones', 0)} operaciones, profit factor "
+                          f"{pf:.2f}, {t.get('resultado_r', 0):+.0f} R. Solo observación aunque los últimos 90 días "
+                          f"{'hayan sido buenos' if validation.get('validada') else 'tampoco pasan'}.")
+            if pf is not None else "No validada en el backtest de años. Solo observación."}
+
+
 def apply_review(validation: dict | None, rev: dict | None, asset_id: str) -> dict | None:
     """Si la revisión semanal apagó la reversión en este activo, sus señales salen como solo observación."""
     if validation and validation.get("validada") and revision.apagada(rev, asset_id, "reversion"):
@@ -227,6 +243,7 @@ def main() -> int:
     estr_log = store.read(OUT / "senales_estrategias.json", [])
     state = store.read(OUT / "estado.json", {})
     rev = store.read(OUT / "revision.json", {})
+    long_eval = store.read(OUT / "evaluacion.json", {})
     history = store.read(OUT / "historial.json", [])
     results, errors, velas, velas_1h = [], [], {}, {}
     by_id = {a["id"]: a for a in cfg["activos"]}
@@ -241,7 +258,7 @@ def main() -> int:
                 print(f"[aviso] noticias {asset['id']}: {type(e).__name__}", file=sys.stderr)
         try:
             res = analyze_asset(asset, account, now_ms, args.demo, mercado.get("macro"), heads,
-                                apply_review(tests.get(asset["id"]), rev, asset["id"]), sentiment.get(asset["id"]), velas, velas_1h)
+                                apply_review(apply_long(tests.get(asset["id"]), long_eval, asset["id"]), rev, asset["id"]), sentiment.get(asset["id"]), velas, velas_1h)
             res["estrategias"] = live_strategies(asset, res, velas_1h.get(asset["id"]) or [], adopted, account, estr_log, rev)
         except Exception as e:
             errors.append({"id": asset["id"], "error": str(e)[:200]})
