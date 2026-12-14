@@ -8,7 +8,7 @@ on:
   schedule:
     - cron: "45 9 * * 0"     # domingo 09:45 UTC, después del laboratorio
   push:
-    branches: [main, "claude/**"]
+    branches: [main]
     paths: ["valtaris/horizontes.py", "valtaris/diario.py", "investigar_horizontes.py", ".github/workflows/horizontes.yml"]
 
 permissions:
@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: horizontes-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   probar:
@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        activo: [ORO, PLATA, BRENT, WTI, USDCLP, BTC, SP500]
+        activo: [ORO, PLATA, BRENT, WTI, USDCLP, BTC, SP500, EURUSD, USDJPY, NASDAQ, DAX, COBRE, GAS, BONO_EEUU]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -48,6 +48,12 @@ jobs:
       - name: Probar estrategias en ${{ matrix.activo }}
         run: python investigar_horizontes.py --solo ${{ matrix.activo }} --max-minutos 180 --salida parcial.json
         timeout-minutes: 220
+      - name: Guardar historial de 15 min
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: datos/historia
+          key: lab-${{ matrix.activo }}-${{ github.run_id }}
       - name: Guardar historial diario
         if: always()
         uses: actions/cache/save@v4

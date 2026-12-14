@@ -50,20 +50,29 @@ def main() -> int:
     ap.add_argument("--max-minutos", type=float, default=0)
     ap.add_argument("--salida")
     ap.add_argument("--unir", nargs="*")
+    ap.add_argument("--destino", help="con --unir: archivo de salida (por defecto docs/data/horizontes.json)")
+    ap.add_argument("--canasta", action="store_true", help="incluye la canasta de diversificación de config.toml")
+    ap.add_argument("--velas", action="store_true", help="solo actualiza docs/data/velas_diarias.json (para la mesa en vivo)")
     args = ap.parse_args()
     cfg = tomllib.loads((ROOT / "config.toml").read_text())
     if args.unir is not None:
-        return unir(args.unir, cfg)
+        return unir(args.unir, cfg, Path(args.destino) if args.destino else OUT)
+    if args.velas:
+        return velas(cfg)
     only = set(args.solo.split(",")) if args.solo else None
     deadline = time.time() + args.max_minutos * 60 if args.max_minutos else None
     out = {"activos": {}}
-    for a in cfg["activos"]:
+    canasta = [{**c, "canasta": True} for c in cfg.get("canasta", [])]
+    for a in cfg["activos"] + canasta:
         if only and a["id"] not in only:
             continue
+        if not only and a.get("canasta") and not args.canasta:
+            continue
         perfil, cost = a.get("perfil", "indice"), a.get("coste_pct", 0.1)
-        row = {"nombre": a.get("nombre", a["id"]), "perfil": perfil, "coste_pct": cost, "estrategias": {}}
-        ref = None
-        if not args.demo:
+        row = {"nombre": a.get("nombre", a["id"]), "perfil": perfil, "coste_pct": cost, "estrategias": {},
+               "canasta": bool(a.get("canasta"))}
+        ref = a.get("ref")
+        if not args.demo and not ref:
             try:
                 ref = data.load(a, {"15m": 60})[1]["15m"][-1].c
             except Exception as e:
@@ -86,7 +95,10 @@ def main() -> int:
         except Exception as e:
             print(f"[error] diario {a['id']}: {e}", file=sys.stderr)
             row["diario"] = {"error": str(e)[:300]}
-        # ---- intradía (15 m)
+        # ---- intradía (15 m): solo los activos que opera la mesa
+        if a.get("canasta"):
+            out["activos"][a["id"]] = row
+            continue
         try:
             if args.demo:
                 src, m15 = "Demo", demo(96 * 365 * 3, 900_000, hash(a["id"]) % 991)
@@ -128,19 +140,43 @@ def reglas() -> dict:
                             for k, v in horizontes.ESTRATEGIAS.items()}}
 
 
-def unir(files: list[str], cfg: dict) -> int:
-    prev = store.read(OUT, {}).get("activos", {})
+def velas(cfg: dict) -> int:
+    """Últimas 400 velas diarias de los activos con alguna estrategia diaria adoptada (las lee run.py)."""
+    horiz = store.read(OUT, {})
+    out = {"activos": {}, "generado_ms": int(time.time() * 1000)}
+    for a in cfg["activos"]:
+        if not any(horizontes.ESTRATEGIAS[k]["tf"] == "1d" for k, _ in horizontes.adoptadas(horiz, a["id"])):
+            continue
+        try:
+            ref = data.load(a, {"15m": 60})[1]["15m"][-1].c
+        except Exception:
+            ref = None
+        try:
+            _, d1 = diario.load(a, 2, CACHE_1D, ref)
+            out["activos"][a["id"]] = [[k.t, round(k.o, 6), round(k.h, 6), round(k.l, 6), round(k.c, 6)] for k in d1[-400:]]
+            print(f"{a['id']}: {len(d1)} velas diarias, última {_f(d1[-1].t)}")
+        except Exception as e:
+            print(f"[error] velas diarias {a['id']}: {e}", file=sys.stderr)
+    store.write(ROOT / "docs" / "data" / "velas_diarias.json", out)
+    return 0
+
+
+def unir(files: list[str], cfg: dict, dest: Path = OUT) -> int:
+    prev = store.read(dest, {}).get("activos", {})
     out = {"activos": {}}
     for f in files:
         for k, v in (store.read(Path(f), {}).get("activos") or {}).items():
             out["activos"][k] = v
     for k, v in prev.items():
         out["activos"].setdefault(k, v)
-    orden = [a["id"] for a in cfg["activos"]]
+    orden = [a["id"] for a in cfg["activos"] + cfg.get("canasta", [])]
     out["activos"] = {k: out["activos"][k] for k in sorted(out["activos"], key=lambda x: orden.index(x) if x in orden else 99)}
     out["generado_ms"] = int(time.time() * 1000)
     out["reglas"] = reglas()
-    store.write(OUT, store.clean(out))
+    out["cartera"] = horizontes.cartera(out["activos"])
+    store.write(dest, store.clean(out))
+    for k, c in out["cartera"].items():
+        print(f"CARTERA {k:9s} {c['texto']}")
     for k, v in out["activos"].items():
         for kind, r in (v.get("estrategias") or {}).items():
             print(f"{k:7s} {kind:9s} {'SIRVE' if r.get('adoptada') else 'no   '} {r.get('veredicto', '')}")

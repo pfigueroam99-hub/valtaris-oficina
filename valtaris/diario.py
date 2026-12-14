@@ -78,6 +78,21 @@ def dukascopy_diario(sym: str, y0: int, y1: int, ref: float) -> list[Candle]:
     return [Candle(t, o / div, h / div, l / div, c / div, t + DAY_MS - 1) for t, o, h, l, c in rows]
 
 
+def actualizar(asset: dict, cached: list[Candle], ref: float) -> list[Candle]:
+    """Velas diarias desde la última guardada: meses completos por hora y el mes en curso con los archivos
+    de 1 minuto por día (Dukascopy no publica el archivo por hora del mes que no ha terminado)."""
+    from datetime import date, timedelta
+    from .historia import dukascopy as duka_15m
+    from .horizontes import resample_dia
+    desde = datetime.fromtimestamp(cached[-1].t / 1000, timezone.utc).date() - timedelta(3)
+    if asset.get("binance"):
+        return binance_diario(asset["binance"], int(datetime(desde.year, desde.month, desde.day, tzinfo=timezone.utc).timestamp() * 1000))
+    if not asset.get("dukascopy"):
+        raise RuntimeError("sin fuente para actualizar")
+    hoy = datetime.now(timezone.utc).date()
+    return resample_dia(duka_15m(asset["dukascopy"], desde, hoy, ref))
+
+
 def binance_diario(symbol: str, since_ms: int) -> list[Candle]:
     out, t = [], since_ms
     while True:
@@ -113,8 +128,18 @@ def load(asset: dict, years: float, folder: Path, ref: float | None) -> tuple[st
     now = datetime.now(timezone.utc)
     since = int(now.timestamp() * 1000 - years * 365.25 * DAY_MS)
     cached = _read(path)
-    if cached and cached[0].t <= since + 30 * DAY_MS and now.timestamp() * 1000 - cached[-1].t < 4 * DAY_MS:
-        return "caché", [k for k in cached if k.t >= since]
+    if cached and cached[0].t <= since + 30 * DAY_MS:
+        if now.timestamp() * 1000 - cached[-1].t < 2 * DAY_MS:
+            return "caché", [k for k in cached if k.t >= since]
+        try:   # solo lo nuevo
+            nuevo = actualizar(asset, cached, ref or cached[-1].c)
+            merged = {k.t: k for k in cached}
+            merged.update({k.t: k for k in nuevo})
+            out = [merged[t] for t in sorted(merged) if t >= since and merged[t].ct < now.timestamp() * 1000]
+            _write(path, out)
+            return "caché + nuevo", out
+        except Exception as e:
+            print(f"[aviso] diario {asset['id']}: no se pudo actualizar ({e}); bajo todo de nuevo", file=sys.stderr)
     src, out, errs = "", [], []
     tries = []
     if asset.get("binance"):

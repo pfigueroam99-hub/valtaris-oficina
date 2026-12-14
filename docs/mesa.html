@@ -132,6 +132,13 @@ dialog::backdrop{background:#0008}
 </section>
 
 <section class="card">
+  <h2>Estrategias por perfil: intradía, mediano y largo plazo</h2>
+  <p class="sub">Estrategias con evidencia pública (estudios académicos y fondos de tendencia), probadas con hasta 20 años de historia y los costos de XTB: spread con deslizamiento y swap por cada noche abierta. Solo se activan en un activo si ganan <b>fuera de muestra</b> (walk-forward: se ajusta con el pasado y se prueba en el período siguiente, que el ajuste no vio), también ganan con los parámetros del estudio y la mitad de los años salen positivos. Riesgo 0,5% por operación y pasan por el comité. Se repite cada domingo.</p>
+  <div id="hz"></div>
+  <h3 style="margin-top:14px">Señales en vivo de las estrategias por perfil</h3><div id="hzLive"></div>
+</section>
+
+<section class="card">
   <h2>Reportes del jefe de mesa</h2>
   <p>Por Telegram, solos: <b>plan del día</b> de lunes a viernes a las 8:00 (qué activos opera la mesa, datos del día, estado del comité) y <b>balance de la semana</b> los viernes a las 18:00, seguido de la <b>revisión semanal</b> (backtest contra demo, y qué se apaga o se reactiva). Además, un aviso una hora antes de cada dato de impacto alto.</p>
 </section>
@@ -315,12 +322,30 @@ function renderRev(){
   const h=REV.historial||[];
   $('revH').innerHTML=h.length?`<table><tr><th>Revisión</th><th class="n">Demo total</th><th class="n">Semana</th><th>Apagadas</th></tr>${h.map(x=>`<tr><td>${dt(x.generado_ms)}</td><td class="n ${cls(x.cartera?.total?.resultado_r)}">${sg(x.cartera?.total?.resultado_r)} R (${x.cartera?.total?.operaciones||0})</td><td class="n ${cls(x.cartera?.semana?.resultado_r)}">${sg(x.cartera?.semana?.resultado_r)} R (${x.cartera?.semana?.operaciones||0})</td><td>${esc((x.apagadas||[]).map(k=>revName(k)).join(', ')||'ninguna')}</td></tr>`).join('')}</table>`:'<div class="empty">Sin revisiones anteriores.</div>'}
 
+/* ---------- Estrategias por perfil ---------- */
+let HZ={},SIGH=[];
+function renderHz(){const acts=HZ.activos||{};
+  if(!Object.keys(acts).length){$('hz').innerHTML='<div class="empty">La primera prueba corre el domingo (o en GitHub: Actions → Estrategias por perfil → Run workflow).</div>';$('hzLive').innerHTML='';return}
+  const HN={intradia:'Intradía',mediano:'Mediano plazo',largo:'Largo plazo'};
+  const pf=s=>s?.profit_factor!=null?f(s.profit_factor):'–';
+  const reg=HZ.reglas?.estrategias||{};
+  const rows=[];
+  ['intradia','mediano','largo'].forEach(h=>Object.entries(acts).forEach(([id,v])=>Object.entries(v.estrategias||{}).filter(([k,e])=>e.horizonte===h).forEach(([k,e])=>rows.push({h,id,k,e}))));
+  $('hz').innerHTML=`<p class="sub">Última prueba: ${HZ.generado_ms?dt(HZ.generado_ms):'–'}.</p>`+
+    Object.entries(reg).map(([k,e])=>`<p class="sub"><b>${esc(HN[e.horizonte])} · ${esc(e.nombre)}</b> (${esc(e.fuente)}): ${esc(e.descripcion)}</p>`).join('')+
+    `<div class="scroll"><table><tr><th>Perfil</th><th>Activo</th><th>Estrategia</th><th class="n">Años</th><th class="n">Fuera de muestra</th><th class="n">PF</th><th class="n">% al año (0,5%)</th><th class="n">Parámetros del estudio</th><th>Veredicto</th></tr>${rows.map(({h,id,k,e})=>{const o=e.fuera_de_muestra||{},c=e.clasica||{};
+      return `<tr><td>${esc(HN[h])}</td><td>${esc(id)}</td><td>${esc(e.nombre)}</td><td class="n">${f(e.anios,0)}</td><td class="n ${cls(o.resultado_r)}">${sg(o.resultado_r)} R (${o.operaciones||0})</td><td class="n">${pf(o)}</td><td class="n ${cls(e.anual_pct_oos)}">${sg(e.anual_pct_oos)}%</td><td class="n ${cls(c.resultado_r)}">${sg(c.resultado_r)} R · PF ${pf(c)}</td><td><span class="tag ${e.adoptada?'ok':'no'}">${e.adoptada?'Activa':'No sirve'}</span> <span class="sub">${esc(e.veredicto)}</span></td></tr>`}).join('')}</table></div>`+
+    Object.entries(acts).filter(([id,v])=>v.diario?.error||v.intradia?.error).map(([id,v])=>`<p class="sub">${esc(id)}: ${esc(v.diario?.error||'')} ${esc(v.intradia?.error||'')}</p>`).join('');
+  const sr=SIGH.slice().sort((a,b)=>b.fecha_ms-a.fecha_ms).slice(0,30);
+  $('hzLive').innerHTML=sr.length?`<div class="scroll"><table><tr><th>Entrada</th><th>Activo</th><th>Estrategia</th><th>Lado</th><th class="n">Entrada</th><th class="n">Stop</th><th>Estado</th><th class="n">R</th></tr>${sr.map(s=>`<tr><td>${dt(s.fecha_ms)}</td><td>${esc(s.activo)}</td><td>${esc(reg[s.estrategia]?.nombre||s.estrategia)}</td><td>${s.lado===1?'Compra':'Venta'}</td><td class="n">${f(s.entrada)}</td><td class="n">${f(s.stop)}</td><td>${s.estado==='abierta'?'Abierta':esc(s.motivo_salida||'Cerrada')}</td><td class="n ${cls(s.r??s.r_abierta)}">${sg(s.r??s.r_abierta,2)}</td></tr>`).join('')}</table></div>`:'<div class="empty">Sin señales todavía.</div>'}
+
 async function init(){
   const [u,cm,cal,ses,lab,sig,sige,rev]=await Promise.all(['ultimo','comite','calendario','sesiones','estrategias','senales','senales_estrategias','revision'].map(n=>get(n).catch(()=>null)));
   U=u||{};CM=cm||{};CAL=cal||{};SES=ses||{};LAB=lab||{};SIG=sig||[];SIGE=sige||[];REV=rev||{};
   const opts=assets().map(a=>`<option value="${esc(a.id)}">${esc(a.nombre)} (${esc(a.activo_xtb)})</option>`).join('');
   if(!$('nAct').options.length){$('nAct').innerHTML=opts;$('sesAct').innerHTML=opts;$('nT').value=localInput(Date.now());suggest()}
-  renderComite();renderCal();renderSes();renderLab();renderLog();renderRev()}
+  renderComite();renderCal();renderSes();renderLab();renderLog();renderRev();
+  const [hz,sh]=await Promise.all(['horizontes','senales_horizontes'].map(n=>get(n).catch(()=>null)));HZ=hz||{};SIGH=sh||[];renderHz()}
 $('sesAct').addEventListener('change',renderSes);
 init();setInterval(init,5*60e3);
 </script>

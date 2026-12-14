@@ -171,12 +171,13 @@ def _fin_de_mes(t):
 
 # ---------------------------------------------------------------- simuladores
 
-def simulate(candles, kind: str, cost_pct: float, perfil: str, params: dict | None = None, sin_swap: bool = False):
+def simulate(candles, kind: str, cost_pct: float, perfil: str, params: dict | None = None, sin_swap: bool = False,
+             ahora_ms: int | None = None):
     """Recorre las velas y devuelve (operaciones cerradas, posición abierta o None).
     Las decisiones se toman al cierre de cada vela con datos hasta esa vela (nada del futuro)."""
     p = {**ESTRATEGIAS[kind]["defaults"], **(params or {})}
     if kind in ("orb", "momdia"):
-        return _intradia(candles, kind, cost_pct, perfil, p)
+        return _intradia(candles, kind, cost_pct, perfil, p, ahora_ms)
     swap = (0.0, 0.0) if sin_swap else SWAP_ANUAL.get(perfil, (6.0, 3.0))
     o_, h, l, c = [k.o for k in candles], [k.h for k in candles], [k.l for k in candles], [k.c for k in candles]
     t = [k.t for k in candles]
@@ -276,8 +277,9 @@ def _sesion_ms(day, perfil):
     return int(a.timestamp() * 1000), int(b.timestamp() * 1000)
 
 
-def _intradia(candles, kind, cost_pct, perfil, p):
-    """Una operación como máximo por día; siempre se cierra al final de la sesión (sin swap)."""
+def _intradia(candles, kind, cost_pct, perfil, p, ahora_ms=None):
+    """Una operación como máximo por día; siempre se cierra al final de la sesión (sin swap).
+    En vivo (`ahora_ms`), la sesión que todavía no termina no se cierra a la fuerza: queda como posición abierta."""
     if not candles:
         return [], None
     step = 900_000
@@ -291,6 +293,7 @@ def _intradia(candles, kind, cost_pct, perfil, p):
         dias.setdefault(d, []).append(i)
     trades, pos = [], None
     prev_close = None
+    abierta = None
     for d in sorted(dias):
         if d.weekday() >= 5 and perfil != "cripto":
             continue
@@ -320,12 +323,40 @@ def _intradia(candles, kind, cost_pct, perfil, p):
                     if abs(c[j] - st) < 3 * c[j] * cost_pct / 100:   # stop tan corto que el costo se come todo
                         break
                     pos = {"lado": side, "entrada": c[j], "stop": st, "stop0": st, "t_in": k.t + step}
+            if pos and ahora_ms is not None and ahora_ms < s1:   # en vivo: la sesión sigue
+                abierta, pos = pos, None
+                break
             if pos:   # sesión sin vela final (feriado corto): se cierra con la última
                 j = idx[-1]
                 trades.append(_trade(pos, candles[j].t + step, c[j], "cierre de sesión", cost_pct, None)); pos = None
         else:   # momdia
             n1 = int(p["primera_min"]) // 15
             n2 = int(p["ultima_min"]) // 15
+            if ahora_ms is not None and ahora_ms < s1:
+                # En vivo: la entrada es al cierre de la vela que deja `ultima_min` minutos de sesión.
+                entra_ms = s1 - n2 * 60_000
+                if prev_close is not None and len(idx) >= n1 and candles[idx[-1]].t + step == entra_ms:
+                    r1 = c[idx[n1 - 1]] / prev_close - 1
+                    side = 1 if r1 > 0 else -1 if r1 < 0 else 0
+                    j0 = idx[-1]
+                    if side and not math.isnan(atr[j0]):
+                        abierta = {"lado": side, "entrada": c[j0], "stop": c[j0] - side * 2 * atr[j0],
+                                   "stop0": c[j0] - side * 2 * atr[j0], "t_in": entra_ms}
+                elif prev_close is not None and candles[idx[-1]].t + step > entra_ms and len(idx) > n1:
+                    j0 = next((j for j in idx if candles[j].t + step == entra_ms), None)
+                    if j0 is not None:
+                        r1 = c[idx[n1 - 1]] / prev_close - 1
+                        side = 1 if r1 > 0 else -1 if r1 < 0 else 0
+                        if side and not math.isnan(atr[j0]):
+                            st = c[j0] - side * 2 * atr[j0]
+                            abierta = {"lado": side, "entrada": c[j0], "stop": st, "stop0": st, "t_in": entra_ms}
+                            for j in idx:
+                                if candles[j].t + step <= entra_ms:
+                                    continue
+                                px = _stop_hit(abierta, candles[j])
+                                if px is not None:
+                                    trades.append(_trade(abierta, candles[j].t + step, px, "stop", cost_pct, None)); abierta = None; break
+                break
             if prev_close is not None and len(idx) > n1 + n2:
                 r1 = c[idx[n1 - 1]] / prev_close - 1
                 j0 = idx[-n2 - 1]           # entra al cierre de esta vela
@@ -341,7 +372,7 @@ def _intradia(candles, kind, cost_pct, perfil, p):
                         trades.append(_trade(pos, candles[idx[-1]].t + step, c[idx[-1]], "cierre de sesión", cost_pct, None))
                         pos = None
             prev_close = c[idx[-1]]
-    return trades, None
+    return trades, abierta
 
 
 # ---------------------------------------------------------------- métricas
@@ -458,9 +489,57 @@ def evaluar(candles, kind, cost_pct, perfil):
         "anios": round(anios, 1), "clasica": st, "despues_de_publicada": {"desde": e["publicada"] + 1, **post},
         "fuera_de_muestra": so, "clasica_sin_swap": sin_swap, "anios_fuera_de_muestra": round(anios_oos, 1),
         "anual_pct_oos": _anual_pct(so["resultado_r"], anios_oos),
+        "parametros_vivo": ventanas[-1]["parametros"] if ventanas else e["defaults"],
         "por_bloque": bloques, "ventanas": ventanas, "pruebas": pruebas, "adoptada": adoptada, "veredicto": veredicto,
+        "oos": [[x["t_in"], x["t_out"], round(x["r"], 3)] for x in oos],
         "ultimos": [{k: (round(v, 4) if isinstance(v, float) else v) for k, v in x.items()} for x in clasico[-5:]],
     }
+
+
+def cartera(activos: dict, riesgo_pct: float = 0.5) -> dict:
+    """Resultado de cada estrategia operada en TODOS los activos a la vez (fuera de muestra), como un fondo de
+    tendencia: no se eligen los activos que ganaron. Cada operación arriesga `riesgo_pct` del capital.
+    Mide también cuántas posiciones llegan a estar abiertas juntas (el comité hoy permite 2)."""
+    out = {}
+    for kind, e in ESTRATEGIAS.items():
+        trades, ids = [], []
+        for aid, v in activos.items():
+            r = (v.get("estrategias") or {}).get(kind) or {}
+            if r.get("oos"):
+                ids.append(aid)
+                trades += [(t0, t1, rr, aid) for t0, t1, rr in r["oos"]]
+        if not trades:
+            continue
+        trades.sort(key=lambda x: x[1])
+        eq = peak = dd = 0.0
+        for x in trades:
+            eq += x[2]
+            peak = max(peak, eq)
+            dd = min(dd, eq - peak)
+        ev = sorted([(x[0], 1) for x in trades] + [(x[1], -1) for x in trades])
+        cur = mx = 0
+        for _, d in ev:
+            cur += d
+            mx = max(mx, cur)
+        t0, t1 = min(x[0] for x in trades), max(x[1] for x in trades)
+        anios = max((t1 - t0) / (365.25 * DAY_MS), 0.1)
+        años: dict = {}
+        for x in trades:
+            y = datetime.fromtimestamp(x[1] / 1000, timezone.utc).year
+            años[y] = años.get(y, 0.0) + x[2]
+        st = stats([{"r": x[2]} for x in trades])
+        pos = sum(1 for v in años.values() if v > 0)
+        anual = st["resultado_r"] / anios * riesgo_pct
+        out[kind] = {"activos": ids, "horizonte": e["horizonte"], **st, "anios": round(anios, 1),
+                     "anual_pct": round(anual, 2), "max_caida_pct": round(dd * riesgo_pct, 1),
+                     "anios_positivos": pos, "anios_total": len(años),
+                     "por_anio": {str(k): round(v, 1) for k, v in sorted(años.items())},
+                     "max_posiciones_juntas": mx,
+                     "texto": (f"{len(ids)} activos, {st['operaciones']} operaciones, PF {st['profit_factor']:.2f}, "
+                               f"{st['resultado_r']:+.0f} R ≈ {anual:+.1f}% al año con {riesgo_pct}% por operación, "
+                               f"peor caída {dd * riesgo_pct:.1f}%, {pos}/{len(años)} años positivos, "
+                               f"hasta {mx} posiciones juntas")}
+    return out
 
 
 def comprar_y_mantener(candles):
@@ -479,18 +558,49 @@ def comprar_y_mantener(candles):
 
 # ---------------------------------------------------------------- en vivo
 
-def en_vivo(candles, kind, cost_pct, perfil, params=None):
+def en_vivo(candles, kind, cost_pct, perfil, params=None, ahora_ms=None):
     """Qué pasó en la última vela cerrada: entrada, salida, mantener o nada."""
-    trades, pos = simulate(candles, kind, cost_pct, perfil, params)
     if not candles:
         return {"evento": "nada"}
+    trades, pos = simulate(candles, kind, cost_pct, perfil, params, ahora_ms=ahora_ms)
     step = DAY_MS if ESTRATEGIAS[kind]["tf"] == "1d" else 900_000
     last_close = candles[-1].t + step
     if pos and pos["t_in"] == last_close:
         return {"evento": "entrada", "lado": pos["lado"], "entrada": pos["entrada"], "stop": pos["stop"], "t_in": pos["t_in"]}
-    if trades and trades[-1]["t_out"] >= last_close - step:
+    if trades and trades[-1]["t_out"] >= last_close - (step if step == DAY_MS else 0):
         x = trades[-1]
         return {"evento": "salida", "lado": x["lado"], "motivo": x["motivo"], "salida": x["salida"], "t_in": x["t_in"]}
     if pos:
         return {"evento": "mantener", "lado": pos["lado"], "entrada": pos["entrada"], "stop": pos["stop"], "t_in": pos["t_in"]}
     return {"evento": "nada"}
+
+
+def seguir(log, activo, kind, candles, cost_pct, perfil, params=None, ahora_ms=None):
+    """Cierra en el registro las operaciones que la simulación ya cerró (mismas reglas que el backtest)."""
+    abiertas = [s for s in log if s["activo"] == activo and s["estrategia"] == kind and s["estado"] == "abierta"]
+    if not abiertas or not candles:
+        return
+    trades, _ = simulate(candles, kind, cost_pct, perfil, params, ahora_ms=ahora_ms)
+    por_entrada = {x["t_in"]: x for x in trades}
+    for s in abiertas:
+        x = por_entrada.get(s["fecha_ms"])
+        if x:
+            s.update(estado="cerrada", salida=x["salida"], salida_ms=x["t_out"], motivo_salida=x["motivo"], r=x["r"])
+            s.pop("precio_actual", None); s.pop("r_abierta", None)
+            continue
+        after = [k for k in candles if k.t >= s["fecha_ms"]]
+        hit = next((k for k in after if (s["lado"] == 1 and k.l <= s["stop"]) or (s["lado"] == -1 and k.h >= s["stop"])), None)
+        if hit:
+            risk = abs(s["entrada"] - s["stop"]) or 1e-12
+            r = ((s["stop"] - s["entrada"]) * s["lado"] - s["entrada"] * cost_pct * DESLIZ / 100) / risk
+            s.update(estado="cerrada", salida=s["stop"], salida_ms=hit.t, motivo_salida="stop", r=r)
+            continue
+        px = candles[-1].c
+        s["precio_actual"] = px
+        s["r_abierta"] = ((px - s["entrada"]) * s["lado"]) / (abs(s["entrada"] - s["stop"]) or 1e-12)
+
+
+def adoptadas(horiz: dict, activo: str) -> list[tuple[str, dict]]:
+    """(estrategia, resultado) de las que pasaron las pruebas en este activo."""
+    est = (((horiz or {}).get("activos") or {}).get(activo) or {}).get("estrategias") or {}
+    return [(k, r) for k, r in est.items() if isinstance(r, dict) and r.get("adoptada") and k in ESTRATEGIAS]
