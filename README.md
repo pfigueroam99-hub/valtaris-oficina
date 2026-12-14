@@ -19,6 +19,13 @@ evaluar.py                evaluación larga: backtest de años, walk-forward y m
 valtaris/historia.py      historial de 5 años (Dukascopy y Binance, gratis)
 valtaris/evaluacion.py    backtest largo y walk-forward
 valtaris/modelo.py        modelo predictivo simple (filtro), solo se aprueba si gana fuera de muestra
+valtaris/comite.py        comité de riesgo de la cartera: correlación, máximo de posiciones, topes diario y semanal, noticias
+valtaris/calendario.py    calendario económico (ForexFactory + fechas fijas: Fed, empleo EE. UU., EIA, IPC Chile)
+valtaris/sesiones.py      analista de sesiones: qué horario conviene en cada activo
+valtaris/reporte.py       reportes por Telegram: plan del día (8:00) y balance del viernes (18:00), hora de Chile
+valtaris/estrategias.py   estrategias nuevas (tendencia y ruptura, 1 h): solo se adoptan si pasan 4 pruebas
+probar_estrategias.py     laboratorio de estrategias (cada domingo en Actions)
+docs/mesa.html            página Mesa: bitácora de tus operaciones, comité, calendario, sesiones y laboratorio
 docs/index.html           panel web (GitHub Pages)
 docs/rendimiento.html     página de rendimiento: demo en vivo, backtest de años, modelo y COT
 docs/data/                último análisis, historial de señales y estado
@@ -35,7 +42,8 @@ docs/data/                último análisis, historial de señales y estado
 | Volatilidad | filtro | Veta si el ATR supera 2,2 veces lo habitual o si los datos están desfasados. |
 | Fundamental | contexto | Dólar (DXY), tasas de EE. UU., VIX, bolsas y tono de los titulares de 48 h. Da un sesgo, nunca abre operaciones. |
 | Sentimiento (COT) | contexto | Posición neta de fondos y especuladores en futuros (CFTC, semanal). Solo da sesgo en los extremos, al revés de la masa. |
-| Riesgo | reglas | 0,5% de riesgo por operación, tope del 20% del capital y lote mínimo de XTB. En el panel también aplica el −3% diario y el máximo de 1 posición. |
+| Riesgo | reglas | 0,5% de riesgo por operación, tope del 20% del capital y lote mínimo de XTB. En el panel también aplica el −3% diario y el máximo de posiciones. |
+| Comité de riesgo | cartera | Mira todas las mesas juntas: máximo 2 posiciones y 1% de riesgo abierto, nunca dos del mismo grupo (oro-plata, Brent-WTI o pares con correlación ≥ 0,7), topes −3% diario y −6% semanal, y sin entradas 30 min antes y después de datos fuertes. |
 
 ## Validación por activo
 Cada día se corre un backtest de 90 días de la estrategia principal en cada activo, con su coste (spread).
@@ -55,12 +63,25 @@ Si un activo no tiene al menos 15 operaciones y profit factor 1,2, sus señales 
 La validación que bloquea señales en vivo sigue siendo el backtest de 90 días. La evaluación larga es informativa
 hasta que decidas usarla como filtro.
 
+## La mesa (página "Mesa" del panel)
+- **Bitácora:** anotas cada orden que pones en XTB (activo, lotes, entrada, stop, la señal que seguiste) y la cierras con el precio
+  de salida o el resultado en pesos que muestra XTB. Calcula tu rendimiento real por semana, lo compara con lo que hicieron las
+  mismas señales en la demo y vigila tus topes. Se guarda **solo en tu equipo** (el repositorio es público): exporta un respaldo de vez en cuando.
+- **Comité de riesgo, calendario y sesiones:** se recalculan en cada pasada. El calendario avisa por Telegram una hora antes de cada dato fuerte.
+- **Reportes:** plan del día a las 8:00 (lunes a viernes) y balance de la semana el viernes a las 18:00, por Telegram.
+  Para probarlo a mano: `python run.py --reporte diario` (o `semanal`).
+- **Laboratorio de estrategias:** cada domingo prueba una seguidora de tendencia y una de ruptura con 5 años de historia.
+  Solo se adopta una estrategia en un activo si pasa: total (PF ≥ 1,2, ≥ 30 operaciones), fuera de muestra (último 30%),
+  la mitad de los años en positivo y robustez con parámetros vecinos. Las adoptadas avisan por Telegram, pasan por el comité
+  y quedan anotadas en `docs/data/senales_estrategias.json`.
+
 ## Fuentes (todas gratis y sin clave)
 - Oro, petróleo, divisas, tasas e índices: CNBC (algunos minutos de retraso en índices).
 - Ethereum: Binance, y si falla, Coinbase.
 - Chile: Banco Central vía mindicador.cl (dólar observado, UF, UTM, TPM, IPC, Imacec, cobre).
 - Noticias: Google Noticias (RSS).
 - Historial de años: Dukascopy (velas de 1 minuto) y Binance.
+- Calendario económico: ForexFactory (JSON semanal público) más fechas oficiales de la Fed, INE y EIA.
 - Posicionamiento: CFTC (publicreporting.cftc.gov), informe COT semanal.
 - En el panel: widgets de TradingView (cinta de precios en vivo, gráfico y calendario económico).
 - El IPSA no tiene fuente gratuita estable: se muestra el ETF ECH como referencia de Chile.
