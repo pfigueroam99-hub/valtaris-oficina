@@ -347,10 +347,10 @@ function dirTxt(d){return d>0?'<span class="up2">alcista</span>':d<0?'<span clas
 function gatillo(a){const cs=a.consenso,bb=a.agentes.find(o=>o.agent==='bollinger'),m=bb?.metrics||{},p=live[a.id]??a.precio_fuente;
   if(['COMPRAR','VENDER','MANTENER','CERRAR'].includes(cs.decision))return {txt:bossLine(cs),dist:0};
   const val=a.backtest?.validada;
-  if(m.adx>=25)return {txt:`Esperar: tendencia fuerte (ADX ${f(m.adx,0)}, tiene que bajar de 25).`,dist:99};
+  if(m.adx>=25)return {txt:`Ahora: esperar. Hay tendencia fuerte (ADX ${f(m.adx,0)}); la reversión vuelve a buscar entrada cuando baje de 25.`,dist:99};
   if(!m.banda_inf)return {txt:'Sin datos.',dist:99};
   const dLo=(p-m.banda_inf)/(m.atr||1),dUp=(m.banda_sup-p)/(m.atr||1),pc=x=>f(Math.abs(x/p*100),1)+'%';
-  return {txt:`Compra si cierra bajo ${f(m.banda_inf)} (−${pc(p-m.banda_inf)}) · venta sobre ${f(m.banda_sup)} (+${pc(m.banda_sup-p)})`+'',dist:val?Math.min(dLo,dUp):50+Math.min(dLo,dUp)}}
+  return {txt:`Ahora: esperar. Solo habrá entrada si una vela de 15 min cierra bajo ${f(m.banda_inf)} (−${pc(p-m.banda_inf)}, compra) o sobre ${f(m.banda_sup)} (+${pc(m.banda_sup-p)}, venta).`,dist:val?Math.min(dLo,dUp):50+Math.min(dLo,dUp)}}
 function renderBoss(){const j=data.jefe||{},macro=data.mercado?.macro||{};
   $('bTitle').textContent=j.titular||'';$('bCtx').textContent=j.contexto||'';$('bClose').textContent=j.cierre||'';
   $('bossTime').textContent='Informe de las '+tm(data.generado_ms)+' (hora de Chile)';
@@ -567,7 +567,7 @@ function renderDetail(a,c,sz){
   box.innerHTML=['jefe','bollinger','tendencia','momentum','fundamental','volatilidad','riesgo'].filter(k=>k==='jefe'||a.agentes.some(o=>o.agent===k)).map(k=>{
     const p=k==='jefe'?['JM','Jefe de mesa','#C99A4B']:PEOPLE[k];const rec=k==='jefe'?a.consenso.decision:a.agentes.find(o=>o.agent===k).rec;
     const head=k==='jefe'?(gatillo(a).txt):shortMsg(ag[k],k==='riesgo'?sz:null,a);
-    return `<article class="dcard" data-ag="${k}" id="dc-${k}"><div class="h"><span class="avi" style="background-image:url(personajes/${k}_cara.webp?v=5)" aria-hidden="true"></span><b>${esc(p[1])}</b><span class="tag ${esc(rec)}" style="margin-left:auto">${esc(LABEL[rec]||rec)}</span><button type="button" class="say" data-say="${k}" aria-label="Escuchar a ${esc(p[1])}">▶</button></div><p class="head">${esc(head)}</p><div class="chips">${keyChips(k,a,c,sz).map(([l,v])=>`<span class="chip2">${esc(l)} <b>${esc(v)}</b></span>`).join('')}</div><details${mode==='detalle'?' open':''}><summary>Por qué</summary><p>${esc(detailMsg(k,a,c,sz))}</p></details></article>`}).join('')}
+    return `<article class="dcard" data-ag="${k}" id="dc-${k}"><div class="h"><span class="avi" style="background-image:url(personajes/${k}_cara.webp?v=5)" aria-hidden="true"></span><b>${esc(p[1])}</b><span class="tag ${esc(rec)}" style="margin-left:auto">${esc(LABEL[rec]||rec)}</span><button type="button" class="say" data-say="${k}" aria-label="Escuchar a ${esc(p[1])}">▶</button></div><p class="head">${esc(head)}</p><div style="font-size:12px;color:var(--mute);margin-top:2px">Actualizado ${tm(data.generado_ms)} · se revisa cada 15 min</div><div class="chips">${keyChips(k,a,c,sz).map(([l,v])=>`<span class="chip2">${esc(l)} <b>${esc(v)}</b></span>`).join('')}</div><details${mode==='detalle'?' open':''}><summary>Por qué</summary><p>${esc(detailMsg(k,a,c,sz))}</p></details></article>`}).join('')}
 /* El dato clave de cada analista, en pocas palabras. */
 function keyChips(k,a,c,sz){const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o])),o=ag[k]||{},m=o.metrics||{},bt=a.backtest||{},p=live[a.id]??a.precio_fuente;
   switch(k){
