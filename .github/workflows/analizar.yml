@@ -2,7 +2,7 @@ name: Analizar mercados
 
 on:
   schedule:
-    # Un minuto después de cada cierre de vela de 15 m (hora UTC). GitHub puede retrasarlo unos minutos.
+    # Un minuto después de cada cierre de vela de 15 m (hora UTC). GitHub puede retrasarlo unos minutos. x
     - cron: "1,16,31,46 * * * *"
   workflow_dispatch:         # botón "Run workflow" para probar a mano
     inputs:
