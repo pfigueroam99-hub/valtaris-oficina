@@ -160,6 +160,7 @@ footer{color:var(--mute);font-size:13px;margin:22px 0 14px}
   <div class="colh"><h2>La oficina</h2><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><div class="seg2" role="group" aria-label="Nivel de detalle"><button type="button" id="mResumen" aria-pressed="true">Resumen</button><button type="button" id="mDetalle" aria-pressed="false">Detalle</button></div><button type="button" id="voiceBtn" class="vbtn">▶ Escuchar a la oficina</button><nav class="tabs" id="otabs" aria-label="Activo que mira la oficina" style="margin:0"></nav></div></div>
   <div class="oscroll"><div class="office" id="office"><div id="olayer" role="img" aria-label="Oficina de Valtaris Trading Group con el jefe de mesa en su tarima y seis analistas en sus escritorios"></div><div id="bubbles"></div></div></div>
   <div id="odetail" class="odetail" hidden></div>
+  <p class="sub" id="iosNote" hidden style="margin:8px 0 0">En iPhone: quita el modo silencio (interruptor del costado) y sube el volumen para escuchar las voces.</p>
   <p class="sub" style="margin:8px 0 0">Toca a un analista para ver su análisis completo, o "voz" para escucharlo. En el teléfono, desliza la oficina hacia los lados. Las voces usan las de tu navegador y no suenan solas.</p>
 </section>
 
@@ -486,14 +487,21 @@ const VOICE={jefe:{pitch:.75,rate:.95},bollinger:{pitch:1.05,rate:1.05},tendenci
 const ORDER=['jefe','bollinger','tendencia','momentum','fundamental','volatilidad','riesgo'];
 function loadVoices(){if(!('speechSynthesis' in window))return;voices=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));voices.sort((a,b)=>(/CL|419|MX|US/.test(b.lang)?1:0)-(/CL|419|MX|US/.test(a.lang)?1:0))}
 if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))$('iosNote').hidden=false;
 function markSpeaking(){document.querySelectorAll('#office [data-ag],#odetail [data-ag]').forEach(el=>el.classList.toggle('speaking',el.dataset.ag===speaking))}
-function say(items){if(!('speechSynthesis' in window)){$('voiceBtn').textContent='Tu navegador no tiene voces';return}
-  speechSynthesis.cancel();let i=0;
-  const next=()=>{if(i>=items.length){speaking=null;markSpeaking();$('voiceBtn').textContent='▶ Escuchar a la oficina';return}
-    const it=items[i++],u=new SpeechSynthesisUtterance(it.text),v=VOICE[it.k]||{};u.lang=voices[0]?.lang||'es-CL';
-    if(voices.length)u.voice=voices[ORDER.indexOf(it.k)%voices.length]||voices[0];u.pitch=v.pitch||1;u.rate=v.rate||1;
-    u.onstart=()=>{speaking=it.k;markSpeaking()};u.onend=next;u.onerror=next;speechSynthesis.speak(u)};
-  $('voiceBtn').textContent='■ Silenciar';next()}
+function say(items){const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){$('voiceBtn').textContent='Tu navegador no tiene voces';return}
+  // iOS/Safari: hablar de inmediato dentro del toque, sin cancel() previo si no hay nada sonando, y encolar todo de una vez
+  if(ss.speaking||ss.pending)ss.cancel();
+  if(!voices.length)loadVoices();
+  try{ss.resume()}catch(e){}
+  items.forEach((it,i)=>{const u=new SpeechSynthesisUtterance(it.text),v=VOICE[it.k]||{};
+    const vo=voices.length?(voices[ORDER.indexOf(it.k)%voices.length]||voices[0]):null;
+    if(vo){u.voice=vo;u.lang=vo.lang}else u.lang='es-ES';
+    u.pitch=v.pitch||1;u.rate=v.rate||1;u.volume=1;
+    u.onstart=()=>{speaking=it.k;markSpeaking()};
+    if(i===items.length-1){const end=()=>{speaking=null;markSpeaking();$('voiceBtn').textContent='▶ Escuchar a la oficina'};u.onend=end;u.onerror=end}
+    ss.speak(u)});
+  $('voiceBtn').textContent='■ Silenciar'}
 $('voiceBtn').addEventListener('click',()=>{if('speechSynthesis' in window&&(speechSynthesis.speaking||speaking)){speechSynthesis.cancel();speaking=null;markSpeaking();$('voiceBtn').textContent='▶ Escuchar a la oficina';return}say(speechQueue)});
 
 function goAgent(k){const el=k==='jefe'?document.querySelector('.boss'):$('ag-'+k);if(!el)return;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}
