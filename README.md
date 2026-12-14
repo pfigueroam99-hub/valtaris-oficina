@@ -25,6 +25,8 @@ valtaris/sesiones.py      analista de sesiones: qué horario conviene en cada ac
 valtaris/reporte.py       reportes por Telegram: plan del día (8:00) y balance del viernes (18:00), hora de Chile
 valtaris/estrategias.py   estrategias nuevas (tendencia y ruptura, 1 h): solo se adoptan si pasan 4 pruebas
 probar_estrategias.py     laboratorio de estrategias (cada domingo en Actions)
+ejecutor_ibkr.py          ejecutor automático en Interactive Brokers, SOLO cuenta de práctica (ver GUIA_IBKR.md)
+valtaris/ibkr.py          lógica del ejecutor: tamaño, frenos de riesgo y orden con stop (sin decidir nada nuevo)
 docs/mesa.html            página Mesa: bitácora de tus operaciones, comité, calendario, sesiones y laboratorio
 docs/index.html           panel web (GitHub Pages)
 docs/rendimiento.html     página de rendimiento: demo en vivo, backtest de años, modelo y COT
@@ -74,6 +76,13 @@ hasta que decidas usarla como filtro.
   Solo se adopta una estrategia en un activo si pasa: total (PF ≥ 1,2, ≥ 30 operaciones), fuera de muestra (último 30%),
   la mitad de los años en positivo y robustez con parámetros vecinos. Las adoptadas avisan por Telegram, pasan por el comité
   y quedan anotadas en `docs/data/senales_estrategias.json`.
+
+## Ejecución automática en Interactive Brokers (práctica)
+`ejecutor_ibkr.py` corre en una máquina tuya siempre encendida junto a IB Gateway. Cada minuto lee las decisiones de la mesa
+(`docs/data/ultimo.json`) y las ejecuta en la cuenta **paper** con entrada y stop en una sola orden, 0,5% de riesgo sobre un
+capital de referencia, máximo 2 posiciones y tope de −3% diario. Se niega a operar cuentas reales (las de práctica empiezan con DU)
+y el puerto real (4001). Paso a paso en **[GUIA_IBKR.md](GUIA_IBKR.md)**. Requiere `pip install -r requirements-ibkr.txt`
+solo en esa máquina; la mesa en GitHub sigue sin librerías.
 
 ## Fuentes (todas gratis y sin clave)
 - Oro, petróleo, divisas, tasas e índices: CNBC (algunos minutos de retraso en índices).
