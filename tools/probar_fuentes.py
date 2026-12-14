@@ -1,27 +1,20 @@
 """Prueba qué fuentes públicas responden desde GitHub Actions. No guarda nada."""
-import urllib.parse
-import json, urllib.request, xml.etree.ElementTree as ET
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
+import json, urllib.request, urllib.parse
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36", "Accept": "*/*"}
 def get(u):
     with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=20) as r:
-        return r.read()
-T = ["GC=F","CL=F","BZ=F","SI=F","HG=F","USDCLP=X","DX-Y.NYB","EURUSD=X","^VIX","^TNX","^GSPC","^IXIC","^DJI","^GSPTSE","^BVSP","^MXX","^IPSA","^MERV","^FTSE","^GDAXI","^FCHI","^STOXX50E","^N225","^HSI","000001.SS","^KS11","^AXJO","^BSESN"]
-for t in T:
-    for host in ("query1","query2"):
-        try:
-            j = json.loads(get(f"https://{host}.finance.yahoo.com/v8/finance/chart/{t}?interval=15m&range=5d"))
-            r = j["chart"]["result"][0]; m = r["meta"]; n = len(r["timestamp"])
-            print("OK ", t, host, m.get("regularMarketPrice"), m.get("previousClose") or m.get("chartPreviousClose"), m.get("exchangeTimezoneName"), "velas", n); break
-        except Exception as e:
-            print("ERR", t, host, type(e).__name__, str(e)[:80])
-try:
-    j = json.loads(get("https://query1.finance.yahoo.com/v8/finance/chart/GC=F?interval=15m&range=60d")); print("GC 60d velas", len(j["chart"]["result"][0]["timestamp"]))
-except Exception as e: print("ERR 60d", e)
-try:
-    j = json.loads(get("https://mindicador.cl/api")); print("mindicador", {k: j[k]["valor"] for k in ("dolar","euro","uf","utm","tpm","libra_cobre","ipc","imacec") if k in j})
-except Exception as e: print("ERR mindicador", e)
-for q in ("oro+precio","petróleo+precio","gold+price","oil+prices+OPEC"):
-    try:
-        x = ET.fromstring(get(f"https://news.google.com/rss/search?q={urllib.parse.quote(q,safe='+')}&hl=es-419&gl=CL&ceid=CL:es-419"))
-        it = x.findall(".//item"); print("news", q, len(it), "|", it[0].find("title").text[:90] if it else "")
-    except Exception as e: print("ERR news", q, e)
+        return r.read().decode("utf-8", "replace")
+def probe(label, u, n=160):
+    try: print("OK ", label, get(u)[:n].replace("\n", " | "))
+    except Exception as e: print("ERR", label, type(e).__name__, str(e)[:80])
+for s in ["xauusd","cl.f","cb.f","usdclp","^spx","^dax","^nkx","^ipsa","^bvp","^ukx","^hsi","dx.f","^vix","10usy.b"]:
+    probe("stooq " + s, f"https://stooq.com/q/l/?s={urllib.parse.quote(s)}&f=sd2t2ohlcp&h&e=csv")
+probe("stooq intraday xauusd", "https://stooq.com/q/d/l/?s=xauusd&i=15", 300)
+probe("stooq intraday cl.f", "https://stooq.com/q/a2/d/?s=cl.f&i=15", 200)
+syms = "@GC.1|@CL.1|@LCO.1|CLP=|.DXY|.VIX|US10Y|.SPX|.IPSA|.GDAXI|.N225|.FTSE|.BVSP"
+probe("cnbc", "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=" + urllib.parse.quote(syms) + "&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1", 600)
+probe("cnbc bars GC", "https://ts-api.cnbc.com/harmony/app/bars/@GC.1/15M/20261201000000/20261214000000/adjusted/EST5EDT.json", 300)
+probe("yahoo spark", "https://query1.finance.yahoo.com/v7/finance/spark?symbols=GC%3DF&range=1d&interval=15m")
+probe("binance paxg", "https://data-api.binance.vision/api/v3/klines?symbol=PAXGUSDT&interval=15m&limit=2")
+probe("frankfurter", "https://api.frankfurter.app/latest?from=USD&to=EUR,JPY,BRL,MXN")
+probe("er-api", "https://open.er-api.com/v6/latest/USD", 200)
