@@ -107,12 +107,19 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 #cal{height:520px}
 
 /* Oficina ilustrada */
-:root{--floor:light-dark(#cfd6df,#14233a);--wall:light-dark(#eef2f6,#1b2d47);--glass:light-dark(rgba(6,112,168,.08),rgba(42,140,196,.12));--wood:light-dark(#b98b5e,#8a6644);--woodf:light-dark(#8f6943,#6a4d33)}
-.office{position:relative;aspect-ratio:1200/640;border-radius:10px;overflow:hidden;background:var(--floor)}
+:root{--floor:light-dark(#cfd6df,#14233a);--wall:light-dark(#eef2f6,#1b2d47);--glass:light-dark(rgba(6,112,168,.08),rgba(42,140,196,.12));--wood:light-dark(#b98b5e,#8a6644);--woodf:light-dark(#8f6943,#6a4d33);--woods:light-dark(#7a5838,#5a4029);--carpet:light-dark(#b9c3cf,#1b2a40);--carpet2:light-dark(#aab5c3,#22344f);--wallA:light-dark(#eef2f6,#22354f);--wallB:light-dark(#e2e8ef,#1c2d44)}
+.vbtn{background:var(--gold);color:#0D1A2E;border:0}
+.say{margin-left:auto;min-height:24px;min-width:26px;padding:0 6px;font-size:11px;border-radius:6px;background:var(--soft);border:1px solid var(--line)}
+.boss-b .say{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
+.ob{transform:translateY(-100%)}
+.ob.speaking{outline:3px solid var(--gold)}
+.who.speaking .mouth{animation:talk .22s infinite alternate}@keyframes talk{from{transform:scaleY(.4)}to{transform:scaleY(1.5)}}
+@media(prefers-reduced-motion:reduce){.who.speaking .mouth{animation:none}}
+.office{position:relative;aspect-ratio:1160/830;border-radius:10px;overflow:hidden;background:var(--floor)}
 .office svg{position:absolute;inset:0;width:100%;height:100%}
-.ob{position:absolute;transform:translateY(-100%);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:12.5px;line-height:1.3;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;text-align:left;min-height:0}
+.ob{position:absolute;transform:translateY(-100%);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:5px 7px;font-size:12px;line-height:1.25;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;text-align:left;min-height:0}
 .ob::after{content:"";position:absolute;left:22px;bottom:-7px;width:12px;height:12px;background:var(--panel);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
-.ob .t{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-bottom:2px}
+.ob .t{display:flex;gap:5px;align-items:center;margin-bottom:2px}
 .ob .t b{font-size:12px}.ob .tag{font-size:10.5px;padding:1px 6px}
 .ob.boss-b{background:#0D1A2E;color:#fff;border-color:var(--gold)}.ob.boss-b::after{background:#0D1A2E;border-color:var(--gold)}
 .ob:hover,.ob:focus-visible{z-index:2;outline:2px solid var(--gold)}
@@ -120,7 +127,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 @keyframes draw{to{stroke-dashoffset:0}}
 .blink{animation:blink 1.6s steps(2) infinite}@keyframes blink{50%{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.ln{animation:none;stroke-dashoffset:0}.blink{animation:none}}
-.oscroll{overflow-x:auto;border-radius:10px}.oscroll .office{min-width:760px}
+.oscroll{overflow-x:auto;border-radius:10px}.oscroll .office{min-width:820px}
 .flash{outline:3px solid var(--gold);outline-offset:2px;transition:outline-color 1s}
 footer{color:var(--mute);font-size:13px;margin:22px 0 14px}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}}
@@ -135,9 +142,9 @@ footer{color:var(--mute);font-size:13px;margin:22px 0 14px}
 
 <main class="wrap">
 <section class="card">
-  <div class="colh"><h2>La oficina</h2><nav class="tabs" id="otabs" aria-label="Activo que mira la oficina" style="margin:0"></nav></div>
-  <div class="oscroll"><div class="office" id="office"><svg id="officeSvg" viewBox="0 0 1200 640" role="img" aria-label="Oficina de Valtaris Trading Group con el jefe de mesa y seis analistas en sus escritorios"></svg><div id="bubbles"></div></div></div>
-  <p class="sub" style="margin:8px 0 0">Toca a un analista para ver su análisis completo. En el teléfono, desliza la oficina hacia los lados.</p>
+  <div class="colh"><h2>La oficina</h2><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" id="voiceBtn" class="vbtn">▶ Escuchar a la oficina</button><nav class="tabs" id="otabs" aria-label="Activo que mira la oficina" style="margin:0"></nav></div></div>
+  <div class="oscroll"><div class="office" id="office"><svg id="officeSvg" viewBox="0 0 1160 830" role="img" aria-label="Oficina de Valtaris Trading Group con el jefe de mesa y seis analistas en sus escritorios"></svg><div id="bubbles"></div></div></div>
+  <p class="sub" style="margin:8px 0 0">Toca a un analista para ver su análisis completo, o "voz" para escucharlo. En el teléfono, desliza la oficina hacia los lados. Las voces usan las de tu navegador y no suenan solas.</p>
 </section>
 
 <section>
@@ -402,59 +409,129 @@ function shortMsg(o,sz,a){const m=o.metrics||{},r=o.rec,nv=a&&a.backtest&&!a.bac
     case 'riesgo':return r==='BLOQUEADO'?(/mínimo/.test(o.why)?'Bloqueado: no alcanza el lote mínimo.':/vetó/.test(o.why)?'Bloqueado por volatilidad.':'Bloqueado por las reglas de riesgo.'):sz?`${sz.lots.toFixed(2)} lotes, riesgo ${f(sz.risk)} USD.`:'Reglas en orden.';
   }return o.why.split('.')[0]+'.'}
 
-/* ---------- Oficina ilustrada ---------- */
-const DESKS=[['bollinger',440,160,230],['tendencia',700,160,230],['momentum',960,160,220],['fundamental',100,445,260],['volatilidad',470,445,260],['riesgo',840,445,260]];
-const SHIRT={bollinger:'#2A8CC4',tendencia:'#5b6b7c',momentum:'#7a4cc2',volatilidad:'#c77700',fundamental:'#0e7c86',riesgo:'#b23a3a'};
-const HAIR={bollinger:'#3b2a20',tendencia:'#c9a14a',momentum:'#1d1d1d',volatilidad:'#6b3e26',fundamental:'#9a9a9a',riesgo:'#2b1d14'};
-const recColor=r=>r==='COMPRAR'||r==='OK'?'#22c55e':r==='VENDER'||r==='VETO'||r==='BLOQUEADO'?'#ef4444':r==='PRECAUCION'||r==='CERRAR'?'#f59e0b':r==='MANTENER'?'#38bdf8':'#7aa7d6';
-function chart(x,y,w,h,r,seed){const n=9,pts=[];let v=.5;for(let i=0;i<n;i++){const d=r==='COMPRAR'||r==='OK'?-.07:r==='VENDER'||r==='VETO'||r==='BLOQUEADO'?.07:0;v=Math.min(.9,Math.max(.1,v+d+Math.sin(i*1.7+seed)*.12));pts.push(`${(x+4+i*(w-8)/(n-1)).toFixed(1)},${(y+4+v*(h-8)).toFixed(1)}`)}
-  return `<polyline class="ln" points="${pts.join(' ')}" fill="none" stroke="${recColor(r)}" stroke-width="2" style="animation-delay:${(seed%5)*.2}s"/>`}
-function desk(key,x,y,w,r,i){const mw=(w-40)/3;let g='';
-  for(let k=0;k<3;k++){const mx=x+10+k*(mw+10);g+=`<rect x="${mx+mw/2-3}" y="${y+46}" width="6" height="12" fill="#55606c"/><rect x="${mx}" y="${y}" width="${mw}" height="46" rx="3" fill="#0f1b2b" stroke="#2b3b52" stroke-width="2"/>${chart(mx,y,mw,46,k===1?r:(k?'NADA':r),i*3+k)}`}
-  const cx=x+w/2;
-  g+=`<rect x="${x}" y="${y+56}" width="${w}" height="26" rx="3" fill="var(--wood)"/><rect x="${x}" y="${y+80}" width="${w}" height="8" fill="var(--woodf)"/>
-  <rect x="${cx-30}" y="${y+62}" width="60" height="9" rx="2" fill="#2f3a46"/><circle cx="${x+w-22}" cy="${y+68}" r="6" fill="#f5f5f5" stroke="#bbb"/>
-  <rect x="${cx-26}" y="${y+86}" width="52" height="56" rx="12" fill="#2c3440"/>
-  <ellipse cx="${cx}" cy="${y+112}" rx="33" ry="19" fill="${SHIRT[key]}"/>
-  <circle cx="${cx}" cy="${y+86}" r="17" fill="#e7b995"/><path d="M${cx-17} ${y+86}a17 17 0 0 1 34 0a17 15 0 0 0 -34 0z" fill="${HAIR[key]}"/><circle cx="${cx}" cy="${y+84}" r="15.5" fill="${HAIR[key]}"/>
-  <path d="M${cx-18} ${y+88}a18 18 0 0 1 36 0" fill="none" stroke="#1d1d1d" stroke-width="3"/><rect x="${cx-21}" y="${y+84}" width="6" height="10" rx="2" fill="#1d1d1d"/><rect x="${cx+15}" y="${y+84}" width="6" height="10" rx="2" fill="#1d1d1d"/>
-  <circle cx="${x+w-8}" cy="${y-6}" r="5" fill="${recColor(r)}" class="blink"/>
-  <text x="${cx}" y="${y+160}" text-anchor="middle" font-size="14" font-family="Inter,sans-serif" fill="var(--mute)">${esc((PEOPLE[key]||[])[1]||key)}</text>`;
-  return `<g data-ag="${key}" style="cursor:pointer">${g}</g>`}
-function bossRoom(a,dec){const col=dec==='COMPRAR'?'#22c55e':dec==='VENDER'?'#ef4444':dec==='MANTENER'?'#38bdf8':dec==='CERRAR'?'#f59e0b':'#9fb3c8';
-  return `<g data-ag="jefe" style="cursor:pointer">
-  <rect x="20" y="80" width="360" height="300" fill="var(--glass)" stroke="#8fb3cf" stroke-width="3"/>
-  <line x1="20" y1="300" x2="20" y2="360" stroke="var(--floor)" stroke-width="6"/>
-  <rect x="40" y="92" width="180" height="70" rx="4" fill="#0f1b2b" stroke="#2b3b52" stroke-width="3"/>
-  <text x="130" y="118" text-anchor="middle" font-size="13" font-family="Inter,sans-serif" fill="#9fb3c8">${esc(a.nombre)}</text>
-  <text x="130" y="146" text-anchor="middle" font-size="22" font-weight="700" font-family="Inter Tight,sans-serif" fill="${col}">${esc(dec)}</text>
-  <circle cx="345" cy="350" r="16" fill="#2f7d4a"/><circle cx="335" cy="340" r="11" fill="#3c9a5c"/><rect x="337" y="352" width="16" height="16" rx="3" fill="#8a6644"/>
-  <rect x="246" y="210" width="44" height="54" rx="12" fill="#2c3440"/>
-  <rect x="236" y="228" width="64" height="44" rx="14" fill="#0D1A2E"/><polygon points="268,230 263,250 268,262 273,250" fill="#C99A4B"/>
-  <circle cx="268" cy="212" r="18" fill="#e7b995"/><path d="M250 208a18 16 0 0 1 36 0q-18-8-36 0z" fill="#5a4636"/>
-  <circle cx="261" cy="212" r="4.5" fill="none" stroke="#1d1d1d" stroke-width="1.6"/><circle cx="275" cy="212" r="4.5" fill="none" stroke="#1d1d1d" stroke-width="1.6"/><line x1="265.5" y1="212" x2="270.5" y2="212" stroke="#1d1d1d" stroke-width="1.6"/>
-  <path d="M262 221q6 4 12 0" fill="none" stroke="#7a4a32" stroke-width="1.6"/>
-  <rect x="190" y="262" width="170" height="28" rx="3" fill="var(--wood)"/><rect x="190" y="288" width="170" height="8" fill="var(--woodf)"/>
-  <rect x="300" y="250" width="44" height="14" rx="2" fill="#0f1b2b"/><rect x="205" y="267" width="40" height="5" rx="2" fill="#f2f2f2"/>
-  <text x="200" y="372" text-anchor="middle" font-size="14" font-family="Inter,sans-serif" fill="var(--mute)">Jefe de mesa</text></g>`}
+/* ---------- Oficina isométrica (dibujo propio en SVG) ---------- */
+const S=18,OX=500,OY=200,VW=1160,VH=800;
+const P=(x,y,z=0)=>[OX+(x-y)*0.866*S,OY+(x+y)*0.5*S-z*S];
+const pt=a=>a.map(p=>P(...p).map(v=>v.toFixed(1)).join(',')).join(' ');
+const poly=(a,fill,extra='')=>`<polygon points="${pt(a)}" fill="${fill}" ${extra}/>`;
+function box(x,y,z,w,d,h,top,left,right,extra=''){ // caras visibles: arriba, frente izq (y+d), frente der (x+w)
+  return poly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],top,extra)+poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],left,extra)+poly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],right,extra)}
+function onPlaneY(x0,y,ztop,inner){const [X,Y]=P(x0,y,ztop);return `<g transform="matrix(${0.866*S},${0.5*S},0,${S},${X.toFixed(1)},${Y.toFixed(1)})">${inner}</g>`}
+const recColor=r=>r==='COMPRAR'||r==='OK'?'#22c55e':r==='VENDER'||r==='VETO'||r==='BLOQUEADO'?'#ef4444':r==='PRECAUCION'||r==='CERRAR'?'#f59e0b':r==='MANTENER'?'#38bdf8':'#7fb2e5';
+function wallChart(w,h,r,seed){let v=.5,p=[];for(let i=0;i<10;i++){const d=r==='COMPRAR'||r==='OK'?-.06:r==='VENDER'||r==='VETO'||r==='BLOQUEADO'?.06:0;v=Math.min(.85,Math.max(.15,v+d+Math.sin(i*1.9+seed)*.13));p.push(`${(.2+i*(w-.4)/9).toFixed(2)},${(.2+v*(h-.4)).toFixed(2)}`)}
+  const bars=Array.from({length:7},(_,i)=>`<rect x="${(.3+i*(w-.6)/7).toFixed(2)}" y="${(h-.25-((i*7+seed)%5)*.12).toFixed(2)}" width="${((w-.6)/7*.6).toFixed(2)}" height="${(((i*7+seed)%5)*.12+.05).toFixed(2)}" fill="#3b5b7d"/>`).join('');
+  return `<rect width="${w}" height="${h}" rx=".12" fill="#0b1626" stroke="#33465f" stroke-width=".12"/>${bars}<polyline class="ln" points="${p.join(' ')}" fill="none" stroke="${recColor(r)}" stroke-width=".13" stroke-linejoin="round"/>`}
+const LOOK={bollinger:{shirt:'#2A8CC4',hair:'#4a2f22',skin:'#f3c8a4',style:'short'},tendencia:{shirt:'#e9edf2',hair:'#d9a441',skin:'#f6d2b5',style:'bob',tie:'#0670A8'},momentum:{shirt:'#7a4cc2',hair:'#1f1a17',skin:'#c98d66',style:'curly'},
+  fundamental:{shirt:'#0e7c86',hair:'#8a8f96',skin:'#efc29f',style:'short',glasses:1},volatilidad:{shirt:'#d98b2b',hair:'#6b3e26',skin:'#f2c6a0',style:'pony'},riesgo:{shirt:'#f2f4f7',hair:'#2b1d14',skin:'#e2a982',style:'short',tie:'#b23a3a',glasses:1}};
+function head(cx,cy,L,k){ // cabeza grande de caricatura, mirando al frente
+  const id='sk'+k;let hair='';
+  if(L.style==='short')hair=`<path d="M${cx-21} ${cy-2}q-2-24 21-25q23 1 21 25q-6-12-21-13q-15 1-21 13z" fill="${L.hair}"/>`;
+  if(L.style==='bob')hair=`<path d="M${cx-23} ${cy+12}q-6-38 23-39q29 1 23 39q-3-6-5-14q-2-14-18-16q-16 2-18 16q-2 8-5 14z" fill="${L.hair}"/>`;
+  if(L.style==='curly')hair=[-16,-8,0,8,16].map((d,i)=>`<circle cx="${cx+d}" cy="${cy-19+Math.abs(d)*.35}" r="${9-Math.abs(d)*.12}" fill="${L.hair}"/>`).join('');
+  if(L.style==='pony')hair=`<path d="M${cx-21} ${cy}q-2-26 21-26q23 0 21 26q-7-13-21-14q-14 1-21 14z" fill="${L.hair}"/><ellipse cx="${cx+22}" cy="${cy+4}" rx="6" ry="12" fill="${L.hair}"/>`;
+  const gl=L.glasses?`<g fill="none" stroke="#1d1d1d" stroke-width="1.8"><circle cx="${cx-8}" cy="${cy+2}" r="6.5"/><circle cx="${cx+8}" cy="${cy+2}" r="6.5"/><line x1="${cx-1.5}" y1="${cy+2}" x2="${cx+1.5}" y2="${cy+2}"/></g>`:'';
+  return `<radialGradient id="${id}" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".35" stop-color="${L.skin}" stop-opacity="0"/></radialGradient>
+   <circle cx="${cx-21}" cy="${cy+3}" r="5" fill="${L.skin}"/><circle cx="${cx+21}" cy="${cy+3}" r="5" fill="${L.skin}"/>
+   <ellipse cx="${cx}" cy="${cy}" rx="21" ry="22" fill="${L.skin}"/><ellipse cx="${cx}" cy="${cy}" rx="21" ry="22" fill="url(#${id})"/><ellipse cx="${cx}" cy="${cy}" rx="21" ry="22" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+   ${hair}
+   <ellipse cx="${cx-8}" cy="${cy+2}" rx="4" ry="5" fill="#fff"/><ellipse cx="${cx+8}" cy="${cy+2}" rx="4" ry="5" fill="#fff"/>
+   <circle cx="${cx-7.4}" cy="${cy+3}" r="2.4" fill="#222"/><circle cx="${cx+8.6}" cy="${cy+3}" r="2.4" fill="#222"/><circle cx="${cx-6.8}" cy="${cy+2.2}" r=".8" fill="#fff"/><circle cx="${cx+9.2}" cy="${cy+2.2}" r=".8" fill="#fff"/>
+   <path d="M${cx-12} ${cy-6}q4-3 8 0M${cx+4} ${cy-6}q4-3 8 0" stroke="${L.hair}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+   <circle cx="${cx-13}" cy="${cy+11}" r="3.5" fill="#f08a7e" opacity=".35"/><circle cx="${cx+13}" cy="${cy+11}" r="3.5" fill="#f08a7e" opacity=".35"/>
+   <path d="M${cx} ${cy+4}q2 4 -1 6" stroke="rgba(0,0,0,.25)" stroke-width="1.4" fill="none"/>
+   <g class="mouth" style="transform-origin:${cx}px ${cy+13}px"><path d="M${cx-6} ${cy+12}q6 6 12 0z" fill="#8c3b32"/></g>${gl}`}
+function analyst(key,X,Y,k){const L=LOOK[key]||LOOK.bollinger,s=S/18;
+  return `<g transform="translate(${X.toFixed(1)},${Y.toFixed(1)}) scale(${s})" data-ag="${key}" class="who" style="cursor:pointer">
+   <rect x="-24" y="-118" width="48" height="66" rx="12" fill="#2c3440"/><rect x="-24" y="-118" width="48" height="66" rx="12" fill="url(#chairG)"/>
+   <path d="M-30 -40q0-34 30-36q30 2 30 36z" fill="${L.shirt}"/><path d="M-30 -40q0-34 30-36q30 2 30 36z" fill="url(#shade)"/>
+   <path d="M-8 -75l8 10l8-10z" fill="#fff" opacity=".9"/>${L.tie?`<path d="M0 -66l-4 4l4 20l4-20z" fill="${L.tie}"/>`:''}
+   <rect x="-6" y="-84" width="12" height="10" fill="${L.skin}"/>
+   <g transform="translate(0,-104)">${head(0,0,L,k)}
+   <path d="M-23 0q0-30 23-31q23 1 23 31" fill="none" stroke="#1b1f24" stroke-width="4"/>
+   <rect x="-28" y="-6" width="9" height="15" rx="4" fill="#1b1f24"/><rect x="19" y="-6" width="9" height="15" rx="4" fill="#1b1f24"/>
+   <path d="M-23 8q2 12 14 13" fill="none" stroke="#1b1f24" stroke-width="2.2"/><circle cx="-8" cy="21" r="2.6" fill="#1b1f24"/></g></g>`}
+function boss(X,Y,dec){const s=S/18,L={skin:'#f1c6a2',hair:'#e6e6e6'};
+  return `<g transform="translate(${X.toFixed(1)},${Y.toFixed(1)}) scale(${s*1.08})" data-ag="jefe" class="who" style="cursor:pointer">
+   <ellipse cx="0" cy="2" rx="26" ry="7" fill="rgba(0,0,0,.18)"/>
+   <rect x="-15" y="-58" width="13" height="58" rx="4" fill="#2b3240"/><rect x="2" y="-58" width="13" height="58" rx="4" fill="#2b3240"/>
+   <ellipse cx="-9" cy="0" rx="10" ry="4" fill="#111"/><ellipse cx="9" cy="0" rx="10" ry="4" fill="#111"/>
+   <path d="M-26 -55q0-46 26-48q26 2 26 48z" fill="#a9c8ea"/><path d="M-20 -55l2-40q18-8 36 0l2 40z" fill="#4b5563"/><path d="M-26 -55q0-46 26-48q26 2 26 48z" fill="url(#shade)"/>
+   <path d="M0 -98l-4 5l4 28l4-28z" fill="#C99A4B"/>
+   <path d="M22 -90q22 0 26 30" fill="none" stroke="#a9c8ea" stroke-width="11" stroke-linecap="round"/><circle cx="48" cy="-58" r="6" fill="${L.skin}"/>
+   <path d="M-22 -92q-22-12 -40 -44" fill="none" stroke="#a9c8ea" stroke-width="11" stroke-linecap="round"/><circle cx="-62" cy="-138" r="6.5" fill="${L.skin}"/><path d="M-64 -142l-9-10" stroke="${L.skin}" stroke-width="4.5" stroke-linecap="round"/>
+   <rect x="-6" y="-112" width="12" height="12" fill="${L.skin}"/>
+   <g transform="translate(0,-130)">
+    <radialGradient id="skB" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".35" stop-color="${L.skin}" stop-opacity="0"/></radialGradient>
+    <circle cx="-22" cy="3" r="5" fill="${L.skin}"/><circle cx="22" cy="3" r="5" fill="${L.skin}"/><ellipse cx="0" cy="0" rx="22" ry="23" fill="${L.skin}"/><ellipse cx="0" cy="0" rx="22" ry="23" fill="url(#skB)"/>
+    <path d="M-22 4q-3-14 4-18q-2 10 2 14zM22 4q3-14 -4-18q2 10 -2 14z" fill="${L.hair}"/>
+    <g fill="none" stroke="#111" stroke-width="2"><rect x="-15" y="-3" width="12" height="10" rx="3"/><rect x="3" y="-3" width="12" height="10" rx="3"/><line x1="-3" y1="1" x2="3" y2="1"/></g>
+    <circle cx="-9" cy="2" r="2.3" fill="#222"/><circle cx="9" cy="2" r="2.3" fill="#222"/>
+    <path d="M-14 -7q5-4 10 0M4 -7q5-4 10 0" stroke="#bbb" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M-8 11q8-5 16 0q-8 3 -16 0z" fill="#d9d9d9"/>
+    <g class="mouth" style="transform-origin:0px 15px"><path d="M-5 14q5 5 10 0z" fill="#8c3b32"/></g></g></g>`}
+function scene(a){
+  const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o])),dec=a.consenso.decision;
+  let g=`<defs><linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+   <linearGradient id="chairG" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+   <pattern id="carpet" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="var(--carpet)"/><circle cx="2" cy="2" r=".9" fill="var(--carpet2)"/><circle cx="6" cy="6" r=".9" fill="var(--carpet2)"/></pattern></defs>`;
+  g+=poly([[0,0,0],[40,0,0],[40,26,0],[0,26,0]],'url(#carpet)');
+  g+=poly([[0,0,0],[40,0,0],[40,0,10],[0,0,10]],'var(--wallA)')+poly([[0,0,0],[0,26,0],[0,26,10],[0,0,10]],'var(--wallB)');
+  [[13,17.5],[19.5,24]].forEach(([a1,b1])=>{g+=poly([[0,a1,3],[0,b1,3],[0,b1,7],[0,a1,7]],'#9fd0ef','opacity=".75"')+poly([[0,(a1+b1)/2,3],[0,(a1+b1)/2,7]],'none','stroke="#fff" stroke-width="2"')});
+  // Logo en la pared
+  g+=onPlaneY(17,0,9.6,`<rect width="16" height="2.6" rx=".2" fill="#0D1A2E"/><text x="8" y="1.75" text-anchor="middle" font-size="1.2" font-weight="700" font-family="Inter Tight,sans-serif" letter-spacing=".18" fill="#fff">VALTARIS · <tspan fill="#C99A4B">TRADING GROUP</tspan></text>`);
+  // Oficina del jefe
+  g+=onPlaneY(1,0,6.8,`<rect width="9.5" height="4.6" rx=".2" fill="#0b1626" stroke="#C99A4B" stroke-width=".15"/><text x="4.75" y="1.2" text-anchor="middle" font-size=".7" fill="#9fb3c8" font-family="Inter,sans-serif">${esc(a.nombre.toUpperCase())}</text><text x="4.75" y="2.5" text-anchor="middle" font-size="1.1" font-weight="700" fill="${recColor(dec==='NO OPERAR'?'':dec)}" font-family="Inter Tight,sans-serif">${esc(dec)}</text><g transform="translate(.6,2.9)">${wallChart(8.3,1.4,dec,3).replace('<rect','<rect opacity="0"')}</g>`);
+  g+=box(2,6.5,0,6,2.4,2.4,'var(--wood)','var(--woodf)','var(--woods)')+box(2.6,6.9,2.4,1.8,.9,.15,'#f4f4f4','#ddd','#ccc')+box(5.6,6.8,2.4,1.4,.2,1.1,'#1a2433','#111a26','#0f1722');
+  g+=box(11,1,0,1.3,1.3,1.5,'#7a5a3c','#5e432c','#4f3825')+`<circle cx="${P(11.65,1.65,2.7)[0]}" cy="${P(11.65,1.65,2.7)[1]}" r="20" fill="#3c9a5c"/><circle cx="${P(11.3,1.4,3.4)[0]}" cy="${P(11.3,1.4,3.4)[1]}" r="13" fill="#2f7d4a"/>`;
+  const [bx,by]=P(10,5.2,0);g+=boss(bx,by,dec);
+  g+=poly([[13,0,0],[13,11,0],[13,11,7],[13,0,7]],'var(--glass)','stroke="#9cc3df" stroke-width="2"')+poly([[0,11,0],[8,11,0],[8,11,7],[0,11,7]],'var(--glass)','stroke="#9cc3df" stroke-width="2"')+poly([[11.5,11,0],[13,11,0],[13,11,7],[11.5,11,7]],'var(--glass)','stroke="#9cc3df" stroke-width="2"');
+  // Escritorios de analistas
+  const pods=[['bollinger',16,3],['tendencia',24.5,3],['momentum',33,3],['fundamental',6,17],['volatilidad',17,17],['riesgo',28,17]];
+  const pos={};
+  pods.filter(([k])=>ag[k]).forEach(([k,x,y],i)=>{const r=ag[k].rec;
+    g+=box(x-.3,y-1.6,0,7.6,.35,4.6,'#c9d2dc','#aab6c3','#8e9cab');
+    g+=onPlaneY(x+.4,y-1.24,4.3,`${wallChart(3.1,1.9,r,i*2)}<g transform="translate(3.6,0)">${wallChart(3.1,1.9,i%2?'NADA':r,i*2+1)}</g>`);
+    g+=box(x+2.7,y-1.2,0,1.6,1.4,1.3,'#3a4350','#2c3440','#252c36');
+    const [ax,ay]=P(x+3.5,y-.2,0);pos[k]=P(x+3.5,y-.2,7.4);g+=analyst(k,ax,ay,i);
+    g+=box(x,y,0,7,2.6,2.4,'var(--wood)','var(--woodf)','var(--woods)');
+    g+=box(x+.4,y+.3,2.4,2,.25,1.5,'#2a3340','#1d2530','#161d26')+box(x+4.6,y+.3,2.4,2,.25,1.5,'#2a3340','#1d2530','#161d26');
+    g+=box(x+2.8,y+1.1,2.4,1.4,.5,.08,'#222a35','#1a212b','#141a22')+box(x+5.6,y+1.5,2.4,.4,.4,.45,'#f5f5f5','#ddd','#ccc');
+    g+=box(x+.2,y+.2,2.4+1.5,.3,.3,.3,recColor(r),recColor(r),recColor(r),'class="blink"');});
+  g+=box(37,21,0,1.3,1.3,2.6,'#eef3f8','#cfd9e3','#b8c5d2')+box(37.2,21.2,2.6,.9,.9,1.4,'#bfe3f5','#9fd0ef','#7cc4ea','opacity=".9"');
+  g+=box(1.5,23,0,1.4,1.4,1.4,'#7a5a3c','#5e432c','#4f3825')+`<circle cx="${P(2.2,23.7,2.8)[0]}" cy="${P(2.2,23.7,2.8)[1]}" r="22" fill="#3c9a5c"/><circle cx="${P(2,23.5,3.6)[0]}" cy="${P(2,23.5,3.6)[1]}" r="14" fill="#2f7d4a"/>`;
+  pos.jefe=P(3.5,9.5,10.5);
+  return {svg:g,pos}}
 function renderOffice(){
   if(!data)return;const a=data.activos.find(x=>x.id===sel);if(!a)return;
   $('otabs').innerHTML=data.activos.map(x=>`<button type="button" data-id="${esc(x.id)}" aria-pressed="${x.id===sel}">${esc(x.nombre)}</button>`).join('');
   const c=cfg(a),cs=a.consenso,sz=cs.entry!=null?sizeLocal(cs.entry,cs.sl,c):null;
+  const {svg,pos}=scene(a);$('officeSvg').setAttribute('viewBox',`0 0 ${VW} ${VH}`);$('officeSvg').innerHTML=svg;
   const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o]));
-  const wall=`<rect x="0" y="0" width="1200" height="64" fill="var(--wall)"/>${[40,190,340].map(x=>`<rect x="${x}" y="10" width="120" height="40" rx="3" fill="#9cc9e6" opacity=".55"/>`).join('')}
-   <rect x="470" y="8" width="520" height="48" rx="5" fill="#0D1A2E" stroke="#C99A4B" stroke-width="2"/>
-   <text x="490" y="38" font-size="15" font-family="Inter,sans-serif" fill="#e8eef5" textLength="480" lengthAdjust="spacingAndGlyphs">${data.activos.map(x=>`${esc(x.id)} ${esc(x.consenso.decision)}`).join(' · ')}</text>
-   <rect x="1030" y="14" width="34" height="46" rx="6" fill="#bfe3f5" stroke="#8fb3cf"/><rect x="1036" y="4" width="22" height="12" rx="3" fill="#7cc4ea"/>
-   <circle cx="1130" cy="40" r="20" fill="#2f7d4a"/><circle cx="1150" cy="30" r="14" fill="#3c9a5c"/>`;
-  const keys=DESKS.filter(([k])=>ag[k]);
-  $('officeSvg').innerHTML=`<rect width="1200" height="640" fill="var(--floor)"/>`+wall+bossRoom(a,cs.decision)+keys.map(([k,x,y,w],i)=>desk(k,x,y,w,ag[k].rec,i)).join('');
-  const pos=(x,y,w)=>`left:${(x/12).toFixed(2)}%;top:${(y/6.4).toFixed(2)}%;width:${(w/12).toFixed(2)}%`;
-  const d=cs.decision,bossTxt=d==='COMPRAR'||d==='VENDER'?`${d==='COMPRAR'?'Comprar':'Vender'} en ${f(cs.entry)}, SL ${f(cs.sl)}, TP ${f(cs.tp)}.`:d==='MANTENER'?`Mantener. Salida en ${f(cs.tp)}, stop ${f(cs.sl)}.`:d==='CERRAR'?'Cerrar la posición ahora.':cs.observacion?'Hay señal, pero sin validar: no operamos.':'Sin entrada por ahora. Paciencia.';
-  $('bubbles').innerHTML=`<button type="button" class="ob boss-b" data-ag="jefe" style="${pos(40,200,240)}"><div class="t"><b>Jefe de mesa</b><span class="tag ${esc(cs.decision)}">${esc(cs.decision)}</span></div><div class="m">${esc(bossTxt)}</div></button>`+
-    keys.map(([k,x,y,w])=>{const o=ag[k],p=PEOPLE[k];return `<button type="button" class="ob" data-ag="${k}" style="${pos(x,y-14,w)}"><div class="t"><b>${esc(p[1])}</b><span class="tag ${esc(o.rec)}">${esc(LABEL[o.rec]||o.rec)}</span></div><div class="m">${esc(shortMsg(o,k==='riesgo'?sz:null,a))}</div></button>`}).join('')}
+  const at=([X,Y],w)=>`left:${(X/VW*100-w/2).toFixed(2)}%;top:${(Y/VH*100).toFixed(2)}%;width:${w}%`;
+  speechQueue=[{k:'jefe',text:`Jefe de mesa. ${a.nombre}: ${cs.decision.toLowerCase()}. ${bossLine(cs)}`},...Object.keys(pos).filter(k=>k!=='jefe'&&ag[k]).map(k=>({k,text:`${PEOPLE[k][1]}. ${shortMsg(ag[k],k==='riesgo'?sz:null,a)}`}))];
+  $('bubbles').innerHTML=`<div class="ob boss-b" data-ag="jefe" style="${at(pos.jefe,20)}"><div class="t"><b>Jefe de mesa</b><span class="tag ${esc(cs.decision)}">${esc(cs.decision)}</span><button type="button" class="say" data-say="jefe" aria-label="Escuchar al jefe de mesa">▶</button></div><div class="m">${esc(bossLine(cs))}</div></div>`+
+    Object.keys(pos).filter(k=>k!=='jefe'&&ag[k]).map(k=>{const o=ag[k];return `<div class="ob" data-ag="${k}" style="${at(pos[k],16.5)}"><div class="t"><b>${esc((x=>x[0].toUpperCase()+x.slice(1))(PEOPLE[k][1].replace('Analista de ','').replace('Analista ','').replace('Gestor de ','')))}</b><span class="tag ${esc(o.rec)}">${esc(LABEL[o.rec]||o.rec)}</span><button type="button" class="say" data-say="${k}" aria-label="Escuchar a ${esc(PEOPLE[k][1])}">▶</button></div><div class="m">${esc(shortMsg(o,k==='riesgo'?sz:null,a))}</div></div>`}).join('');
+  markSpeaking()}
+function bossLine(cs){const d=cs.decision;return d==='COMPRAR'||d==='VENDER'?`${d==='COMPRAR'?'Comprar':'Vender'} en ${f(cs.entry)}, stop ${f(cs.sl)}, take profit ${f(cs.tp)}.`:d==='MANTENER'?`Mantener. Salida en ${f(cs.tp)}, stop ${f(cs.sl)}.`:d==='CERRAR'?'Cerrar la posición ahora.':cs.observacion?'Hay señal, pero sin validar: no operamos.':'Sin entrada por ahora. Paciencia.'}
+
+/* ---------- Voces (Web Speech API del navegador, gratis) ---------- */
+let speechQueue=[],speaking=null,voices=[];
+const VOICE={jefe:{pitch:.75,rate:.95},bollinger:{pitch:1.05,rate:1.05},tendencia:{pitch:1.35,rate:1},momentum:{pitch:.9,rate:1.1},fundamental:{pitch:.85,rate:.95},volatilidad:{pitch:1.45,rate:1.05},riesgo:{pitch:1,rate:.95}};
+const ORDER=['jefe','bollinger','tendencia','momentum','fundamental','volatilidad','riesgo'];
+function loadVoices(){if(!('speechSynthesis' in window))return;voices=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));voices.sort((a,b)=>(/CL|419|MX|US/.test(b.lang)?1:0)-(/CL|419|MX|US/.test(a.lang)?1:0))}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function markSpeaking(){document.querySelectorAll('#office [data-ag]').forEach(el=>el.classList.toggle('speaking',el.dataset.ag===speaking))}
+function say(items){if(!('speechSynthesis' in window)){$('voiceBtn').textContent='Tu navegador no tiene voces';return}
+  speechSynthesis.cancel();let i=0;
+  const next=()=>{if(i>=items.length){speaking=null;markSpeaking();$('voiceBtn').textContent='▶ Escuchar a la oficina';return}
+    const it=items[i++],u=new SpeechSynthesisUtterance(it.text),v=VOICE[it.k]||{};u.lang=voices[0]?.lang||'es-CL';
+    if(voices.length)u.voice=voices[ORDER.indexOf(it.k)%voices.length]||voices[0];u.pitch=v.pitch||1;u.rate=v.rate||1;
+    u.onstart=()=>{speaking=it.k;markSpeaking()};u.onend=next;u.onerror=next;speechSynthesis.speak(u)};
+  $('voiceBtn').textContent='■ Silenciar';next()}
+$('voiceBtn').addEventListener('click',()=>{if('speechSynthesis' in window&&(speechSynthesis.speaking||speaking)){speechSynthesis.cancel();speaking=null;markSpeaking();$('voiceBtn').textContent='▶ Escuchar a la oficina';return}say(speechQueue)});
+
 function goAgent(k){const el=k==='jefe'?document.querySelector('.boss'):$('ag-'+k);if(!el)return;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}
-$('office').addEventListener('click',e=>{const t=e.target.closest('[data-ag]');if(t)goAgent(t.dataset.ag)});
+$('office').addEventListener('click',e=>{const sb=e.target.closest('[data-say]');if(sb){const it=speechQueue.find(x=>x.k===sb.dataset.say);if(it)say([it]);return}const t=e.target.closest('[data-ag]');if(t)goAgent(t.dataset.ag)});
 $('otabs').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;sel=b.dataset.id;save('valtarisSel',sel);fillAssetCfg(data.activos.find(x=>x.id===sel));render()});
 
 function renderAll(){renderBoss();const a=data.activos.find(x=>x.id===sel);if(a)fillAssetCfg(a);render();renderFeed();renderMarkets();renderHist()}
