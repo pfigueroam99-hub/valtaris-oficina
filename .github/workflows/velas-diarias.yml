@@ -1,0 +1,48 @@
+name: Velas diarias
+# Actualiza docs/data/velas_diarias.json (últimas 400 velas diarias de Dukascopy/Binance) para las estrategias
+# de mediano y largo plazo que estén adoptadas. Corre después del cierre del día UTC. Si ninguna está adoptada,
+# no baja nada.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 0 * * 2-6"   # martes a sábado 00:40 UTC (cierre del día hábil anterior)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: velas-diarias
+  cancel-in-progress: false
+
+jobs:
+  velas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recuperar historial diario
+        uses: actions/cache/restore@v4
+        with:
+          path: datos/diario
+          key: diario-vivo-${{ github.run_id }}
+          restore-keys: |
+            diario-vivo-
+      - name: Actualizar velas diarias
+        run: python investigar_horizontes.py --velas
+      - name: Guardar historial diario
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: datos/diario
+          key: diario-vivo-${{ github.run_id }}
+      - name: Guardar para la mesa
+        run: |
+          git config user.name "valtaris-bot"
+          git config user.email "valtaris-bot@users.noreply.github.com"
+          git add docs/data/velas_diarias.json
+          git diff --cached --quiet || git commit -m "Velas diarias $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done

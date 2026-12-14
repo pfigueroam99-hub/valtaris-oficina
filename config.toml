@@ -165,6 +165,73 @@ temporalidad = "15m"
 contexto = "1h"
 agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental", "sentimiento"]
 
+# ---------- Canasta de diversificación (SOLO investigación, la mesa no la opera todavía) ----------
+# Mercados líquidos y poco correlacionados con los nuestros, disponibles en XTB e IBKR. investigar_horizontes.py
+# prueba en ellos las estrategias de mediano y largo plazo (velas diarias de Dukascopy) y mide la cartera completa.
+# ref: precio aproximado, solo para escalar los datos de Dukascopy (basta el orden de magnitud).
+[[canasta]]
+id = "EURUSD"
+nombre = "Euro / dólar"
+activo_xtb = "EURUSD"
+perfil = "usdclp"
+dukascopy = "EURUSD"
+ref = 1.1
+coste_pct = 0.01
+
+[[canasta]]
+id = "USDJPY"
+nombre = "Dólar / yen"
+activo_xtb = "USDJPY"
+perfil = "usdclp"
+dukascopy = "USDJPY"
+ref = 150
+coste_pct = 0.012
+
+[[canasta]]
+id = "NASDAQ"
+nombre = "Nasdaq 100"
+activo_xtb = "US100"
+perfil = "indice"
+dukascopy = "USATECHIDXUSD"
+ref = 20000
+coste_pct = 0.02
+
+[[canasta]]
+id = "DAX"
+nombre = "DAX (Alemania)"
+activo_xtb = "DE40"
+perfil = "indice"
+dukascopy = "DEUIDXEUR"
+ref = 20000
+coste_pct = 0.02
+
+[[canasta]]
+id = "COBRE"
+nombre = "Cobre"
+activo_xtb = "COPPER"
+perfil = "metal"
+dukascopy = "COPPERCMDUSD"
+ref = 5
+coste_pct = 0.08
+
+[[canasta]]
+id = "GAS"
+nombre = "Gas natural"
+activo_xtb = "NATGAS"
+perfil = "petroleo"
+dukascopy = "GASCMDUSD"
+ref = 3.5
+coste_pct = 0.15
+
+[[canasta]]
+id = "BONO_EEUU"
+nombre = "Bono del Tesoro de EE. UU."
+activo_xtb = "TNOTE"
+perfil = "indice"
+dukascopy = "USTBONDTRUSD"
+ref = 115
+coste_pct = 0.03
+
 # ---------- Evaluación larga (evaluar.py, cada domingo) ----------
 # Backtest de varios años, walk-forward (12 meses para ajustar, 3 para probar) y modelo predictivo.
 [evaluacion]

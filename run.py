@@ -21,7 +21,7 @@ import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
 
-from valtaris import (backtest, calendario, comite, cot, data, estrategias, jefe, markets, news, notify, registro, reporte,
+from valtaris import (backtest, calendario, comite, cot, data, estrategias, horizontes, jefe, markets, news, notify, registro, reporte,
                       revision, risk, sesiones, store)
 from valtaris.agents import Market, build
 from valtaris.consensus import decide
@@ -182,6 +182,69 @@ def live_strategies(asset: dict, res: dict, k1h: list, adopted: dict, account: d
     return out
 
 
+def live_horizontes(asset: dict, res: dict, k15: list, diarias: list, horiz: dict, account: dict, log: list,
+                    rev: dict | None, now_ms: int) -> list[dict]:
+    """Señales de las estrategias por perfil (intradía, mediano y largo plazo) que pasaron sus pruebas
+    fuera de muestra en este activo (ver valtaris/horizontes.py y docs/data/horizontes.json)."""
+    out = []
+    veto = next((o for o in res["agentes"] if o["kind"] == "filtro" and o["rec"] == "VETO"), None)
+    cost, perfil = asset.get("coste_pct", 0.1), asset.get("perfil", "indice")
+    for kind, r in horizontes.adoptadas(horiz, asset["id"]):
+        e0 = horizontes.ESTRATEGIAS[kind]
+        diario = e0["tf"] == "1d"
+        velas = diarias if diario else k15
+        if not velas:
+            continue
+        params = r.get("parametros_vivo")
+        horizontes.seguir(log, asset["id"], kind, velas, cost, perfil, params, now_ms)
+        ev = horizontes.en_vivo(velas, kind, cost, perfil, params, now_ms)
+        hz = horizontes.HORIZONTES[e0["horizonte"]]["nombre"].lower()
+        name = f"{e0['nombre']} ({hz})"
+        step = horizontes.DAY_MS if diario else 900_000
+        e = {"estrategia": kind, "nombre": name, "horizonte": e0["horizonte"], "evento": ev["evento"],
+             "vela_ms": velas[-1].t + step}
+        if ev["evento"] == "entrada":
+            d = "COMPRAR" if ev["lado"] == 1 else "VENDER"
+            e.update(decision=d, entry=ev["entrada"], sl=ev["stop"], tp=None, direction=ev["lado"], confianza="media")
+            if revision.apagada(rev, asset["id"], kind):
+                e.update(decision="NO OPERAR", observacion=d,
+                         why=f"{name}: señal de {d.lower()}, pero la revisión semanal la apagó en {asset['id']}. Solo observación.")
+            elif veto and not diario:
+                e.update(decision="NO OPERAR", observacion=d, why=f"{name}: señal de {d.lower()}, pero {veto['name']} la vetó: {veto['why']}")
+            elif account.get("capital_usd", 0) > 0:
+                sz = risk.size(ev["entrada"], ev["stop"], account, asset)
+                if sz["lotes"] < asset.get("lote_min", 0.01):
+                    e.update(decision="NO OPERAR", observacion=d,
+                             why=f"{name}: señal de {d.lower()}, pero el tamaño correcto queda bajo el lote mínimo de XTB.")
+                else:
+                    e["size"] = sz
+            e.setdefault("why", f"{name}: {e0['descripcion']} Stop {store_n(ev['stop'])}. Sin take profit fijo: la salida la da la regla.")
+        elif ev["evento"] == "salida":
+            e.update(decision="CERRAR", why=f"{name}: {ev['motivo']}. Si tienes la posición abierta en XTB, ciérrala.")
+        elif ev["evento"] == "mantener":
+            e.update(decision="MANTENER", entry=ev["entrada"], sl=ev["stop"], direction=ev["lado"],
+                     why=f"{name}: posición {'compradora' if ev['lado'] == 1 else 'vendedora'} abierta desde {store_n(ev['entrada'])}"
+                         f" con stop en {store_n(ev['stop'])}.")
+        else:
+            e.update(decision="NADA", why=f"{name}: sin señal.")
+        out.append(e)
+    return out
+
+
+def velas_diarias(guardadas: dict, asset_id: str, k1h: list) -> list:
+    """Velas diarias guardadas por el trabajo diario (Dukascopy/Binance) y, encima, los días que faltan
+    armados con las velas de 1 h de esta pasada (solo días UTC ya cerrados)."""
+    rows = (guardadas.get("activos") or {}).get(asset_id) or []
+    out = [data.Candle(int(r[0]), r[1], r[2], r[3], r[4], int(r[0]) + horizontes.DAY_MS - 1) for r in rows]
+    if out and k1h:
+        last = out[-1].t
+        now = int(time.time() * 1000)
+        extra = [k for k in horizontes.resample_dia(k1h) if k.t > last and k.ct < now]
+        # Solo si el día está completo (la fuente de 1 h tiene velas hasta el final del día).
+        out += [k for k in extra if any(x.t >= k.t + horizontes.DAY_MS - 3 * 3_600_000 for x in k1h)]
+    return out
+
+
 ESTR_TXT = {"ruptura": "la vela de 1 h rompió el rango de las últimas 20 horas a favor de la tendencia.",
             "tendencia": "retroceso a la EMA 20 terminado dentro de una tendencia con fuerza (ADX)."}
 
@@ -195,10 +258,10 @@ def strategy_message(asset: dict, e: dict, panel_url: str | None, usdclp: float 
     if e["decision"] in ("COMPRAR", "VENDER"):
         lines = notify.orden(asset["activo_xtb"], asset.get("nombre", asset["activo_xtb"]), e["decision"], e["entry"], e["sl"], None,
                              e.get("size"), usdclp, "no tiene fijo: la estrategia sale por regla y te aviso CERRAR")
-        lines.insert(1, f"Estrategia: {e['nombre']} (velas de 1 h)")
+        lines.insert(1, f"Estrategia: {e['nombre']}" + ("" if e.get("horizonte") else " (velas de 1 h)"))
         lines.append("Anótala en la bitácora del panel (Mesa).")
     else:
-        lines = [f"{e['decision']} {asset['activo_xtb']} · {e['nombre']} (1 h)"]
+        lines = [f"{e['decision']} {asset['activo_xtb']} · {e['nombre']}" + ("" if e.get("horizonte") else " (1 h)")]
     lines.append(e["why"])
     if panel_url:
         lines.append(panel_url + "mesa.html")
@@ -245,6 +308,9 @@ def main() -> int:
     rev = store.read(OUT / "revision.json", {})
     long_eval = store.read(OUT / "evaluacion.json", {})
     history = store.read(OUT / "historial.json", [])
+    horiz = store.read(OUT / "horizontes.json", {})
+    diarias = store.read(OUT / "velas_diarias.json", {})
+    horiz_log = store.read(OUT / "senales_horizontes.json", [])
     results, errors, velas, velas_1h = [], [], {}, {}
     by_id = {a["id"]: a for a in cfg["activos"]}
 
@@ -260,6 +326,10 @@ def main() -> int:
             res = analyze_asset(asset, account, now_ms, args.demo, mercado.get("macro"), heads,
                                 apply_review(apply_long(tests.get(asset["id"]), long_eval, asset["id"]), rev, asset["id"]), sentiment.get(asset["id"]), velas, velas_1h)
             res["estrategias"] = live_strategies(asset, res, velas_1h.get(asset["id"]) or [], adopted, account, estr_log, rev)
+            if horizontes.adoptadas(horiz, asset["id"]):
+                res["estrategias"] += live_horizontes(
+                    asset, res, velas.get(asset["id"]) or [], velas_diarias(diarias, asset["id"], velas_1h.get(asset["id"]) or []),
+                    horiz, account, horiz_log, rev, now_ms)
         except Exception as e:
             errors.append({"id": asset["id"], "error": str(e)[:200]})
             print(f"[error] {asset['id']}: {e}", file=sys.stderr)
@@ -270,8 +340,8 @@ def main() -> int:
         results.append(res)
 
     # 2) El comité de riesgo mira la cartera completa y puede frenar entradas nuevas.
-    abiertas = [s for s in signals + estr_log if s.get("estado") == "abierta"]
-    com = comite.evaluar(results, abiertas, cal["eventos"], velas_1h, account, cfg.get("comite"), signals + estr_log, now_ms)
+    abiertas = [s for s in signals + estr_log + horiz_log if s.get("estado") == "abierta"]
+    com = comite.evaluar(results, abiertas, cal["eventos"], velas_1h, account, cfg.get("comite"), signals + estr_log + horiz_log, now_ms)
     for b in com["bloqueos"]:
         print(f"comité: {b['activo']} ({b['origen']}) {b['decision']} bloqueada · {b['motivo']}")
 
@@ -296,7 +366,7 @@ def main() -> int:
             state[res["id"]] = key
         for e in res.get("estrategias", []):
             if e.get("evento") == "entrada":
-                estrategias.registrar(estr_log, res["id"], e["estrategia"],
+                estrategias.registrar(horiz_log if e["estrategia"] in horizontes.ESTRATEGIAS else estr_log, res["id"], e["estrategia"],
                                       {"evento": "entrada", "lado": e["direction"], "entrada": e["entry"], "stop": e["sl"],
                                        "t_in": e["vela_ms"]}, e["decision"] in ("COMPRAR", "VENDER"), asset.get("coste_pct", 0.1))
             skey, k2 = f"{res['id']}:{e['estrategia']}", f"{e['decision']}@{e['vela_ms']}"
@@ -360,6 +430,8 @@ def main() -> int:
     store.write(OUT / "comite.json", store.clean(com))
     store.write(OUT / "senales.json", store.clean(signals))
     store.write(OUT / "senales_estrategias.json", store.clean(estr_log))
+    if horiz_log or (OUT / "senales_horizontes.json").exists():
+        store.write(OUT / "senales_horizontes.json", store.clean(horiz_log[-registro.MAX_SENALES:]))
     store.write(OUT / "forward.json", forward)
     return 1 if errors and not results else 0
 

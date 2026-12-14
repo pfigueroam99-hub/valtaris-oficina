@@ -142,3 +142,21 @@ python -m unittest discover -s tests
 Necesitas Python 3.11 o más nuevo. No hay que instalar librerías.
 
 *Software experimental. No es asesoramiento financiero. Usa solo dinero que puedas permitirte perder.*
+
+## Estrategias por perfil (intradía, mediano y largo plazo)
+`valtaris/horizontes.py` y `investigar_horizontes.py` (cada domingo en *Actions → Estrategias por perfil*). Estrategias con
+evidencia publicada, probadas con hasta 20 años (Dukascopy y Binance) y costos de XTB: spread con 25% de deslizamiento y swap por noche
+(supuesto conservador: metales 6%/2% anual compra/venta, índices 7%/2%, petróleo 5%/3%, divisas 3%, cripto 20%).
+
+| Perfil | Estrategia | Fuente |
+|---|---|---|
+| Intradía | Ruptura del rango de apertura · Momentum de la primera y última media hora | Zarattini y Aziz 2023 · Gao et al. 2018 |
+| Mediano | Ruptura de canal (Tortugas) · RSI 2 a favor de la tendencia | Dennis 1983 / Clenow 2013 · Connors 2008 |
+| Largo | Tendencia de 12 meses (CTA) · Filtro de 10 meses | Moskowitz, Ooi y Pedersen 2012 · Faber 2007 |
+
+Una estrategia se activa en un activo solo si: gana **fuera de muestra** en walk-forward (ajusta con 2 a 5 años, prueba el período
+siguiente) con profit factor ≥ 1,2 (≥ 1,3 en largo plazo), también gana con los parámetros del estudio, y la mitad de los años salen
+positivos. Las activas dan señales en la mesa (`run.py`), pasan por el comité y se anotan en `docs/data/senales_horizontes.json`.
+Las velas diarias de la mesa las actualiza *Velas diarias* (martes a sábado, 00:40 UTC).
+`[[canasta]]` en config.toml son mercados de diversificación que solo se investigan. `docs/data/asignacion.json` compara,
+con ETF y sin swap, comprar y mantener contra el filtro de 10 meses.

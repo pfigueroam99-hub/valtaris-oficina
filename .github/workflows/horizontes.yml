@@ -1,0 +1,93 @@
+name: Estrategias por perfil
+# Prueba las estrategias de intradía, mediano y largo plazo (valtaris/horizontes.py) con años de historia,
+# un activo por máquina. Solo marca "adoptada" las que ganan fuera de muestra con los costos de XTB.
+# El resultado queda en docs/data/horizontes.json (lo lee el panel y la mesa en vivo).
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "45 9 * * 0"     # domingo 09:45 UTC, después del laboratorio
+  push:
+    branches: [main]
+    paths: ["valtaris/horizontes.py", "valtaris/diario.py", "investigar_horizontes.py", ".github/workflows/horizontes.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: horizontes-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        activo: [ORO, PLATA, BRENT, WTI, USDCLP, BTC, SP500, EURUSD, USDJPY, NASDAQ, DAX, COBRE, GAS, BONO_EEUU]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recuperar historial de 15 min
+        uses: actions/cache/restore@v4
+        with:
+          path: datos/historia
+          key: lab-${{ matrix.activo }}-${{ github.run_id }}
+          restore-keys: |
+            lab-${{ matrix.activo }}-
+            historia-
+      - name: Recuperar historial diario
+        uses: actions/cache/restore@v4
+        with:
+          path: datos/diario
+          key: diario-${{ matrix.activo }}-${{ github.run_id }}
+          restore-keys: diario-${{ matrix.activo }}-
+      - name: Probar estrategias en ${{ matrix.activo }}
+        run: python investigar_horizontes.py --solo ${{ matrix.activo }} --max-minutos 180 --salida parcial.json
+        timeout-minutes: 220
+      - name: Guardar historial de 15 min
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: datos/historia
+          key: lab-${{ matrix.activo }}-${{ github.run_id }}
+      - name: Guardar historial diario
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: datos/diario
+          key: diario-${{ matrix.activo }}-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: horiz-${{ matrix.activo }}
+          path: parcial.json
+          if-no-files-found: ignore
+          retention-days: 3
+
+  unir:
+    needs: probar
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: horiz-*
+          path: parciales
+      - name: Juntar resultados
+        run: python investigar_horizontes.py --unir parciales/*/parcial.json
+      - name: Guardar resultados para el panel
+        run: |
+          git config user.name "valtaris-bot"
+          git config user.email "valtaris-bot@users.noreply.github.com"
+          git add docs/data/horizontes.json
+          git diff --cached --quiet || git commit -m "Estrategias por perfil $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

@@ -1,0 +1,95 @@
+name: Asignación de largo plazo
+# Largo plazo con ETF (sin swap ni apalancamiento): comprar y mantener contra el filtro de 10 meses, por activo y
+# para una cartera de partes iguales. Usa el historial diario que dejó "Estrategias por perfil" en la caché.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 13 * * 0"    # domingo, después de las estrategias por perfil
+
+permissions:
+  contents: write
+
+jobs:
+  asignacion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache/restore@v4
+        with:
+          path: datos/diario
+          key: diario-SP500-x
+          restore-keys: diario-SP500-
+      - uses: actions/cache/restore@v4
+        with:
+          path: datos/diario
+          key: diario-NASDAQ-x
+          restore-keys: diario-NASDAQ-
+      - uses: actions/cache/restore@v4
+        with:
+          path: datos/diario
+          key: diario-ORO-x
+          restore-keys: diario-ORO-
+      - uses: actions/cache/restore@v4
+        with:
+          path: datos/diario
+          key: diario-BONO_EEUU-x
+          restore-keys: diario-BONO_EEUU-
+      - uses: actions/cache/restore@v4
+        with:
+          path: datos/diario
+          key: diario-PLATA-x
+          restore-keys: diario-PLATA-
+      - uses: actions/cache/restore@v4
+        with:
+          path: datos/diario
+          key: diario-BRENT-x
+          restore-keys: diario-BRENT-
+      - uses: actions/cache/restore@v4
+        with:
+          path: datos/diario
+          key: diario-WTI-x
+          restore-keys: diario-WTI-
+      - uses: actions/cache/restore@v4
+        with:
+          path: datos/diario
+          key: diario-BTC-x
+          restore-keys: diario-BTC-
+      - uses: actions/cache/restore@v4
+        with:
+          path: datos/diario
+          key: diario-EURUSD-x
+          restore-keys: diario-EURUSD-
+      - uses: actions/cache/restore@v4
+        with:
+          path: datos/diario
+          key: diario-USDJPY-x
+          restore-keys: diario-USDJPY-
+      - uses: actions/cache/restore@v4
+        with:
+          path: datos/diario
+          key: diario-DAX-x
+          restore-keys: diario-DAX-
+      - uses: actions/cache/restore@v4
+        with:
+          path: datos/diario
+          key: diario-COBRE-x
+          restore-keys: diario-COBRE-
+      - uses: actions/cache/restore@v4
+        with:
+          path: datos/diario
+          key: diario-GAS-x
+          restore-keys: diario-GAS-
+      - name: Comparar
+        run: python investigar_horizontes.py --asignacion
+      - name: Guardar
+        run: |
+          git config user.name "valtaris-bot"
+          git config user.email "valtaris-bot@users.noreply.github.com"
+          git add docs/data/asignacion.json
+          git diff --cached --quiet || git commit -m "Asignación de largo plazo $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
