@@ -3,207 +3,357 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Valtaris · oficina de análisis</title>
-<meta name="description" content="Panel de Valtaris: lo que dice cada agente por reglas, el consenso, entrada, stop y take profit para operar a mano en XTB.">
+<title>Valtaris Group SpA · Mesa de trading</title>
+<meta name="description" content="Mesa de trading de Valtaris Group SpA: resumen del jefe de traders, analistas técnicos y fundamentales de oro, petróleo y Ethereum, dólar, indicadores y bolsas del mundo.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#1f2327);--ink:light-dark(#0b0d0f,#f2f4f6);--mute:light-dark(#4d5761,#9aa5b0);--line:light-dark(#b9c2ca,#323a42);--buy:#0f8a4a;--sell:#e8251a;--warn:#c77700;--hold:#1d4f91}
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#121518);--panel:light-dark(#fff,#1c2024);--ink:light-dark(#0b0d0f,#f2f4f6);--mute:light-dark(#4d5761,#9aa5b0);--line:light-dark(#bcc4cc,#2d343b);--soft:light-dark(#eef1f3,#242a30);--buy:#0f8a4a;--sell:#e8251a;--warn:#c77700;--hold:#1d5fbf;--bar:#0b0d0f}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
-h1{font-size:clamp(24px,4vw,34px)}h2{font-size:20px;margin-bottom:10px}h3{font-size:17px}
-main{max-width:1240px;margin:0 auto;padding:16px}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:12px}
-.sub{color:var(--mute);font-size:14px}
+h1,h2,h3,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.1;margin:0}
+h2{font-size:22px}h3{font-size:17px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.topbar{background:var(--bar);color:#fff}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-block:12px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:42px;height:42px;border-radius:8px;background:#e8251a;display:grid;place-items:center;font:700 22px "Inter Tight",sans-serif}
+.brand b{display:block;font:700 20px/1.1 "Inter Tight",sans-serif}.brand span{font-size:13px;color:#aab4be}
+.clock{font:600 15px Inter;color:#dfe5ea;text-align:right}.clock small{display:block;color:#aab4be;font-weight:400;font-size:13px}
 button,input{font:inherit;font-size:16px}
-button{min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:8px;background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
-button[aria-pressed=true],#refresh{background:var(--ink);color:var(--bg)}
+button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-weight:600;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.topbar button{background:#fff;color:#0b0d0f;border:0}
 :focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+#tape{min-height:46px;background:var(--panel);border-bottom:1px solid var(--line)}
+section{margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sub{color:var(--mute);font-size:14px}
+.err{color:var(--sell);font-weight:600}
+.boss{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;background:var(--ink);color:var(--bg);border:0}
+@media(max-width:860px){.boss{grid-template-columns:minmax(0,1fr)}}
+.boss .who{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 14px "Inter Tight",sans-serif;color:#fff;background:#68737d}
+.boss .big{font-size:clamp(28px,4.4vw,44px);margin:4px 0 12px}
+.boss p{margin:0 0 10px;font-size:16px}
+.boss ul{margin:0;padding-left:18px}.boss li{font-size:15px;margin:4px 0}
+.acts{display:grid;gap:8px;align-content:start}
+.act{border-radius:10px;padding:10px 12px;background:rgba(127,127,127,.18);font-size:15px}
+.act b{display:block;font:700 13px Inter;opacity:.85;margin-bottom:2px}
+.act.COMPRAR{background:var(--buy);color:#fff}.act.VENDER{background:var(--sell);color:#fff}.act.MANTENER{background:var(--hold);color:#fff}.act.CERRAR{background:var(--warn);color:#fff}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
 .verdict{color:#fff;border:0;background:#2b3137}
 .verdict.COMPRAR{background:var(--buy)}.verdict.VENDER{background:var(--sell)}.verdict.MANTENER{background:var(--hold)}.verdict.CERRAR{background:var(--warn)}
-.verdict .big{font-size:clamp(36px,6vw,52px);margin:6px 0 4px}
+.verdict .big{font-size:clamp(34px,5.5vw,50px);margin:6px 0 4px}
 .verdict .lbl{opacity:.85;font-size:14px}
 .lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
 .lv div{background:rgba(255,255,255,.14);border-radius:8px;padding:8px}
-.lv b{display:block;font-size:20px;font-family:"Inter Tight",sans-serif}.lv span{font-size:13px;opacity:.9}
+.lv b{display:block;font-size:19px;font-family:"Inter Tight",sans-serif}.lv span{font-size:13px;opacity:.9}
+.obs{font-size:13px;background:rgba(255,255,255,.14);border-radius:6px;padding:2px 8px;display:inline-block;margin-top:8px}
 .why{font-size:15px;margin:0}
-#tv{height:460px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
-.agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:14px}
+#tv{height:440px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.colh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 8px;margin-bottom:10px}
+.stackc{display:grid;gap:10px}
 .agent .head{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.tag{font-weight:700;font-size:14px;padding:3px 10px;border-radius:99px;color:#fff;white-space:nowrap;background:#68737d}
+.tag{font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px;color:#fff;white-space:nowrap;background:#68737d}
 .tag.COMPRAR,.tag.OK{background:var(--buy)}.tag.VENDER,.tag.VETO,.tag.BLOQUEADO{background:var(--sell)}.tag.PRECAUCION,.tag.CERRAR{background:var(--warn)}.tag.MANTENER{background:var(--hold)}
-.agent p{margin:8px 0 0;font-size:15px}.agent .role{color:var(--mute);font-size:13px;margin-top:2px}
+.agent p{margin:8px 0 0;font-size:15px}.role{color:var(--mute);font-size:13px;margin-top:2px}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;font-size:13px}
 .nums div{border-top:1px solid var(--line);padding-top:4px}.nums b{display:block;font-size:15px}
 .metrics{color:var(--mute);font-size:13px;margin-top:8px}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
-@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.bt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.bt div{background:var(--soft);border-radius:8px;padding:8px;font-size:13px;color:var(--mute)}.bt b{display:block;font:700 18px "Inter Tight",sans-serif;color:var(--ink)}
+.factors{margin:8px 0 0;padding:0;list-style:none}.factors li{font-size:15px;margin:4px 0}
+.news{list-style:none;margin:0;padding:0}.news li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:7px;background:#8a96a1}.dot.up{background:var(--buy)}.dot.dn{background:var(--sell)}
+.news a{text-decoration:none;font-weight:500}.news a:hover{text-decoration:underline}.news small{display:block;color:var(--mute)}
+.feed{display:grid;gap:10px;max-height:560px;overflow:auto;padding-right:4px}
+.msg{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start}
+.bubble{background:var(--soft);border-radius:4px 12px 12px 12px;padding:9px 12px}
+.bubble .h{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:13px;color:var(--mute)}.bubble .h b{color:var(--ink);font-size:14px}
+.bubble p{margin:4px 0 0;font-size:15px}
+.msg.new{animation:pop .35s ease-out both}@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.msg.new{animation:none}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tile{border-radius:10px;padding:10px;background:var(--soft)}
+.tile small{display:block;color:var(--mute);font-size:13px}.tile b{display:block;font:700 19px "Inter Tight",sans-serif}
+.chg{font-weight:600;font-size:14px}.chg.up{color:var(--buy)}.chg.dn{color:var(--sell)}
+.heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.hx{border-radius:8px;padding:10px;color:#fff;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.hx b{font:700 16px "Inter Tight",sans-serif}.hx small{font-size:13px;opacity:.92}.hx .p{font:700 20px "Inter Tight",sans-serif}
+.st{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;background:rgba(0,0,0,.28)}
+.sched{display:grid;gap:4px;margin-top:6px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:8px;align-items:center;font-size:13px}
+.track{position:relative;height:16px;background:var(--soft);border-radius:4px}
+.seg{position:absolute;top:0;bottom:0;border-radius:4px;background:#8a96a1}.seg.on{background:var(--buy)}
+.now{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--sell)}
+.hours{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:8px;font-size:12px;color:var(--mute)}
+.hours div:nth-child(2){display:flex;justify-content:space-between}
+@media(max-width:600px){.row,.hours{grid-template-columns:96px minmax(0,1fr) 78px}}
 form{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
 input{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-svg{display:block;width:100%;height:240px}
-.err{color:var(--sell);font-weight:600}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:500}
 .scroll{overflow-x:auto}
-ul{margin:6px 0 0;padding-left:20px}li{margin:3px 0;font-size:15px}
-footer{color:var(--mute);font-size:13px;margin:18px 0 8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+#cal{height:520px}
+footer{color:var(--mute);font-size:13px;margin:22px 0 14px}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}}
 </style>
 </head>
 <body>
-<main>
-<header>
-  <div><h1>Valtaris · oficina de análisis</h1><div class="sub" id="status">Cargando el último análisis…</div></div>
-  <button id="refresh" type="button">Actualizar</button>
-</header>
-<nav class="tabs" id="tabs" aria-label="Activos"></nav>
+<div class="topbar"><div class="wrap">
+  <div class="brand"><div class="logo" aria-hidden="true">V</div><div><b>Valtaris Group SpA</b><span>Mesa de trading · oro, petróleo y cripto</span></div></div>
+  <div style="display:flex;gap:12px;align-items:center"><div class="clock"><span id="clk">--:--</span><small id="age">cargando…</small></div><button id="refresh" type="button">Actualizar</button></div>
+</div></div>
+<div id="tape"></div>
 
-<section class="top">
-  <div class="card verdict" id="verdict">
-    <div class="lbl" id="vLbl">Consenso de los agentes</div>
-    <div class="big" id="vTitle">…</div>
-    <div class="lv" id="vLevels"></div>
-    <p class="why" id="vWhy"></p>
+<main class="wrap">
+<section>
+  <div class="card boss">
+    <div>
+      <div class="who"><div class="av" style="background:#e8251a">JM</div><div><b>Jefe de mesa</b><div style="font-size:13px;opacity:.75" id="bossTime">Resumen general</div></div></div>
+      <div class="big" id="bTitle">Preparando el informe…</div>
+      <p id="bCtx"></p>
+      <ul id="bFoco"></ul>
+      <p id="bClose" style="margin-top:10px;font-weight:600"></p>
+    </div>
+    <div class="acts" id="bActs"></div>
   </div>
-  <div id="tv"></div>
 </section>
 
-<section class="agents" id="agents"></section>
+<section>
+  <div class="colh"><h2>Escritorio por activo</h2><span class="sub" id="status"></span></div>
+  <nav class="tabs" id="tabs" aria-label="Activos"></nav>
+  <div class="top">
+    <div class="card verdict" id="verdict">
+      <div class="lbl" id="vLbl">Consenso</div>
+      <div class="big" id="vTitle">…</div>
+      <div class="lv" id="vLevels"></div>
+      <p class="why" id="vWhy"></p>
+    </div>
+    <div id="tv"></div>
+  </div>
+  <div class="cols">
+    <div><div class="colh"><h3>Análisis técnico</h3><span class="sub">velas de 15 min y 1 hora</span></div><div class="stackc" id="tech"></div></div>
+    <div><div class="colh"><h3>Análisis fundamental</h3><span class="sub">macro y noticias de 48 h</span></div><div class="stackc" id="fund"></div></div>
+  </div>
+</section>
 
-<section class="grid2">
+<section class="two">
   <div class="card">
-    <h2>Precio y bandas</h2>
-    <svg id="chart" role="img" aria-label="Cierres de las últimas 24 horas con bandas de Bollinger y niveles"></svg>
-    <div class="sub">Línea fuerte: cierre. Gris: bandas 3σ y media. Verde: take profit. Rojo: stop.</div>
+    <div class="colh"><h2>Sala de analistas</h2><span class="sub">mensajes del último análisis</span></div>
+    <div class="feed" id="feed" aria-live="polite"></div>
   </div>
   <div class="card">
-    <h2>Tu cuenta XTB (solo en este dispositivo)</h2>
+    <div class="colh"><h2>Dólar e indicadores</h2><span class="sub" id="mkAge"></span></div>
+    <div class="tiles" id="fx"></div>
+    <h3 style="margin:14px 0 8px">Chile (Banco Central)</h3>
+    <div class="tiles" id="cl"></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="colh"><h2>Bolsas del mundo</h2><span class="sub">variación del día · estado según horario local</span></div>
+  <div class="heat" id="heat"></div>
+  <p class="sub" id="heatNote"></p>
+  <h3 style="margin:16px 0 4px">Horarios en hora de Chile</h3>
+  <div class="hours"><div></div><div><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div><div></div></div>
+  <div class="sched" id="sched"></div>
+  <p class="sub">Verde: abierta ahora. La línea roja es la hora actual. No considera feriados.</p>
+</section>
+
+<section class="two">
+  <div class="card">
+    <div class="colh"><h2>Calendario económico</h2><span class="sub">TradingView</span></div>
+    <div id="cal"></div>
+  </div>
+  <div class="card">
+    <h2 style="margin-bottom:10px">Tu cuenta XTB</h2>
     <form id="cfg">
       <label>Capital (USD)<input id="capital" type="number" min="0" step="1" value="500"></label>
       <label>Riesgo por operación (%)<input id="riesgo" type="number" min="0.1" max="1" step="0.1" value="0.5"></label>
-      <label>Tamaño máximo (% capital)<input id="tope" type="number" min="1" max="100" step="1" value="20"></label>
+      <label>Tamaño máximo (% capital)<input id="tope" type="number" min="1" max="2000" step="1" value="20"></label>
       <label>Resultado de hoy (%)<input id="pnlHoy" type="number" step="0.1" value="0"></label>
       <label>Posiciones abiertas<input id="abiertas" type="number" min="0" step="1" value="0"></label>
-      <label>Precio en XTB ahora (opcional)<input id="xtb" type="number" min="0" step="0.01" placeholder="vacío = sin ajuste"></label>
     </form>
-    <p class="sub">Estos datos no salen de tu teléfono o PC. Con ellos el panel recalcula los lotes y bloquea si ya perdiste 3% hoy o tienes una posición abierta. El precio de XTB desplaza entrada, stop y take profit por la diferencia con la fuente pública.</p>
+    <h3 style="margin:14px 0 8px" id="assetCfgT">Ajustes del activo</h3>
+    <form id="acfg">
+      <label>Precio en XTB ahora<input id="xtb" type="number" min="0" step="0.01" placeholder="vacío = sin ajuste"></label>
+      <label>Unidades por lote<input id="upl" type="number" min="0.0001" step="any"></label>
+      <label>Lote mínimo<input id="lmin" type="number" min="0" step="0.001"></label>
+    </form>
+    <p class="sub">Se guarda solo en este equipo. Revisa en el ticket de xStation cuántas unidades tiene 1 lote y el mínimo. El precio de XTB desplaza entrada, stop y take profit por la diferencia con la fuente.</p>
   </div>
 </section>
 
-<section class="card" style="margin-top:14px">
-  <h2>Historial de señales</h2>
+<section class="card">
+  <h2 style="margin-bottom:10px">Historial de señales</h2>
   <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Activo</th><th>Decisión</th><th>Entrada</th><th>Stop</th><th>TP</th><th>Motivo</th></tr></thead><tbody id="hist"></tbody></table></div>
 </section>
 
-<section class="card" style="margin-top:14px">
-  <h2>Cómo usarlo en XTB</h2>
-  <ul>
-    <li>Opera solo con <b>COMPRAR</b> o <b>VENDER</b>: eso aparece cuando la estrategia principal da señal y Riesgo la aprueba.</li>
-    <li>Abre a mercado con los lotes indicados y escribe el stop loss y el take profit en el ticket <b>antes</b> de confirmar.</li>
-    <li>Si el precio ya se alejó más de medio stop de la entrada, no entres.</li>
-    <li><b>CERRAR</b>: cierra en xStation. <b>MANTENER</b>: no abras otra.</li>
-    <li>Tendencia, Momentum y Volatilidad son contexto: cambian la confianza o vetan, pero no abren operaciones.</li>
-  </ul>
-</section>
-<footer>El análisis lo hace un servidor con reglas fijas cada 15 minutos, al cierre de cada vela, y avisa por Telegram. Esta página muestra ese análisis y el precio en vivo cada minuto. Fuente: velas públicas de Binance o Coinbase; el CFD de XTB puede ir unos dólares distinto. No hay IA decidiendo ni órdenes automáticas. No es asesoramiento financiero.</footer>
+<footer>Valtaris Group SpA · Uso interno. Las decisiones salen de reglas fijas y verificables: solo la estrategia con backtest validado en cada activo puede pedir COMPRAR o VENDER; tendencia, momentum, volatilidad, fundamental y noticias son contexto. No hay IA decidiendo ni órdenes automáticas: la ejecución es manual en XTB. Fuentes: CNBC (futuros, divisas e índices, con algunos minutos de retraso), Binance, Banco Central de Chile vía mindicador.cl, Google Noticias y widgets de TradingView. Los CFD de XTB pueden cotizar distinto. No es asesoramiento financiero.</footer>
 </main>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const f=x=>x==null||isNaN(x)?'–':Number(x).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
-const NAMES={PRECAUCION:'PRECAUCIÓN'};
-let data=null,hist=[],sel=null,live={},tvSym='';
-try{sel=localStorage.getItem('valtarisSel')}catch(e){}
+const f=(x,d=2)=>x==null||isNaN(x)?'–':Number(x).toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=x=>x==null?'–':(x>0?'+':'')+f(x)+'%';
+const cls=x=>x>0?'up':x<0?'dn':'';
+const TZ='America/Santiago';
+const tm=ms=>new Date(ms).toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ});
+const LABEL={PRECAUCION:'PRECAUCIÓN'};
+const PEOPLE={bollinger:['RV','Analista de reversión','#0f8a4a'],tendencia:['TD','Analista de tendencia','#1d5fbf'],momentum:['MO','Analista de momentum','#7a4cc2'],volatilidad:['VO','Analista de volatilidad','#c77700'],fundamental:['FU','Analista fundamental','#0e7c86'],riesgo:['RG','Gestor de riesgo','#e8251a']};
+let data=null,hist=[],sel=null,live={},tvSym='',feedKey='';
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+sel=load('valtarisSel',null);
 
-/* ----- Configuración local ----- */
-const CFG=['capital','riesgo','tope','pnlHoy','abiertas','xtb'];
-const cfgKey=()=>'valtarisCfg';
-try{const s=JSON.parse(localStorage.getItem(cfgKey())||'{}');CFG.forEach(id=>{if(s[id]!==undefined)$(id).value=s[id]})}catch(e){}
-$('cfg').addEventListener('input',()=>{try{const o={};CFG.forEach(id=>o[id]=$(id).value);localStorage.setItem(cfgKey(),JSON.stringify(o))}catch(e){}render()});
-$('cfg').addEventListener('submit',e=>e.preventDefault());
-function cfg(){const o={};CFG.forEach(id=>o[id]=parseFloat($(id).value));['capital','pnlHoy','abiertas'].forEach(k=>o[k]=o[k]||0);return o}
+/* ---------- Cuenta local ---------- */
+const G=['capital','riesgo','tope','pnlHoy','abiertas'];
+const g0=load('valtarisCfg',{});G.forEach(id=>{if(g0[id]!==undefined&&g0[id]!=='')$(id).value=g0[id]});
+$('cfg').addEventListener('input',()=>{const o={};G.forEach(id=>o[id]=$(id).value);save('valtarisCfg',o);render()});
+$('acfg').addEventListener('input',()=>{const all=load('valtarisAsset',{});all[sel]={xtb:$('xtb').value,upl:$('upl').value,lmin:$('lmin').value};save('valtarisAsset',all);render()});
+['cfg','acfg'].forEach(id=>$(id).addEventListener('submit',e=>e.preventDefault()));
+function cfg(a){const o={};G.forEach(id=>o[id]=parseFloat($(id).value)||0);const s=load('valtarisAsset',{})[a.id]||{};
+  o.xtb=parseFloat(s.xtb)||0;o.upl=parseFloat(s.upl)||a.unidades_por_lote;o.lmin=isNaN(parseFloat(s.lmin))?a.lote_min:parseFloat(s.lmin);return o}
+function fillAssetCfg(a){const s=load('valtarisAsset',{})[a.id]||{};$('xtb').value=s.xtb||'';$('upl').value=s.upl||a.unidades_por_lote;$('lmin').value=s.lmin||a.lote_min;$('assetCfgT').textContent=`Ajustes de ${a.nombre} (${a.activo_xtb})`}
 
-/* ----- Datos ----- */
-async function getJSON(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
-async function livePrice(a){
-  const urls=a.binance?[`https://api.binance.com/api/v3/ticker/price?symbol=${a.binance}`,`https://data-api.binance.vision/api/v3/ticker/price?symbol=${a.binance}`]:[];
-  for(const u of urls){try{const j=await getJSON(u);if(j.price)return +j.price}catch(e){}}
-  return null}
-async function load(){
-  try{data=await getJSON('data/ultimo.json')}catch(e){$('status').innerHTML='<span class="err">Todavía no hay análisis publicado. Se crea en la primera ejecución del servidor.</span>';return}
+/* ---------- Datos ---------- */
+async function getJSON(u){const r=await fetch(u+(u.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+async function livePrice(a){if(!a.binance)return null;for(const h of['api.binance.com','data-api.binance.vision']){try{const j=await getJSON(`https://${h}/api/v3/ticker/price?symbol=${a.binance}`);if(j.price)return +j.price}catch(e){}}return null}
+async function refresh(){
+  try{data=await getJSON('data/ultimo.json')}catch(e){$('age').innerHTML='<span class="err">sin análisis publicado</span>';return}
   try{hist=await getJSON('data/historial.json')}catch(e){hist=[]}
   if(!data.activos.some(a=>a.id===sel))sel=data.activos[0]?.id;
   await Promise.all(data.activos.map(async a=>{const p=await livePrice(a);if(p)live[a.id]=p}));
-  render()}
+  renderAll()}
 
-/* ----- Riesgo con la cuenta local ----- */
-function sizeLocal(a,entry,sl,c){const dist=Math.abs(entry-sl),q=Math.min(c.capital*c.riesgo/100/dist,c.capital*c.tope/100/entry);
-  const lots=Math.floor(q/a.unidades_por_lote*100)/100,u=lots*a.unidades_por_lote;return {lots,usd:u*entry,risk:u*dist}}
+/* ---------- Riesgo con la cuenta local ---------- */
+function sizeLocal(entry,sl,c){const dist=Math.abs(entry-sl),q=Math.min(c.capital*c.riesgo/100/dist,c.capital*c.tope/100/entry);
+  const lots=Math.floor(q/c.upl*100)/100,u=lots*c.upl;
+  const capMin=Math.max(c.lmin*c.upl*dist/(c.riesgo/100),c.lmin*c.upl*entry/(c.tope/100));
+  return {lots,usd:u*entry,risk:u*dist,capMin}}
+
+/* ---------- Jefe ---------- */
+function renderBoss(){const j=data.jefe||{};
+  $('bTitle').textContent=j.titular||'';$('bCtx').textContent=j.contexto||'';
+  $('bFoco').innerHTML=(j.foco||[]).map(x=>`<li>${esc(x)}</li>`).join('');$('bClose').textContent=j.cierre||'';
+  $('bossTime').textContent='Informe de las '+tm(data.generado_ms)+' (hora de Chile)';
+  const acts=j.acciones||[];
+  $('bActs').innerHTML=acts.length?acts.map(a=>`<div class="act ${esc(a.tipo)}"><b>${esc(a.activo)} · ${esc(a.tipo==='OBS'?'solo observación':a.tipo)}</b>${esc(a.texto)}</div>`).join(''):'<div class="act"><b>Órdenes del día</b>Sin órdenes por ahora. Ningún activo tiene señal validada.</div>'}
+
+/* ---------- Escritorio ---------- */
+function agentCard(o,adj,extra=''){
+  const m=Object.entries(o.metrics||{}).filter(([k,v])=>typeof v==='number').map(([k,v])=>`${k.replace(/_/g,' ')} ${f(v)}`).join(' · ');
+  const nums=o.entry!=null&&o.rec!=='NADA'?`<div class="nums"><div>Entrada<b>${esc(f(adj(o.entry)))}</b></div><div>Stop<b>${esc(f(adj(o.sl)))}</b></div><div>Objetivo<b>${esc(f(adj(o.tp)))}</b></div></div>`:'';
+  const p=PEOPLE[o.agent]||['AN',o.name,'#68737d'];
+  return `<article class="card agent"><div class="head"><div style="display:flex;gap:10px;align-items:center"><div class="av" style="background:${p[2]}">${p[0]}</div><div><h3>${esc(o.name)}</h3><div class="role">${esc(o.role)}</div></div></div><span class="tag ${esc(o.rec)}">${esc(LABEL[o.rec]||o.rec)}</span></div><p>${esc(o.why)}</p>${nums}${extra}${m&&o.agent!=='riesgo'?`<div class="metrics">${esc(m)}</div>`:''}</article>`}
 
 function render(){
   if(!data)return;const a=data.activos.find(x=>x.id===sel);
   $('tabs').innerHTML=data.activos.map(x=>`<button type="button" data-id="${esc(x.id)}" aria-pressed="${x.id===sel}">${esc(x.nombre)} · ${esc(x.consenso.decision)}</button>`).join('');
-  if(!a){$('vTitle').textContent='Sin activos';return}
-  const c=cfg(),cs=a.consenso,price=live[a.id]??a.precio_fuente,off=c.xtb>0?c.xtb-price:0,adj=x=>x==null?x:x+off;
-  // Reglas que el servidor no puede ver
-  let dec=cs.decision,why=cs.why,blocks=[];
-  if(c.pnlHoy<=-3)blocks.push(`Hoy llevas ${c.pnlHoy}%: límite diario de −3% alcanzado.`);
-  if(c.abiertas>=1)blocks.push(`Ya tienes ${c.abiertas} posición abierta (máximo 1).`);
-  let sz=null;
-  if(dec==='COMPRAR'||dec==='VENDER'){
-    sz=sizeLocal(a,adj(cs.entry),adj(cs.sl),c);
-    if(sz.lots<a.lote_min)blocks.push(`Con tu capital el tamaño (${sz.lots.toFixed(2)} lotes) queda bajo el mínimo de XTB (${a.lote_min}).`);
-    if(blocks.length){why=`Había señal de ${dec.toLowerCase()}, pero tus reglas la bloquean: ${blocks.join(' ')}`;dec='NO OPERAR'}
-  }
-  const age=(Date.now()-data.generado_ms)/60000;
+  if(!a)return;
+  const c=cfg(a),cs=a.consenso,price=live[a.id]??a.precio_fuente,off=c.xtb>0?c.xtb-price:0,adj=x=>x==null?x:x+off;
+  let dec=cs.decision,why=cs.why,blocks=[],sz=null;
+  if(cs.entry!=null)sz=sizeLocal(adj(cs.entry),adj(cs.sl),c);
+  if((dec==='COMPRAR'||dec==='VENDER')&&sz){
+    if(c.pnlHoy<=-3)blocks.push(`Hoy llevas ${c.pnlHoy}%: límite diario de −3% alcanzado.`);
+    if(c.abiertas>=1)blocks.push(`Ya tienes ${c.abiertas} posición abierta (máximo 1).`);
+    if(sz.lots<c.lmin)blocks.push(`Con tu capital el tamaño (${sz.lots.toFixed(2)} lotes) queda bajo el mínimo (${c.lmin}). Con tus reglas necesitas unos ${f(sz.capMin,0)} USD.`);
+    if(blocks.length){why=`Había señal de ${dec.toLowerCase()}, pero tus reglas la bloquean: ${blocks.join(' ')}`;dec='NO OPERAR'}}
   $('verdict').className='card verdict '+dec.replace(' ','_');
-  $('vLbl').textContent=`Consenso · ${a.activo_xtb} en XTB · velas de ${a.temporalidad}`;
-  $('vTitle').textContent=`${dec} ${a.id}`;
-  const lv=cs.entry!=null&&dec!=='NO OPERAR'?[['Entrada',adj(cs.entry)],['Stop loss',adj(cs.sl)],['Take profit*',adj(cs.tp)]]:[];
-  $('vLevels').innerHTML=lv.map(([n,v])=>`<div><span>${n}</span><b>${esc(f(v))}</b></div>`).join('')+(sz&&dec!=='NO OPERAR'?`<div><span>Lotes XTB</span><b>${sz.lots.toFixed(2)}</b></div><div><span>Riesgo USD</span><b>${esc(f(sz.risk))}</b></div><div><span>Ajuste XTB</span><b>${off?esc((off>0?'+':'')+f(off)):'ninguno'}</b></div>`:'');
-  $('vWhy').textContent=why+(lv.length?' *El take profit es la media de Bollinger y se mueve: recibirás CERRAR cuando el precio vuelva a ella.':'');
-  // Agentes
-  $('agents').innerHTML=a.agentes.map(o=>{
-    const m=Object.entries(o.metrics||{}).filter(([k,v])=>typeof v==='number').map(([k,v])=>`${k.replace(/_/g,' ')} ${f(v)}`).join(' · ');
-    const nums=o.entry!=null&&o.rec!=='NADA'?`<div class="nums"><div>Entrada<b>${esc(f(adj(o.entry)))}</b></div><div>Stop<b>${esc(f(adj(o.sl)))}</b></div><div>Objetivo<b>${esc(f(adj(o.tp)))}</b></div></div>`:'';
-    const w=o.agent==='riesgo'&&sz?`Con tu capital: ${sz.lots.toFixed(2)} lotes, unos ${f(sz.usd)} USD, riesgo ${f(sz.risk)} USD. ${blocks.join(' ')}`:o.why;
-    return `<article class="card agent"><div class="head"><h3>${esc(o.name)}</h3><span class="tag ${esc(o.rec)}">${esc(NAMES[o.rec]||o.rec)}</span></div><div class="role">${esc(o.role)}</div><p>${esc(w)}</p>${nums}${m&&o.agent!=='riesgo'?`<div class="metrics">${esc(m)}</div>`:''}</article>`}).join('');
-  const vela=new Date(a.vela_cerrada_ms).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
-  $('status').innerHTML=esc(`${a.fuente} · precio en vivo ${f(price)} · análisis de la vela de las ${vela} · hace ${Math.round(age)} min`)+(age>40?' <span class="err">· el servidor lleva más de 40 min sin actualizar: no operes con esto.</span>':'')+(data.errores?.length?` <span class="err">· ${esc(data.errores.map(e=>e.id).join(', '))} sin datos</span>`:'');
+  $('vLbl').textContent=`Consenso · ${a.activo_xtb} en XTB · fuente ${a.fuente}`;
+  $('vTitle').textContent=`${dec} ${a.nombre}`;
+  const showLv=cs.entry!=null&&(dec!=='NO OPERAR'||cs.observacion||blocks.length);
+  $('vLevels').innerHTML=showLv?[['Entrada',adj(cs.entry)],['Stop loss',adj(cs.sl)],['Take profit*',adj(cs.tp)]].map(([n,v])=>`<div><span>${n}</span><b>${esc(f(v))}</b></div>`).join('')+(sz?`<div><span>Lotes XTB</span><b>${sz.lots.toFixed(2)}</b></div><div><span>Riesgo USD</span><b>${esc(f(sz.risk))}</b></div><div><span>Ajuste XTB</span><b>${off?esc((off>0?'+':'')+f(off)):'ninguno'}</b></div>`:''):'';
+  $('vWhy').innerHTML=esc(why)+(showLv?' <span style="opacity:.85">*El take profit es la media de Bollinger y se mueve: llegará CERRAR cuando el precio vuelva a ella.</span>':'')+(showLv&&dec==='NO OPERAR'?`<br><span class="obs">Niveles solo de observación: no ejecutar</span>`:'');
+  // Técnico
+  const tech=a.agentes.filter(o=>o.agent!=='fundamental').map(o=>{
+    if(o.agent==='riesgo'){const t=sz?`<p>Con tu capital: ${sz.lots.toFixed(2)} lotes, unos ${f(sz.usd)} USD, riesgo ${f(sz.risk)} USD. Para operar el lote mínimo con tus reglas necesitas unos ${f(sz.capMin,0)} USD.</p>`:'';return agentCard(o,adj,t)}
+    return agentCard(o,adj)}).join('');
+  const bt=a.backtest;
+  const btCard=bt?`<article class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3>Backtest de la estrategia</h3><span class="tag ${bt.validada?'OK':'VETO'}">${bt.validada?'VALIDADA':'NO VALIDADA'}</span></div><p style="margin:8px 0 0;font-size:15px">${esc(bt.veredicto)}</p>${bt.operaciones!=null?`<div class="bt"><div>Operaciones<b>${bt.operaciones}</b></div><div>Aciertos<b>${f(bt.aciertos_pct,0)}%</b></div><div>Profit factor<b>${f(bt.profit_factor)}</b></div><div>Resultado<b>${f(bt.resultado_r,1)} R</b></div><div>Caída máx.<b>${f(bt.max_caida_r,1)} R</b></div><div>Días<b>${f(bt.dias,0)}</b></div></div><p class="sub" style="margin:8px 0 0">1 R = lo que arriesgas hasta el stop. Incluye un coste de ${f(bt.coste_pct)}% por operación.</p>`:''}</article>`:'';
+  $('tech').innerHTML=btCard+tech;
+  // Fundamental
+  const fu=a.agentes.find(o=>o.agent==='fundamental');
+  const fac=fu?.extra?.factores||[];
+  const fuCard=fu?agentCard({...fu,why:fac.length?fu.why.split(':')[0]+'.':fu.why},adj,fac.length?`<ul class="factors">${fac.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''):'<div class="card">Sin analista fundamental para este activo.</div>';
+  const nw=a.noticias||[];
+  const news=`<article class="card"><h3>Noticias</h3><ul class="news">${nw.length?nw.map(h=>`<li><span class="dot ${h.tono>0?'up':h.tono<0?'dn':''}" title="${h.tono>0?'tono alcista':h.tono<0?'tono bajista':'neutral'}"></span><div><a href="${esc(/^https?:/.test(h.url||'')?h.url:'#')}" target="_blank" rel="noopener">${esc(h.titulo)}</a><small>${esc(h.fuente)}${h.ms?' · '+esc(new Date(h.ms).toLocaleString('es-CL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:TZ})):''}</small></div></li>`).join(''):'<li><span></span><div class="sub">Sin titulares en las últimas 48 horas.</div></li>'}</ul><p class="sub" style="margin:8px 0 0">Punto verde o rojo: tono alcista o bajista según palabras clave. Es contexto, no una señal.</p></article>`;
+  $('fund').innerHTML=fuCard+news;
+  const age=(Date.now()-data.generado_ms)/60000;
+  $('status').textContent=`${a.fuente} · ${f(price)} · vela de las ${tm(a.vela_cerrada_ms)}`;
+  $('age').innerHTML=`análisis de hace ${Math.round(age)} min`+(age>40?' · <span style="color:#ff8a80;font-weight:600">desactualizado, no operes</span>':'');
   document.title=(dec==='NO OPERAR'?'':'● ')+dec+' '+a.id+' · Valtaris';
-  // Historial
-  $('hist').innerHTML=hist.slice(-50).reverse().map(h=>`<tr><td>${esc(new Date(h.fecha).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</td><td>${esc(h.activo)}</td><td><span class="tag ${esc(h.decision)}">${esc(h.decision)}</span></td><td>${esc(f(h.entry))}</td><td>${esc(f(h.sl))}</td><td>${esc(f(h.tp))}</td><td>${esc(h.motivo)}</td></tr>`).join('')||'<tr><td colspan="7">Aún no hay señales.</td></tr>';
-  tv(a.tradingview);draw(a,cs,adj,dec);
+  tv(a.tradingview);
 }
-function tv(sym){if(!sym||tvSym===sym)return;tvSym=sym;const box=$('tv');box.innerHTML='<div class="tradingview-widget-container" style="height:100%"><div class="tradingview-widget-container__widget" style="height:100%"></div></div>';
-  const sc=document.createElement('script');sc.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';sc.async=true;
-  sc.textContent=JSON.stringify({autosize:true,symbol:sym,interval:'15',timezone:'Etc/UTC',theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',style:'1',locale:'es',allow_symbol_change:true,studies:['STD;Bollinger_Bands','STD;Average_Directional_Index'],support_host:'https://www.tradingview.com'});
-  box.firstChild.appendChild(sc)}
-function draw(a,cs,adj,dec){
-  const svg=$('chart'),b=a.agentes.find(o=>o.extra&&o.extra.bands)?.extra.bands;if(!b){svg.innerHTML='';return}
-  const W=svg.clientWidth||600,H=240,n=b.close.length,pad=56;
-  const lv=cs.entry!=null&&dec!=='NO OPERAR'?[cs.sl,cs.tp]:[];
-  const all=[...b.close,...b.up,...b.lo,...lv].filter(x=>x!=null),mn=Math.min(...all),mx=Math.max(...all);
-  const X=i=>i*(W-pad-4)/(n-1),Y=v=>8+(H-24)*(1-(v-mn)/(mx-mn||1));
-  const path=arr=>arr.map((v,i)=>v==null?'':`${i&&arr[i-1]!=null?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
-  const ink=getComputedStyle(document.body).color;
-  const hl=(v,col,t)=>`<line x1="0" x2="${W-pad}" y1="${Y(v)}" y2="${Y(v)}" stroke="${col}" stroke-dasharray="5 4"/><text x="${W-pad+4}" y="${Y(v)+4}" font-size="12" fill="${col}">${t}</text>`;
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  svg.innerHTML=['up','lo'].map(k=>`<path d="${path(b[k])}" fill="none" stroke="#8a96a1"/>`).join('')+`<path d="${path(b.mid)}" fill="none" stroke="#8a96a1" stroke-dasharray="3 3"/><path d="${path(b.close)}" fill="none" stroke="${ink}" stroke-width="2"/>`
-   +(lv.length?hl(cs.sl,'#e8251a','SL')+hl(cs.tp,'#0f8a4a','TP'):'')+`<text x="0" y="${H-2}" font-size="12" fill="#8a96a1">últimas 24 horas · precios de ${esc(a.fuente)}</text>`}
 
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;sel=b.dataset.id;try{localStorage.setItem('valtarisSel',sel)}catch(e){}render()});
-$('refresh').addEventListener('click',load);
-const chartRO=new ResizeObserver(()=>render());chartRO.observe($('chart'));
-load();setInterval(load,60000);
+function renderFeed(){
+  const key=String(data.generado_ms),fresh=key!==feedKey;feedKey=key;
+  const msgs=[];data.activos.forEach(a=>a.agentes.forEach(o=>msgs.push({a,o})));
+  $('feed').innerHTML=msgs.map(({a,o},i)=>{const p=PEOPLE[o.agent]||['AN',o.name,'#68737d'];
+    return `<div class="msg${fresh?' new':''}" style="${fresh?`animation-delay:${Math.min(i*70,2800)}ms`:''}"><div class="av" style="background:${p[2]}">${p[0]}</div><div class="bubble"><div class="h"><b>${esc(p[1])}</b><span>${esc(a.nombre)}</span><span>${tm(data.generado_ms)}</span><span class="tag ${esc(o.rec)}" style="font-size:11px;padding:1px 7px">${esc(LABEL[o.rec]||o.rec)}</span></div><p>${esc(o.why)}</p></div></div>`}).join('')}
+
+function renderMarkets(){
+  const m=data.mercado||{};
+  const tile=(r,d=2)=>`<div class="tile"><small>${esc(r.nombre)}</small><b>${esc(f(r.precio,d))}</b><span class="chg ${cls(r.cambio_pct)}">${esc(pct(r.cambio_pct))}</span></div>`;
+  $('fx').innerHTML=[...(m.divisas||[]),...(m.tasas||[]),...(m.materias||[])].map(r=>tile(r,r.precio>5000?0:r.precio<20?3:2)).join('')||'<p class="sub">Sin datos.</p>';
+  $('cl').innerHTML=Object.values(m.chile||{}).map(r=>`<div class="tile"><small>${esc(r.nombre)}</small><b>${esc(r.unidad==='Porcentaje'?f(r.valor,1)+'%':f(r.valor,r.valor>5000?0:2))}</b><span class="sub">${esc(r.fecha?new Date(r.fecha).toLocaleDateString('es-CL',{timeZone:'UTC'}):'')}</span></div>`).join('')||'<p class="sub">Sin datos del Banco Central.</p>';
+  $('mkAge').textContent=m.errores?.length?'faltan: '+m.errores.join(', '):'actualizado '+tm(data.generado_ms);
+  const b=m.bolsas||[];
+  $('heat').innerHTML=b.map(r=>{const st=status(r),v=r.cambio_pct??0,al=Math.min(Math.abs(v)/2,1);
+    const bg=v>0?`rgba(15,138,74,${.5+al*.5})`:v<0?`rgba(232,37,26,${.5+al*.5})`:'#68737d';
+    return `<div class="hx" style="background:${bg}"><div><b>${esc(r.nombre)}</b><small style="display:block">${esc(r.pais)}</small></div><div><div class="p">${esc(pct(r.cambio_pct))}</div><small>${esc(f(r.precio,r.precio>1000?0:2))} · <span class="st">${st.open?'ABIERTA':'CERRADA'}</span></small></div></div>`}).join('');
+  $('heatNote').textContent=b.filter(r=>r.nota).map(r=>r.nota).join(' ');
+  renderSched()}
+
+/* ---------- Horarios ---------- */
+function partsIn(tz,d=new Date()){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',weekday:'short',hour:'2-digit',minute:'2-digit'}).formatToParts(d).map(x=>[x.type,x.value]));return {wd:p.weekday,min:(+p.hour)*60+(+p.minute)}}
+const hm=s=>{const[a,b]=s.split(':');return +a*60+ +b};
+const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function status(r){if(!r.tz)return {open:false};const p=partsIn(r.tz);return {open:!['Sat','Sun'].includes(p.wd)&&p.min>=hm(r.abre)&&p.min<hm(r.cierra)}}
+function toChile(tz,min){const d=new Date();let diff=partsIn(tz,d).min-partsIn(TZ,d).min;if(diff>720)diff-=1440;if(diff<-720)diff+=1440;return ((min-diff)%1440+1440)%1440}
+function renderSched(){
+  if(!data)return;
+  const seen=new Set();
+  const rows=(data.mercado?.bolsas||[]).filter(r=>{const k=r.tz+r.abre;if(seen.has(k))return false;seen.add(k);return true})
+    .map(r=>({n:r.pais==='EE. UU.'?'EE. UU. (NYSE)':r.pais,tz:r.tz,abre:r.abre,cierra:r.cierra,open:status(r).open}));
+  const p=partsIn('America/New_York');
+  rows.push({n:'Oro y petróleo (CME)',tz:'America/New_York',abre:'18:00',cierra:'17:00',cme:true,open:!(p.wd==='Sat'||(p.wd==='Sun'&&p.min<1080)||(p.wd==='Fri'&&p.min>=1020)||(p.min>=1020&&p.min<1080))});
+  const nowM=partsIn(TZ).min;
+  $('sched').innerHTML=rows.map(r=>{
+    const s=toChile(r.tz,hm(r.abre)),e=toChile(r.tz,hm(r.cierra));
+    const segs=e>s?[[s,e]]:[[s,1440],[0,e]];
+    const bars=segs.map(([a,b])=>`<div class="seg${r.open?' on':''}" style="left:${a/14.4}%;width:${(b-a)/14.4}%"></div>`).join('');
+    return `<div class="row"><span>${esc(r.n)}</span><div class="track">${bars}<div class="now" style="left:${nowM/14.4}%"></div></div><span>${r.cme?'dom–vie':hhmm(s)+'–'+hhmm(e)}${r.open?' · abierta':''}</span></div>`}).join('')}
+
+/* ---------- Historial ---------- */
+function renderHist(){$('hist').innerHTML=hist.slice(-60).reverse().map(h=>`<tr><td>${esc(new Date(h.fecha).toLocaleString('es-CL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:TZ}))}</td><td>${esc(h.activo)}</td><td><span class="tag ${esc(h.decision)}">${esc(h.decision)}</span></td><td>${esc(f(h.entry))}</td><td>${esc(f(h.sl))}</td><td>${esc(f(h.tp))}</td><td>${esc(h.motivo)}</td></tr>`).join('')||'<tr><td colspan="7">Aún no hay señales.</td></tr>'}
+
+/* ---------- Widgets de TradingView (en vivo, en tu navegador) ---------- */
+const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
+function widget(box,file,conf){box.innerHTML='<div class="tradingview-widget-container" style="height:100%"><div class="tradingview-widget-container__widget" style="height:100%"></div></div>';
+  const s=document.createElement('script');s.src=`https://s3.tradingview.com/external-embedding/${file}`;s.async=true;s.textContent=JSON.stringify(conf);box.firstChild.appendChild(s)}
+function tv(sym){if(!sym||tvSym===sym)return;tvSym=sym;widget($('tv'),'embed-widget-advanced-chart.js',{autosize:true,symbol:sym,interval:'15',timezone:TZ,theme:dark()?'dark':'light',style:'1',locale:'es',allow_symbol_change:true,studies:['STD;Bollinger_Bands','STD;Average_Directional_Index'],support_host:'https://www.tradingview.com'})}
+widget($('tape'),'embed-widget-ticker-tape.js',{symbols:[{proName:'TVC:GOLD',title:'Oro'},{proName:'TVC:UKOIL',title:'Brent'},{proName:'TVC:USOIL',title:'WTI'},{proName:'FX_IDC:USDCLP',title:'Dólar Chile'},{proName:'TVC:DXY',title:'DXY'},{proName:'FOREXCOM:SPXUSD',title:'S&P 500'},{proName:'BINANCE:ETHUSDT',title:'Ethereum'},{proName:'FX:EURUSD',title:'EUR/USD'}],showSymbolLogo:true,isTransparent:true,displayMode:'adaptive',colorTheme:dark()?'dark':'light',locale:'es'});
+widget($('cal'),'embed-widget-events.js',{colorTheme:dark()?'dark':'light',isTransparent:true,width:'100%',height:'100%',locale:'es',importanceFilter:'0,1',countryFilter:'us,cl,eu,cn,gb,jp,br'});
+
+function renderAll(){renderBoss();const a=data.activos.find(x=>x.id===sel);if(a)fillAssetCfg(a);render();renderFeed();renderMarkets();renderHist()}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;sel=b.dataset.id;save('valtarisSel',sel);fillAssetCfg(data.activos.find(x=>x.id===sel));render()});
+$('refresh').addEventListener('click',refresh);
+function tick(){$('clk').textContent=new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ})+' en Chile';if(data&&new Date().getSeconds()===0)renderSched()}
+tick();setInterval(tick,1000);
+refresh();setInterval(refresh,60000);
 }
 </script>
 </body>

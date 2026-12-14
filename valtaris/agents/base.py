@@ -27,6 +27,8 @@ class Market:
     tf: str                            # temporalidad principal
     ctx_tf: str                        # temporalidad de contexto
     now_ms: int
+    macro: dict = field(default_factory=dict)   # cotizaciones generales (DXY, tasas, VIX, bolsas)
+    news: list = field(default_factory=list)    # titulares recientes del activo
 
     @property
     def main(self) -> list[Candle]:

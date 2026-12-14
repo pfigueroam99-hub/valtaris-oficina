@@ -7,10 +7,16 @@ from .risk import BLOQUEADO
 NO_OPERAR = "NO OPERAR"
 
 
-def decide(principal: Opinion, others: list[Opinion], risk: Opinion) -> dict:
+def decide(principal: Opinion, others: list[Opinion], risk: Opinion, validation: dict | None = None) -> dict:
     ctx = [o for o in others if o.kind == "contexto"]
     caution = any(o.rec == PRECAUCION for o in others)
     lv = {"entry": principal.entry, "sl": principal.sl, "tp": principal.tp}
+    if validation is not None and not validation.get("validada") and principal.rec in (COMPRAR, VENDER, MANTENER, CERRAR):
+        what = {COMPRAR: "señal técnica de compra", VENDER: "señal técnica de venta",
+                MANTENER: "una posición teórica abierta", CERRAR: "una salida teórica"}[principal.rec]
+        return {"decision": NO_OPERAR, "observacion": principal.rec if principal.signal else None,
+                "why": f"Hay {what}, pero la estrategia no está validada en este activo. {validation.get('veredicto', '')}",
+                "confianza": None, **(lv if principal.signal else {}), "direction": principal.direction}
     if principal.rec == CERRAR:
         return {"decision": CERRAR, "why": principal.why, "confianza": None}
     if principal.rec == MANTENER:

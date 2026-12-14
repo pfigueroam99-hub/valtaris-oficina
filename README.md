@@ -1,4 +1,4 @@
-# Valtaris · oficina de análisis
+# Valtaris Group SpA · mesa de trading
 
 Agentes que analizan el mercado con **reglas fijas** cada 15 minutos, te avisan por **Telegram** y
 publican un **panel web** para el móvil. Tú ejecutas a mano en XTB (XTB no tiene API).
@@ -26,7 +26,21 @@ docs/data/                último análisis, historial de señales y estado
 | Tendencia | contexto | EMA 50/200 y ADX en 1 h. Si va en contra, baja la confianza. |
 | Momentum | contexto | RSI 14 y giro del MACD. Si va en contra, baja la confianza. |
 | Volatilidad | filtro | Veta si el ATR supera 2,2 veces lo habitual o si los datos están desfasados. |
+| Fundamental | contexto | Dólar (DXY), tasas de EE. UU., VIX, bolsas y tono de los titulares de 48 h. Da un sesgo, nunca abre operaciones. |
 | Riesgo | reglas | 0,5% de riesgo por operación, tope del 20% del capital y lote mínimo de XTB. En el panel también aplica el −3% diario y el máximo de 1 posición. |
+
+## Validación por activo
+Cada día se corre un backtest de 90 días de la estrategia principal en cada activo, con su coste (spread).
+Si un activo no tiene al menos 15 operaciones y profit factor 1,2, sus señales salen como
+"solo observación" y no se piden órdenes. Así nunca se opera una regla que no funcionó en ese mercado.
+
+## Fuentes (todas gratis y sin clave)
+- Oro, petróleo, divisas, tasas e índices: CNBC (algunos minutos de retraso en índices).
+- Ethereum: Binance, y si falla, Coinbase.
+- Chile: Banco Central vía mindicador.cl (dólar observado, UF, UTM, TPM, IPC, Imacec, cobre).
+- Noticias: Google Noticias (RSS).
+- En el panel: widgets de TradingView (cinta de precios en vivo, gráfico y calendario económico).
+- El IPSA no tiene fuente gratuita estable: se muestra el ETF ECH como referencia de Chile.
 
 ## Puesta en marcha (una vez)
 

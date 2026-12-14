@@ -1,41 +1,122 @@
 # ==========================================================
-# Valtaris · configuración de la oficina de análisis
-# Para sumar un activo: copia un bloque [[activos]] y cambia los símbolos.
-# Para sumar un agente: crea su archivo en valtaris/agents/ y añade su nombre a "agentes".
+# Valtaris Group SpA · configuración de la mesa de trading
+# Activo nuevo: copia un bloque [[activos]]. Agente nuevo: ver README.
 # ==========================================================
 
 [cuenta]
-# Capital de referencia para calcular lotes en los avisos de Telegram.
-# Si prefieres no dejarlo en el repositorio, crea la variable VALTARIS_CAPITAL en GitHub.
+# Capital de referencia para los avisos de Telegram (el panel usa el tuyo, guardado en tu equipo).
+# Si no quieres dejarlo aquí, crea la variable VALTARIS_CAPITAL en GitHub.
 capital_usd = 500
 riesgo_pct = 0.5          # riesgo máximo por operación (0,5% a 1%)
 tope_pct = 20             # tamaño máximo de la posición, % del capital
 perdida_diaria_max_pct = 3
 posiciones_max = 1
 
+# ---------- Activos que analiza la mesa ----------
+# unidades_por_lote y lote_min: revísalos en el ticket de xStation (pueden cambiar).
+# coste_pct: spread aproximado de ida y vuelta para el backtest.
+
+[[activos]]
+id = "ORO"
+nombre = "Oro"
+activo_xtb = "GOLD"
+perfil = "oro"
+cnbc = "@GC.1"                 # futuro COMEX (el CFD de XTB va algo distinto: usa el ajuste del panel)
+tradingview = "TVC:GOLD"
+noticias = "precio del oro"
+unidades_por_lote = 100        # onzas por lote
+lote_min = 0.01
+coste_pct = 0.03
+temporalidad = "15m"
+contexto = "1h"
+agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental"]
+
+[[activos]]
+id = "BRENT"
+nombre = "Petróleo Brent"
+activo_xtb = "OIL"
+perfil = "petroleo"
+cnbc = "@LCO.1"
+tradingview = "TVC:UKOIL"
+noticias = "petróleo Brent OPEP"
+unidades_por_lote = 1000       # barriles por lote (verifícalo en xStation)
+lote_min = 0.01
+coste_pct = 0.06
+temporalidad = "15m"
+contexto = "1h"
+agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental"]
+
+[[activos]]
+id = "WTI"
+nombre = "Petróleo WTI"
+activo_xtb = "OIL.WTI"
+perfil = "petroleo"
+cnbc = "@CL.1"
+tradingview = "TVC:USOIL"
+noticias = "petróleo WTI precio"
+unidades_por_lote = 1000
+lote_min = 0.01
+coste_pct = 0.06
+temporalidad = "15m"
+contexto = "1h"
+agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental"]
+
 [[activos]]
 id = "ETH"
 nombre = "Ethereum"
-activo_xtb = "ETHEREUM"            # nombre del CFD en xStation
+activo_xtb = "ETHEREUM"
+perfil = "cripto"
 binance = "ETHUSDT"
 coinbase = "ETH-USD"
 tradingview = "BINANCE:ETHUSDT"
-unidades_por_lote = 1              # revisa en el ticket de XTB cuánto es 1 lote
+noticias = "Ethereum precio"
+unidades_por_lote = 1
 lote_min = 0.01
+coste_pct = 0.15
 temporalidad = "15m"
 contexto = "1h"
-agentes = ["bollinger", "tendencia", "momentum", "volatilidad"]
+agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental"]
 
-# Ejemplo para sumar Bitcoin: quita los # de las líneas de abajo.
-# [[activos]]
-# id = "BTC"
-# nombre = "Bitcoin"
-# activo_xtb = "BITCOIN"
-# binance = "BTCUSDT"
-# coinbase = "BTC-USD"
-# tradingview = "BINANCE:BTCUSDT"
-# unidades_por_lote = 1
-# lote_min = 0.01
-# temporalidad = "15m"
-# contexto = "1h"
-# agentes = ["bollinger", "tendencia", "momentum", "volatilidad"]
+# ---------- Panorama de mercado (cotizaciones CNBC, gratis) ----------
+[mercado]
+divisas = [
+  { id = "usdclp", nombre = "Dólar en Chile (USD/CLP)", cnbc = "CLP=" },
+  { id = "dxy", nombre = "Índice dólar (DXY)", cnbc = ".DXY" },
+  { id = "eurusd", nombre = "Euro / dólar", cnbc = "EUR=" },
+  { id = "usdbrl", nombre = "Dólar / real", cnbc = "BRL=" },
+  { id = "usdmxn", nombre = "Dólar / peso mexicano", cnbc = "MXN=" },
+  { id = "usdjpy", nombre = "Dólar / yen", cnbc = "JPY=" },
+]
+tasas = [
+  { id = "us10y", nombre = "Bono EE. UU. 10 años", cnbc = "US10Y" },
+  { id = "us2y", nombre = "Bono EE. UU. 2 años", cnbc = "US2Y" },
+  { id = "vix", nombre = "VIX (miedo)", cnbc = ".VIX" },
+]
+materias = [
+  { id = "oro", nombre = "Oro", cnbc = "@GC.1" },
+  { id = "plata", nombre = "Plata", cnbc = "@SI.1" },
+  { id = "cobre", nombre = "Cobre", cnbc = "@HG.1" },
+  { id = "brent", nombre = "Brent", cnbc = "@LCO.1" },
+  { id = "wti", nombre = "WTI", cnbc = "@CL.1" },
+]
+# Horario local de cada bolsa (días hábiles; no considera feriados).
+bolsas = [
+  { id = "spx", nombre = "S&P 500", pais = "EE. UU.", cnbc = ".SPX", tz = "America/New_York", abre = "09:30", cierra = "16:00" },
+  { id = "nasdaq", nombre = "Nasdaq", pais = "EE. UU.", cnbc = ".IXIC", tz = "America/New_York", abre = "09:30", cierra = "16:00" },
+  { id = "dow", nombre = "Dow Jones", pais = "EE. UU.", cnbc = ".DJI", tz = "America/New_York", abre = "09:30", cierra = "16:00" },
+  { id = "tsx", nombre = "S&P/TSX", pais = "Canadá", cnbc = ".GSPTSE", tz = "America/Toronto", abre = "09:30", cierra = "16:00" },
+  { id = "bovespa", nombre = "Bovespa", pais = "Brasil", cnbc = ".BVSP", tz = "America/Sao_Paulo", abre = "10:00", cierra = "17:00" },
+  { id = "ipc", nombre = "S&P/BMV IPC", pais = "México", cnbc = ".MXX", tz = "America/Mexico_City", abre = "08:30", cierra = "15:00" },
+  { id = "chile", nombre = "Chile (ETF ECH)", pais = "Chile", cnbc = "ECH", tz = "America/Santiago", abre = "09:30", cierra = "16:00", nota = "El IPSA no tiene fuente gratuita: se usa el ETF ECH de acciones chilenas como referencia." },
+  { id = "merval", nombre = "Merval", pais = "Argentina", cnbc = ".MERVAL", tz = "America/Argentina/Buenos_Aires", abre = "11:00", cierra = "17:00" },
+  { id = "ftse", nombre = "FTSE 100", pais = "Reino Unido", cnbc = ".FTSE", tz = "Europe/London", abre = "08:00", cierra = "16:30" },
+  { id = "dax", nombre = "DAX", pais = "Alemania", cnbc = ".GDAXI", tz = "Europe/Berlin", abre = "09:00", cierra = "17:30" },
+  { id = "cac", nombre = "CAC 40", pais = "Francia", cnbc = ".FCHI", tz = "Europe/Paris", abre = "09:00", cierra = "17:30" },
+  { id = "stoxx", nombre = "Euro Stoxx 50", pais = "Zona euro", cnbc = ".STOXX50E", tz = "Europe/Berlin", abre = "09:00", cierra = "17:30" },
+  { id = "nikkei", nombre = "Nikkei 225", pais = "Japón", cnbc = ".N225", tz = "Asia/Tokyo", abre = "09:00", cierra = "15:30" },
+  { id = "hsi", nombre = "Hang Seng", pais = "Hong Kong", cnbc = ".HSI", tz = "Asia/Hong_Kong", abre = "09:30", cierra = "16:00" },
+  { id = "shanghai", nombre = "Shanghái", pais = "China", cnbc = ".SSEC", tz = "Asia/Shanghai", abre = "09:30", cierra = "15:00" },
+  { id = "kospi", nombre = "KOSPI", pais = "Corea del Sur", cnbc = ".KS11", tz = "Asia/Seoul", abre = "09:00", cierra = "15:30" },
+  { id = "nifty", nombre = "Nifty 50", pais = "India", cnbc = ".NSEI", tz = "Asia/Kolkata", abre = "09:15", cierra = "15:30" },
+  { id = "asx", nombre = "S&P/ASX 200", pais = "Australia", cnbc = ".AXJO", tz = "Australia/Sydney", abre = "10:00", cierra = "16:00" },
+]

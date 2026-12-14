@@ -59,3 +59,24 @@ class Agentes(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Validacion(unittest.TestCase):
+    def test_no_validada_no_opera(self):
+        res = run.analyze_asset(ASSET, ACCOUNT, int(time.time() * 1000), demo=True,
+                                validation={"validada": False, "veredicto": "No validada."})
+        self.assertEqual(res["consenso"]["decision"], "NO OPERAR")
+        self.assertEqual(res["consenso"]["observacion"], "COMPRAR")
+
+    def test_resample_15m(self):
+        from valtaris.data import Candle, resample
+        k = [Candle(i * 300_000, 1 + i, 2 + i, 0.5 + i, 1.5 + i, i * 300_000 + 299_999) for i in range(6)]
+        r = resample(k, 15)
+        self.assertEqual(len(r), 2)
+        self.assertEqual((r[0].o, r[0].h, r[0].l, r[0].c), (1, 4, 0.5, 3.5))
+
+    def test_backtest_corre(self):
+        from valtaris import backtest
+        k = run.demo_candles("15m", 3000, int(time.time() * 1000), False)
+        r = backtest.run(k, 0.1)
+        self.assertIn("validada", r)
