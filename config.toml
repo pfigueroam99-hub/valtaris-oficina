@@ -208,3 +208,71 @@ bolsas = [
   { id = "nifty", nombre = "Nifty 50", pais = "India", cnbc = ".NSEI", tz = "Asia/Kolkata", abre = "09:15", cierra = "15:30" },
   { id = "asx", nombre = "S&P/ASX 200", pais = "Australia", cnbc = ".AXJO", tz = "Australia/Sydney", abre = "10:00", cierra = "16:00" },
 ]
+
+# ---------- Interactive Brokers (ejecutor_ibkr.py, SOLO cuenta de práctica) ----------
+# El ejecutor corre en una máquina siempre encendida junto a IB Gateway (ver GUIA_IBKR.md), lee las decisiones
+# de la mesa (docs/data/ultimo.json) y las ejecuta en la cuenta paper con stop obligatorio. No decide nada.
+[ibkr]
+url_senales = "https://raw.githubusercontent.com/pfigueroam99-hub/valtaris-oficina/main/docs/data/ultimo.json"
+cada_segundos = 60
+# La cuenta de práctica de IBKR viene con 1.000.000 USD ficticios. Para que la prueba se parezca a tu cuenta real,
+# el ejecutor calcula todo (tamaño, riesgo, pérdida diaria) con este capital de referencia, no con el millón.
+capital_referencia_usd = 10500   # unos 10.000.000 CLP
+riesgo_pct = 0.5           # igual que la mesa: 0,5% del capital de referencia hasta el stop
+# Tope del tamaño (nocional) en % del capital. En XTB es 20%, pero en IBKR los contratos más chicos (1 onza de oro,
+# 1 micro futuro) ya valen más que eso y nada se podría operar. El riesgo sigue limitado por riesgo_pct y el stop.
+tope_pct = 300
+posiciones_max = 2
+perdida_diaria_max_pct = 3
+max_edad_min = 20          # señal más vieja que esto no se ejecuta
+max_desvio_stop = 0.5      # si el precio ya avanzó más de medio stop, se llegó tarde: no se entra
+
+# Cómo se llama cada activo de la mesa en IBKR. multiplicador = unidades por contrato; minimo = tamaño mínimo.
+# Los futuros usan el vencimiento más cercano. Con activo = false no se ejecuta.
+[ibkr.contratos.ORO]
+tipo = "CMDTY"
+simbolo = "XAUUSD"         # oro al contado, en onzas
+bolsa = "SMART"
+minimo = 1
+tick = 0.01
+
+[ibkr.contratos.PLATA]
+tipo = "CMDTY"
+simbolo = "XAGUSD"         # plata al contado, en onzas
+bolsa = "SMART"
+minimo = 1
+tick = 0.001
+
+[ibkr.contratos.SP500]
+tipo = "FUT"
+simbolo = "MES"            # Micro E-mini S&P 500: 5 USD por punto
+bolsa = "CME"
+multiplicador = 5
+minimo = 1
+tick = 0.25
+
+[ibkr.contratos.WTI]
+tipo = "FUT"
+simbolo = "MCL"            # Micro WTI: 100 barriles
+bolsa = "NYMEX"
+multiplicador = 100
+minimo = 1
+tick = 0.01
+
+[ibkr.contratos.BTC]
+tipo = "FUT"
+simbolo = "MBT"            # Micro Bitcoin: 0,1 BTC
+bolsa = "CME"
+multiplicador = 0.1
+minimo = 1
+tick = 5
+activo = false             # con 0,5% de riesgo casi nunca alcanza para 1 contrato: se deja apagado
+
+[ibkr.contratos.BRENT]
+tipo = "FUT"
+simbolo = "BZ"             # Brent NYMEX: 1.000 barriles, demasiado grande para la cuenta: apagado
+bolsa = "NYMEX"
+multiplicador = 1000
+minimo = 1
+activo = false
+# USDCLP: IBKR no ofrece dólar/peso chileno para operar. Se queda solo en XTB.
