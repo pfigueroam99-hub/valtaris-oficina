@@ -151,7 +151,7 @@ footer{color:var(--mute);font-size:13px;margin:22px 0 14px}
 <body>
 <div class="topbar"><div class="wrap">
   <div class="brand"><svg class="mark" viewBox="0 0 188 100" aria-hidden="true"><polygon points="0,0 51,0 114,100 65,100" fill="#0670A8"/><polygon points="43,0 51,0 114,100 104,100" fill="#2A8CC4"/><polygon points="139,0 188,0 120,100 112,100 96,64" fill="#B0883A"/><polygon points="139,0 156,0 104,77 96,64" fill="#D6AA60"/></svg><div><b class="word">VALTARIS</b><span class="tg">TRADING GROUP</span></div></div>
-  <div style="display:flex;gap:12px;align-items:center"><div class="clock"><span id="clk">--:--</span><small id="age">cargando…</small></div><button id="refresh" type="button">Actualizar</button></div>
+  <div style="display:flex;gap:12px;align-items:center"><div class="clock"><span id="clk">--:--</span><small id="age">cargando…</small></div><a href="mesa.html" style="background:#C99A4B;color:#0b0d0f;font-weight:700;text-decoration:none;border-radius:8px;padding:10px 14px">Mesa</a><button id="refresh" type="button">Actualizar</button></div>
 </div></div>
 <div id="tape"></div>
 
@@ -245,7 +245,7 @@ footer{color:var(--mute);font-size:13px;margin:22px 0 14px}
 </section>
 
 <section class="card">
-  <div class="colh" style="margin-bottom:10px"><h2>Historial de señales</h2><a href="rendimiento.html" style="font-weight:600">Ver rendimiento: demo en vivo, backtest de años y modelo →</a></div>
+  <div class="colh" style="margin-bottom:10px"><h2>Historial de señales</h2><span><a href="mesa.html" style="font-weight:600">Mesa: bitácora, comité de riesgo y calendario →</a> · <a href="rendimiento.html" style="font-weight:600">Ver rendimiento: demo en vivo, backtest de años y modelo →</a></span></div>
   <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Activo</th><th>Decisión</th><th>Entrada</th><th>Stop</th><th>TP</th><th>Motivo</th></tr></thead><tbody id="hist"></tbody></table></div>
 </section>
 
@@ -347,7 +347,7 @@ function render(){
   if(cs.entry!=null)sz=sizeLocal(adj(cs.entry),adj(cs.sl),c,a);
   if((dec==='COMPRAR'||dec==='VENDER')&&sz){
     if(c.pnlHoy<=-3)blocks.push(`Hoy llevas ${c.pnlHoy}%: límite diario de −3% alcanzado.`);
-    if(c.abiertas>=1)blocks.push(`Ya tienes ${c.abiertas} posición abierta (máximo 1).`);
+    {const pm=data.cuenta?.posiciones_max||1;if(c.abiertas>=pm)blocks.push(`Ya tienes ${c.abiertas} posición${c.abiertas>1?'es':''} abierta${c.abiertas>1?'s':''} (máximo ${pm}).`)}
     if(sz.lots<c.lmin)blocks.push(`Con tu capital el tamaño (${sz.lots.toFixed(2)} lotes) queda bajo el mínimo (${c.lmin}). Con tus reglas necesitas unos ${money(sz.capMin,c)}.`);
     if(blocks.length){why=`Había señal de ${dec.toLowerCase()}, pero tus reglas la bloquean: ${blocks.join(' ')}`;dec='NO OPERAR'}}
   $('verdict').className='card verdict '+dec.replace(' ','_');
@@ -520,7 +520,7 @@ function detailMsg(k,a,c,sz){
     case 'momentum':return `RSI de 14 periodos en ${f(m.rsi,1)}: bajo 35 es sobreventa y sobre 65 sobrecompra. El histograma del MACD está en ${f(m.macd_hist)} y antes estaba en ${f(m.macd_hist_prev)}, así que el impulso ${m.macd_hist>m.macd_hist_prev?'mejora':'empeora'}. ${o.why} Doy señal solo cuando hay extremo de RSI y además el MACD gira.`;
     case 'volatilidad':return `El rango medio de cada vela (ATR) es ${f(m.atr_pct)}% del precio, contra ${f(m.atr_pct_habitual)}% habitual: ${f(m.ratio,1)} veces lo normal. Sobre 1,6 veces pido precaución y sobre 2,2 veto la entrada, porque el spread se abre y los stops saltan. Los datos tienen ${f(m.antiguedad_min,0)} minutos. ${o.why}`;
     case 'fundamental':return `${o.why} Esto mide el contexto macro y el tono de las noticias de las últimas 48 horas. No abre operaciones: solo me dice si el viento sopla a favor o en contra.`;
-    case 'riesgo':return riskText(a,c,sz)+` Reglas de la casa: stop puesto siempre antes de confirmar, máximo ${f(c.riesgo,1)}% de riesgo por operación, máximo una posición abierta y se deja de operar si el día va −3%.`;
+    case 'riesgo':return riskText(a,c,sz)+` Reglas de la casa: stop puesto siempre antes de confirmar, máximo ${f(c.riesgo,1)}% de riesgo por operación, máximo ${data.cuenta?.posiciones_max||1} posiciones abiertas (nunca dos que se muevan juntos) y se deja de operar si el día va −3%.`;
   }return o.why||''}
 function renderDetail(a,c,sz){
   const box=$('odetail');box.hidden=false;const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o]));

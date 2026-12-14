@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valtaris Trading Group · Mesa</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dde3e9,#0b121c);--panel:light-dark(#fff,#132033);--ink:light-dark(#0D1A2E,#f2f5f9);--mute:light-dark(#4d5761,#9aa5b0);--line:light-dark(#c3ccd6,#24364d);--soft:light-dark(#eef2f6,#1a2a40);--buy:#0f8a4a;--sell:#e8251a;--warn:#c77700;--bar:#0D1A2E;--gold:#C99A4B;--seq:light-dark(#2a6fb5,#5d9be0);--pos:light-dark(#2a6fb5,#5d9be0);--neg:light-dark(#c2560c,#f08a43)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.15;margin:0}
+h2{font-size:22px}h3{font-size:17px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px 40px}
+.topbar{background:var(--bar);color:#fff;border-bottom:3px solid var(--gold)}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-block:12px}
+.brand{display:flex;gap:12px;align-items:center}.mark{width:60px;height:32px}
+.brand b{display:block;font:700 22px/1 "Inter Tight",sans-serif;letter-spacing:.14em}.brand span{display:block;font:600 12px/1.4 Inter;letter-spacing:.32em;color:var(--gold);margin-top:3px}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{color:#fff;font-weight:600;text-decoration:none;border:1px solid #ffffff55;border-radius:8px;padding:10px 14px}
+section{margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sub{color:var(--mute);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.tile{background:var(--soft);border-radius:10px;padding:10px 12px}.tile span{display:block;font-size:13px;color:var(--mute)}.tile b{font:700 22px "Inter Tight",sans-serif}
+.tile small{display:block;font-size:12px;color:var(--mute)}
+.pos{color:var(--buy)}.neg{color:var(--sell)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-weight:700;font-size:12px;padding:2px 9px;border-radius:99px;color:#fff;background:#68737d;white-space:nowrap}
+.tag.ok{background:var(--buy)}.tag.no{background:var(--sell)}.tag.mid{background:var(--warn)}
+.empty{padding:14px;background:var(--soft);border-radius:10px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.status{display:flex;gap:12px;align-items:flex-start}
+.status .dot{flex:none;width:18px;height:18px;border-radius:50%;margin-top:4px;background:#68737d}
+.status .dot.verde{background:var(--buy)}.status .dot.amarillo{background:var(--warn)}.status .dot.rojo{background:var(--sell)}
+form.log{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin-top:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);font-weight:600}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%}
+button{font:inherit;font-weight:600;border-radius:8px;padding:10px 14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+button.pri{background:var(--bar);color:#fff;border-color:var(--bar)}
+button.sm{padding:5px 10px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.warnbox{border-left:4px solid var(--warn);background:var(--soft);border-radius:8px;padding:10px 12px;margin:8px 0}
+.warnbox.no{border-color:var(--sell)}.warnbox.ok{border-color:var(--buy)}
+.bar{height:10px;border-radius:0 4px 4px 0;background:var(--seq);min-width:2px}
+.cell{display:block;text-align:center;border-radius:4px;padding:4px 2px;font-variant-numeric:tabular-nums;font-size:13px}
+.today td{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;font-size:14px}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);max-width:460px;width:92vw}
+dialog::backdrop{background:#0008}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <div class="brand"><svg class="mark" viewBox="0 0 188 100" aria-hidden="true"><polygon points="0,0 51,0 114,100 65,100" fill="#0670A8"/><polygon points="43,0 51,0 114,100 104,100" fill="#2A8CC4"/><polygon points="139,0 188,0 120,100 112,100 96,64" fill="#B0883A"/><polygon points="139,0 156,0 104,77 96,64" fill="#D6AA60"/></svg><div><b>VALTARIS</b><span>MESA</span></div></div>
+  <nav class="nav"><a href="./">← Oficina</a><a href="rendimiento.html">Rendimiento</a></nav>
+</div></div>
+<main class="wrap">
+
+<section class="card"><div class="status"><span class="dot" id="stDot"></span><div><h1 style="font-size:26px" id="stTitle">Comité de riesgo</h1><p id="stText" class="sub" style="margin:4px 0 0">Cargando…</p><div id="stBlocks"></div></div></div></section>
+
+<section class="card" id="bitacora">
+  <h2>Bitácora de operaciones</h2>
+  <p class="sub">Anota cada orden que pongas en XTB. Se guarda solo en este teléfono o computador (no se sube a internet: el repositorio es público). Usa "Exportar" para tener respaldo o pasarla a otro equipo. El panel compara tu resultado real con lo que hicieron las mismas señales en la demo.</p>
+  <div id="limits"></div>
+  <details id="addBox" open><summary>Nueva operación</summary>
+  <form class="log" id="fNew">
+    <label>Activo<select id="nAct" required></select></label>
+    <label>Lado<select id="nLado"><option value="1">Compra</option><option value="-1">Venta</option></select></label>
+    <label>Lotes<input id="nLot" type="number" step="0.01" min="0.01" required></label>
+    <label>Precio de entrada (XTB)<input id="nEnt" type="number" step="any" required></label>
+    <label>Stop loss<input id="nSl" type="number" step="any" required></label>
+    <label>Take profit (opcional)<input id="nTp" type="number" step="any"></label>
+    <label>Fecha y hora<input id="nT" type="datetime-local" required></label>
+    <label style="grid-column:span 2">Señal que seguiste<select id="nSig"><option value="">Ninguna / decisión propia</option></select></label>
+    <label style="grid-column:1/-1">Notas<input id="nNota" maxlength="200" placeholder="Por qué entraste, cómo te sentiste, qué harías distinto"></label>
+    <div class="row"><button class="pri" type="submit">Guardar operación</button><span class="sub" id="nHint"></span></div>
+  </form></details>
+  <h3 style="margin-top:16px">Abiertas</h3><div id="openT"></div>
+  <h3 style="margin-top:16px">Rendimiento real</h3><div id="perf"></div>
+  <h3 style="margin-top:16px">Real vs señales</h3><p class="sub">Para cada operación ligada a una señal: el resultado de la señal en la demo (mismas reglas, precios de la fuente) contra el tuyo en XTB. Si pierdes R de forma constante, revisa entradas tarde, stops movidos o salidas antes de tiempo.</p><div id="vs"></div>
+  <details><summary>Historial completo</summary><div id="closedT"></div></details>
+  <div class="row" style="margin-top:12px"><button type="button" id="bExp">Exportar respaldo (JSON)</button><button type="button" id="bCsv">Exportar planilla (CSV)</button><label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer"><span class="tag">Importar</span><input type="file" id="bImp" accept="application/json" style="display:none"></label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="sync" checked style="width:auto"> Pasar resultado del día y posiciones al panel de la oficina</label></div>
+</section>
+
+<section class="card">
+  <h2>Comité de riesgo · cartera</h2>
+  <p class="sub" id="cmSub"></p>
+  <div class="grid2"><div><h3>Exposición por activo (demo)</h3><div id="expo"></div></div><div><h3>Grupos que se mueven juntos</h3><div id="grp"></div></div></div>
+  <h3 style="margin-top:14px">Correlación de los últimos días (retornos de 1 h)</h3>
+  <p class="sub">+1: se mueven igual; −1: al revés; 0: sin relación. Desde ±0,7 el comité los trata como un mismo grupo y no deja abrir los dos.</p>
+  <div class="scroll" id="corr"></div>
+</section>
+
+<section class="card">
+  <h2>Calendario económico</h2>
+  <p class="sub" id="calSub"></p>
+  <div class="scroll" id="cal"></div>
+</section>
+
+<section class="card">
+  <h2>Analista de sesiones</h2>
+  <p class="sub">Con los últimos 90 días: cuánto se mueve cada activo por sesión (actividad, 100 = la sesión más movida) y cómo le fue a la reversión Bollinger según la hora de entrada. Horario de Chile. "Conviene" exige al menos 5 operaciones con resultado positivo.</p>
+  <div class="row" style="margin:8px 0"><label style="flex-direction:row;align-items:center;gap:8px">Activo <select id="sesAct" style="width:auto"></select></label></div>
+  <p id="sesTxt" style="margin:6px 0"></p>
+  <div class="scroll" id="ses"></div>
+</section>
+
+<section class="card">
+  <h2>Laboratorio de estrategias</h2>
+  <p class="sub">Además de la reversión, se prueban una seguidora de tendencia y una de ruptura en velas de 1 hora, con años de historia y el spread de cada activo. Solo se adoptan si pasan 4 pruebas: total (profit factor ≥ 1,2 con ≥ 30 operaciones), fuera de muestra (último 30% del período), años en positivo y robustez (que también ganen con parámetros vecinos). Se repite cada domingo.</p>
+  <div id="lab"></div>
+  <h3 style="margin-top:14px">Señales en vivo de las estrategias adoptadas</h3><div id="labLive"></div>
+</section>
+
+<section class="card">
+  <h2>Reportes del jefe de mesa</h2>
+  <p>Por Telegram, solos: <b>plan del día</b> de lunes a viernes a las 8:00 (qué activos opera la mesa, datos del día, estado del comité) y <b>balance de la semana</b> los viernes a las 18:00. Además, un aviso una hora antes de cada dato de impacto alto.</p>
+</section>
+
+<p class="sub" style="margin-top:18px">Valtaris Trading Group · uso interno. Decisiones por reglas fijas, ejecución manual. No es asesoramiento financiero.</p>
+</main>
+
+<dialog id="dlg"><form method="dialog" id="fClose">
+  <h3 id="dTitle">Cerrar operación</h3>
+  <div style="display:grid;gap:10px;margin-top:10px">
+    <label>Precio de salida<input id="cPx" type="number" step="any" required></label>
+    <label>Fecha y hora de salida<input id="cT" type="datetime-local" required></label>
+    <label>Resultado que muestra XTB en pesos (opcional, incluye spread y swap)<input id="cPnl" type="number" step="1"></label>
+    <div class="row"><button class="pri" value="ok">Guardar</button><button value="cancel" formnovalidate>Cancelar</button></div>
+  </div>
+</form></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=(v,d=2)=>v==null||isNaN(v)?'–':Number(v).toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=(v,d=1)=>v==null||isNaN(v)?'–':(v>0?'+':'')+f(v,d);
+const cls=v=>v>0?'pos':v<0?'neg':'';
+const TZ='America/Santiago';
+const dt=ms=>new Date(ms).toLocaleString('es-CL',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ});
+const hm=ms=>new Date(ms).toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ});
+const dayKey=ms=>new Date(ms).toLocaleDateString('en-CA',{timeZone:TZ});
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const localInput=ms=>{const d=new Date(ms);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
+async function get(u){const r=await fetch('data/'+u+'.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+
+let U={},CM={},CAL={},SES={},LAB={},SIG=[],SIGE=[];
+let LOG=load('valtarisBitacora',[]);
+const saveLog=()=>{save('valtarisBitacora',LOG);renderLog()};
+const assets=()=>U.activos||[];
+const A=id=>assets().find(a=>a.id===id)||{id,nombre:id,activo_xtb:id,unidades_por_lote:1,moneda_precio:'USD'};
+const usdclp=()=>{const r=(U.mercado?.divisas||[]).find(x=>x.id==='usdclp');return r?.precio||U.usdclp||950};
+function capitalClp(){const c=load('valtarisCfg2',{});const cap=Number(c.capital)||10000000;return (c.moneda||'CLP')==='CLP'?cap:cap*usdclp()}
+const reglas=()=>({max:U.cuenta?.posiciones_max||CM.reglas?.posiciones_max||2,dia:CM.reglas?.perdida_diaria_max_pct||3,sem:CM.reglas?.perdida_semanal_max_pct||6,riesgo:CM.reglas?.riesgo_abierto_max_pct||1});
+
+/* ---------- Bitácora ---------- */
+function units(t){const a=A(t.activo);const s=load('valtarisAsset',{})[t.activo]||{};const upl=parseFloat(s.upl)||a.unidades_por_lote||1;return t.lotes*upl}
+const conv=t=>A(t.activo).moneda_precio==='CLP'?1:usdclp();
+const riskClp=t=>Math.abs(t.entrada-t.stop)*units(t)*conv(t);
+function pnl(t){if(t.salida==null)return null;return t.pnl_clp!=null&&t.pnl_clp!==''?Number(t.pnl_clp):(t.salida-t.entrada)*t.lado*units(t)*conv(t)}
+function rReal(t){const p=pnl(t),rk=riskClp(t);return p==null||!rk?null:p/rk}
+function sigById(id){return SIG.find(s=>s.id===id)||SIGE.find(s=>s.id===id)}
+function sigLabel(s){const lado=s.lado===1?'compra':'venta';const st=s.estrategia?` · ${s.estrategia}`:' · reversión';return `${dt(s.fecha_ms)} ${s.activo} ${lado} en ${f(s.entrada)}${st}${s.validada?'':' (observación)'}`}
+function suggest(){const act=$('nAct').value,t=new Date($('nT').value).getTime()||Date.now();
+  const cand=[...SIG,...SIGE].filter(s=>s.activo===act&&Math.abs(s.fecha_ms-t)<12*3600e3).sort((a,b)=>Math.abs(a.fecha_ms-t)-Math.abs(b.fecha_ms-t));
+  $('nSig').innerHTML='<option value="">Ninguna / decisión propia</option>'+cand.map(s=>`<option value="${esc(s.id)}">${esc(sigLabel(s))}</option>`).join('');
+  if(cand[0]&&Math.abs(cand[0].fecha_ms-t)<3*3600e3){$('nSig').value=cand[0].id;const s=cand[0];if(!$('nSl').value)$('nSl').value=s.stop;$('nLado').value=String(s.lado)}
+  const a=A(act);$('nHint').textContent=a.activo_xtb?`${a.activo_xtb}: ${a.unidades_por_lote} unidades por lote`:''}
+
+function limits(){const now=Date.now(),cap=capitalClp(),r=reglas();
+  const today=dayKey(now);const d=new Date(new Date(now).toLocaleString('en-US',{timeZone:TZ}));const wd=(d.getDay()+6)%7;
+  const monday=dayKey(now-wd*864e5);
+  const closed=LOG.filter(t=>t.salida!=null);
+  const dia=closed.filter(t=>dayKey(t.cierra)===today).reduce((s,t)=>s+pnl(t),0)/cap*100;
+  const sem=closed.filter(t=>dayKey(t.cierra)>=monday).reduce((s,t)=>s+pnl(t),0)/cap*100;
+  const open=LOG.filter(t=>t.salida==null);const rOpen=open.reduce((s,t)=>s+riskClp(t),0)/cap*100;
+  const msgs=[];
+  if(dia<=-r.dia)msgs.push(['no',`Hoy pierdes ${f(dia,1)}%: llegaste al tope diario de −${f(r.dia,0)}%. No abras más hasta mañana.`]);
+  if(sem<=-r.sem)msgs.push(['no',`Esta semana pierdes ${f(sem,1)}%: tope semanal de −${f(r.sem,0)}%. No abras más hasta el lunes.`]);
+  if(open.length>=r.max)msgs.push(['mid',`Tienes ${open.length} posiciones abiertas: es el máximo (${r.max}).`]);
+  if(rOpen>r.riesgo+0.05)msgs.push(['mid',`Riesgo abierto ${f(rOpen,2)}% de la cuenta (máximo ${f(r.riesgo,1)}%). Revisa los tamaños.`]);
+  const byAct={};open.forEach(t=>byAct[t.activo]=(byAct[t.activo]||0)+1);Object.entries(byAct).forEach(([a,n])=>{if(n>1)msgs.push(['mid',`Tienes ${n} posiciones en ${a}: es arriesgar dos veces lo mismo.`])});
+  const gs=CM.grupos||[];for(const g of gs){const inG=[...new Set(open.filter(t=>g.includes(t.activo)).map(t=>t.activo))];if(inG.length>1)msgs.push(['mid',`Tienes ${inG.join(' y ')} abiertos a la vez: se mueven juntos, es arriesgar dos veces lo mismo.`])}
+  open.forEach(t=>{const rk=riskClp(t)/cap*100;if(rk>1.05)msgs.push(['mid',`${t.activo}: arriesgas ${f(rk,2)}% en una sola operación (regla: 0,5% a 1%).`])});
+  if(!msgs.length)msgs.push(['ok','Dentro de todas las reglas de la casa.']);
+  $('limits').innerHTML=`<div class="tiles"><div class="tile"><span>Resultado de hoy</span><b class="${cls(dia)}">${sg(dia,2)}%</b><small>tope −${f(r.dia,0)}%</small></div><div class="tile"><span>Resultado de la semana</span><b class="${cls(sem)}">${sg(sem,2)}%</b><small>tope −${f(r.sem,0)}%</small></div><div class="tile"><span>Posiciones abiertas</span><b>${open.length} / ${r.max}</b></div><div class="tile"><span>Riesgo abierto</span><b>${f(rOpen,2)}%</b><small>si saltan todos los stops</small></div></div>`+msgs.map(([c,m])=>`<div class="warnbox ${c}">${esc(m)}</div>`).join('');
+  if($('sync').checked){const c=load('valtarisCfg2',{});c.pnlHoy=String(Math.round(dia*100)/100);c.abiertas=String(open.length);save('valtarisCfg2',c)}}
+
+function stats(rows){const rs=rows.map(rReal).filter(x=>x!=null);const w=rs.filter(x=>x>0),l=rs.filter(x=>x<=0);const sl=l.reduce((a,b)=>a+b,0);
+  return{n:rs.length,ac:rs.length?100*w.length/rs.length:null,r:rs.reduce((a,b)=>a+b,0),pf:sl<0?w.reduce((a,b)=>a+b,0)/-sl:null,clp:rows.reduce((s,t)=>s+(pnl(t)||0),0)}}
+function renderLog(){
+  const open=LOG.filter(t=>t.salida==null).sort((a,b)=>b.abre-a.abre),closed=LOG.filter(t=>t.salida!=null).sort((a,b)=>b.cierra-a.cierra);
+  const px=id=>A(id).precio_fuente;
+  $('openT').innerHTML=open.length?`<div class="scroll"><table><tr><th>Abierta</th><th>Activo</th><th>Lado</th><th class="n">Lotes</th><th class="n">Entrada</th><th class="n">Stop</th><th class="n">Riesgo</th><th class="n">Ahora (fuente)</th><th></th></tr>${open.map(t=>{const p=px(t.activo);const rr=p?(p-t.entrada)*t.lado/Math.abs(t.entrada-t.stop):null;
+    return `<tr><td>${dt(t.abre)}</td><td>${esc(A(t.activo).activo_xtb)}</td><td>${t.lado===1?'Compra':'Venta'}</td><td class="n">${f(t.lotes)}</td><td class="n">${f(t.entrada)}</td><td class="n">${f(t.stop)}</td><td class="n">${f(riskClp(t),0)} CLP</td><td class="n ${cls(rr)}">${p?f(p)+' · '+sg(rr,2)+' R':'–'}</td><td><button class="sm" data-close="${t.id}">Cerrar</button> <button class="sm" data-del="${t.id}" title="Borrar">✕</button></td></tr>`}).join('')}</table></div>`:'<div class="empty">Sin operaciones abiertas.</div>';
+  const s=stats(closed);
+  const weeks={};closed.forEach(t=>{const d=new Date(new Date(t.cierra).toLocaleString('en-US',{timeZone:TZ}));const wd=(d.getDay()+6)%7;const k=dayKey(t.cierra-wd*864e5);(weeks[k]=weeks[k]||[]).push(t)});
+  const cap=capitalClp();
+  $('perf').innerHTML=closed.length?`<div class="tiles"><div class="tile"><span>Operaciones cerradas</span><b>${s.n}</b></div><div class="tile"><span>Aciertos</span><b>${s.ac==null?'–':f(s.ac,0)+'%'}</b></div><div class="tile"><span>Profit factor</span><b>${s.pf==null?(s.r>0?'∞':'–'):f(s.pf)}</b></div><div class="tile"><span>Resultado</span><b class="${cls(s.r)}">${sg(s.r)} R</b><small>${sg(s.clp,0)} CLP · ${sg(s.clp/cap*100,2)}%</small></div></div>
+    <div class="scroll"><table><tr><th>Semana desde</th><th class="n">Operaciones</th><th class="n">Aciertos</th><th class="n">R</th><th class="n">Pesos</th><th class="n">% cuenta</th></tr>${Object.entries(weeks).sort((a,b)=>b[0].localeCompare(a[0])).map(([k,v])=>{const x=stats(v);return `<tr><td>${k.split('-').reverse().join('-')}</td><td class="n">${x.n}</td><td class="n">${x.ac==null?'–':f(x.ac,0)+'%'}</td><td class="n ${cls(x.r)}">${sg(x.r)}</td><td class="n ${cls(x.clp)}">${sg(x.clp,0)}</td><td class="n ${cls(x.clp)}">${sg(x.clp/cap*100,2)}%</td></tr>`}).join('')}</table></div>`:'<div class="empty">Todavía no hay operaciones cerradas. Cuando cierres una en XTB, pulsa "Cerrar" en la tabla de abiertas.</div>';
+  const linked=closed.filter(t=>t.senal);
+  if(linked.length){let tr=0,ts=0,ns=0;
+    const rows=linked.map(t=>{const sgl=sigById(t.senal);const rs=sgl?(sgl.r??sgl.r_abierta):null;const r=rReal(t);if(r!=null)tr+=r;if(rs!=null){ts+=rs;ns++}
+      return `<tr><td>${dt(t.abre)}</td><td>${esc(t.activo)}</td><td class="n ${cls(rs)}">${rs==null?'–':sg(rs,2)+(sgl.estado==='abierta'?' (abierta)':'')}</td><td class="n ${cls(r)}">${sg(r,2)}</td><td class="n ${cls(r-rs)}">${rs==null||r==null?'–':sg(r-rs,2)}</td></tr>`}).join('');
+    $('vs').innerHTML=`<div class="tiles"><div class="tile"><span>Tú (real)</span><b class="${cls(tr)}">${sg(tr)} R</b></div><div class="tile"><span>Las mismas señales (demo)</span><b class="${cls(ts)}">${sg(ts)} R</b><small>${ns} con resultado</small></div><div class="tile"><span>Diferencia de ejecución</span><b class="${cls(tr-ts)}">${sg(tr-ts)} R</b></div></div><div class="scroll"><table><tr><th>Entrada</th><th>Activo</th><th class="n">Señal (R)</th><th class="n">Tú (R)</th><th class="n">Diferencia</th></tr>${rows}</table></div>`}
+  else $('vs').innerHTML='<div class="empty">Cuando anotes operaciones ligadas a una señal de la mesa, aquí verás si ejecutas igual que la demo.</div>';
+  $('closedT').innerHTML=closed.length?`<div class="scroll"><table><tr><th>Entrada</th><th>Salida</th><th>Activo</th><th>Lado</th><th class="n">Lotes</th><th class="n">Entrada</th><th class="n">Stop</th><th class="n">Salida</th><th class="n">R</th><th class="n">Pesos</th><th>Notas</th><th></th></tr>${closed.map(t=>`<tr><td>${dt(t.abre)}</td><td>${dt(t.cierra)}</td><td>${esc(t.activo)}</td><td>${t.lado===1?'Compra':'Venta'}</td><td class="n">${f(t.lotes)}</td><td class="n">${f(t.entrada)}</td><td class="n">${f(t.stop)}</td><td class="n">${f(t.salida)}</td><td class="n ${cls(rReal(t))}">${sg(rReal(t),2)}</td><td class="n ${cls(pnl(t))}">${sg(pnl(t),0)}</td><td>${esc(t.notas||'')}</td><td><button class="sm" data-del="${t.id}" title="Borrar">✕</button></td></tr>`).join('')}</table></div>`:'';
+  limits()}
+
+$('fNew').addEventListener('submit',e=>{e.preventDefault();
+  const t={id:'op'+Date.now(),activo:$('nAct').value,lado:Number($('nLado').value),lotes:parseFloat($('nLot').value),entrada:parseFloat($('nEnt').value),stop:parseFloat($('nSl').value),tp:parseFloat($('nTp').value)||null,abre:new Date($('nT').value).getTime(),senal:$('nSig').value||null,notas:$('nNota').value.trim(),salida:null};
+  if((t.stop-t.entrada)*t.lado>=0){$('nHint').textContent='El stop tiene que estar del lado de la pérdida (bajo la entrada en una compra, sobre la entrada en una venta).';return}
+  LOG.push(t);saveLog();['nLot','nEnt','nSl','nTp','nNota'].forEach(i=>$(i).value='');$('nT').value=localInput(Date.now());$('nHint').textContent='Guardada.'});
+['nAct','nT'].forEach(i=>$(i).addEventListener('change',suggest));
+let closing=null;
+document.addEventListener('click',e=>{const c=e.target.closest('[data-close]'),d=e.target.closest('[data-del]');
+  if(c){closing=LOG.find(t=>t.id===c.dataset.close);$('dTitle').textContent=`Cerrar ${A(closing.activo).activo_xtb} (${closing.lado===1?'compra':'venta'} en ${f(closing.entrada)})`;$('cPx').value=A(closing.activo).precio_fuente||'';$('cT').value=localInput(Date.now());$('cPnl').value='';$('dlg').showModal()}
+  if(d){const t=LOG.find(x=>x.id===d.dataset.del);if(t&&confirm(`¿Borrar la operación de ${t.activo} del ${dt(t.abre)}?`)){LOG=LOG.filter(x=>x!==t);saveLog()}}});
+$('fClose').addEventListener('submit',e=>{if(e.submitter?.value!=='ok'||!closing)return;closing.salida=parseFloat($('cPx').value);closing.cierra=new Date($('cT').value).getTime();closing.pnl_clp=$('cPnl').value===''?null:Number($('cPnl').value);closing=null;saveLog()});
+$('sync').checked=load('valtarisSync',true);$('sync').addEventListener('change',()=>{save('valtarisSync',$('sync').checked);limits()});
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('bExp').addEventListener('click',()=>download(`valtaris-bitacora-${dayKey(Date.now())}.json`,JSON.stringify(LOG,null,1),'application/json'));
+$('bCsv').addEventListener('click',()=>{const h=['activo','lado','lotes','entrada','stop','tp','abre','salida','cierra','R','pesos','senal','notas'];
+  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  download(`valtaris-bitacora-${dayKey(Date.now())}.csv`,[h.join(';'),...LOG.map(t=>[t.activo,t.lado===1?'compra':'venta',t.lotes,t.entrada,t.stop,t.tp,dt(t.abre),t.salida,t.cierra?dt(t.cierra):'',rReal(t)?.toFixed(2),pnl(t)?.toFixed(0),t.senal,t.notas].map(q).join(';'))].join('\n'),'text/csv')});
+$('bImp').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const arr=JSON.parse(await file.text());if(!Array.isArray(arr))throw 0;
+  const ids=new Set(LOG.map(t=>t.id));const nuevos=arr.filter(t=>t&&t.id&&t.activo&&!ids.has(t.id));LOG=LOG.concat(nuevos);saveLog();alert(`Importadas ${nuevos.length} operaciones.`)}catch(err){alert('Ese archivo no es un respaldo de la bitácora.')}e.target.value=''});
+
+/* ---------- Comité ---------- */
+function renderComite(){
+  const st=CM.estado||'verde';$('stDot').className='dot '+st;
+  $('stTitle').textContent={verde:'Comité de riesgo: todo en orden',amarillo:'Comité de riesgo: atención',rojo:'Comité de riesgo: se frenan las entradas'}[st];
+  $('stText').textContent=CM.texto||'';
+  $('stBlocks').innerHTML=(CM.bloqueos||[]).map(b=>`<div class="warnbox no"><b>${esc(b.activo)}</b> (${esc(b.origen)}): ${esc(b.decision.toLowerCase())} frenada. ${esc(b.motivo)}</div>`).join('');
+  $('cmSub').textContent=`Reglas: máximo ${CM.reglas?.posiciones_max} posiciones, riesgo abierto hasta ${f(CM.reglas?.riesgo_abierto_max_pct,1)}%, topes −${f(CM.reglas?.perdida_diaria_max_pct,0)}% diario y −${f(CM.reglas?.perdida_semanal_max_pct,0)}% semanal, sin entradas ${CM.reglas?.minutos_noticias} min antes y después de datos fuertes. La cartera del servidor es la de la demo (señales operables); tu cartera real está en la bitácora.`;
+  const ex=CM.exposicion||[];
+  $('expo').innerHTML=ex.length?`<table><tr><th>Activo</th><th>Dirección</th><th class="n">Riesgo</th></tr>${ex.map(e=>`<tr><td>${esc(e.activo)}</td><td>${e.lado>0?'Comprado':e.lado<0?'Vendido':'Neutro'}</td><td class="n">${f(e.riesgo_pct,2)}%</td></tr>`).join('')}<tr><th>Total</th><td></td><th class="n">${f(CM.riesgo_abierto_pct,2)}%</th></tr></table>`:'<div class="empty">Sin posiciones abiertas en la demo.</div>';
+  $('grp').innerHTML=(CM.grupos||[]).length?(CM.grupos.map(g=>`<div class="warnbox">${g.map(esc).join(' · ')}</div>`).join('')+'<p class="sub">Nunca dos posiciones del mismo grupo a la vez.</p>'):'<div class="empty">Sin grupos.</div>';
+  const cs=CM.correlaciones||[];const ids=[...new Set(cs.flatMap(c=>[c.a,c.b]))].sort();
+  if(!ids.length){$('corr').innerHTML='<div class="empty">Todavía no hay datos suficientes.</div>';return}
+  const get=(a,b)=>cs.find(c=>(c.a===a&&c.b===b)||(c.a===b&&c.b===a));
+  const bg=r=>{const p=Math.min(1,Math.abs(r));return `background:color-mix(in srgb,var(${r>=0?'--pos':'--neg'}) ${Math.round(p*70)}%,transparent)`};
+  $('corr').innerHTML=`<table style="width:auto"><tr><th></th>${ids.map(i=>`<th class="n">${esc(i)}</th>`).join('')}</tr>${ids.map(a=>`<tr><th>${esc(a)}</th>${ids.map(b=>{if(a===b)return '<td class="n"><span class="cell">–</span></td>';const c=get(a,b);return c?`<td class="n" title="${esc(a)} y ${esc(b)}: ${f(c.rho,2)} con ${c.horas} horas"><span class="cell" style="${bg(c.rho)}${Math.abs(c.rho)>=0.7?';font-weight:700;outline:2px solid var(--ink)':''}">${sg(c.rho,2)}</span></td>`:'<td class="n">·</td>'}).join('')}</tr>`).join('')}</table>`}
+
+/* ---------- Calendario ---------- */
+function renderCal(){const ev=(CAL.eventos||[]).filter(e=>e.ms>=Date.now()-3*3600e3);const today=dayKey(Date.now());
+  $('calSub').textContent=`Fuente: ${CAL.fuente||'–'}. Hora de Chile. Impacto alto: la mesa no abre entradas en los activos afectados 30 minutos antes y después, y Telegram avisa una hora antes.`;
+  const next=ev.find(e=>e.impacto==='alto'&&e.ms>Date.now());
+  $('cal').innerHTML=(next?`<div class="warnbox">Próximo dato fuerte: <b>${esc(next.nombre)}</b> (${esc(next.pais)}) ${dt(next.ms)}, en ${Math.round((next.ms-Date.now())/36e5*10)/10} horas. Mueve ${next.activos.map(esc).join(', ')}.</div>`:'')+
+  (ev.length?`<table><tr><th>Cuándo</th><th>Dato</th><th>Impacto</th><th>Mueve</th><th class="n">Esperado</th><th class="n">Anterior</th></tr>${ev.map(e=>`<tr class="${dayKey(e.ms)===today?'today':''}"><td>${dt(e.ms)}</td><td>${esc(e.nombre)} <span class="sub">${esc(e.pais)}</span></td><td><span class="tag ${e.impacto==='alto'?'no':'mid'}">${esc(e.impacto)}</span></td><td>${e.activos.map(esc).join(', ')}</td><td class="n">${esc(e.pronostico||'')}</td><td class="n">${esc(e.anterior||'')}</td></tr>`).join('')}</table>`:'<div class="empty">Sin eventos en los próximos días.</div>')}
+
+/* ---------- Sesiones ---------- */
+function renderSes(){const id=$('sesAct').value;const s=SES[id];
+  if(!s){$('ses').innerHTML='<div class="empty">Se calcula junto con el backtest diario: aparece en la próxima pasada.</div>';$('sesTxt').textContent='';return}
+  $('sesTxt').textContent=s.texto;
+  const tg={conviene:'ok',evitar:'no'};
+  $('ses').innerHTML=`<table><tr><th>Sesión</th><th>Hora Chile</th><th style="width:28%">Actividad</th><th class="n">Operaciones</th><th class="n">Aciertos</th><th class="n">Resultado</th><th>Veredicto</th></tr>${s.sesiones.map(r=>`<tr><td>${esc(r.nombre)}</td><td>${esc(r.chile)}</td><td><div class="row" style="flex-wrap:nowrap"><div class="bar" style="width:${r.actividad}%" title="Rango medio por vela ${f(r.rango_pct,3)}%"></div><span class="sub">${r.actividad}</span></div></td><td class="n">${r.operaciones}</td><td class="n">${r.aciertos_pct==null?'–':f(r.aciertos_pct,0)+'%'}</td><td class="n ${cls(r.resultado_r)}">${sg(r.resultado_r)} R</td><td><span class="tag ${tg[r.veredicto]||''}">${esc(r.veredicto)}</span></td></tr>`).join('')}</table>`}
+
+/* ---------- Laboratorio ---------- */
+function renderLab(){const acts=LAB.activos||{};const kinds=Object.keys(LAB.reglas?.estrategias||{ruptura:1,tendencia:1});
+  if(!Object.keys(acts).length){$('lab').innerHTML='<div class="empty">La primera prueba corre el domingo (o al activar el laboratorio en GitHub: Actions → Laboratorio de estrategias → Run workflow).</div>'}
+  else{const pf=s=>s?.profit_factor!=null?f(s.profit_factor):(s?.resultado_r>0?'∞':'–');const names={total:'Total',fuera_de_muestra:'Fuera de muestra',anios:'Años',robustez:'Robustez'};
+    $('lab').innerHTML=`<p class="sub">Última prueba: ${LAB.generado_ms?dt(LAB.generado_ms):'–'} · ${LAB.anios_pedidos||'–'} años.</p>`+(LAB.reglas?.estrategias?Object.values(LAB.reglas.estrategias).map(e=>`<p class="sub"><b>${esc(e.nombre)}:</b> ${esc(e.descripcion)}</p>`).join(''):'')+
+    `<div class="scroll"><table><tr><th>Activo</th><th>Estrategia</th><th class="n">Operaciones</th><th class="n">Profit factor</th><th class="n">Resultado</th><th class="n">Fuera de muestra</th><th>Pruebas</th><th>Veredicto</th></tr>${Object.entries(acts).flatMap(([id,v])=>v.error?[`<tr><td>${esc(id)}</td><td colspan="7" class="sub">${esc(v.error)}</td></tr>`]:kinds.filter(k=>v[k]).map(k=>{const e=v[k];
+      return `<tr><td>${esc(id)}</td><td>${esc(e.nombre)}</td><td class="n">${e.total.operaciones}</td><td class="n">${pf(e.total)}</td><td class="n ${cls(e.total.resultado_r)}">${sg(e.total.resultado_r)} R</td><td class="n">${pf(e.fuera_de_muestra)} (${e.fuera_de_muestra.operaciones})</td><td><div class="chips">${Object.entries(e.pruebas).map(([p,ok])=>`<span class="tag ${ok?'ok':'no'}">${ok?'✓':'✗'} ${names[p]}</span>`).join('')}</div></td><td title="${esc(e.veredicto)}"><span class="tag ${e.adoptada?'ok':''}">${e.adoptada?'Adoptada':'No se adopta'}</span></td></tr>`})).join('')}</table></div>`}
+  const rows=SIGE.slice().sort((a,b)=>b.fecha_ms-a.fecha_ms).slice(0,30);
+  $('labLive').innerHTML=rows.length?`<div class="scroll"><table><tr><th>Entrada</th><th>Activo</th><th>Estrategia</th><th>Lado</th><th class="n">Entrada</th><th class="n">Stop</th><th>Estado</th><th class="n">R</th></tr>${rows.map(s=>`<tr><td>${dt(s.fecha_ms)}</td><td>${esc(s.activo)}</td><td>${esc(s.estrategia)}</td><td>${s.lado===1?'Compra':'Venta'}</td><td class="n">${f(s.entrada)}</td><td class="n">${f(s.stop)}</td><td>${esc(s.estado)}${s.validada?'':' (obs.)'}</td><td class="n ${cls(s.r??s.r_abierta)}">${sg(s.r??s.r_abierta,2)}</td></tr>`).join('')}</table></div>`:'<div class="empty">Sin señales todavía: aparecen cuando una estrategia se adopta en algún activo.</div>'}
+
+async function init(){
+  const [u,cm,cal,ses,lab,sig,sige]=await Promise.all(['ultimo','comite','calendario','sesiones','estrategias','senales','senales_estrategias'].map(n=>get(n).catch(()=>null)));
+  U=u||{};CM=cm||{};CAL=cal||{};SES=ses||{};LAB=lab||{};SIG=sig||[];SIGE=sige||[];
+  const opts=assets().map(a=>`<option value="${esc(a.id)}">${esc(a.nombre)} (${esc(a.activo_xtb)})</option>`).join('');
+  if(!$('nAct').options.length){$('nAct').innerHTML=opts;$('sesAct').innerHTML=opts;$('nT').value=localInput(Date.now());suggest()}
+  renderComite();renderCal();renderSes();renderLab();renderLog()}
+$('sesAct').addEventListener('change',renderSes);
+init();setInterval(init,5*60e3);
+</script>
+</body>
+</html>

@@ -13,7 +13,22 @@ capital = 0
 riesgo_pct = 0.5          # riesgo máximo por operación (0,5% a 1%)
 tope_pct = 20             # tamaño máximo de la posición, % del capital
 perdida_diaria_max_pct = 3
-posiciones_max = 1
+posiciones_max = 2       # máximo de posiciones a la vez en toda la cartera (nunca dos del mismo grupo correlacionado)
+
+# ---------- Comité de riesgo de la cartera (valtaris/comite.py) ----------
+[comite]
+posiciones_max = 2                # igual que [cuenta]
+riesgo_abierto_max_pct = 1.0      # suma del riesgo hasta el stop de todas las posiciones abiertas
+perdida_diaria_max_pct = 3.0      # si la cartera pierde esto en el día, no se abren más entradas hasta mañana
+perdida_semanal_max_pct = 6.0     # y esto en la semana, hasta el lunes
+minutos_noticias = 30             # sin entradas nuevas 30 min antes y después de un dato de impacto alto
+correlacion_umbral = 0.7          # pares que se mueven juntos (retornos de 1 h, últimas semanas)
+grupos = [["ORO", "PLATA"], ["BRENT", "WTI"]]   # grupos fijos: nunca dos posiciones del mismo grupo
+
+# ---------- Reportes del jefe de mesa por Telegram (hora de Chile) ----------
+[reportes]
+hora_diario = 8      # plan del día, lunes a viernes
+hora_semanal = 18    # balance de la semana, los viernes
 
 # ---------- Activos que analiza la mesa ----------
 # activo_xtb: nombre exacto en xStation. unidades_por_lote y lote_min: revísalos en el ticket.
