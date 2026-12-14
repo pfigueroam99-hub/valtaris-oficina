@@ -1,0 +1,57 @@
+name: Vigilante 24/7
+
+# GitHub no garantiza los horarios programados (a veces no arrancan). Este flujo se queda
+# despierto casi 6 horas, analiza un minuto después de cada cierre de vela de 15 min
+# y, antes de terminar, se vuelve a lanzar a sí mismo. Así nunca se corta.
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "7 */6 * * *"   # respaldo por si la cadena se rompe
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: vigilante
+  cancel-in-progress: false
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pruebas
+        run: python -m unittest discover -s tests -q
+      - name: Analizar cada 15 minutos durante ~5 h 45 min
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          VALTARIS_CAPITAL: ${{ vars.VALTARIS_CAPITAL }}
+        run: |
+          git config user.name "valtaris-bot"
+          git config user.email "valtaris-bot@users.noreply.github.com"
+          end=$((SECONDS + 20700))
+          while [ $SECONDS -lt $end ]; do
+            now=$(date -u +%s)
+            wait=$(( 900 - now % 900 + 60 ))      # 1 minuto después del próximo cierre de vela
+            [ $wait -gt 960 ] && wait=$((wait - 900))
+            [ $((SECONDS + wait)) -ge $end ] && break
+            sleep $wait
+            git pull -q --rebase -X theirs origin main || git rebase --abort || true
+            python run.py || echo "pasada con error, sigo"
+            git add docs/data
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Análisis $(date -u +%Y-%m-%dT%H:%MZ)"
+              for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep 5; done
+            fi
+          done
+      - name: Relevo (vuelve a lanzarse)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run vigilante.yml --ref main

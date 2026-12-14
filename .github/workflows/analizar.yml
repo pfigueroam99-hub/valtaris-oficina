@@ -1,9 +1,7 @@
 name: Analizar mercados
+# Corre al subir cambios o a mano (botón Run workflow). La vigilancia continua la hace vigilante.yml.
 
 on:
-  schedule:
-    # Un minuto después de cada cierre de vela de 15 m (hora UTC). GitHub puede retrasarlo unos minutos. x
-    - cron: "1,16,31,46 * * * *"
   workflow_dispatch:         # botón "Run workflow" para probar a mano
     inputs:
       prueba_telegram:
