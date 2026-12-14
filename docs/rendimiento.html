@@ -40,7 +40,8 @@ details{margin-top:6px}summary{cursor:pointer;font-weight:600;font-size:14px}
 .bars .col{flex:1 1 0;height:100%;position:relative}
 .bars .b{position:absolute;left:15%;right:15%;border-radius:4px}
 .bars .col:hover .b{outline:2px solid var(--ink)}
-.meter{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--buy) 0 10%,var(--soft) 10% 90%,var(--sell) 90%);margin:8px 0 2px}
+.meter{position:relative;height:8px;border-radius:99px;background:light-dark(#d5dce4,#2a3c55);margin:8px 0 2px}
+.tile.cot{background:var(--soft)}.tile .tag{display:inline-block;color:#fff;font-size:12px}.tile.cot .sub span{display:inline;font-size:12px}
 .meter i{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:var(--ink);transform:translateX(-2px)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
 .empty{padding:14px;background:var(--soft);border-radius:10px;color:var(--mute)}
@@ -81,8 +82,8 @@ details{margin-top:6px}summary{cursor:pointer;font-weight:600;font-size:14px}
 </section>
 
 <section class="card">
-  <h2>Sentimiento · informe COT</h2>
-  <p class="sub">Posición neta de fondos y especuladores grandes en los futuros de EE. UU. (CFTC, semanal). El índice va de 0 a 100 frente a los últimos 3 años. Sobre 90 o bajo 10 es un extremo: la masa ya está de un lado y el riesgo de giro sube. Es contexto, nunca abre operaciones.</p>
+  <h2>Sentimiento · qué hacen los grandes fondos</h2>
+  <p class="sub">Cada semana el regulador de EE. UU. (CFTC) publica cuánto apuestan los grandes fondos a que cada activo sube o baja. Lo comparamos con los últimos 3 años: si están en un extremo, casi todos ya apostaron de un lado y el riesgo de un giro sube. Es contexto: nunca abre operaciones por sí solo.</p>
   <div id="cot" class="grid2"></div>
 </section>
 
@@ -149,14 +150,21 @@ function renderEv(e){
    return `<tr><td><b>${esc(a.nombre)}</b></td><td class="n">PF ${pf(s)} · ${s.operaciones} ops · <span class="${cls(s.resultado_r)}">${sg(s.resultado_r)} R</span></td><td class="n">PF ${pf(c)} · ${c.operaciones} ops · <span class="${cls(c.resultado_r)}">${sg(c.resultado_r)} R</span></td><td>${m.aprobado?'<span class="tag ok">LE GANA</span>':'<span class="tag no">NO LE GANA</span>'}<div class="sub">${esc(m.veredicto)}</div>${m.pesos&&m.pesos.length?`<div class="sub">Lo que más pesa: ${m.pesos.slice(0,3).map(p=>esc(p.dato)+' ('+(p.peso>0?'+':'−')+')').join(', ')}</div>`:''}</td></tr>`}).join('')}</tbody></table></div>`;
 }
 
+function cotFrase(n,x){const i=x.indice_cot,sem=x.cambio_semana>0?'Esta semana compraron más.':x.cambio_semana<0?'Esta semana vendieron más.':'';
+  if(i<=10)return `Los grandes fondos están muy vendidos en ${n}: casi lo más vendido de los últimos 3 años. Cuando ya vendieron casi todo, quedan pocos para seguir vendiendo, así que si el precio gira puede subir fuerte. ${sem}`;
+  if(i>=90)return `Los grandes fondos están muy comprados en ${n}: casi lo más comprado de los últimos 3 años. Si empiezan a vender, puede caer fuerte. ${sem}`;
+  if(i<=25)return `Los fondos están más vendidos que de costumbre en ${n}, pero todavía no en extremo. ${sem}`;
+  if(i>=75)return `Los fondos están más comprados que de costumbre en ${n}, pero todavía no en extremo. ${sem}`;
+  return `Los fondos tienen una posición normal en ${n}: no da pista. ${sem}`}
 function renderCot(c,names){
   const ids=Object.keys(c||{});
   if(!ids.length){$('cot').innerHTML='<div class="empty">Sin datos COT todavía. Se actualizan en la próxima pasada de análisis.</div>';return}
-  $('cot').innerHTML=ids.map(id=>{const x=c[id],i=x.indice_cot;const lab=i>=90?'<span class="tag no">muy comprados</span>':i<=10?'<span class="tag ok">muy vendidos</span>':'<span class="tag">sin extremo</span>';
-   return `<div class="tile" style="background:var(--soft)"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:17px">${esc(names[id]||id)}</b>${lab}</div>
+  $('cot').innerHTML=ids.map(id=>{const x=c[id],i=x.indice_cot,n=names[id]||id;const lab=i>=90?'<span class="tag no">riesgo de caída</span>':i<=10?'<span class="tag ok">puede rebotar</span>':'<span class="tag">sin señal</span>';
+   return `<div class="tile cot"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:17px">${esc(n)}</b>${lab}</div>
+   <p style="margin:6px 0 8px;font-size:15px">${esc(cotFrase(n,x))}</p>
    <div class="meter" role="img" aria-label="Índice COT ${f(i,0)} de 100"><i style="left:${Math.max(0,Math.min(100,i))}%"></i></div>
-   <div class="sub" style="display:flex;justify-content:space-between"><span>0 vendidos</span><span>índice ${f(i,0)}</span><span>100 comprados</span></div>
-   <p style="margin:6px 0 0;font-size:14px">Neto ${f(x.neto,0)} contratos (${sg(x.neto_pct_oi,1)}% del interés abierto), ${x.cambio_semana>=0?'+':''}${f(x.cambio_semana,0)} en la semana. Informe del ${esc(x.fecha)}.</p></div>`}).join('');
+   <div class="sub" style="display:flex;justify-content:space-between;font-size:12px"><span>muy vendidos</span><span>hoy ${f(i,0)} de 100</span><span>muy comprados</span></div>
+   <details><summary style="font-size:13px">Datos</summary><p class="sub" style="margin:4px 0 0">Neto ${f(x.neto,0)} contratos (${sg(x.neto_pct_oi,1)}% del interés abierto), ${x.cambio_semana>=0?'+':''}${f(x.cambio_semana,0)} en la semana. Informe CFTC del ${esc(x.fecha)}.</p></details></div>`}).join('');
 }
 
 (async()=>{
