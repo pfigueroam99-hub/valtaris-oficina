@@ -48,6 +48,23 @@ section{margin-top:18px}
 .btab .tag{font-size:11px}
 .btab .gat{font-size:13px;opacity:.9}
 .bscroll{overflow-x:auto}
+.arows{display:grid;gap:2px;margin-top:6px}
+.arow{display:grid;grid-template-columns:minmax(110px,1.1fr) 170px minmax(120px,1fr) 104px;gap:6px 14px;align-items:center;padding:9px 4px;border-bottom:1px solid #ffffff1f}
+.arow .nm b{display:block;font-size:15px}.arow .nm small{opacity:.65;font-size:12px}
+.arow .px{font-variant-numeric:tabular-nums;font-size:14px}.arow .px small{display:block;font-size:12px}
+.arow .stc{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.arow .why{grid-column:1/-1;font-size:13px;opacity:.85;margin-top:-2px}
+.spark{display:block;width:170px;height:42px}
+.adxm{display:flex;white-space:nowrap;align-items:center;gap:6px;font-size:12px;opacity:.9}
+.adxm i{position:relative;display:block;width:56px;height:6px;border-radius:3px;background:#ffffff26}
+.adxm i span{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#9aa5b0}
+.adxm i em{position:absolute;left:50%;top:-3px;width:2px;height:12px;background:#f2f5f9}
+.legend2{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;opacity:.75;margin-top:6px}
+.legend2 i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.meter2{height:8px;border-radius:4px;background:#ffffff26;overflow:hidden;margin:4px 0 2px}.meter2 span{display:block;height:100%;background:var(--gold)}
+.slots{display:flex;gap:5px;margin:4px 0}.slots i{width:18px;height:18px;border-radius:5px;border:2px solid #ffffff55}.slots i.on{background:var(--gold);border-color:var(--gold)}
+.act strong{font-weight:700}
+@media(max-width:700px){.arow{grid-template-columns:1fr auto}.arow .sp{grid-column:1/-1}.spark{width:100%}}
 @media(max-width:700px){.btab tr:first-child{display:none}.btab tr{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid #ffffff1f}
 .btab td{border:0;padding:0}.btab td[data-l]::before{content:attr(data-l) " ";opacity:.65;font-size:12px}.btab td.gat{grid-column:1/-1}}
 .up2{color:#4cc38a}.dn2{color:#ff7a70}
@@ -280,7 +297,7 @@ const TZ='America/Santiago';
 const tm=ms=>new Date(ms).toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ});
 const LABEL={PRECAUCION:'PRECAUCIÓN'};
 const PEOPLE={bollinger:['RV','Analista de reversión','#0f8a4a'],tendencia:['TD','Analista de tendencia','#1d5fbf'],momentum:['MO','Analista de momentum','#7a4cc2'],volatilidad:['VO','Analista de volatilidad','#c77700'],fundamental:['FU','Analista fundamental','#0e7c86'],riesgo:['RG','Gestor de riesgo','#e8251a'],sentimiento:['SE','Analista de sentimiento','#5b6b7c']};
-let cal=null,data=null,hist=[],sel=null,live={},tvSym='',feedKey='';
+let com=null,cal=null,data=null,hist=[],sel=null,live={},tvSym='',feedKey='';
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 sel=load('valtarisSel',null);
@@ -324,6 +341,7 @@ async function refresh(){
   try{data=await getJSON('data/ultimo.json')}catch(e){$('age').innerHTML='<span class="err">sin análisis publicado</span>';return}
   try{hist=await getJSON('data/historial.json')}catch(e){hist=[]}
   try{cal=await getJSON('data/calendario.json')}catch(e){cal=null}
+  try{com=await getJSON('data/comite.json')}catch(e){com=null}
   if(!data.activos.some(a=>a.id===sel))sel=data.activos[0]?.id;
   renderAll();minute()}
 
@@ -345,30 +363,55 @@ function riskText(a,c,sz){
 function dirTxt(d){return d>0?'<span class="up2">alcista</span>':d<0?'<span class="dn2">bajista</span>':'lateral'}
 /* Qué tendría que pasar para que la reversión dé entrada en este activo (nivel gatillo y distancia). */
 function gatillo(a){const cs=a.consenso,bb=a.agentes.find(o=>o.agent==='bollinger'),m=bb?.metrics||{},p=live[a.id]??a.precio_fuente;
-  if(['COMPRAR','VENDER','MANTENER','CERRAR'].includes(cs.decision))return {txt:bossLine(cs),dist:0};
-  const val=a.backtest?.validada;
-  if(m.adx>=25)return {txt:`Ahora: esperar. Hay tendencia fuerte (ADX ${f(m.adx,0)}); la reversión vuelve a buscar entrada cuando baje de 25.`,dist:99};
-  if(!m.banda_inf)return {txt:'Sin datos.',dist:99};
-  const dLo=(p-m.banda_inf)/(m.atr||1),dUp=(m.banda_sup-p)/(m.atr||1),pc=x=>f(Math.abs(x/p*100),1)+'%';
-  return {txt:`Ahora: esperar. Solo habrá entrada si una vela de 15 min cierra bajo ${f(m.banda_inf)} (−${pc(p-m.banda_inf)}, compra) o sobre ${f(m.banda_sup)} (+${pc(m.banda_sup-p)}, venta).`,dist:val?Math.min(dLo,dUp):50+Math.min(dLo,dUp)}}
+  const val=!!a.backtest?.validada;
+  if(['COMPRAR','VENDER','MANTENER','CERRAR'].includes(cs.decision))return {txt:bossLine(cs),corto:bossLine(cs),dist:0,val};
+  if(m.adx>=25)return {txt:`Ahora: esperar. Hay tendencia fuerte (ADX ${f(m.adx,0)}); la reversión vuelve a buscar entrada cuando baje de 25.`,corto:`Esperar: tendencia fuerte (ADX ${f(m.adx,0)} sobre 25).`,dist:99,val};
+  if(!m.banda_inf)return {txt:'Sin datos.',corto:'Sin datos.',dist:99,val};
+  const dLo=Math.max(0,(p-m.banda_inf)/(m.atr||1)),dUp=Math.max(0,(m.banda_sup-p)/(m.atr||1)),pc=x=>f(Math.max(0,x)/p*100,1)+'%';
+  const txt=`Ahora: esperar. Solo habrá entrada si una vela de 15 min cierra bajo ${f(m.banda_inf)} (compra) o sobre ${f(m.banda_sup)} (venta).`;
+  const corto=dLo===0||dUp===0?`Precio en la zona de ${dLo===0?'compra':'venta'}: se decide al cierre de la vela de 15 min.`:`Esperar. Compra si baja ${pc(p-m.banda_inf)} · venta si sube ${pc(m.banda_sup-p)}.`;
+  return {txt,corto,dist:Math.min(dLo,dUp),val}}
+/* Gráfico chico de las últimas 24 h: precio (línea) dentro de las bandas de Bollinger (zona gris). */
+function spark(a){const bb=a.agentes.find(o=>o.agent==='bollinger'),b=bb?.extra?.bands;if(!b||!b.close)return '<svg class="spark"></svg>';
+  const W=170,H=42,n=b.close.length,ok=v=>v!=null&&!isNaN(v);const vals=[...b.up,...b.lo,...b.close].filter(ok);const lo=Math.min(...vals),hi=Math.max(...vals),r=hi-lo||1;
+  const X=i=>(i/(n-1)*(W-6)+1).toFixed(1),Y=v=>(H-3-(v-lo)/r*(H-6)).toFixed(1);
+  const idx=[...Array(n).keys()].filter(i=>ok(b.up[i])&&ok(b.lo[i]));
+  const band=idx.length?`<path d="M${idx.map(i=>X(i)+','+Y(b.up[i])).join('L')}L${idx.slice().reverse().map(i=>X(i)+','+Y(b.lo[i])).join('L')}Z" fill="#ffffff1f"/>`:'';
+  const line=`<path d="M${[...Array(n).keys()].filter(i=>ok(b.close[i])).map(i=>X(i)+','+Y(b.close[i])).join('L')}" fill="none" stroke="#f2f5f9" stroke-width="1.6" stroke-linejoin="round"/>`;
+  const L=n-1,c=b.close[L],col=c<b.lo[L]?'var(--buy)':c>b.up[L]?'var(--sell)':'#f2f5f9';
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Últimas 24 horas de ${esc(a.nombre)} dentro de sus bandas"><title>Últimas 24 h: línea = precio, zona gris = bandas de Bollinger. Fuera de la zona por abajo = posible compra; por arriba = posible venta.</title>${band}${line}<circle cx="${X(L)}" cy="${Y(c)}" r="3.2" fill="${col}" stroke="#0D1A2E" stroke-width="1.5"/></svg>`}
+function adxMeter(a){const m=a.agentes.find(o=>o.agent==='bollinger')?.metrics||{};if(m.adx==null)return '';const w=Math.min(100,m.adx/50*100);
+  return `<span class="adxm" title="ADX ${f(m.adx,1)}: bajo 25 el mercado está en rango (la reversión funciona); sobre 25 hay tendencia."><i><span style="width:${w}%"></span><em></em></i>ADX ${f(m.adx,0)}</span>`}
+const arrow=d=>d>0?'<span class="up2" title="alcista">↑</span>':d<0?'<span class="dn2" title="bajista">↓</span>':'<span title="lateral">→</span>';
 function renderBoss(){const j=data.jefe||{},macro=data.mercado?.macro||{};
   $('bTitle').textContent=j.titular||'';$('bCtx').textContent=j.contexto||'';$('bClose').textContent=j.cierre||'';
   $('bossTime').textContent='Informe de las '+tm(data.generado_ms)+' (hora de Chile)';
   const rows=data.activos.map(a=>{const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o])),q=macro[a.macro_id]||{},cs=a.consenso,g=gatillo(a);
-    return `<tr><td><b>${esc(a.nombre)}</b><div class="gat">${esc(a.activo_xtb)}</div></td><td class="n">${f(live[a.id]??a.precio_fuente)}</td><td class="n ${q.cambio_pct>0?'up2':q.cambio_pct<0?'dn2':''}">${q.cambio_pct==null?'–':pct(q.cambio_pct)}</td><td data-l="Tendencia">${dirTxt(ag.tendencia?.direction)}</td><td data-l="Macro">${dirTxt(ag.fundamental?.direction).replace('lateral','neutral')}</td><td><span class="tag ${esc(cs.decision)}">${esc(cs.decision)}</span>${a.backtest?.validada?'':'<div class="gat">sin validar</div>'}</td><td class="gat">${esc(g.txt)}</td></tr>`}).join('');
-  $('bFoco').innerHTML=`<table class="btab"><tr><th>Activo</th><th class="n">Precio</th><th class="n">Día</th><th>Tendencia</th><th>Sesgo macro</th><th>Decisión</th><th>Qué falta para entrar</th></tr>${rows}</table>`;
+    return `<div class="arow"><div class="nm"><b>${esc(a.nombre)}</b><small>${esc(a.activo_xtb)} · tendencia ${arrow(ag.tendencia?.direction)} · macro ${arrow(ag.fundamental?.direction)}</small></div>
+      <div class="sp">${spark(a)}</div>
+      <div class="px">${f(live[a.id]??a.precio_fuente)}<small class="${q.cambio_pct>0?'up2':q.cambio_pct<0?'dn2':''}">${q.cambio_pct==null?'':pct(q.cambio_pct)+' hoy'}</small></div>
+      <div class="stc"><span class="tag ${esc(cs.decision)}">${esc(cs.decision)}</span>${adxMeter(a)}</div>
+      <div class="why" title="${esc(g.txt)}">${g.val?'':'<span style="opacity:.7">Sin validar · </span>'}${esc(g.corto)}</div></div>`}).join('');
+  $('bFoco').innerHTML=`<div class="arows">${rows}</div><div class="legend2"><span><i style="background:#ffffff33"></i>bandas (zona normal, 24 h)</span><span><i style="background:#f2f5f9;height:2px"></i>precio</span><span>punto <b class="up2">verde</b>: bajo la banda (compra) · <b class="dn2">rojo</b>: sobre la banda (venta)</span><span>ADX: la marca es 25</span></div>`;
   // Columna derecha: órdenes, lo más cerca de una señal, calendario de hoy, riesgo y tu día.
   const acts=(j.acciones||[]).filter(x=>x.tipo!=='OBS');
   let h=acts.length?acts.map(a=>`<div class="act ${esc(a.tipo)}"><b>${esc(a.activo)} · ${esc(a.tipo)}</b>${esc(a.texto)}</div>`).join(''):'<div class="act"><b>Órdenes del día</b>Sin órdenes por ahora. Cuando haya una, te llega por Telegram con entrada, stop, take profit y lotes.</div>';
-  const near=data.activos.map(a=>({a,g:gatillo(a)})).filter(x=>x.g.dist>0&&x.g.dist<50).sort((x,y)=>x.g.dist-y.g.dist).slice(0,3);
-  h+=`<div class="act"><b>Más cerca de una señal (activos validados)</b>${near.length?'<ul>'+near.map(x=>`<li><b>${esc(x.a.nombre)}</b>: a ${f(x.g.dist,1)} ATR de la banda. ${esc(x.g.txt)}</li>`).join('')+'</ul>':'Ningún activo validado está en rango ahora (todos con tendencia fuerte o sin validar).'}</div>`;
+  const near=data.activos.map(a=>({a,g:gatillo(a)})).filter(x=>x.g.val&&x.g.dist<99).sort((x,y)=>x.g.dist-y.g.dist).slice(0,3);
+  h+=`<div class="act"><b>Más cerca de una señal (activos validados)</b>${near.length?'<ul>'+near.map(x=>`<li><strong>${esc(x.a.nombre)}</strong>: ${esc(x.g.corto)}</li>`).join('')+'</ul>':'Ningún activo validado está en rango ahora (todos con tendencia fuerte o sin validar).'}</div>`;
   const hoy=new Date().toLocaleDateString('en-CA',{timeZone:TZ});
   const evs=(cal?.eventos||[]).filter(e=>new Date(e.ms).toLocaleDateString('en-CA',{timeZone:TZ})===hoy&&e.ms>Date.now()-3600e3);
   const prox=(cal?.eventos||[]).find(e=>e.impacto==='alto'&&e.ms>Date.now());
   h+=`<div class="act"><b>Calendario de hoy (hora Chile)</b>${evs.length?'<ul>'+evs.slice(0,5).map(e=>`<li>${tm(e.ms)} ${esc(e.nombre)} <span style="opacity:.7">(${esc(e.impacto)}: ${e.activos.map(esc).join(', ')})</span></li>`).join('')+'</ul>':'Sin datos fuertes hoy.'+(prox?` Próximo: ${esc(prox.nombre)}, ${new Date(prox.ms).toLocaleString('es-CL',{weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ})}.`:'')}</div>`;
-  const cm=data.comite||{},c2=load('valtarisCfg2',{});
-  const tu=c2.pnlHoy!==undefined&&c2.pnlHoy!==''?`<br>Tu día (bitácora): <b class="${+c2.pnlHoy>0?'up2':+c2.pnlHoy<0?'dn2':''}">${pct(+c2.pnlHoy)}</b>, ${+c2.abiertas||0} posiciones abiertas.`:'';
-  h+=`<div class="act"><b>Riesgo · comité ${cm.estado==='rojo'?'🔴':cm.estado==='amarillo'?'🟡':'🟢'}</b>${esc(cm.texto||'Sin datos del comité.')}${tu}<div style="margin-top:6px"><a href="mesa.html">Abrir la Mesa: bitácora y calendario →</a></div></div>`;
+  const cm=com||data.comite||{},c2=load('valtarisCfg2',{}),rg=cm.reglas||{},pmax=rg.posiciones_max||data.cuenta?.posiciones_max||2,rmax=rg.riesgo_abierto_max_pct||1;
+  const npos=(cm.posiciones||[]).length,rab=cm.riesgo_abierto_pct||0,res=cm.resultado||{};
+  const tuHoy=c2.pnlHoy!==undefined&&c2.pnlHoy!==''?+c2.pnlHoy:null;
+  h+=`<div class="act"><b>Riesgo · comité ${cm.estado==='rojo'?'🔴':cm.estado==='amarillo'?'🟡':'🟢'}</b>
+    <div style="font-size:13px">Posiciones de la mesa: ${npos} de ${pmax}</div><div class="slots">${[...Array(pmax).keys()].map(i=>`<i class="${i<npos?'on':''}"></i>`).join('')}</div>
+    <div style="font-size:13px">Riesgo abierto: ${f(rab,1)}% de ${f(rmax,1)}%</div><div class="meter2"><span style="width:${Math.min(100,rab/rmax*100)}%"></span></div>
+    <div style="font-size:13px;margin-top:6px">Demo: hoy <strong class="${res.hoy_pct>0?'up2':res.hoy_pct<0?'dn2':''}">${pct(res.hoy_pct||0)}</strong> · semana <strong class="${res.semana_pct>0?'up2':res.semana_pct<0?'dn2':''}">${pct(res.semana_pct||0)}</strong> (topes −${f(rg.perdida_diaria_max_pct||3,0)}% y −${f(rg.perdida_semanal_max_pct||6,0)}%)</div>
+    ${tuHoy!=null?`<div style="font-size:13px">Tu día (bitácora): <strong class="${tuHoy>0?'up2':tuHoy<0?'dn2':''}">${pct(tuHoy)}</strong> · ${+c2.abiertas||0} abiertas</div>`:''}
+    ${(cm.bloqueos||[]).map(b=>`<div style="font-size:13px;margin-top:4px">⛔ ${esc(b.activo)}: ${esc(b.motivo)}</div>`).join('')}
+    <div style="margin-top:6px"><a href="mesa.html">Abrir la Mesa: bitácora y calendario →</a></div></div>`;
   $('bActs').innerHTML=h}
 
 /* ---------- Escritorio ---------- */
