@@ -61,7 +61,8 @@ def get_backtests(cfg: dict, now_ms: int, demo: bool, ses: dict | None = None) -
     cache = store.read(OUT / "backtest.json", {})
     for a in cfg["activos"]:
         old = cache.get(a["id"])
-        if old and now_ms - old.get("calculado_ms", 0) < BACKTEST_EVERY_H * 3_600_000 and not demo:
+        if (old and now_ms - old.get("calculado_ms", 0) < BACKTEST_EVERY_H * 3_600_000 and not demo
+                and (ses is None or a["id"] in ses)):
             continue
         try:
             k = demo_candles("15m", 8000, now_ms, False, 2000) if demo else data.history(a, "15m", BACKTEST_DAYS)

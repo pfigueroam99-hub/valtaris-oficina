@@ -1,5 +1,5 @@
 name: Probar mesa (temporal)
-# Prueba temporal con datos reales en la rama de trabajo. Se borra antes de fusionar.
+# Prueba temporal (2) con datos reales en la rama de trabajo. Se borra antes de fusionar.
 on:
   push:
     branches: [claude/project-thread-cfgw5u]
@@ -23,7 +23,7 @@ jobs:
           restore-keys: historia-
       - name: Pasada real sin avisos y estrategias
         run: |
-          ls -la datos/historia || true
+          ls -la datos/historia > prueba_cache.txt 2>&1 || true
           { echo "== run.py"; python run.py --sin-avisos 2>&1 | grep -v '^\[aviso\] noticias';
             echo "== reporte diario"; python run.py --sin-avisos --reporte diario 2>&1 | sed -n '/plan del/,$p';
             echo "== reporte semanal"; python run.py --sin-avisos --reporte semanal 2>&1 | sed -n '/balance/,$p';
@@ -31,6 +31,7 @@ jobs:
             echo "== comite"; python -c "import json;d=json.load(open('docs/data/comite.json'));print(d['texto']);print(d['grupos']);[print(c['a'],c['b'],round(c['rho'],2),c['horas']) for c in d['correlaciones']]";
             echo "== sesiones"; python -c "import json;d=json.load(open('docs/data/sesiones.json'));[print(k,v.get('texto')) for k,v in d.items()]";
           } > prueba_mesa.log 2>&1 || true
+          cat prueba_cache.txt >> prueba_mesa.log
           { echo "== estrategias"; python probar_estrategias.py --anios 5 2>&1; } >> prueba_mesa.log || true
       - name: Guardar resultado en la rama
         run: |

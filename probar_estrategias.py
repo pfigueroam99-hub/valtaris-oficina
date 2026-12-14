@@ -49,7 +49,15 @@ def main() -> int:
                     ref = data.load(a, {"15m": 60})[1]["15m"][-1].c
                 except Exception as e:
                     print(f"[aviso] precio de referencia {a['id']}: {e}", file=sys.stderr)
-                src, candles = historia.load(a, years, CACHE, ref)
+                try:
+                    src, candles = historia.load(a, years, CACHE, ref)
+                except Exception as e:
+                    # Si la fuente falla al actualizar (Dukascopy a veces responde 503), se usa lo que ya está guardado.
+                    candles = historia._read(CACHE / f"{a['id']}_15m.csv.gz")
+                    if len(candles) < 96 * 200:
+                        raise
+                    src = "caché (sin actualizar)"
+                    print(f"[aviso] {a['id']}: no se pudo actualizar ({e}); se usan {len(candles)} velas guardadas", file=sys.stderr)
             if len(candles) < 96 * 200:
                 raise RuntimeError(f"historial muy corto ({len(candles)} velas)")
             row = {"nombre": a.get("nombre", a["id"]), "fuente": src}
