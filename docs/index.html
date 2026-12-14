@@ -3,24 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Valtaris Group SpA · Mesa de trading</title>
+<title>Valtaris Trading Group · Mesa de trading</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <meta name="description" content="Mesa de trading de Valtaris Group SpA: resumen del jefe de traders, analistas técnicos y fundamentales de oro, petróleo y Ethereum, dólar, indicadores y bolsas del mundo.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#121518);--panel:light-dark(#fff,#1c2024);--ink:light-dark(#0b0d0f,#f2f4f6);--mute:light-dark(#4d5761,#9aa5b0);--line:light-dark(#bcc4cc,#2d343b);--soft:light-dark(#eef1f3,#242a30);--buy:#0f8a4a;--sell:#e8251a;--warn:#c77700;--hold:#1d5fbf;--bar:#0b0d0f}
+:root{color-scheme:light dark;--bg:light-dark(#dde3e9,#0b121c);--panel:light-dark(#fff,#132033);--ink:light-dark(#0D1A2E,#f2f5f9);--mute:light-dark(#4d5761,#9aa5b0);--line:light-dark(#c3ccd6,#24364d);--soft:light-dark(#eef2f6,#1a2a40);--buy:#0f8a4a;--sell:#e8251a;--warn:#c77700;--hold:#0670A8;--bar:#0D1A2E;--gold:#C99A4B;--blue:#0670A8}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.1;margin:0}
 h2{font-size:22px}h3{font-size:17px}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-.topbar{background:var(--bar);color:#fff}
+.topbar{background:var(--bar);color:#fff;border-bottom:3px solid var(--gold)}
 .topbar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-block:12px}
 .brand{display:flex;gap:12px;align-items:center}
-.logo{width:42px;height:42px;border-radius:8px;background:#e8251a;display:grid;place-items:center;font:700 22px "Inter Tight",sans-serif}
-.brand b{display:block;font:700 20px/1.1 "Inter Tight",sans-serif}.brand span{font-size:13px;color:#aab4be}
+.mark{width:60px;height:32px;flex:none}
+.brand .word{display:block;font:700 22px/1 "Inter Tight",sans-serif;letter-spacing:.14em}.brand .tg{display:block;font:600 12px/1.4 Inter,sans-serif;letter-spacing:.32em;color:var(--gold);margin-top:3px}
 .clock{font:600 15px Inter;color:#dfe5ea;text-align:right}.clock small{display:block;color:#aab4be;font-weight:400;font-size:13px}
 button,input{font:inherit;font-size:16px}
 button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-weight:600;cursor:pointer}
@@ -32,7 +33,7 @@ section{margin-top:18px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
 .sub{color:var(--mute);font-size:14px}
 .err{color:var(--sell);font-weight:600}
-.boss{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;background:var(--ink);color:var(--bg);border:0}
+.boss{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;background:#0D1A2E;color:#f2f5f9;border:0;border-top:4px solid var(--gold)}
 @media(max-width:860px){.boss{grid-template-columns:minmax(0,1fr)}}
 .boss .who{display:flex;gap:10px;align-items:center;margin-bottom:10px}
 .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 14px "Inter Tight",sans-serif;color:#fff;background:#68737d}
@@ -104,22 +105,45 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
 #cal{height:520px}
+
+/* Oficina ilustrada */
+:root{--floor:light-dark(#cfd6df,#14233a);--wall:light-dark(#eef2f6,#1b2d47);--glass:light-dark(rgba(6,112,168,.08),rgba(42,140,196,.12));--wood:light-dark(#b98b5e,#8a6644);--woodf:light-dark(#8f6943,#6a4d33)}
+.office{position:relative;aspect-ratio:1200/640;border-radius:10px;overflow:hidden;background:var(--floor)}
+.office svg{position:absolute;inset:0;width:100%;height:100%}
+.ob{position:absolute;transform:translateY(-100%);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:12.5px;line-height:1.3;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;text-align:left;min-height:0}
+.ob::after{content:"";position:absolute;left:22px;bottom:-7px;width:12px;height:12px;background:var(--panel);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.ob .t{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-bottom:2px}
+.ob .t b{font-size:12px}.ob .tag{font-size:10.5px;padding:1px 6px}
+.ob.boss-b{background:#0D1A2E;color:#fff;border-color:var(--gold)}.ob.boss-b::after{background:#0D1A2E;border-color:var(--gold)}
+.ob:hover,.ob:focus-visible{z-index:2;outline:2px solid var(--gold)}
+.ln{stroke-dasharray:240;stroke-dashoffset:240;animation:draw 2.4s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.blink{animation:blink 1.6s steps(2) infinite}@keyframes blink{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.ln{animation:none;stroke-dashoffset:0}.blink{animation:none}}
+.oscroll{overflow-x:auto;border-radius:10px}.oscroll .office{min-width:760px}
+.flash{outline:3px solid var(--gold);outline-offset:2px;transition:outline-color 1s}
 footer{color:var(--mute);font-size:13px;margin:22px 0 14px}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}}
 </style>
 </head>
 <body>
 <div class="topbar"><div class="wrap">
-  <div class="brand"><div class="logo" aria-hidden="true">V</div><div><b>Valtaris Group SpA</b><span>Mesa de trading · oro, petróleo y cripto</span></div></div>
+  <div class="brand"><svg class="mark" viewBox="0 0 188 100" aria-hidden="true"><polygon points="0,0 51,0 114,100 65,100" fill="#0670A8"/><polygon points="43,0 51,0 114,100 104,100" fill="#2A8CC4"/><polygon points="139,0 188,0 120,100 112,100 96,64" fill="#B0883A"/><polygon points="139,0 156,0 104,77 96,64" fill="#D6AA60"/></svg><div><b class="word">VALTARIS</b><span class="tg">TRADING GROUP</span></div></div>
   <div style="display:flex;gap:12px;align-items:center"><div class="clock"><span id="clk">--:--</span><small id="age">cargando…</small></div><button id="refresh" type="button">Actualizar</button></div>
 </div></div>
 <div id="tape"></div>
 
 <main class="wrap">
+<section class="card">
+  <div class="colh"><h2>La oficina</h2><nav class="tabs" id="otabs" aria-label="Activo que mira la oficina" style="margin:0"></nav></div>
+  <div class="oscroll"><div class="office" id="office"><svg id="officeSvg" viewBox="0 0 1200 640" role="img" aria-label="Oficina de Valtaris Trading Group con el jefe de mesa y seis analistas en sus escritorios"></svg><div id="bubbles"></div></div></div>
+  <p class="sub" style="margin:8px 0 0">Toca a un analista para ver su análisis completo. En el teléfono, desliza la oficina hacia los lados.</p>
+</section>
+
 <section>
   <div class="card boss">
     <div>
-      <div class="who"><div class="av" style="background:#e8251a">JM</div><div><b>Jefe de mesa</b><div style="font-size:13px;opacity:.75" id="bossTime">Resumen general</div></div></div>
+      <div class="who"><div class="av" style="background:var(--gold)">JM</div><div><b>Jefe de mesa</b><div style="font-size:13px;opacity:.75" id="bossTime">Resumen general</div></div></div>
       <div class="big" id="bTitle">Preparando el informe…</div>
       <p id="bCtx"></p>
       <ul id="bFoco"></ul>
@@ -199,7 +223,7 @@ footer{color:var(--mute);font-size:13px;margin:22px 0 14px}
   <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Activo</th><th>Decisión</th><th>Entrada</th><th>Stop</th><th>TP</th><th>Motivo</th></tr></thead><tbody id="hist"></tbody></table></div>
 </section>
 
-<footer>Valtaris Group SpA · Uso interno. Las decisiones salen de reglas fijas y verificables: solo la estrategia con backtest validado en cada activo puede pedir COMPRAR o VENDER; tendencia, momentum, volatilidad, fundamental y noticias son contexto. No hay IA decidiendo ni órdenes automáticas: la ejecución es manual en XTB. Fuentes: CNBC (futuros, divisas e índices, con algunos minutos de retraso), Binance, Banco Central de Chile vía mindicador.cl, Google Noticias y widgets de TradingView. Los CFD de XTB pueden cotizar distinto. No es asesoramiento financiero.</footer>
+<footer>Valtaris Trading Group · Valtaris Group SpA · Uso interno. Las decisiones salen de reglas fijas y verificables: solo la estrategia con backtest validado en cada activo puede pedir COMPRAR o VENDER; tendencia, momentum, volatilidad, fundamental y noticias son contexto. No hay IA decidiendo ni órdenes automáticas: la ejecución es manual en XTB. Fuentes: CNBC (futuros, divisas e índices, con algunos minutos de retraso), Binance, Banco Central de Chile vía mindicador.cl, Google Noticias y widgets de TradingView. Los CFD de XTB pueden cotizar distinto. No es asesoramiento financiero.</footer>
 </main>
 
 <script>
@@ -275,7 +299,7 @@ function agentCard(o,adj,extra=''){
   const m=Object.entries(o.metrics||{}).filter(([k,v])=>typeof v==='number').map(([k,v])=>`${k.replace(/_/g,' ')} ${f(v)}`).join(' · ');
   const nums=o.entry!=null&&o.rec!=='NADA'?`<div class="nums"><div>Entrada<b>${esc(f(adj(o.entry)))}</b></div><div>Stop<b>${esc(f(adj(o.sl)))}</b></div><div>Objetivo<b>${esc(f(adj(o.tp)))}</b></div></div>`:'';
   const p=PEOPLE[o.agent]||['AN',o.name,'#68737d'];
-  return `<article class="card agent"><div class="head"><div style="display:flex;gap:10px;align-items:center"><div class="av" style="background:${p[2]}">${p[0]}</div><div><h3>${esc(o.name)}</h3><div class="role">${esc(o.role)}</div></div></div><span class="tag ${esc(o.rec)}">${esc(LABEL[o.rec]||o.rec)}</span></div><p>${esc(o.why)}</p>${nums}${extra}${m&&o.agent!=='riesgo'?`<div class="metrics">${esc(m)}</div>`:''}</article>`}
+  return `<article class="card agent" id="ag-${esc(o.agent)}"><div class="head"><div style="display:flex;gap:10px;align-items:center"><div class="av" style="background:${p[2]}">${p[0]}</div><div><h3>${esc(o.name)}</h3><div class="role">${esc(o.role)}</div></div></div><span class="tag ${esc(o.rec)}">${esc(LABEL[o.rec]||o.rec)}</span></div><p>${esc(o.why)}</p>${nums}${extra}${m&&o.agent!=='riesgo'?`<div class="metrics">${esc(m)}</div>`:''}</article>`}
 
 function render(){
   if(!data)return;const a=data.activos.find(x=>x.id===sel);
@@ -312,15 +336,15 @@ function render(){
   const age=(Date.now()-data.generado_ms)/60000;
   $('status').textContent=`${a.fuente} · ${f(price)} · vela de las ${tm(a.vela_cerrada_ms)}`;
   $('age').innerHTML=`análisis de hace ${Math.round(age)} min`+(age>40?' · <span style="color:#ff8a80;font-weight:600">desactualizado, no operes</span>':'');
-  document.title=(dec==='NO OPERAR'?'':'● ')+dec+' '+a.id+' · Valtaris';
-  tv(a.tradingview);
+  document.title=(dec==='NO OPERAR'?'':'● ')+dec+' '+a.id+' · Valtaris Trading';
+  tv(a.tradingview);renderOffice();
 }
 
 function renderFeed(){
   const key=String(data.generado_ms),fresh=key!==feedKey;feedKey=key;
   const msgs=[];data.activos.forEach(a=>a.agentes.forEach(o=>msgs.push({a,o})));
   $('feed').innerHTML=msgs.map(({a,o},i)=>{const p=PEOPLE[o.agent]||['AN',o.name,'#68737d'];
-    return `<div class="msg${fresh?' new':''}" style="${fresh?`animation-delay:${Math.min(i*70,2800)}ms`:''}"><div class="av" style="background:${p[2]}">${p[0]}</div><div class="bubble"><div class="h"><b>${esc(p[1])}</b><span>${esc(a.nombre)}</span><span>${tm(data.generado_ms)}</span><span class="tag ${esc(o.rec)}" style="font-size:11px;padding:1px 7px">${esc(LABEL[o.rec]||o.rec)}</span></div><p>${esc(o.why)}</p></div></div>`}).join('')}
+    return `<div class="msg${fresh?' new':''}" style="${fresh?`animation-delay:${Math.min(i*70,2800)}ms`:''}"><div class="av" style="background:${p[2]}">${p[0]}</div><div class="bubble"><div class="h"><b>${esc(p[1])}</b><span>${esc(a.nombre)}</span><span>${tm(data.generado_ms)}</span><span class="tag ${esc(o.rec)}" style="font-size:11px;padding:1px 7px">${esc(LABEL[o.rec]||o.rec)}</span></div><p>${esc(shortMsg(o,null,a))}</p><details><summary class="sub" style="cursor:pointer">ver detalle</summary><p>${esc(o.why)}</p></details></div></div>`}).join('')}
 
 function renderMarkets(){
   const m=data.mercado||{};
@@ -365,6 +389,73 @@ function widget(box,file,conf){box.innerHTML='<div class="tradingview-widget-con
 function tv(sym){if(!sym||tvSym===sym)return;tvSym=sym;widget($('tv'),'embed-widget-advanced-chart.js',{autosize:true,symbol:sym,interval:'15',timezone:TZ,theme:dark()?'dark':'light',style:'1',locale:'es',allow_symbol_change:true,studies:['STD;Bollinger_Bands','STD;Average_Directional_Index'],support_host:'https://www.tradingview.com'})}
 widget($('tape'),'embed-widget-ticker-tape.js',{symbols:[{proName:'TVC:GOLD',title:'Oro'},{proName:'TVC:UKOIL',title:'Brent'},{proName:'TVC:USOIL',title:'WTI'},{proName:'FX_IDC:USDCLP',title:'Dólar Chile'},{proName:'TVC:DXY',title:'DXY'},{proName:'FOREXCOM:SPXUSD',title:'S&P 500'},{proName:'BINANCE:ETHUSDT',title:'Ethereum'},{proName:'FX:EURUSD',title:'EUR/USD'}],showSymbolLogo:true,isTransparent:true,displayMode:'adaptive',colorTheme:dark()?'dark':'light',locale:'es'});
 widget($('cal'),'embed-widget-events.js',{colorTheme:dark()?'dark':'light',isTransparent:true,width:'100%',height:'100%',locale:'es',importanceFilter:'0,1',countryFilter:'us,cl,eu,cn,gb,jp,br'});
+
+
+/* ---------- Mensajes cortos ---------- */
+function shortMsg(o,sz,a){const m=o.metrics||{},r=o.rec,nv=a&&a.backtest&&!a.backtest.validada?' Sin validar en este activo.':'';
+  switch(o.agent){
+    case 'bollinger':return r==='COMPRAR'||r==='VENDER'?`${r==='COMPRAR'?'Compra':'Venta'} en ${f(o.entry)}, stop ${f(o.sl)}, TP ${f(o.tp)}.${nv}`:r==='MANTENER'?`Posición abierta: salida en la media ${f(o.tp)}.`:r==='CERRAR'?'Cerrar la posición ahora.':m.adx>=25?`Tendencia fuerte (ADX ${f(m.adx,0)}): no busco reversión.`:'Precio dentro de las bandas: sin señal.';
+    case 'tendencia':return r==='COMPRAR'?'Tendencia alcista firme en 1 hora.':r==='VENDER'?'Tendencia bajista firme en 1 hora.':o.direction?`Sesgo ${o.direction>0?'alcista':'bajista'}, pero débil.`:'Sin tendencia clara.';
+    case 'momentum':return `RSI ${f(m.rsi,0)}: `+(r==='COMPRAR'?'sobreventa girando al alza.':r==='VENDER'?'sobrecompra girando a la baja.':'sin extremo.');
+    case 'volatilidad':return r==='OK'?'Volatilidad normal.':r==='PRECAUCION'?'Volatilidad alta: revisa el spread.':(o.why.split('.')[0]+'.');
+    case 'fundamental':return `Sesgo ${o.direction>0?'alcista':o.direction<0?'bajista':'neutral'} (puntaje ${m.puntaje>0?'+':''}${m.puntaje??0}).`;
+    case 'riesgo':return r==='BLOQUEADO'?(/mínimo/.test(o.why)?'Bloqueado: no alcanza el lote mínimo.':/vetó/.test(o.why)?'Bloqueado por volatilidad.':'Bloqueado por las reglas de riesgo.'):sz?`${sz.lots.toFixed(2)} lotes, riesgo ${f(sz.risk)} USD.`:'Reglas en orden.';
+  }return o.why.split('.')[0]+'.'}
+
+/* ---------- Oficina ilustrada ---------- */
+const DESKS=[['bollinger',440,160,230],['tendencia',700,160,230],['momentum',960,160,220],['fundamental',100,445,260],['volatilidad',470,445,260],['riesgo',840,445,260]];
+const SHIRT={bollinger:'#2A8CC4',tendencia:'#5b6b7c',momentum:'#7a4cc2',volatilidad:'#c77700',fundamental:'#0e7c86',riesgo:'#b23a3a'};
+const HAIR={bollinger:'#3b2a20',tendencia:'#c9a14a',momentum:'#1d1d1d',volatilidad:'#6b3e26',fundamental:'#9a9a9a',riesgo:'#2b1d14'};
+const recColor=r=>r==='COMPRAR'||r==='OK'?'#22c55e':r==='VENDER'||r==='VETO'||r==='BLOQUEADO'?'#ef4444':r==='PRECAUCION'||r==='CERRAR'?'#f59e0b':r==='MANTENER'?'#38bdf8':'#7aa7d6';
+function chart(x,y,w,h,r,seed){const n=9,pts=[];let v=.5;for(let i=0;i<n;i++){const d=r==='COMPRAR'||r==='OK'?-.07:r==='VENDER'||r==='VETO'||r==='BLOQUEADO'?.07:0;v=Math.min(.9,Math.max(.1,v+d+Math.sin(i*1.7+seed)*.12));pts.push(`${(x+4+i*(w-8)/(n-1)).toFixed(1)},${(y+4+v*(h-8)).toFixed(1)}`)}
+  return `<polyline class="ln" points="${pts.join(' ')}" fill="none" stroke="${recColor(r)}" stroke-width="2" style="animation-delay:${(seed%5)*.2}s"/>`}
+function desk(key,x,y,w,r,i){const mw=(w-40)/3;let g='';
+  for(let k=0;k<3;k++){const mx=x+10+k*(mw+10);g+=`<rect x="${mx+mw/2-3}" y="${y+46}" width="6" height="12" fill="#55606c"/><rect x="${mx}" y="${y}" width="${mw}" height="46" rx="3" fill="#0f1b2b" stroke="#2b3b52" stroke-width="2"/>${chart(mx,y,mw,46,k===1?r:(k?'NADA':r),i*3+k)}`}
+  const cx=x+w/2;
+  g+=`<rect x="${x}" y="${y+56}" width="${w}" height="26" rx="3" fill="var(--wood)"/><rect x="${x}" y="${y+80}" width="${w}" height="8" fill="var(--woodf)"/>
+  <rect x="${cx-30}" y="${y+62}" width="60" height="9" rx="2" fill="#2f3a46"/><circle cx="${x+w-22}" cy="${y+68}" r="6" fill="#f5f5f5" stroke="#bbb"/>
+  <rect x="${cx-26}" y="${y+86}" width="52" height="56" rx="12" fill="#2c3440"/>
+  <ellipse cx="${cx}" cy="${y+112}" rx="33" ry="19" fill="${SHIRT[key]}"/>
+  <circle cx="${cx}" cy="${y+86}" r="17" fill="#e7b995"/><path d="M${cx-17} ${y+86}a17 17 0 0 1 34 0a17 15 0 0 0 -34 0z" fill="${HAIR[key]}"/><circle cx="${cx}" cy="${y+84}" r="15.5" fill="${HAIR[key]}"/>
+  <path d="M${cx-18} ${y+88}a18 18 0 0 1 36 0" fill="none" stroke="#1d1d1d" stroke-width="3"/><rect x="${cx-21}" y="${y+84}" width="6" height="10" rx="2" fill="#1d1d1d"/><rect x="${cx+15}" y="${y+84}" width="6" height="10" rx="2" fill="#1d1d1d"/>
+  <circle cx="${x+w-8}" cy="${y-6}" r="5" fill="${recColor(r)}" class="blink"/>
+  <text x="${cx}" y="${y+160}" text-anchor="middle" font-size="14" font-family="Inter,sans-serif" fill="var(--mute)">${esc((PEOPLE[key]||[])[1]||key)}</text>`;
+  return `<g data-ag="${key}" style="cursor:pointer">${g}</g>`}
+function bossRoom(a,dec){const col=dec==='COMPRAR'?'#22c55e':dec==='VENDER'?'#ef4444':dec==='MANTENER'?'#38bdf8':dec==='CERRAR'?'#f59e0b':'#9fb3c8';
+  return `<g data-ag="jefe" style="cursor:pointer">
+  <rect x="20" y="80" width="360" height="300" fill="var(--glass)" stroke="#8fb3cf" stroke-width="3"/>
+  <line x1="20" y1="300" x2="20" y2="360" stroke="var(--floor)" stroke-width="6"/>
+  <rect x="40" y="92" width="180" height="70" rx="4" fill="#0f1b2b" stroke="#2b3b52" stroke-width="3"/>
+  <text x="130" y="118" text-anchor="middle" font-size="13" font-family="Inter,sans-serif" fill="#9fb3c8">${esc(a.nombre)}</text>
+  <text x="130" y="146" text-anchor="middle" font-size="22" font-weight="700" font-family="Inter Tight,sans-serif" fill="${col}">${esc(dec)}</text>
+  <circle cx="345" cy="350" r="16" fill="#2f7d4a"/><circle cx="335" cy="340" r="11" fill="#3c9a5c"/><rect x="337" y="352" width="16" height="16" rx="3" fill="#8a6644"/>
+  <rect x="246" y="210" width="44" height="54" rx="12" fill="#2c3440"/>
+  <rect x="236" y="228" width="64" height="44" rx="14" fill="#0D1A2E"/><polygon points="268,230 263,250 268,262 273,250" fill="#C99A4B"/>
+  <circle cx="268" cy="212" r="18" fill="#e7b995"/><path d="M250 208a18 16 0 0 1 36 0q-18-8-36 0z" fill="#5a4636"/>
+  <circle cx="261" cy="212" r="4.5" fill="none" stroke="#1d1d1d" stroke-width="1.6"/><circle cx="275" cy="212" r="4.5" fill="none" stroke="#1d1d1d" stroke-width="1.6"/><line x1="265.5" y1="212" x2="270.5" y2="212" stroke="#1d1d1d" stroke-width="1.6"/>
+  <path d="M262 221q6 4 12 0" fill="none" stroke="#7a4a32" stroke-width="1.6"/>
+  <rect x="190" y="262" width="170" height="28" rx="3" fill="var(--wood)"/><rect x="190" y="288" width="170" height="8" fill="var(--woodf)"/>
+  <rect x="300" y="250" width="44" height="14" rx="2" fill="#0f1b2b"/><rect x="205" y="267" width="40" height="5" rx="2" fill="#f2f2f2"/>
+  <text x="200" y="372" text-anchor="middle" font-size="14" font-family="Inter,sans-serif" fill="var(--mute)">Jefe de mesa</text></g>`}
+function renderOffice(){
+  if(!data)return;const a=data.activos.find(x=>x.id===sel);if(!a)return;
+  $('otabs').innerHTML=data.activos.map(x=>`<button type="button" data-id="${esc(x.id)}" aria-pressed="${x.id===sel}">${esc(x.nombre)}</button>`).join('');
+  const c=cfg(a),cs=a.consenso,sz=cs.entry!=null?sizeLocal(cs.entry,cs.sl,c):null;
+  const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o]));
+  const wall=`<rect x="0" y="0" width="1200" height="64" fill="var(--wall)"/>${[40,190,340].map(x=>`<rect x="${x}" y="10" width="120" height="40" rx="3" fill="#9cc9e6" opacity=".55"/>`).join('')}
+   <rect x="470" y="8" width="520" height="48" rx="5" fill="#0D1A2E" stroke="#C99A4B" stroke-width="2"/>
+   <text x="490" y="38" font-size="15" font-family="Inter,sans-serif" fill="#e8eef5" textLength="480" lengthAdjust="spacingAndGlyphs">${data.activos.map(x=>`${esc(x.id)} ${esc(x.consenso.decision)}`).join(' · ')}</text>
+   <rect x="1030" y="14" width="34" height="46" rx="6" fill="#bfe3f5" stroke="#8fb3cf"/><rect x="1036" y="4" width="22" height="12" rx="3" fill="#7cc4ea"/>
+   <circle cx="1130" cy="40" r="20" fill="#2f7d4a"/><circle cx="1150" cy="30" r="14" fill="#3c9a5c"/>`;
+  const keys=DESKS.filter(([k])=>ag[k]);
+  $('officeSvg').innerHTML=`<rect width="1200" height="640" fill="var(--floor)"/>`+wall+bossRoom(a,cs.decision)+keys.map(([k,x,y,w],i)=>desk(k,x,y,w,ag[k].rec,i)).join('');
+  const pos=(x,y,w)=>`left:${(x/12).toFixed(2)}%;top:${(y/6.4).toFixed(2)}%;width:${(w/12).toFixed(2)}%`;
+  const d=cs.decision,bossTxt=d==='COMPRAR'||d==='VENDER'?`${d==='COMPRAR'?'Comprar':'Vender'} en ${f(cs.entry)}, SL ${f(cs.sl)}, TP ${f(cs.tp)}.`:d==='MANTENER'?`Mantener. Salida en ${f(cs.tp)}, stop ${f(cs.sl)}.`:d==='CERRAR'?'Cerrar la posición ahora.':cs.observacion?'Hay señal, pero sin validar: no operamos.':'Sin entrada por ahora. Paciencia.';
+  $('bubbles').innerHTML=`<button type="button" class="ob boss-b" data-ag="jefe" style="${pos(40,200,240)}"><div class="t"><b>Jefe de mesa</b><span class="tag ${esc(cs.decision)}">${esc(cs.decision)}</span></div><div class="m">${esc(bossTxt)}</div></button>`+
+    keys.map(([k,x,y,w])=>{const o=ag[k],p=PEOPLE[k];return `<button type="button" class="ob" data-ag="${k}" style="${pos(x,y-14,w)}"><div class="t"><b>${esc(p[1])}</b><span class="tag ${esc(o.rec)}">${esc(LABEL[o.rec]||o.rec)}</span></div><div class="m">${esc(shortMsg(o,k==='riesgo'?sz:null,a))}</div></button>`}).join('')}
+function goAgent(k){const el=k==='jefe'?document.querySelector('.boss'):$('ag-'+k);if(!el)return;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}
+$('office').addEventListener('click',e=>{const t=e.target.closest('[data-ag]');if(t)goAgent(t.dataset.ag)});
+$('otabs').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;sel=b.dataset.id;save('valtarisSel',sel);fillAssetCfg(data.activos.find(x=>x.id===sel));render()});
 
 function renderAll(){renderBoss();const a=data.activos.find(x=>x.id===sel);if(a)fillAssetCfg(a);render();renderFeed();renderMarkets();renderHist()}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;sel=b.dataset.id;save('valtarisSel',sel);fillAssetCfg(data.activos.find(x=>x.id===sel));render()});
