@@ -51,7 +51,9 @@ def main() -> int:
     out["reglas"] = {"rejilla": evaluacion.GRID, "entrenamiento_meses": evaluacion.TRAIN_MESES,
                      "prueba_meses": evaluacion.TEST_MESES, "min_operaciones": evaluacion.MIN_OPS_OOS,
                      "min_profit_factor": evaluacion.MIN_PF_OOS}
-    for a in cfg["activos"]:
+    # Primero los activos de descarga rápida (HistData, Binance); los que solo tienen Dukascopy, al final,
+    # para que su descarga lenta no deje sin tiempo a los demás.
+    for a in sorted(cfg["activos"], key=lambda x: bool(x.get("dukascopy")) and not x.get("histdata")):
         if only and a["id"] not in only:
             continue
         t = time.time()
