@@ -41,6 +41,23 @@ section{margin-top:18px}
 .boss p{margin:0 0 10px;font-size:16px}
 .boss ul{margin:0;padding-left:18px}.boss li{font-size:15px;margin:4px 0}
 .acts{display:grid;gap:8px;align-content:start}
+.btab{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
+.btab th,.btab td{text-align:left;padding:7px 8px;border-bottom:1px solid #ffffff1f;vertical-align:top}
+.btab th{font-size:12px;opacity:.7;font-weight:600}
+.btab td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btab .tag{font-size:11px}
+.btab .gat{font-size:13px;opacity:.9}
+.bscroll{overflow-x:auto}
+@media(max-width:700px){.btab tr:first-child{display:none}.btab tr{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid #ffffff1f}
+.btab td{border:0;padding:0}.btab td[data-l]::before{content:attr(data-l) " ";opacity:.65;font-size:12px}.btab td.gat{grid-column:1/-1}}
+.up2{color:#4cc38a}.dn2{color:#ff7a70}
+.act ul{margin:4px 0 0;padding-left:16px}.act li{font-size:14px;margin:2px 0}
+.act a{color:inherit;font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip2{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13px;white-space:nowrap}
+.chip2 b{font-weight:700}
+.dcard .head{font-weight:600;font-size:15px;margin:6px 0 0}
+.dcard details{margin-top:8px}.dcard summary{cursor:pointer;font-size:13px;color:var(--mute);font-weight:600}
 .act{border-radius:10px;padding:10px 12px;background:rgba(127,127,127,.18);font-size:15px}
 .act b{display:block;font:700 13px Inter;opacity:.85;margin-bottom:2px}
 .act.COMPRAR{background:var(--buy);color:#fff}.act.VENDER{background:var(--sell);color:#fff}.act.MANTENER{background:var(--hold);color:#fff}.act.CERRAR{background:var(--warn);color:#fff}
@@ -170,7 +187,7 @@ footer{color:var(--mute);font-size:13px;margin:22px 0 14px}
       <div class="who"><div class="av" style="background:var(--gold)">JM</div><div><b>Jefe de mesa</b><div style="font-size:13px;opacity:.75" id="bossTime">Resumen general</div></div></div>
       <div class="big" id="bTitle">Preparando el informe…</div>
       <p id="bCtx"></p>
-      <ul id="bFoco"></ul>
+      <div class="bscroll" id="bFoco"></div>
       <p id="bClose" style="margin-top:10px;font-weight:600"></p>
     </div>
     <div class="acts" id="bActs"></div>
@@ -263,7 +280,7 @@ const TZ='America/Santiago';
 const tm=ms=>new Date(ms).toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ});
 const LABEL={PRECAUCION:'PRECAUCIÓN'};
 const PEOPLE={bollinger:['RV','Analista de reversión','#0f8a4a'],tendencia:['TD','Analista de tendencia','#1d5fbf'],momentum:['MO','Analista de momentum','#7a4cc2'],volatilidad:['VO','Analista de volatilidad','#c77700'],fundamental:['FU','Analista fundamental','#0e7c86'],riesgo:['RG','Gestor de riesgo','#e8251a'],sentimiento:['SE','Analista de sentimiento','#5b6b7c']};
-let data=null,hist=[],sel=null,live={},tvSym='',feedKey='';
+let cal=null,data=null,hist=[],sel=null,live={},tvSym='',feedKey='';
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 sel=load('valtarisSel',null);
@@ -306,6 +323,7 @@ async function minute(){await Promise.all(data?data.activos.filter(a=>a.binance)
 async function refresh(){
   try{data=await getJSON('data/ultimo.json')}catch(e){$('age').innerHTML='<span class="err">sin análisis publicado</span>';return}
   try{hist=await getJSON('data/historial.json')}catch(e){hist=[]}
+  try{cal=await getJSON('data/calendario.json')}catch(e){cal=null}
   if(!data.activos.some(a=>a.id===sel))sel=data.activos[0]?.id;
   renderAll();minute()}
 
@@ -324,12 +342,34 @@ function riskText(a,c,sz){
     if(m.atr){const z=sizeLocal(p,p-1.5*m.atr,c,a);t+=z.lots>=c.lmin?` Hoy una operación típica en ${a.activo_xtb} sería de ${z.lots.toFixed(2)} lotes.`:` Hoy una operación típica en ${a.activo_xtb} con el lote mínimo arriesga ${money(z.minRisk,c)}: no alcanza con tus reglas. Necesitarías unos ${money(z.capMin,c)}.`}}
   return t}
 /* ---------- Jefe ---------- */
-function renderBoss(){const j=data.jefe||{};
-  $('bTitle').textContent=j.titular||'';$('bCtx').textContent=j.contexto||'';
-  $('bFoco').innerHTML=(j.foco||[]).map(x=>`<li>${esc(x)}</li>`).join('');$('bClose').textContent=j.cierre||'';
+function dirTxt(d){return d>0?'<span class="up2">alcista</span>':d<0?'<span class="dn2">bajista</span>':'lateral'}
+/* Qué tendría que pasar para que la reversión dé entrada en este activo (nivel gatillo y distancia). */
+function gatillo(a){const cs=a.consenso,bb=a.agentes.find(o=>o.agent==='bollinger'),m=bb?.metrics||{},p=live[a.id]??a.precio_fuente;
+  if(['COMPRAR','VENDER','MANTENER','CERRAR'].includes(cs.decision))return {txt:bossLine(cs),dist:0};
+  const val=a.backtest?.validada;
+  if(m.adx>=25)return {txt:`Esperar: tendencia fuerte (ADX ${f(m.adx,0)}, tiene que bajar de 25).`,dist:99};
+  if(!m.banda_inf)return {txt:'Sin datos.',dist:99};
+  const dLo=(p-m.banda_inf)/(m.atr||1),dUp=(m.banda_sup-p)/(m.atr||1),pc=x=>f(Math.abs(x/p*100),1)+'%';
+  return {txt:`Compra si cierra bajo ${f(m.banda_inf)} (−${pc(p-m.banda_inf)}) · venta sobre ${f(m.banda_sup)} (+${pc(m.banda_sup-p)})`+'',dist:val?Math.min(dLo,dUp):50+Math.min(dLo,dUp)}}
+function renderBoss(){const j=data.jefe||{},macro=data.mercado?.macro||{};
+  $('bTitle').textContent=j.titular||'';$('bCtx').textContent=j.contexto||'';$('bClose').textContent=j.cierre||'';
   $('bossTime').textContent='Informe de las '+tm(data.generado_ms)+' (hora de Chile)';
-  const acts=j.acciones||[];
-  $('bActs').innerHTML=acts.length?acts.map(a=>`<div class="act ${esc(a.tipo)}"><b>${esc(a.activo)} · ${esc(a.tipo==='OBS'?'solo observación':a.tipo)}</b>${esc(a.texto)}</div>`).join(''):'<div class="act"><b>Órdenes del día</b>Sin órdenes por ahora. Ningún activo tiene señal validada.</div>'}
+  const rows=data.activos.map(a=>{const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o])),q=macro[a.macro_id]||{},cs=a.consenso,g=gatillo(a);
+    return `<tr><td><b>${esc(a.nombre)}</b><div class="gat">${esc(a.activo_xtb)}</div></td><td class="n">${f(live[a.id]??a.precio_fuente)}</td><td class="n ${q.cambio_pct>0?'up2':q.cambio_pct<0?'dn2':''}">${q.cambio_pct==null?'–':pct(q.cambio_pct)}</td><td data-l="Tendencia">${dirTxt(ag.tendencia?.direction)}</td><td data-l="Macro">${dirTxt(ag.fundamental?.direction).replace('lateral','neutral')}</td><td><span class="tag ${esc(cs.decision)}">${esc(cs.decision)}</span>${a.backtest?.validada?'':'<div class="gat">sin validar</div>'}</td><td class="gat">${esc(g.txt)}</td></tr>`}).join('');
+  $('bFoco').innerHTML=`<table class="btab"><tr><th>Activo</th><th class="n">Precio</th><th class="n">Día</th><th>Tendencia</th><th>Sesgo macro</th><th>Decisión</th><th>Qué falta para entrar</th></tr>${rows}</table>`;
+  // Columna derecha: órdenes, lo más cerca de una señal, calendario de hoy, riesgo y tu día.
+  const acts=(j.acciones||[]).filter(x=>x.tipo!=='OBS');
+  let h=acts.length?acts.map(a=>`<div class="act ${esc(a.tipo)}"><b>${esc(a.activo)} · ${esc(a.tipo)}</b>${esc(a.texto)}</div>`).join(''):'<div class="act"><b>Órdenes del día</b>Sin órdenes por ahora. Cuando haya una, te llega por Telegram con entrada, stop, take profit y lotes.</div>';
+  const near=data.activos.map(a=>({a,g:gatillo(a)})).filter(x=>x.g.dist>0&&x.g.dist<50).sort((x,y)=>x.g.dist-y.g.dist).slice(0,3);
+  h+=`<div class="act"><b>Más cerca de una señal (activos validados)</b>${near.length?'<ul>'+near.map(x=>`<li><b>${esc(x.a.nombre)}</b>: a ${f(x.g.dist,1)} ATR de la banda. ${esc(x.g.txt)}</li>`).join('')+'</ul>':'Ningún activo validado está en rango ahora (todos con tendencia fuerte o sin validar).'}</div>`;
+  const hoy=new Date().toLocaleDateString('en-CA',{timeZone:TZ});
+  const evs=(cal?.eventos||[]).filter(e=>new Date(e.ms).toLocaleDateString('en-CA',{timeZone:TZ})===hoy&&e.ms>Date.now()-3600e3);
+  const prox=(cal?.eventos||[]).find(e=>e.impacto==='alto'&&e.ms>Date.now());
+  h+=`<div class="act"><b>Calendario de hoy (hora Chile)</b>${evs.length?'<ul>'+evs.slice(0,5).map(e=>`<li>${tm(e.ms)} ${esc(e.nombre)} <span style="opacity:.7">(${esc(e.impacto)}: ${e.activos.map(esc).join(', ')})</span></li>`).join('')+'</ul>':'Sin datos fuertes hoy.'+(prox?` Próximo: ${esc(prox.nombre)}, ${new Date(prox.ms).toLocaleString('es-CL',{weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ})}.`:'')}</div>`;
+  const cm=data.comite||{},c2=load('valtarisCfg2',{});
+  const tu=c2.pnlHoy!==undefined&&c2.pnlHoy!==''?`<br>Tu día (bitácora): <b class="${+c2.pnlHoy>0?'up2':+c2.pnlHoy<0?'dn2':''}">${pct(+c2.pnlHoy)}</b>, ${+c2.abiertas||0} posiciones abiertas.`:'';
+  h+=`<div class="act"><b>Riesgo · comité ${cm.estado==='rojo'?'🔴':cm.estado==='amarillo'?'🟡':'🟢'}</b>${esc(cm.texto||'Sin datos del comité.')}${tu}<div style="margin-top:6px"><a href="mesa.html">Abrir la Mesa: bitácora y calendario →</a></div></div>`;
+  $('bActs').innerHTML=h}
 
 /* ---------- Escritorio ---------- */
 function agentCard(o,adj,extra=''){
@@ -526,7 +566,19 @@ function renderDetail(a,c,sz){
   const box=$('odetail');box.hidden=false;const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o]));
   box.innerHTML=['jefe','bollinger','tendencia','momentum','fundamental','volatilidad','riesgo'].filter(k=>k==='jefe'||a.agentes.some(o=>o.agent===k)).map(k=>{
     const p=k==='jefe'?['JM','Jefe de mesa','#C99A4B']:PEOPLE[k];const rec=k==='jefe'?a.consenso.decision:a.agentes.find(o=>o.agent===k).rec;
-    return `<article class="dcard" data-ag="${k}" id="dc-${k}"><div class="h"><span class="avi" style="background-image:url(personajes/${k}_cara.webp?v=5)" aria-hidden="true"></span><b>${esc(p[1])}</b><span class="tag ${esc(rec)}" style="margin-left:auto">${esc(LABEL[rec]||rec)}</span><button type="button" class="say" data-say="${k}" aria-label="Escuchar a ${esc(p[1])}">▶</button></div><p>${esc(mode==='detalle'?detailMsg(k,a,c,sz):k==='jefe'?bossLine(a.consenso):shortMsg(ag[k],k==='riesgo'?sz:null,a))}</p></article>`}).join('')}
+    const head=k==='jefe'?(gatillo(a).txt):shortMsg(ag[k],k==='riesgo'?sz:null,a);
+    return `<article class="dcard" data-ag="${k}" id="dc-${k}"><div class="h"><span class="avi" style="background-image:url(personajes/${k}_cara.webp?v=5)" aria-hidden="true"></span><b>${esc(p[1])}</b><span class="tag ${esc(rec)}" style="margin-left:auto">${esc(LABEL[rec]||rec)}</span><button type="button" class="say" data-say="${k}" aria-label="Escuchar a ${esc(p[1])}">▶</button></div><p class="head">${esc(head)}</p><div class="chips">${keyChips(k,a,c,sz).map(([l,v])=>`<span class="chip2">${esc(l)} <b>${esc(v)}</b></span>`).join('')}</div><details${mode==='detalle'?' open':''}><summary>Por qué</summary><p>${esc(detailMsg(k,a,c,sz))}</p></details></article>`}).join('')}
+/* El dato clave de cada analista, en pocas palabras. */
+function keyChips(k,a,c,sz){const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o])),o=ag[k]||{},m=o.metrics||{},bt=a.backtest||{},p=live[a.id]??a.precio_fuente;
+  switch(k){
+    case 'jefe':return [['Backtest 90 d',bt.validada?'validado':'sin validar'],['Profit factor',bt.profit_factor!=null?f(bt.profit_factor):'–'],...(a.consenso.confianza?[['Confianza',a.consenso.confianza]]:[])];
+    case 'bollinger':return [['ADX',`${f(m.adx,0)} / 25`],['A la banda inferior',`${f((p-m.banda_inf)/(m.atr||1),1)} ATR`],['A la superior',`${f((m.banda_sup-p)/(m.atr||1),1)} ATR`]];
+    case 'tendencia':return [['EMA 50 vs 200',m.ema50>m.ema200?'arriba':'abajo'],['ADX 1 h',f(m.adx,0)]];
+    case 'momentum':return [['RSI',f(m.rsi,0)],['Impulso MACD',m.macd_hist>m.macd_hist_prev?'mejora ↑':'empeora ↓']];
+    case 'volatilidad':return [['Volatilidad',`${f(m.ratio,1)}× lo normal`],['Datos',`${f(m.antiguedad_min,0)} min`]];
+    case 'fundamental':return [['Puntaje macro',`${m.puntaje>0?'+':''}${m.puntaje??0}`]];
+    case 'riesgo':return [['Pérdida máx. por operación',money(c.capUsd*c.riesgo/100,c)],['Posiciones máx.',String(data.cuenta?.posiciones_max||1)]];
+  }return []}
 function setMode(m){mode=m;save('valtarisModo',m);$('mResumen').setAttribute('aria-pressed',m==='resumen');$('mDetalle').setAttribute('aria-pressed',m==='detalle');render()}
 $('mResumen').addEventListener('click',()=>setMode('resumen'));$('mDetalle').addEventListener('click',()=>setMode('detalle'));
 $('odetail').addEventListener('click',e=>{const sb=e.target.closest('[data-say]');if(sb){const it=speechQueue.find(x=>x.k===sb.dataset.say);if(it)say([it])}});
