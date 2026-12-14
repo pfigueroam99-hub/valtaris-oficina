@@ -1,0 +1,151 @@
+"""Valtaris · estrategias por perfil (intradía, mediano y largo plazo), probadas con años de historia.
+
+Uso:
+  python investigar_horizontes.py                 todos los activos; escribe docs/data/horizontes.json
+  python investigar_horizontes.py --solo ORO,SP500
+  python investigar_horizontes.py --demo          velas simuladas, sin internet (para probar el código)
+
+Las estrategias y las pruebas están en valtaris/horizontes.py. Solo se marcan "adoptada" las que ganan
+fuera de muestra con los costos de XTB. GitHub Actions lo corre cada domingo (.github/workflows/horizontes.yml).
+"""
+from __future__ import annotations
+
+import argparse
+import random
+import sys
+import time
+import tomllib
+from pathlib import Path
+
+from valtaris import data, diario, historia, horizontes, store
+from valtaris.data import Candle
+
+ROOT = Path(__file__).parent
+OUT = ROOT / "docs" / "data" / "horizontes.json"
+CACHE_15M = ROOT / "datos" / "historia"
+CACHE_1D = ROOT / "datos" / "diario"
+
+
+def demo(n: int, step: int, seed: int) -> list[Candle]:
+    rnd = random.Random(seed)
+    t0 = int(time.time() * 1000) - n * step
+    t0 -= t0 % step
+    px, out, drift = 100.0, [], 0.0
+    for i in range(n):
+        if i % 500 == 0:
+            drift = rnd.gauss(0, 0.0004)
+        o = px
+        px *= 1 + drift + rnd.gauss(0, 0.01 if step >= 86_400_000 else 0.002)
+        h, l = max(o, px) * (1 + abs(rnd.gauss(0, 0.002))), min(o, px) * (1 - abs(rnd.gauss(0, 0.002)))
+        out.append(Candle(t0 + i * step, o, h, l, px, t0 + (i + 1) * step - 1))
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--solo")
+    ap.add_argument("--demo", action="store_true")
+    ap.add_argument("--anios-diario", type=float, default=20)
+    ap.add_argument("--anios-intradia", type=float, default=5)
+    ap.add_argument("--max-minutos", type=float, default=0)
+    ap.add_argument("--salida")
+    ap.add_argument("--unir", nargs="*")
+    args = ap.parse_args()
+    cfg = tomllib.loads((ROOT / "config.toml").read_text())
+    if args.unir is not None:
+        return unir(args.unir, cfg)
+    only = set(args.solo.split(",")) if args.solo else None
+    deadline = time.time() + args.max_minutos * 60 if args.max_minutos else None
+    out = {"activos": {}}
+    for a in cfg["activos"]:
+        if only and a["id"] not in only:
+            continue
+        perfil, cost = a.get("perfil", "indice"), a.get("coste_pct", 0.1)
+        row = {"nombre": a.get("nombre", a["id"]), "perfil": perfil, "coste_pct": cost, "estrategias": {}}
+        ref = None
+        if not args.demo:
+            try:
+                ref = data.load(a, {"15m": 60})[1]["15m"][-1].c
+            except Exception as e:
+                print(f"[aviso] precio de referencia {a['id']}: {e}", file=sys.stderr)
+        # ---- diario (mediano y largo plazo)
+        try:
+            if args.demo:
+                src, d1 = "Demo", demo(5200, 86_400_000, hash(a["id"]) % 997)
+            else:
+                src, d1 = diario.load(a, args.anios_diario, CACHE_1D, ref)
+            row["diario"] = {"fuente": src, "velas": len(d1), "desde": _f(d1[0].t), "hasta": _f(d1[-1].t)}
+            row["comprar_y_mantener"] = horizontes.comprar_y_mantener(d1)
+            for kind, e in horizontes.ESTRATEGIAS.items():
+                if e["tf"] != "1d":
+                    continue
+                t = time.time()
+                res = horizontes.evaluar(d1, kind, cost, perfil)
+                row["estrategias"][kind] = res
+                print(f"{a['id']} · {kind}: {res['veredicto']} ({time.time() - t:.0f} s)")
+        except Exception as e:
+            print(f"[error] diario {a['id']}: {e}", file=sys.stderr)
+            row["diario"] = {"error": str(e)[:300]}
+        # ---- intradía (15 m)
+        try:
+            if args.demo:
+                src, m15 = "Demo", demo(96 * 365 * 3, 900_000, hash(a["id"]) % 991)
+            else:
+                try:
+                    src, m15 = historia.load(a, args.anios_intradia, CACHE_15M, ref, deadline)
+                except Exception as e:
+                    m15 = historia._read(CACHE_15M / f"{a['id']}_15m.csv.gz")
+                    if len(m15) < 96 * 300:
+                        raise
+                    src = "caché (sin actualizar)"
+                    print(f"[aviso] {a['id']}: no se pudo actualizar 15m ({e}); uso {len(m15)} velas guardadas", file=sys.stderr)
+            row["intradia"] = {"fuente": src, "velas": len(m15), "desde": _f(m15[0].t), "hasta": _f(m15[-1].t)}
+            for kind, e in horizontes.ESTRATEGIAS.items():
+                if e["tf"] != "15m":
+                    continue
+                t = time.time()
+                res = horizontes.evaluar(m15, kind, cost, perfil)
+                row["estrategias"][kind] = res
+                print(f"{a['id']} · {kind}: {res['veredicto']} ({time.time() - t:.0f} s)")
+        except Exception as e:
+            print(f"[error] intradía {a['id']}: {e}", file=sys.stderr)
+            row["intradia"] = {"error": str(e)[:300]}
+        out["activos"][a["id"]] = row
+    out["generado_ms"] = int(time.time() * 1000)
+    out["reglas"] = reglas()
+    store.write(Path(args.salida) if args.salida else OUT, store.clean(out))
+    return 0
+
+
+def _f(ms: int) -> str:
+    from datetime import datetime, timezone
+    return datetime.fromtimestamp(ms / 1000, timezone.utc).strftime("%Y-%m-%d")
+
+
+def reglas() -> dict:
+    return {"horizontes": horizontes.HORIZONTES, "swap_anual_pct": horizontes.SWAP_ANUAL, "deslizamiento": horizontes.DESLIZ,
+            "estrategias": {k: {x: v[x] for x in ("nombre", "horizonte", "fuente", "descripcion", "defaults", "rejilla", "publicada")}
+                            for k, v in horizontes.ESTRATEGIAS.items()}}
+
+
+def unir(files: list[str], cfg: dict) -> int:
+    prev = store.read(OUT, {}).get("activos", {})
+    out = {"activos": {}}
+    for f in files:
+        for k, v in (store.read(Path(f), {}).get("activos") or {}).items():
+            out["activos"][k] = v
+    for k, v in prev.items():
+        out["activos"].setdefault(k, v)
+    orden = [a["id"] for a in cfg["activos"]]
+    out["activos"] = {k: out["activos"][k] for k in sorted(out["activos"], key=lambda x: orden.index(x) if x in orden else 99)}
+    out["generado_ms"] = int(time.time() * 1000)
+    out["reglas"] = reglas()
+    store.write(OUT, store.clean(out))
+    for k, v in out["activos"].items():
+        for kind, r in (v.get("estrategias") or {}).items():
+            print(f"{k:7s} {kind:9s} {'SIRVE' if r.get('adoptada') else 'no   '} {r.get('veredicto', '')}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
