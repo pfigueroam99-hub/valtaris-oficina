@@ -10,7 +10,7 @@ on:
         description: "Años de historial (2 a 5)"
         default: "5"
   schedule:
-    - cron: "30 5 * * 0"     # domingo 05:30 UTC (madrugada en Chile, mercados cerrados)
+    - cron: "30 5 * * *"     # todos los días 05:30 UTC (madrugada en Chile). Con la caché solo baja lo nuevo.
   push:
     branches: [main]
     paths: ["valtaris/evaluacion.py", "valtaris/modelo.py", "valtaris/historia.py", "evaluar.py"]
@@ -25,7 +25,7 @@ concurrency:
 jobs:
   evaluar:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,14 +34,25 @@ jobs:
       - name: Pruebas
         run: python -m unittest discover -s tests -q
       - name: Recuperar historial guardado
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: datos/historia
           key: historia-${{ github.run_id }}
           restore-keys: historia-
+      # La primera descarga de 5 años es lenta (Dukascopy corta si se le pide rápido). Con un tope de tiempo,
+      # lo bajado se guarda igual y la corrida siguiente sigue desde ahí.
       - name: Evaluar
-        run: python evaluar.py --anios "${{ inputs.anios || '5' }}"
+        run: python evaluar.py --anios "${{ inputs.anios || '5' }}" --max-minutos 100
+        continue-on-error: true
+        timeout-minutes: 120
+      - name: Guardar historial descargado (aunque la evaluación haya fallado)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: datos/historia
+          key: historia-${{ github.run_id }}
       - name: Guardar resultados para el panel
+        if: always()
         run: |
           git config user.name "valtaris-bot"
           git config user.email "valtaris-bot@users.noreply.github.com"
