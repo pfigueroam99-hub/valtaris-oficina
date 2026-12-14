@@ -200,7 +200,19 @@ def _load_histdata(asset: dict, path: Path, cached: list[Candle], want_from: int
                 if mm:   # el mes recién terminado a veces aún no está publicado
                     print(f"[aviso] HistData {pair} {yy}-{mm}: {e}", file=sys.stderr)
                     continue
-                raise
+                # Algunos años no están en un solo archivo: se prueba mes a mes.
+                print(f"[aviso] HistData {pair} {yy} completo: {e}. Pruebo por mes.", file=sys.stderr)
+                one, ok = [], 0
+                for m in range(1, 13):
+                    try:
+                        one += histdata_file(pair, yy, m)
+                        ok += 1
+                    except Exception:
+                        pass
+                if not ok:
+                    raise
+            if not one:
+                continue
             merged.update({k.t: k for k in resample(one, 15)})
             _write(path, [merged[t] for t in sorted(merged)])
     # Lo más reciente (el mes en curso) no está en HistData: se completa con Dukascopy, si se puede.
