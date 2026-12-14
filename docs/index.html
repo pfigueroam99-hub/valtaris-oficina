@@ -120,7 +120,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .ob.speaking{outline:3px solid var(--gold)}
 .who.speaking .mouth{animation:talk .22s infinite alternate}@keyframes talk{from{transform:scaleY(.4)}to{transform:scaleY(1.5)}}
 @media(prefers-reduced-motion:reduce){.who.speaking .mouth{animation:none}}
-.office{position:relative;aspect-ratio:1344/886;border-radius:10px;overflow:hidden;background:#cfd8e1 url(oficina/sala.webp) center/100% 100% no-repeat}
+.office{position:relative;aspect-ratio:1344/886;border-radius:10px;overflow:hidden;background:#cfd8e1 url(oficina/sala.webp?v=5) center/100% 100% no-repeat}
 #olayer,#bubbles{position:absolute;inset:0}#bubbles{z-index:2000;pointer-events:none}#bubbles .ob{pointer-events:auto}
 #olayer img,#olayer .who,#olayer .led{position:absolute;display:block;user-select:none}#olayer img{height:auto}
 #olayer .who{padding:0;border:0;background:none;min-height:0;cursor:pointer;transform-origin:50% 100%}#olayer .who img{position:static;width:100%;filter:drop-shadow(0 4px 4px rgba(13,26,46,.25))}
@@ -444,26 +444,26 @@ const SHORTN={bollinger:'Reversión',tendencia:'Tendencia',momentum:'Momentum',f
 const recColor=r=>r==='COMPRAR'||r==='OK'?'#22c55e':r==='VENDER'||r==='VETO'||r==='BLOQUEADO'?'#ef4444':r==='PRECAUCION'||r==='CERRAR'?'#f59e0b':r==='MANTENER'?'#38bdf8':'#7fb2e5';
 // x,y = punto de apoyo en el piso (px de la sala), w = ancho
 // dos filas de 3 puestos mirando al noroeste (ventanas y tarima). x,y = borde inferior central del escritorio
-const ROW0=[340,690],STEP=[175,-68],ROWD=[220,125],DW=175,AW=100;
+const ROW0=[372,735],STEP=[165,-64],ROWD=[212,120],DW=165,AW=94,KS=DW/175;
 const DESKS=['bollinger','tendencia','riesgo','momentum','fundamental','volatilidad'].map((k,i)=>{const r=Math.floor(i/3),c=i%3;return [k,ROW0[0]+c*STEP[0]+r*ROWD[0],ROW0[1]+c*STEP[1]+r*ROWD[1]]});
-const PROPS=[['oficina/dispensador.webp',30,372,55,308/120],['oficina/plantas.webp',1215,580,110,1],['oficina/cafe.webp',243,310,95,232/200],['oficina/papeleros.webp',1110,560,52,114/120]];
+const PROPS=[['oficina/dispensador.webp?v=5',34,398,55,308/120],['oficina/plantas.webp?v=5',1215,580,110,1],['oficina/cafe.webp?v=5',243,310,95,232/200],['oficina/papeleros.webp?v=5',1110,560,52,114/120]];
 const pc2=(v,t)=>(v/t*100).toFixed(2)+'%';
 const box=(l,t,w,z)=>`left:${pc2(l,VW)};top:${pc2(t,VH)};width:${pc2(w,VW)};z-index:${Math.round(z)}`;
 function scene(a){
   const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o])),dec=a.consenso.decision;
-  let g=`<img src="oficina/logo.webp" alt="Valtaris Trading Group" draggable="false" style="${box(890,255,300,1)}">`;
+  let g=`<img src="oficina/logo.webp?v=5" alt="Valtaris Trading Group" draggable="false" style="${box(890,255,300,1)}">`;
   // pantalla grande en la pared: marco de Pato + decisión real encima
-  g+=`<img src="oficina/pantalla.webp" alt="" draggable="false" style="${box(600,88,200,2)}">`;
+  g+=`<img src="oficina/pantalla.webp?v=5" alt="" draggable="false" style="${box(600,88,200,2)}">`;
   g+=`<div class="wscreen" style="${box(614,122,170,3)};height:${pc2(82,VH)}"><small>${esc(a.nombre.toUpperCase())}</small><b style="color:${recColor(dec==='NO OPERAR'?'':dec)}">${esc(dec)}</b></div>`;
   PROPS.forEach(([src,l,t,w,r])=>{g+=`<img src="${src}" alt="" draggable="false" style="${box(l,t,w,t+w*r)}">`});
   const pos={},k0=DW/512;
   DESKS.filter(([k])=>ag[k]).forEach(([k,x,y])=>{const r=ag[k].rec;
-    g+=`<img src="oficina/escritorio.webp" alt="" draggable="false" style="${box(x-DW/2,y-DW*381/400,DW,y)}">`;
-    g+=`<span class="led blink" style="left:${pc2(x-60,VW)};top:${pc2(y-128,VH)};background:${recColor(r)};z-index:${y}"></span>`;
-    g+=`<button type="button" class="who" data-ag="${k}" aria-label="${esc(PEOPLE[k][1])}" style="${box(x+15,y-144,AW,y+20)}"><img src="personajes/${k}.webp" alt="" draggable="false"></button>`;
-    pos[k]=[x+70,y-150]});
-  g+=`<button type="button" class="who flip" data-ag="jefe" aria-label="Jefe de mesa" style="${box(452,168,108,300)}"><img src="personajes/jefe.webp" alt="" draggable="false"></button>`;
-  g+=`<img src="oficina/escritorio_jefe_frente.webp" alt="" draggable="false" class="nopt" style="${box(448,232,195,301)}">`;
+    g+=`<img src="oficina/escritorio.webp?v=5" alt="" draggable="false" style="${box(x-DW/2,y-DW*381/400,DW,y)}">`;
+    g+=`<span class="led blink" style="left:${pc2(x-60*KS,VW)};top:${pc2(y-128*KS,VH)};background:${recColor(r)};z-index:${y}"></span>`;
+    g+=`<button type="button" class="who" data-ag="${k}" aria-label="${esc(PEOPLE[k][1])}" style="${box(x+15*KS,y-144*KS,AW,y+20)}"><img src="personajes/${k}.webp?v=5" alt="" draggable="false"></button>`;
+    pos[k]=[x+70*KS,y-150*KS]});
+  g+=`<button type="button" class="who flip" data-ag="jefe" aria-label="Jefe de mesa" style="${box(452,168,108,300)}"><img src="personajes/jefe.webp?v=5" alt="" draggable="false"></button>`;
+  g+=`<img src="oficina/escritorio_jefe_frente.webp?v=5" alt="" draggable="false" class="nopt" style="${box(448,232,195,301)}">`;
   pos.jefe=[400,160];
   return {svg:g,pos}}
 function renderOffice(){
@@ -517,7 +517,7 @@ function renderDetail(a,c,sz){
   const box=$('odetail');box.hidden=false;const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o]));
   box.innerHTML=['jefe','bollinger','tendencia','momentum','fundamental','volatilidad','riesgo'].filter(k=>k==='jefe'||a.agentes.some(o=>o.agent===k)).map(k=>{
     const p=k==='jefe'?['JM','Jefe de mesa','#C99A4B']:PEOPLE[k];const rec=k==='jefe'?a.consenso.decision:a.agentes.find(o=>o.agent===k).rec;
-    return `<article class="dcard" data-ag="${k}" id="dc-${k}"><div class="h"><span class="avi" style="background-image:url(personajes/${k}_cara.webp)" aria-hidden="true"></span><b>${esc(p[1])}</b><span class="tag ${esc(rec)}" style="margin-left:auto">${esc(LABEL[rec]||rec)}</span><button type="button" class="say" data-say="${k}" aria-label="Escuchar a ${esc(p[1])}">▶</button></div><p>${esc(mode==='detalle'?detailMsg(k,a,c,sz):k==='jefe'?bossLine(a.consenso):shortMsg(ag[k],k==='riesgo'?sz:null,a))}</p></article>`}).join('')}
+    return `<article class="dcard" data-ag="${k}" id="dc-${k}"><div class="h"><span class="avi" style="background-image:url(personajes/${k}_cara.webp?v=5)" aria-hidden="true"></span><b>${esc(p[1])}</b><span class="tag ${esc(rec)}" style="margin-left:auto">${esc(LABEL[rec]||rec)}</span><button type="button" class="say" data-say="${k}" aria-label="Escuchar a ${esc(p[1])}">▶</button></div><p>${esc(mode==='detalle'?detailMsg(k,a,c,sz):k==='jefe'?bossLine(a.consenso):shortMsg(ag[k],k==='riesgo'?sz:null,a))}</p></article>`}).join('')}
 function setMode(m){mode=m;save('valtarisModo',m);$('mResumen').setAttribute('aria-pressed',m==='resumen');$('mDetalle').setAttribute('aria-pressed',m==='detalle');render()}
 $('mResumen').addEventListener('click',()=>setMode('resumen'));$('mDetalle').addEventListener('click',()=>setMode('detalle'));
 $('odetail').addEventListener('click',e=>{const sb=e.target.closest('[data-say]');if(sb){const it=speechQueue.find(x=>x.k===sb.dataset.say);if(it)say([it])}});
