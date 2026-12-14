@@ -136,7 +136,8 @@ def _write(path: Path, candles: list[Candle]) -> None:
         f.write(buf.getvalue())
 
 
-def load(asset: dict, years: float, folder: Path, ref_price: float | None = None) -> tuple[str, list[Candle]]:
+def load(asset: dict, years: float, folder: Path, ref_price: float | None = None,
+         deadline: float | None = None) -> tuple[str, list[Candle]]:
     """Devuelve (fuente, velas de 15 m cerradas) de los últimos `years` años, usando y actualizando la caché."""
     path = folder / f"{asset['id']}_15m.csv.gz"
     now = datetime.now(timezone.utc)
@@ -154,6 +155,9 @@ def load(asset: dict, years: float, folder: Path, ref_price: float | None = None
         # la próxima corrida sigue desde donde quedó en vez de empezar de cero.
         new, day, last = [], datetime.fromtimestamp(since / 1000, timezone.utc).date(), now.date()
         while day <= last:
+            if deadline and time.time() > deadline:
+                raise RuntimeError(f"descarga a medias (llegó a {day}): se acabó el tiempo de esta corrida, "
+                                   "la próxima sigue desde aquí")
             to = min(day + timedelta(59), last)
             new += dukascopy(asset["dukascopy"], day, to, ref)
             part = {k.t: k for k in keep}

@@ -39,12 +39,18 @@ def main() -> int:
     ap.add_argument("--anios", type=float)
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--solo", help="ids de activos separados por coma")
+    ap.add_argument("--max-minutos", type=float, default=0, help="tiempo máximo; lo que falte se baja en la próxima corrida")
     args = ap.parse_args()
     cfg = tomllib.loads((ROOT / "config.toml").read_text())
     years = args.anios or cfg.get("evaluacion", {}).get("anios", 5)
     only = set(args.solo.split(",")) if args.solo else None
-    out = store.read(OUT, {}) if only else {}
+    deadline = time.time() + args.max_minutos * 60 if args.max_minutos else None
+    out = store.read(OUT, {})   # se parte del resultado anterior: si un activo falla hoy, se conserva el último bueno
     out.setdefault("activos", {})
+    out["anios_pedidos"] = years
+    out["reglas"] = {"rejilla": evaluacion.GRID, "entrenamiento_meses": evaluacion.TRAIN_MESES,
+                     "prueba_meses": evaluacion.TEST_MESES, "min_operaciones": evaluacion.MIN_OPS_OOS,
+                     "min_profit_factor": evaluacion.MIN_PF_OOS}
     for a in cfg["activos"]:
         if only and a["id"] not in only:
             continue
@@ -58,21 +64,21 @@ def main() -> int:
                     ref = data.load(a, {"15m": 60})[1]["15m"][-1].c
                 except Exception as e:
                     print(f"[aviso] precio de referencia {a['id']}: {e}", file=sys.stderr)
-                src, candles = historia.load(a, years, CACHE, ref)
+                src, candles = historia.load(a, years, CACHE, ref, deadline)
             if len(candles) < 96 * 200:
                 raise RuntimeError(f"historial muy corto ({len(candles)} velas)")
             res = evaluacion.evaluate_asset(candles, a.get("coste_pct", 0.1), (a.get("parametros") or {}).get("bollinger"))
-            out["activos"][a["id"]] = {"nombre": a.get("nombre", a["id"]), "fuente": src, **res}
+            out["activos"][a["id"]] = {"nombre": a.get("nombre", a["id"]), "fuente": src, **res}   # sin "aviso" viejo
             print(f"{a['id']}: {res['veredicto']} · modelo: {res['modelo']['veredicto']} ({time.time() - t:.0f} s)")
         except Exception as e:
             print(f"[error] {a['id']}: {e}", file=sys.stderr)
-            out["activos"][a["id"]] = {"nombre": a.get("nombre", a["id"]), "error": str(e)[:300]}
-    out["generado_ms"] = int(time.time() * 1000)
-    out["anios_pedidos"] = years
-    out["reglas"] = {"rejilla": evaluacion.GRID, "entrenamiento_meses": evaluacion.TRAIN_MESES,
-                     "prueba_meses": evaluacion.TEST_MESES, "min_operaciones": evaluacion.MIN_OPS_OOS,
-                     "min_profit_factor": evaluacion.MIN_PF_OOS}
-    store.write(OUT, store.clean(out))
+            old = out["activos"].get(a["id"]) or {}
+            if "error" in old or not old:
+                out["activos"][a["id"]] = {"nombre": a.get("nombre", a["id"]), "error": str(e)[:300]}
+            else:
+                old["aviso"] = f"No se pudo actualizar hoy ({str(e)[:200]}). Se muestra el último cálculo."
+        out["generado_ms"] = int(time.time() * 1000)
+        store.write(OUT, store.clean(out))       # se guarda tras cada activo por si la corrida se corta
     ok = [k for k, v in out["activos"].items() if "error" not in v]
     return 0 if ok else 1
 
