@@ -5,7 +5,8 @@ Uso:
   python run.py --sin-avisos       analiza y guarda, sin Telegram
   python run.py --demo             velas y mercado simulados (para probar sin internet)
   python run.py --prueba-telegram  solo envía un mensaje de prueba
-  python run.py --reporte diario   envía ya el plan del día (o "semanal": balance de la semana)
+  python run.py --reporte diario   envía ya el plan del día ("semanal": balance de la semana y revisión del jefe;
+                                   "revision": solo la revisión del jefe)
 
 GitHub Actions lo ejecuta cada 15 minutos (ver .github/workflows/analizar.yml).
 """
@@ -21,7 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from valtaris import (backtest, calendario, comite, cot, data, estrategias, jefe, markets, news, notify, registro, reporte,
-                      risk, sesiones, store)
+                      revision, risk, sesiones, store)
 from valtaris.agents import Market, build
 from valtaris.consensus import decide
 from valtaris.risk import evaluate
@@ -116,7 +117,17 @@ def analyze_asset(asset: dict, account: dict, now_ms: int, demo: bool, macro: di
     }
 
 
-def live_strategies(asset: dict, res: dict, k1h: list, adopted: dict, account: dict, log: list) -> list[dict]:
+def apply_review(validation: dict | None, rev: dict | None, asset_id: str) -> dict | None:
+    """Si la revisión semanal apagó la reversión en este activo, sus señales salen como solo observación."""
+    if validation and validation.get("validada") and revision.apagada(rev, asset_id, "reversion"):
+        return {**validation, "validada": False, "apagada_por_revision": True,
+                "veredicto": "Apagada por la revisión semanal del jefe: en la demo no rindió lo que prometía el backtest. "
+                             "Se sigue midiendo y vuelve sola si se recupera."}
+    return validation
+
+
+def live_strategies(asset: dict, res: dict, k1h: list, adopted: dict, account: dict, log: list,
+                    rev: dict | None = None) -> list[dict]:
     """Señales de las estrategias nuevas que pasaron las pruebas en este activo (ver valtaris/estrategias.py)."""
     out = []
     kinds = [k for k, e in (adopted.get(asset["id"]) or {}).items() if isinstance(e, dict) and e.get("adoptada")]
@@ -130,7 +141,11 @@ def live_strategies(asset: dict, res: dict, k1h: list, adopted: dict, account: d
         if ev["evento"] == "entrada":
             d = "COMPRAR" if ev["lado"] == 1 else "VENDER"
             e.update(decision=d, entry=ev["entrada"], sl=ev["stop"], tp=None, direction=ev["lado"], confianza="media")
-            if veto:
+            if revision.apagada(rev, asset["id"], kind):
+                e.update(decision="NO OPERAR", observacion=d,
+                         why=f"{name}: señal de {d.lower()}, pero la revisión semanal apagó esta estrategia en {asset['id']} "
+                             "(no rindió en la demo). Solo observación.")
+            elif veto:
                 e.update(decision="NO OPERAR", observacion=d, why=f"{name}: señal de {d.lower()}, pero {veto['name']} la vetó: {veto['why']}")
             elif account.get("capital_usd", 0) > 0:
                 sz = risk.size(ev["entrada"], ev["stop"], account, asset)
@@ -179,7 +194,7 @@ def main() -> int:
     ap.add_argument("--sin-avisos", action="store_true")
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--prueba-telegram", action="store_true")
-    ap.add_argument("--reporte", choices=["diario", "semanal"], help="envía ese reporte ahora, aunque no sea la hora")
+    ap.add_argument("--reporte", choices=["diario", "semanal", "revision"], help="envía ese reporte ahora, aunque no sea la hora")
     args = ap.parse_args()
     if args.prueba_telegram:
         ok = notify.telegram("Valtaris: prueba de avisos OK. Desde ahora te escribo cuando haya COMPRAR, VENDER o CERRAR.")
@@ -211,6 +226,7 @@ def main() -> int:
     signals = store.read(OUT / "senales.json", [])
     estr_log = store.read(OUT / "senales_estrategias.json", [])
     state = store.read(OUT / "estado.json", {})
+    rev = store.read(OUT / "revision.json", {})
     history = store.read(OUT / "historial.json", [])
     results, errors, velas, velas_1h = [], [], {}, {}
     by_id = {a["id"]: a for a in cfg["activos"]}
@@ -224,9 +240,9 @@ def main() -> int:
             except Exception as e:
                 print(f"[aviso] noticias {asset['id']}: {type(e).__name__}", file=sys.stderr)
         try:
-            res = analyze_asset(asset, account, now_ms, args.demo, mercado.get("macro"), heads, tests.get(asset["id"]),
-                                sentiment.get(asset["id"]), velas, velas_1h)
-            res["estrategias"] = live_strategies(asset, res, velas_1h.get(asset["id"]) or [], adopted, account, estr_log)
+            res = analyze_asset(asset, account, now_ms, args.demo, mercado.get("macro"), heads,
+                                apply_review(tests.get(asset["id"]), rev, asset["id"]), sentiment.get(asset["id"]), velas, velas_1h)
+            res["estrategias"] = live_strategies(asset, res, velas_1h.get(asset["id"]) or [], adopted, account, estr_log, rev)
         except Exception as e:
             errors.append({"id": asset["id"], "error": str(e)[:200]})
             print(f"[error] {asset['id']}: {e}", file=sys.stderr)
@@ -297,11 +313,22 @@ def main() -> int:
     # 5) Reportes del jefe de mesa: plan del día a las 8:00 y balance del viernes (hora de Chile).
     pendientes = [args.reporte] if args.reporte else reporte.toca(state, now_ms, cfg.get("reportes"))
     for tipo in pendientes:
+        textos = []
         if tipo == "diario":
-            txt = reporte.diario(ultimo, com, cal, ses, forward, {"activos": adopted}, panel_url, now_ms)
-        else:
-            txt = reporte.semanal(signals, estr_log, account["riesgo_pct"], cal, {"activos": adopted}, panel_url, now_ms)
-        ok = notify.telegram(txt) if send else (print(txt) or False)
+            textos.append(reporte.diario(ultimo, com, cal, ses, forward, {"activos": adopted}, panel_url, now_ms))
+        if tipo == "semanal":
+            textos.append(reporte.semanal(signals, estr_log, account["riesgo_pct"], cal, {"activos": adopted}, panel_url, now_ms))
+        if tipo in ("semanal", "revision"):
+            # Revisión del jefe: backtest vs demo, y apaga o reactiva estrategias (lo aplica desde la próxima pasada).
+            lab = store.read(OUT / "estrategias.json", {}) or {}
+            r = revision.revisar(signals, estr_log, tests, lab, [a["id"] for a in cfg["activos"]], rev,
+                                 account["riesgo_pct"], now_ms)
+            rev = revision.guardar(r, rev)
+            store.write(OUT / "revision.json", store.clean(rev))
+            textos.append(revision.texto(r, panel_url))
+        ok = True
+        for txt in textos:
+            ok = (notify.telegram(txt) if send else (print(txt) or False)) and ok
         print(f"reporte {tipo}: {'enviado' if ok else 'no enviado'}")
         if ok and not args.reporte:
             state[f"_reporte_{tipo}"] = datetime.fromtimestamp(now_ms / 1000, reporte.CL).date().isoformat()
