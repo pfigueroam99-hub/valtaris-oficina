@@ -120,7 +120,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .ob.speaking{outline:3px solid var(--gold)}
 .who.speaking .mouth{animation:talk .22s infinite alternate}@keyframes talk{from{transform:scaleY(.4)}to{transform:scaleY(1.5)}}
 @media(prefers-reduced-motion:reduce){.who.speaking .mouth{animation:none}}
-.office{position:relative;aspect-ratio:1344/756;border-radius:10px;overflow:hidden;background:#cfd8e1 url(oficina/sala.webp) center/100% 100% no-repeat}
+.office{position:relative;aspect-ratio:1344/886;border-radius:10px;overflow:hidden;background:#cfd8e1 url(oficina/sala.webp) center/100% 100% no-repeat}
 #olayer,#bubbles{position:absolute;inset:0}#bubbles{z-index:2000;pointer-events:none}#bubbles .ob{pointer-events:auto}
 #olayer img,#olayer .who,#olayer .led{position:absolute;display:block;user-select:none}#olayer img{height:auto}
 #olayer .who{padding:0;border:0;background:none;min-height:0;cursor:pointer;transform-origin:50% 100%}#olayer .who img{position:static;width:100%;filter:drop-shadow(0 4px 4px rgba(13,26,46,.25))}
@@ -439,19 +439,19 @@ function shortMsg(o,sz,a){const m=o.metrics||{},r=o.rec,nv=a&&a.backtest&&!a.bac
   }return o.why.split('.')[0]+'.'}
 
 /* ---------- Oficina (imágenes de Pato, compuestas sobre su sala) ---------- */
-const VW=1344,VH=756;
+const VW=1344,VH=886;
 const SHORTN={bollinger:'Reversión',tendencia:'Tendencia',momentum:'Momentum',fundamental:'Fundamental',volatilidad:'Volatilidad',riesgo:'Riesgo'};
 const recColor=r=>r==='COMPRAR'||r==='OK'?'#22c55e':r==='VENDER'||r==='VETO'||r==='BLOQUEADO'?'#ef4444':r==='PRECAUCION'||r==='CERRAR'?'#f59e0b':r==='MANTENER'?'#38bdf8':'#7fb2e5';
 // x,y = punto de apoyo en el piso (px de la sala), w = ancho
 // dos filas de 3 puestos mirando al noroeste (ventanas y tarima). x,y = borde inferior central del escritorio
-const ROW0=[320,610],STEP=[175,-68],ROWD=[220,125],DW=175,AW=100;
+const ROW0=[340,690],STEP=[175,-68],ROWD=[220,125],DW=175,AW=100;
 const DESKS=['bollinger','tendencia','riesgo','momentum','fundamental','volatilidad'].map((k,i)=>{const r=Math.floor(i/3),c=i%3;return [k,ROW0[0]+c*STEP[0]+r*ROWD[0],ROW0[1]+c*STEP[1]+r*ROWD[1]]});
-const PROPS=[['oficina/dispensador.webp',32,345,55,308/120],['oficina/plantas.webp',1215,580,110,1],['oficina/cafe.webp',243,310,95,232/200],['oficina/papeleros.webp',1110,560,52,114/120]];
+const PROPS=[['oficina/dispensador.webp',30,372,55,308/120],['oficina/plantas.webp',1215,580,110,1],['oficina/cafe.webp',243,310,95,232/200],['oficina/papeleros.webp',1110,560,52,114/120]];
 const pc2=(v,t)=>(v/t*100).toFixed(2)+'%';
 const box=(l,t,w,z)=>`left:${pc2(l,VW)};top:${pc2(t,VH)};width:${pc2(w,VW)};z-index:${Math.round(z)}`;
 function scene(a){
   const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o])),dec=a.consenso.decision;
-  let g=`<img src="oficina/logo.webp" alt="Valtaris Trading Group" draggable="false" style="${box(880,250,330,1)}">`;
+  let g=`<img src="oficina/logo.webp" alt="Valtaris Trading Group" draggable="false" style="${box(890,255,300,1)}">`;
   // pantalla grande en la pared: marco de Pato + decisión real encima
   g+=`<img src="oficina/pantalla.webp" alt="" draggable="false" style="${box(600,88,200,2)}">`;
   g+=`<div class="wscreen" style="${box(614,122,170,3)};height:${pc2(82,VH)}"><small>${esc(a.nombre.toUpperCase())}</small><b style="color:${recColor(dec==='NO OPERAR'?'':dec)}">${esc(dec)}</b></div>`;
