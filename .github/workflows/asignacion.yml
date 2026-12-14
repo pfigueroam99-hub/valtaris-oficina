@@ -6,9 +6,6 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "15 13 * * 0"    # domingo, después de las estrategias por perfil
-  push:
-    branches: ["claude/**"]
-    paths: [".github/workflows/asignacion.yml"]
 
 permissions:
   contents: write
