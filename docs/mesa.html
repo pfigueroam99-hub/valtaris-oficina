@@ -35,6 +35,7 @@ th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);verti
 th{font-size:13px;color:var(--mute);font-weight:600}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tag{display:inline-block;font-weight:700;font-size:12px;padding:2px 9px;border-radius:99px;color:#fff;background:#68737d;white-space:nowrap}
+.revgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.revc{border:1px solid var(--line,#ddd);border-left:4px solid var(--line,#ddd);border-radius:10px;padding:10px 12px}.revc.no{border-left-color:var(--sell)}.revc.mid{border-left-color:var(--warn)}.revc.ok{border-left-color:var(--buy)}.revc table td{padding:3px 0}
 .tag.ok{background:var(--buy)}.tag.no{background:var(--sell)}.tag.mid{background:var(--warn)}
 .empty{padding:14px;background:var(--soft);border-radius:10px;color:var(--mute)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
@@ -92,6 +93,14 @@ dialog::backdrop{background:#0008}
   <div class="row" style="margin-top:12px"><button type="button" id="bExp">Exportar respaldo (JSON)</button><button type="button" id="bCsv">Exportar planilla (CSV)</button><label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer"><span class="tag">Importar</span><input type="file" id="bImp" accept="application/json" style="display:none"></label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="sync" checked style="width:auto"> Pasar resultado del día y posiciones al panel de la oficina</label></div>
 </section>
 
+<section class="card" id="revision">
+  <h2>Revisión semanal del jefe</h2>
+  <p class="sub">Cada viernes a las 18:00 (hora de Chile) el jefe compara lo que prometía el backtest con lo que hicieron las señales en la demo, y te lo manda por Telegram. Aquí se suma tu bitácora de XTB (se calcula en este equipo). Con al menos 10 operaciones, una estrategia con profit factor bajo 0,8, o claramente bajo lo esperado y en pérdida, se <b>apaga</b>: queda en solo observación (se sigue midiendo, no pide órdenes) y vuelve sola si se recupera.</p>
+  <div id="revTop"></div>
+  <div class="scroll" id="revT"></div>
+  <details style="margin-top:10px"><summary>Revisiones anteriores</summary><div id="revH"></div></details>
+</section>
+
 <section class="card">
   <h2>Comité de riesgo · cartera</h2>
   <p class="sub" id="cmSub"></p>
@@ -124,7 +133,7 @@ dialog::backdrop{background:#0008}
 
 <section class="card">
   <h2>Reportes del jefe de mesa</h2>
-  <p>Por Telegram, solos: <b>plan del día</b> de lunes a viernes a las 8:00 (qué activos opera la mesa, datos del día, estado del comité) y <b>balance de la semana</b> los viernes a las 18:00. Además, un aviso una hora antes de cada dato de impacto alto.</p>
+  <p>Por Telegram, solos: <b>plan del día</b> de lunes a viernes a las 8:00 (qué activos opera la mesa, datos del día, estado del comité) y <b>balance de la semana</b> los viernes a las 18:00, seguido de la <b>revisión semanal</b> (backtest contra demo, y qué se apaga o se reactiva). Además, un aviso una hora antes de cada dato de impacto alto.</p>
 </section>
 
 <p class="sub" style="margin-top:18px">Valtaris Trading Group · uso interno. Decisiones por reglas fijas, ejecución manual. No es asesoramiento financiero.</p>
@@ -155,9 +164,9 @@ const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const localInput=ms=>{const d=new Date(ms);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
 async function get(u){const r=await fetch('data/'+u+'.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
 
-let U={},CM={},CAL={},SES={},LAB={},SIG=[],SIGE=[];
+let U={},CM={},CAL={},SES={},LAB={},REV={},SIG=[],SIGE=[];
 let LOG=load('valtarisBitacora',[]);
-const saveLog=()=>{save('valtarisBitacora',LOG);renderLog()};
+const saveLog=()=>{save('valtarisBitacora',LOG);renderLog();renderRev()};
 const assets=()=>U.activos||[];
 const A=id=>assets().find(a=>a.id===id)||{id,nombre:id,activo_xtb:id,unidades_por_lote:1,moneda_precio:'USD'};
 const usdclp=()=>{const r=(U.mercado?.divisas||[]).find(x=>x.id==='usdclp');return r?.precio||U.usdclp||950};
@@ -277,12 +286,41 @@ function renderLab(){const acts=LAB.activos||{};const kinds=Object.keys(LAB.regl
   const rows=SIGE.slice().sort((a,b)=>b.fecha_ms-a.fecha_ms).slice(0,30);
   $('labLive').innerHTML=rows.length?`<div class="scroll"><table><tr><th>Entrada</th><th>Activo</th><th>Estrategia</th><th>Lado</th><th class="n">Entrada</th><th class="n">Stop</th><th>Estado</th><th class="n">R</th></tr>${rows.map(s=>`<tr><td>${dt(s.fecha_ms)}</td><td>${esc(s.activo)}</td><td>${esc(s.estrategia)}</td><td>${s.lado===1?'Compra':'Venta'}</td><td class="n">${f(s.entrada)}</td><td class="n">${f(s.stop)}</td><td>${esc(s.estado)}${s.validada?'':' (obs.)'}</td><td class="n ${cls(s.r??s.r_abierta)}">${sg(s.r??s.r_abierta,2)}</td></tr>`).join('')}</table></div>`:'<div class="empty">Sin señales todavía: aparecen cuando una estrategia se adopta en algún activo.</div>'}
 
+/* ---------- Revisión semanal ---------- */
+const revName=k=>{const [a,e]=k.split(':');return a+' · '+({reversion:'reversión'}[e]||e)};
+function renderRev(){
+  const VER={apagar:['no','Apagada'],vigilar:['mid','Vigilar'],mantener:['ok','Mantener'],'falta muestra':['','Falta muestra']};
+  const NOM={reversion:'Reversión Bollinger (15 m)',tendencia:'Tendencia (1 h)',ruptura:'Ruptura (1 h)'};
+  const mine={};let propias=[];
+  LOG.filter(t=>t.salida!=null).forEach(t=>{const s=t.senal?sigById(t.senal):null;if(!s){propias.push(t);return}
+    const k=s.activo+':'+(s.estrategia||'reversion');(mine[k]=mine[k]||[]).push(t)});
+  const rows=(REV.filas||[]).slice();
+  Object.keys(mine).forEach(k=>{if(!rows.find(r=>r.clave===k)){const [a,e]=k.split(':');rows.push({clave:k,activo:a,estrategia:e,nombre:NOM[e]||e,real:{operaciones:0},esperado:null,veredicto:'falta muestra',motivo:'Todavía no está en una revisión del jefe.'})}});
+  const pf=m=>m?.profit_factor!=null?f(m.profit_factor):(m?.operaciones?(m.resultado_r>0?'∞':'–'):'–');
+  const ac=v=>v==null?'–':f(v,0)+'%';
+  if(!rows.length){$('revTop').innerHTML='<div class="empty">La primera revisión llega el viernes a las 18:00 (hora de Chile). Para verla antes: GitHub → Actions → Revisión semanal → Run workflow.</div>';$('revT').innerHTML='';$('revH').innerHTML='';return}
+  const c=REV.cartera?.total||{},w=REV.cartera?.semana||{};
+  const myAll=stats(LOG.filter(t=>t.salida!=null));
+  const changes=[...(REV.nuevas_apagadas||[]).map(k=>`<div class="warnbox no">Apagada esta semana: <b>${esc(revName(k))}</b>. Sus señales salen como solo observación.</div>`),...(REV.reactivadas||[]).map(k=>`<div class="warnbox ok">Reactivada: <b>${esc(revName(k))}</b>.</div>`)].join('');
+  $('revTop').innerHTML=`<p class="sub">Última revisión: ${REV.generado_ms?dt(REV.generado_ms):'todavía ninguna'}.</p><div class="tiles"><div class="tile"><span>Demo (señales operables)</span><b class="${cls(c.resultado_r)}">${sg(c.resultado_r)} R</b><small>${c.operaciones||0} op. · ${ac(c.aciertos_pct)} aciertos · PF ${pf(c)}</small></div><div class="tile"><span>Demo esta semana</span><b class="${cls(w.resultado_r)}">${sg(w.resultado_r)} R</b><small>${w.operaciones||0} op.</small></div><div class="tile"><span>Tu bitácora (todo)</span><b class="${cls(myAll.r)}">${sg(myAll.r)} R</b><small>${myAll.n} op. · ${ac(myAll.ac)} aciertos · PF ${myAll.pf==null?(myAll.r>0?'∞':'–'):f(myAll.pf)}</small></div><div class="tile"><span>Apagadas ahora</span><b>${(REV.apagadas||[]).length}</b><small>${esc((REV.apagadas||[]).map(k=>revName(k)).join(', ')||'ninguna')}</small></div></div>${changes}`+
+    (myAll.n&&myAll.n<20?`<div class="warnbox">Llevas ${myAll.n} operaciones en la bitácora. Con 20 a 30 ya se puede juzgar si las señales funcionan.</div>`:'')+
+    (propias.length?`<div class="warnbox">${propias.length} operaciones de tu bitácora no están ligadas a una señal: no entran en la comparación. Al anotarlas, elige la señal que seguiste.</div>`:'');
+  $('revT').innerHTML=`<div class="revgrid">${rows.map(r=>{const e=r.esperado,m=r.real||{},my=mine[r.clave]?stats(mine[r.clave]):null;const v=VER[r.veredicto]||['',r.veredicto];
+    return `<div class="revc ${v[0]}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>${esc(r.activo)} · ${esc(r.nombre)}</b><span class="tag ${v[0]}">${v[1]}</span></div>
+      <table><tr><td>Esperado <span class="sub">${e?esc(e.fuente):''}</span></td><td class="n">${e?`${sg(e.media_r,2)} R/op · ${ac(e.aciertos_pct)} · PF ${pf(e)}`:'–'}</td></tr>
+      <tr><td>Demo real <span class="sub">${m.operaciones||0} op.${r.abiertas?` + ${r.abiertas} abierta${r.abiertas>1?'s':''}`:''}</span></td><td class="n">${m.operaciones?`<span class="${cls(m.media_r)}">${sg(m.media_r,2)} R/op</span> · ${ac(m.aciertos_pct)} · PF ${pf(m)}`:'–'}</td></tr>
+      <tr><td>Desviación</td><td class="n ${cls(r.desviacion_r)}">${r.desviacion_r==null?'–':sg(r.desviacion_r,2)+' R/op'}</td></tr>
+      <tr><td>Tu bitácora <span class="sub">${my?my.n:0} op.</span></td><td class="n">${my&&my.n?`<span class="${cls(my.r)}">${sg(my.r/my.n,2)} R/op</span> · ${ac(my.ac)}`:'–'}</td></tr></table>
+      <p class="sub" style="margin:6px 0 0">${esc(r.motivo)}</p></div>`}).join('')}</div>`;
+  const h=REV.historial||[];
+  $('revH').innerHTML=h.length?`<table><tr><th>Revisión</th><th class="n">Demo total</th><th class="n">Semana</th><th>Apagadas</th></tr>${h.map(x=>`<tr><td>${dt(x.generado_ms)}</td><td class="n ${cls(x.cartera?.total?.resultado_r)}">${sg(x.cartera?.total?.resultado_r)} R (${x.cartera?.total?.operaciones||0})</td><td class="n ${cls(x.cartera?.semana?.resultado_r)}">${sg(x.cartera?.semana?.resultado_r)} R (${x.cartera?.semana?.operaciones||0})</td><td>${esc((x.apagadas||[]).map(k=>revName(k)).join(', ')||'ninguna')}</td></tr>`).join('')}</table>`:'<div class="empty">Sin revisiones anteriores.</div>'}
+
 async function init(){
-  const [u,cm,cal,ses,lab,sig,sige]=await Promise.all(['ultimo','comite','calendario','sesiones','estrategias','senales','senales_estrategias'].map(n=>get(n).catch(()=>null)));
-  U=u||{};CM=cm||{};CAL=cal||{};SES=ses||{};LAB=lab||{};SIG=sig||[];SIGE=sige||[];
+  const [u,cm,cal,ses,lab,sig,sige,rev]=await Promise.all(['ultimo','comite','calendario','sesiones','estrategias','senales','senales_estrategias','revision'].map(n=>get(n).catch(()=>null)));
+  U=u||{};CM=cm||{};CAL=cal||{};SES=ses||{};LAB=lab||{};SIG=sig||[];SIGE=sige||[];REV=rev||{};
   const opts=assets().map(a=>`<option value="${esc(a.id)}">${esc(a.nombre)} (${esc(a.activo_xtb)})</option>`).join('');
   if(!$('nAct').options.length){$('nAct').innerHTML=opts;$('sesAct').innerHTML=opts;$('nT').value=localInput(Date.now());suggest()}
-  renderComite();renderCal();renderSes();renderLab();renderLog()}
+  renderComite();renderCal();renderSes();renderLab();renderLog();renderRev()}
 $('sesAct').addEventListener('change',renderSes);
 init();setInterval(init,5*60e3);
 </script>

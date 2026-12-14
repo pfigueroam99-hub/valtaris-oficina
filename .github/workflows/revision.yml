@@ -1,0 +1,38 @@
+name: Revisión semanal
+# La revisión del jefe sale sola cada viernes a las 18:00 (hora de Chile) junto al balance de la semana
+# (la manda el vigilante). Este botón sirve para verla cuando quieras: Actions → Revisión semanal → Run workflow.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analizar
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pruebas
+        run: python -m unittest discover -s tests -q
+      - name: Revisión del jefe (backtest contra demo) y aviso por Telegram
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          VALTARIS_CAPITAL: ${{ vars.VALTARIS_CAPITAL }}
+        run: python run.py --reporte revision
+      - name: Guardar resultados para el panel
+        run: |
+          git config user.name "valtaris-bot"
+          git config user.email "valtaris-bot@users.noreply.github.com"
+          git add docs/data
+          git diff --cached --quiet || git commit -m "Revisión semanal $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done

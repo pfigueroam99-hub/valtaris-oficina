@@ -23,6 +23,7 @@ valtaris/comite.py        comité de riesgo de la cartera: correlación, máximo
 valtaris/calendario.py    calendario económico (ForexFactory + fechas fijas: Fed, empleo EE. UU., EIA, IPC Chile)
 valtaris/sesiones.py      analista de sesiones: qué horario conviene en cada activo
 valtaris/reporte.py       reportes por Telegram: plan del día (8:00) y balance del viernes (18:00), hora de Chile
+valtaris/revision.py      revisión semanal del jefe: backtest contra demo, apaga lo que no rinde y reactiva lo que se recupera
 valtaris/estrategias.py   estrategias nuevas (tendencia y ruptura, 1 h): solo se adoptan si pasan 4 pruebas
 probar_estrategias.py     laboratorio de estrategias (cada domingo en Actions)
 docs/mesa.html            página Mesa: bitácora de tus operaciones, comité, calendario, sesiones y laboratorio
@@ -70,6 +71,13 @@ hasta que decidas usarla como filtro.
 - **Comité de riesgo, calendario y sesiones:** se recalculan en cada pasada. El calendario avisa por Telegram una hora antes de cada dato fuerte.
 - **Reportes:** plan del día a las 8:00 (lunes a viernes) y balance de la semana el viernes a las 18:00, por Telegram.
   Para probarlo a mano: `python run.py --reporte diario` (o `semanal`).
+- **Revisión semanal del jefe (viernes 18:00, después del balance):** para cada estrategia en cada activo compara lo esperado
+  (backtest de 90 días o laboratorio de 5 años) con lo que hicieron sus señales en la demo: operaciones, % de aciertos,
+  profit factor, R promedio y desviación. Con al menos 10 operaciones, si el profit factor queda bajo 0,8, o el R promedio
+  queda claramente bajo lo esperado (más de 2 errores estándar) con resultado negativo, la **apaga**: sus señales salen como
+  solo observación (se siguen midiendo, no piden órdenes). Vuelve sola cuando recupera profit factor 1,1. Se guarda en
+  `docs/data/revision.json`, llega por Telegram y se ve en Mesa → Revisión semanal, donde además se suma tu bitácora
+  (que vive solo en tu teléfono). Para verla cuando quieras: *Actions → Revisión semanal → Run workflow*.
 - **Laboratorio de estrategias:** cada domingo prueba una seguidora de tendencia y una de ruptura con 5 años de historia.
   Solo se adopta una estrategia en un activo si pasa: total (PF ≥ 1,2, ≥ 30 operaciones), fuera de muestra (último 30%),
   la mitad de los años en positivo y robustez con parámetros vecinos. Las adoptadas avisan por Telegram, pasan por el comité
