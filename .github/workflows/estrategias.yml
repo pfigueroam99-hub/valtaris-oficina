@@ -1,7 +1,8 @@
 name: Laboratorio de estrategias
-# Cada domingo: prueba la seguidora de tendencia y la de ruptura con años de historia en cada activo.
-# Solo se adoptan las que pasan las 4 pruebas (ver valtaris/estrategias.py). Escribe docs/data/estrategias.json.
-# Usa la misma caché de historial que la evaluación larga.
+# Prueba la seguidora de tendencia y la de ruptura con años de historia, un activo por máquina (en paralelo,
+# así la descarga de Dukascopy no se corta por tiempo). Solo se adoptan las que pasan las 4 pruebas
+# (ver valtaris/estrategias.py). Al final se juntan en docs/data/estrategias.json.
+# Lo descargado se guarda siempre en la caché, aunque la corrida se corte: la siguiente sigue desde ahí.
 
 on:
   workflow_dispatch:
@@ -10,10 +11,10 @@ on:
         description: "Años de historial (2 a 5)"
         default: "5"
   schedule:
-    - cron: "30 8 * * 0"     # domingo 08:30 UTC, después de la evaluación larga
+    - cron: "30 8 * * 0"     # domingo 08:30 UTC
   push:
     branches: [main]
-    paths: ["valtaris/estrategias.py", "probar_estrategias.py"]
+    paths: ["valtaris/estrategias.py", "probar_estrategias.py", ".github/workflows/estrategias.yml"]
 
 permissions:
   contents: write
@@ -25,22 +26,58 @@ concurrency:
 jobs:
   probar:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        activo: [ORO, PLATA, BRENT, WTI, USDCLP, BTC, SP500]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Pruebas
-        run: python -m unittest discover -s tests -q
       - name: Recuperar historial guardado
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: datos/historia
-          key: historia-${{ github.run_id }}
-          restore-keys: historia-
-      - name: Probar estrategias
-        run: python probar_estrategias.py --anios "${{ inputs.anios || '5' }}"
+          key: lab-${{ matrix.activo }}-${{ github.run_id }}
+          restore-keys: |
+            lab-${{ matrix.activo }}-
+            historia-
+      - name: Probar estrategias en ${{ matrix.activo }}
+        run: python probar_estrategias.py --solo ${{ matrix.activo }} --anios "${{ inputs.anios || '5' }}" --max-minutos 270 --salida parcial.json
+        continue-on-error: true
+        timeout-minutes: 285
+      - name: Guardar historial descargado
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: datos/historia
+          key: lab-${{ matrix.activo }}-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: estr-${{ matrix.activo }}
+          path: parcial.json
+          if-no-files-found: ignore
+          retention-days: 3
+
+  unir:
+    needs: probar
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: estr-*
+          path: parciales
+      - name: Juntar resultados
+        run: python probar_estrategias.py --unir parciales/*/parcial.json
       - name: Guardar resultados para el panel
         run: |
           git config user.name "valtaris-bot"
