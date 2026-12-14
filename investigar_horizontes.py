@@ -52,6 +52,7 @@ def main() -> int:
     ap.add_argument("--unir", nargs="*")
     ap.add_argument("--destino", help="con --unir: archivo de salida (por defecto docs/data/horizontes.json)")
     ap.add_argument("--canasta", action="store_true", help="incluye la canasta de diversificación de config.toml")
+    ap.add_argument("--asignacion", action="store_true", help="largo plazo con ETF: comprar y mantener vs filtro de 10 meses")
     ap.add_argument("--velas", action="store_true", help="solo actualiza docs/data/velas_diarias.json (para la mesa en vivo)")
     args = ap.parse_args()
     cfg = tomllib.loads((ROOT / "config.toml").read_text())
@@ -59,6 +60,8 @@ def main() -> int:
         return unir(args.unir, cfg, Path(args.destino) if args.destino else OUT)
     if args.velas:
         return velas(cfg)
+    if args.asignacion:
+        return asignacion(cfg)
     only = set(args.solo.split(",")) if args.solo else None
     deadline = time.time() + args.max_minutos * 60 if args.max_minutos else None
     out = {"activos": {}}
@@ -138,6 +141,26 @@ def reglas() -> dict:
     return {"horizontes": horizontes.HORIZONTES, "swap_anual_pct": horizontes.SWAP_ANUAL, "deslizamiento": horizontes.DESLIZ,
             "estrategias": {k: {x: v[x] for x in ("nombre", "horizonte", "fuente", "descripcion", "defaults", "rejilla", "publicada")}
                             for k, v in horizontes.ESTRATEGIAS.items()}}
+
+
+CARTERA_ETF = ["SP500", "NASDAQ", "ORO", "BONO_EEUU"]
+
+
+def asignacion(cfg: dict) -> int:
+    """Lee el historial diario guardado (caché de Actions) y compara, con ETF y sin apalancamiento, comprar y
+    mantener contra el filtro de 10 meses. Escribe docs/data/asignacion.json."""
+    series, costes = {}, {}
+    for a in cfg["activos"] + cfg.get("canasta", []):
+        cs = diario._read(CACHE_1D / f"{a['id']}_1d.csv.gz")
+        if len(cs) > 500:
+            series[a["id"]], costes[a["id"]] = cs, a.get("coste_pct", 0.05)
+    res = horizontes.asignacion(series, costes, CARTERA_ETF)
+    res["generado_ms"] = int(time.time() * 1000)
+    store.write(ROOT / "docs" / "data" / "asignacion.json", store.clean(res))
+    for k, v in res["activos"].items():
+        print(f"{k:9s} comprar {v['comprar_y_mantener']}  filtro {v['filtro_10_meses']}")
+    print("CARTERA", res["cartera"])
+    return 0
 
 
 def velas(cfg: dict) -> int:

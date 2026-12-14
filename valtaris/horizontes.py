@@ -604,3 +604,61 @@ def adoptadas(horiz: dict, activo: str) -> list[tuple[str, dict]]:
     """(estrategia, resultado) de las que pasaron las pruebas en este activo."""
     est = (((horiz or {}).get("activos") or {}).get(activo) or {}).get("estrategias") or {}
     return [(k, r) for k, r in est.items() if isinstance(r, dict) and r.get("adoptada") and k in ESTRATEGIAS]
+
+
+# ---------------------------------------------------------------- asignación de largo plazo (ETF, sin apalancamiento)
+
+def _curva_mensual(candles, filtro: int | None, coste_pct: float):
+    """Retornos mensuales de estar 100% invertido (filtro None) o solo cuando el cierre de fin de mes supera
+    la media de `filtro` días (si no, en efectivo, sin interés). Cada cambio paga el spread."""
+    t, c = [k.t for k in candles], [k.c for k in candles]
+    fin = _fin_de_mes(t)
+    media = ta.sma(c, filtro) if filtro else None
+    idx = [i for i in range(len(c)) if fin[i]]
+    out, dentro = [], None
+    for a, b in zip(idx, idx[1:]):
+        quiere = True if not filtro else (not math.isnan(media[a]) and c[a] > media[a])
+        r = c[b] / c[a] - 1 if quiere else 0.0
+        if dentro is not None and quiere != dentro:
+            r -= coste_pct / 100
+        dentro = quiere
+        mes = datetime.fromtimestamp(t[b] / 1000, timezone.utc).strftime("%Y-%m")
+        out.append((mes, r))
+    return out
+
+
+def _resumen(rets):
+    if not rets:
+        return {}
+    eq = peak = 1.0
+    dd = 0.0
+    for _, r in rets:
+        eq *= 1 + r
+        peak = max(peak, eq)
+        dd = min(dd, eq / peak - 1)
+    anios = len(rets) / 12
+    anual: dict = {}
+    for m, r in rets:
+        anual[m[:4]] = anual.get(m[:4], 1.0) * (1 + r)
+    return {"anual_pct": round(100 * (eq ** (1 / anios) - 1), 2), "max_caida_pct": round(100 * dd, 1),
+            "anios": round(anios, 1), "peor_anio_pct": round(100 * (min(anual.values()) - 1), 1),
+            "desde": rets[0][0]}
+
+
+def asignacion(series: dict, costes: dict, cartera: list[str]) -> dict:
+    """Largo plazo con ETF (sin swap): comprar y mantener contra el filtro de 10 meses de Faber, por activo y
+    para una cartera de partes iguales rebalanceada cada mes."""
+    out = {"activos": {}, "cartera": {}}
+    curvas = {}
+    for aid, cs in series.items():
+        bh = _curva_mensual(cs, None, 0)
+        fb = _curva_mensual(cs, 210, costes.get(aid, 0.05))
+        curvas[aid] = (dict(bh), dict(fb))
+        out["activos"][aid] = {"comprar_y_mantener": _resumen(bh), "filtro_10_meses": _resumen(fb)}
+    ids = [a for a in cartera if a in curvas]
+    if ids:
+        meses = sorted(set.intersection(*[set(curvas[a][0]) for a in ids]))
+        for j, nombre in ((0, "comprar_y_mantener"), (1, "filtro_10_meses")):
+            out["cartera"][nombre] = _resumen([(m, sum(curvas[a][j][m] for a in ids) / len(ids)) for m in meses])
+        out["cartera"]["activos"] = ids
+    return out
