@@ -37,7 +37,7 @@ def correlaciones(velas: dict[str, list], min_obs: int = 60) -> dict:
         r = {}
         for a, b in zip(cs, cs[1:]):
             if a.c > 0 and b.c > 0 and b.t - a.t <= 3_600_000 * 3:
-                r[b.t] = math.log(b.c / a.c)
+                r[b.t - b.t % 3_600_000] = math.log(b.c / a.c)   # alineado a la hora: fuentes distintas, mismo reloj
         rets[k] = r
     ids = sorted(rets)
     out = {}

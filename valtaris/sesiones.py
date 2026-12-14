@@ -71,7 +71,7 @@ def analizar(candles, cost_pct: float, params: dict | None = None, now_ms: int |
     if buenas:
         mejor = max(buenas, key=lambda r: r["resultado_r"])
         texto = (f"Mejor horario para la reversión: {mejor['nombre']} ({mejor['chile']} hora Chile), "
-                 f"{mejor['operaciones']} operaciones con {mejor['resultado_r']:+.1f} R en 90 días.")
+                 f"{mejor['operaciones']} operaciones con {mejor['resultado_r']:+.1f} R en 90 días.".replace(".", ",", 1))
     else:
         texto = "Todavía no hay una sesión con resultado positivo y operaciones suficientes."
     if malas:
