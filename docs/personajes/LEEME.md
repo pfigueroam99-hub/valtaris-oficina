@@ -2,7 +2,8 @@
 
 Imágenes de Pato, recortadas sin fondo. Para cambiar a alguien, reemplaza su archivo con otro del mismo nombre (WebP o PNG renombrado a .webp no sirve: usa WebP).
 
-- jefe.webp: jefe de mesa (en la tarima)
+- jefe.webp: jefe de mesa sentado (en la tarima, se muestra reflejado para apuntar a la pantalla)
+- *_cara.webp: imágenes de frente que se usan como foto en las tarjetas
 - bollinger.webp: analista de reversión
 - tendencia.webp, momentum.webp, fundamental.webp, volatilidad.webp
 - riesgo.webp: gestor de riesgo
