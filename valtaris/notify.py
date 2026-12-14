@@ -37,19 +37,44 @@ def fmt(x):
     return f"{n(x)}" if isinstance(x, (int, float)) else "-"
 
 
-def message(asset: dict, res: dict, panel_url: str | None) -> str:
+def _dist(a, b) -> str:
+    return fmt(abs(a - b))
+
+
+def orden(name: str, nombre: str, d: str, entry: float, sl: float, tp: float | None, size: dict | None, usdclp: float | None,
+          tp_txt: str) -> list[str]:
+    """Bloque de la orden para XTB: activo, dirección, entrada, stop, take profit, tamaño y riesgo."""
+    compra = d == "COMPRAR"
+    lado, bajo, sobre = ("COMPRA" if compra else "VENTA"), ("bajo" if compra else "sobre"), ("sobre" if compra else "bajo")
+    lines = [f"{'🟢' if compra else '🔴'} {lado} {nombre} · en XTB: {name}",
+             f"Entrada: {fmt(entry)}",
+             f"Stop loss: {fmt(sl)} ({_dist(entry, sl)} {bajo} la entrada)"]
+    lines.append(f"Take profit: {fmt(tp)} ({_dist(entry, tp)} {sobre} la entrada) · {tp_txt}" if tp is not None else f"Take profit: {tp_txt}")
+    s = size or {}
+    if s.get("lotes") is not None:
+        clp = f" ≈ {fmt(s['riesgo_usd'] * usdclp).split(',')[0]} CLP" if usdclp else ""
+        lines.append(f"Tamaño: {fmt(s['lotes'])} lotes · si salta el stop pierdes {fmt(s['riesgo_usd'])} USD{clp} "
+                     f"({fmt(s['riesgo_pct_real'])}% de la cuenta)")
+    else:
+        lines.append("Tamaño: calcúlalo en el panel con tu capital (o crea la variable VALTARIS_CAPITAL en GitHub).")
+    lines += ["En xStation: abre el ticket, elige " + ("Comprar" if compra else "Vender") + ", pon los lotes y escribe el stop"
+              + (" y el take profit" if tp is not None else "") + " ANTES de confirmar.",
+              f"Si el precio de XTB es distinto al de entrada, usa las distancias: stop a {_dist(entry, sl)} {bajo} tu precio"
+              + (f" y take profit a {_dist(entry, tp)} {sobre}." if tp is not None else ".")]
+    return lines
+
+
+def message(asset: dict, res: dict, panel_url: str | None, usdclp: float | None = None) -> str:
     c, name = res["consenso"], asset["activo_xtb"]
     d = c["decision"]
-    lines = [f"{d} {name} ({n(res['precio_fuente'])} en {res['fuente']})"]
     if d in ("COMPRAR", "VENDER"):
-        s = c.get("size") or {}
-        tam = (f"Tamaño {s['lotes']:.2f} lotes · riesgo {fmt(s['riesgo_usd'])} USD" if s.get("lotes") is not None
-               else "Tamaño: calcúlalo en el panel con tu capital")
-        lines += [f"Entrada {fmt(c['entry'])} | Stop {fmt(c['sl'])} | TP {fmt(c['tp'])} (media, se mueve)",
-                  f"{tam} · confianza {c['confianza']}",
-                  "Pon el stop en el ticket ANTES de confirmar. Ajusta niveles a la diferencia de precio con XTB.",
+        lines = orden(name, asset.get("nombre", name), d, c["entry"], c["sl"], c.get("tp"), c.get("size"), usdclp,
+                      "es la media de Bollinger y se mueve: si llega antes, te aviso CERRAR")
+        lines += [f"Confianza: {c['confianza']} · precio de referencia {n(res['precio_fuente'])} ({res['fuente']})",
                   "No entres si hoy ya pierdes 3%, si ya tienes 2 posiciones o una en un activo que se mueve junto (oro-plata, Brent-WTI).",
                   "Anótala en la bitácora del panel (Mesa)."]
+    else:
+        lines = [f"{d} {name} ({n(res['precio_fuente'])} en {res['fuente']})"]
     lines.append(c["why"])
     if panel_url:
         lines.append(panel_url)

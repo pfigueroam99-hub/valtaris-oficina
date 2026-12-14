@@ -160,14 +160,14 @@ def store_n(x):
     return n(x) if isinstance(x, (int, float)) else "-"
 
 
-def strategy_message(asset: dict, e: dict, panel_url: str | None) -> str:
-    lines = [f"{e['decision']} {asset['activo_xtb']} · {e['nombre']} (1 h)"]
+def strategy_message(asset: dict, e: dict, panel_url: str | None, usdclp: float | None = None) -> str:
     if e["decision"] in ("COMPRAR", "VENDER"):
-        s = e.get("size") or {}
-        tam = (f"Tamaño {s['lotes']:.2f} lotes · riesgo {store_n(s['riesgo_usd'])} USD" if s.get("lotes") is not None
-               else "Tamaño: calcúlalo en el panel con tu capital")
-        lines += [f"Entrada {store_n(e['entry'])} | Stop {store_n(e['sl'])} | Salida por regla (te aviso)", tam,
-                  "Pon el stop en el ticket ANTES de confirmar y anótala en la bitácora."]
+        lines = notify.orden(asset["activo_xtb"], asset.get("nombre", asset["activo_xtb"]), e["decision"], e["entry"], e["sl"], None,
+                             e.get("size"), usdclp, "no tiene fijo: la estrategia sale por regla y te aviso CERRAR")
+        lines.insert(1, f"Estrategia: {e['nombre']} (velas de 1 h)")
+        lines.append("Anótala en la bitácora del panel (Mesa).")
+    else:
+        lines = [f"{e['decision']} {asset['activo_xtb']} · {e['nombre']} (1 h)"]
     lines.append(e["why"])
     if panel_url:
         lines.append(panel_url + "mesa.html")
@@ -259,7 +259,7 @@ def main() -> int:
                 "entry": c.get("entry"), "sl": c.get("sl"), "tp": c.get("tp"),
                 "lotes": (c.get("size") or {}).get("lotes"), "confianza": c.get("confianza"), "motivo": c["why"]}))
             if send:
-                notify.telegram(notify.message(asset, res, panel_url))
+                notify.telegram(notify.message(asset, res, panel_url, usdclp))
             state[res["id"]] = key
         for e in res.get("estrategias", []):
             if e.get("evento") == "entrada":
@@ -273,7 +273,7 @@ def main() -> int:
                     "estrategia": e["estrategia"], "decision": e["decision"], "precio": res["precio_fuente"], "entry": e.get("entry"),
                     "sl": e.get("sl"), "lotes": (e.get("size") or {}).get("lotes"), "confianza": e.get("confianza"), "motivo": e["why"]}))
                 if send:
-                    notify.telegram(strategy_message(asset, e, panel_url))
+                    notify.telegram(strategy_message(asset, e, panel_url, usdclp))
                 state[skey] = k2
 
     # 4) Calendario: aviso una hora antes de cada dato fuerte (una sola vez por dato).
