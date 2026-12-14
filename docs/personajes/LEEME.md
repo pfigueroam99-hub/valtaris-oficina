@@ -1,15 +1,10 @@
 # Personajes de la oficina
 
-Si quieres que los monitos se vean como tus imágenes, sube aquí un PNG con fondo transparente por personaje
-(unos 600 × 800 px, de cuerpo sentado o de pie, mirando al frente) con estos nombres:
+Imágenes de Pato, recortadas sin fondo. Para cambiar a alguien, reemplaza su archivo con otro del mismo nombre (WebP o PNG renombrado a .webp no sirve: usa WebP).
 
-- jefe.png
-- bollinger.png (analista de reversión)
-- tendencia.png
-- momentum.png
-- fundamental.png
-- volatilidad.png
-- riesgo.png
+- jefe.webp: jefe de mesa (en la tarima)
+- bollinger.webp: analista de reversión
+- tendencia.webp, momentum.webp, fundamental.webp, volatilidad.webp
+- riesgo.webp: gestor de riesgo
 
-Luego agrega su nombre (sin .png) a `lista.json`, por ejemplo: `["jefe", "bollinger"]`.
-Los que no estén en la lista se dibujan con el estilo por defecto.
+La sala, escritorios, logo y objetos están en `docs/oficina/`. Las posiciones se ajustan en `DESKS`, `PROPS` y `JEFE` dentro de `docs/index.html`.

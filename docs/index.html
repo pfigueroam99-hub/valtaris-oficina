@@ -119,8 +119,15 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .ob.speaking{outline:3px solid var(--gold)}
 .who.speaking .mouth{animation:talk .22s infinite alternate}@keyframes talk{from{transform:scaleY(.4)}to{transform:scaleY(1.5)}}
 @media(prefers-reduced-motion:reduce){.who.speaking .mouth{animation:none}}
-.office{position:relative;aspect-ratio:1160/830;border-radius:10px;overflow:hidden;background:var(--floor)}
-.office svg{position:absolute;inset:0;width:100%;height:100%}
+.office{position:relative;aspect-ratio:1344/756;border-radius:10px;overflow:hidden;background:#cfd8e1 url(oficina/sala.webp) center/100% 100% no-repeat}
+#olayer,#bubbles{position:absolute;inset:0}#bubbles{z-index:2000;pointer-events:none}#bubbles .ob{pointer-events:auto}
+#olayer img,#olayer .who,#olayer .led{position:absolute;display:block;user-select:none}#olayer img{height:auto}
+#olayer .who{padding:0;border:0;background:none;min-height:0;cursor:pointer;transform-origin:50% 100%}#olayer .who img{position:static;width:100%;filter:drop-shadow(0 4px 4px rgba(13,26,46,.25))}
+#olayer .who:hover img,#olayer .who:focus-visible img{filter:drop-shadow(0 0 6px var(--gold))}
+#olayer .who.speaking img{filter:drop-shadow(0 0 8px #C99A4B) drop-shadow(0 0 3px #C99A4B);animation:bob .35s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-3%)}}
+#olayer .led{width:.75%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 6px currentColor}
+.wscreen{position:absolute;left:44%;top:22%;width:10%;aspect-ratio:16/9;transform:skewY(30deg);background:#0b1626;border:2px solid #C99A4B;border-radius:4px;display:grid;place-content:center;text-align:center;color:#fff;font:700 clamp(8px,1.25vw,15px)/1.15 "Inter Tight",sans-serif}.wscreen small{font-size:.65em;color:#9fb3c8;font-weight:500}
+@media(prefers-reduced-motion:reduce){#olayer .who.speaking img{animation:none}}
 .ob{position:absolute;transform:translateY(-100%);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:5px 7px;font-size:12px;line-height:1.25;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;text-align:left;min-height:0}
 .ob::after{content:"";position:absolute;left:22px;bottom:-7px;width:12px;height:12px;background:var(--panel);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
 .ob .t{display:flex;gap:5px;align-items:center;margin-bottom:2px}
@@ -131,7 +138,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 @keyframes draw{to{stroke-dashoffset:0}}
 .blink{animation:blink 1.6s steps(2) infinite}@keyframes blink{50%{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.ln{animation:none;stroke-dashoffset:0}.blink{animation:none}}
-.oscroll{overflow-x:auto;border-radius:10px}.oscroll .office{min-width:820px}
+.oscroll{overflow-x:auto;border-radius:10px}.oscroll .office{min-width:980px}
 .flash{outline:3px solid var(--gold);outline-offset:2px;transition:outline-color 1s}
 footer{color:var(--mute);font-size:13px;margin:22px 0 14px}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}}
@@ -147,7 +154,7 @@ footer{color:var(--mute);font-size:13px;margin:22px 0 14px}
 <main class="wrap">
 <section class="card">
   <div class="colh"><h2>La oficina</h2><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><div class="seg2" role="group" aria-label="Nivel de detalle"><button type="button" id="mResumen" aria-pressed="true">Resumen</button><button type="button" id="mDetalle" aria-pressed="false">Detalle</button></div><button type="button" id="voiceBtn" class="vbtn">▶ Escuchar a la oficina</button><nav class="tabs" id="otabs" aria-label="Activo que mira la oficina" style="margin:0"></nav></div></div>
-  <div class="oscroll"><div class="office" id="office"><svg id="officeSvg" viewBox="0 0 1160 830" role="img" aria-label="Oficina de Valtaris Trading Group con el jefe de mesa y seis analistas en sus escritorios"></svg><div id="bubbles"></div></div></div>
+  <div class="oscroll"><div class="office" id="office"><div id="olayer" role="img" aria-label="Oficina de Valtaris Trading Group con el jefe de mesa en su tarima y seis analistas en sus escritorios"></div><div id="bubbles"></div></div></div>
   <div id="odetail" class="odetail" hidden></div>
   <p class="sub" style="margin:8px 0 0">Toca a un analista para ver su análisis completo, o "voz" para escucharlo. En el teléfono, desliza la oficina hacia los lados. Las voces usan las de tu navegador y no suenan solas.</p>
 </section>
@@ -221,6 +228,7 @@ footer{color:var(--mute);font-size:13px;margin:22px 0 14px}
       <label>Resultado de hoy (%)<input id="pnlHoy" type="number" step="0.1" value="0"></label>
       <label>Posiciones abiertas<input id="abiertas" type="number" min="0" step="1" value="0"></label>
     </form>
+    <p class="sub" style="margin:8px 0 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" id="demoBtn">Usar cuenta demo (10.000.000 CLP)</button><span>Para practicar sin dinero real. Tus datos quedan solo en este dispositivo.</span></p>
     <h3 style="margin:14px 0 8px" id="assetCfgT">Ajustes del activo</h3>
     <form id="acfg">
       <label>Precio en XTB ahora<input id="xtb" type="number" min="0" step="0.01" placeholder="vacío = sin ajuste"></label>
@@ -257,7 +265,8 @@ sel=load('valtarisSel',null);
 
 /* ---------- Cuenta local ---------- */
 const G=['moneda','capital','riesgo','tope','pnlHoy','abiertas'];
-const g0=load('valtarisCfg2',{});G.forEach(id=>{if(g0[id]!==undefined&&g0[id]!=='')$(id).value=g0[id]});
+const g0=load('valtarisCfg2',{capital:'10000000',moneda:'CLP'});G.forEach(id=>{if(g0[id]!==undefined&&g0[id]!=='')$(id).value=g0[id]});if(g0.moneda)$('moneda').value=g0.moneda;
+$('demoBtn').addEventListener('click',()=>{$('moneda').value='CLP';$('capital').value='10000000';$('cfg').dispatchEvent(new Event('input'))});
 $('cfg').addEventListener('input',()=>{const o={};G.forEach(id=>o[id]=$(id).value);save('valtarisCfg2',o);render()});
 $('acfg').addEventListener('input',()=>{const all=load('valtarisAsset',{});all[sel]={xtb:$('xtb').value,upl:$('upl').value,lmin:$('lmin').value};save('valtarisAsset',all);render()});
 ['cfg','acfg'].forEach(id=>$(id).addEventListener('submit',e=>e.preventDefault()));
@@ -292,7 +301,6 @@ async function minute(){await Promise.all(data?data.activos.filter(a=>a.binance)
 async function refresh(){
   try{data=await getJSON('data/ultimo.json')}catch(e){$('age').innerHTML='<span class="err">sin análisis publicado</span>';return}
   try{hist=await getJSON('data/historial.json')}catch(e){hist=[]}
-  try{CUSTOM=new Set(await getJSON('personajes/lista.json'))}catch(e){}
   if(!data.activos.some(a=>a.id===sel))sel=data.activos[0]?.id;
   renderAll();minute()}
 
@@ -423,110 +431,36 @@ function shortMsg(o,sz,a){const m=o.metrics||{},r=o.rec,nv=a&&a.backtest&&!a.bac
     case 'momentum':return `RSI ${f(m.rsi,0)}: `+(r==='COMPRAR'?'sobreventa girando al alza.':r==='VENDER'?'sobrecompra girando a la baja.':'sin extremo.');
     case 'volatilidad':return r==='OK'?'Volatilidad normal.':r==='PRECAUCION'?'Volatilidad alta: revisa el spread.':(o.why.split('.')[0]+'.');
     case 'fundamental':return `Sesgo ${o.direction>0?'alcista':o.direction<0?'bajista':'neutral'} (puntaje ${m.puntaje>0?'+':''}${m.puntaje??0}).`;
-    case 'riesgo':return r==='BLOQUEADO'?(/mínimo/.test(o.why)?'Bloqueado: no alcanza el lote mínimo.':/vetó/.test(o.why)?'Bloqueado por volatilidad.':'Bloqueado por las reglas de riesgo.'):sz?`${sz.lots.toFixed(2)} lotes, riesgo ${f(sz.risk)} USD.`:'Reglas en orden.';
+    case 'riesgo':return r==='BLOQUEADO'?(/mínimo/.test(o.why)?'Bloqueado: no alcanza el lote mínimo.':/vetó/.test(o.why)?'Bloqueado por volatilidad.':'Bloqueado por las reglas de riesgo.'):sz?(sz.lots>0?`${sz.lots.toFixed(2)} lotes, riesgo ${f(sz.risk)} USD.`:'Con tu capital y tope no alcanza el lote mínimo.'):'Reglas en orden.';
   }return o.why.split('.')[0]+'.'}
 
-/* ---------- Oficina isométrica (dibujo propio en SVG) ---------- */
-const S=18,OX=500,OY=200,VW=1160,VH=800;
-const P=(x,y,z=0)=>[OX+(x-y)*0.866*S,OY+(x+y)*0.5*S-z*S];
-const pt=a=>a.map(p=>P(...p).map(v=>v.toFixed(1)).join(',')).join(' ');
-const poly=(a,fill,extra='')=>`<polygon points="${pt(a)}" fill="${fill}" ${extra}/>`;
-function box(x,y,z,w,d,h,top,left,right,extra=''){ // caras visibles: arriba, frente izq (y+d), frente der (x+w)
-  return poly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],top,extra)+poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],left,extra)+poly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],right,extra)}
-function onPlaneY(x0,y,ztop,inner){const [X,Y]=P(x0,y,ztop);return `<g transform="matrix(${0.866*S},${0.5*S},0,${S},${X.toFixed(1)},${Y.toFixed(1)})">${inner}</g>`}
+/* ---------- Oficina (imágenes de Pato, compuestas sobre su sala) ---------- */
+const VW=1344,VH=756;
 const recColor=r=>r==='COMPRAR'||r==='OK'?'#22c55e':r==='VENDER'||r==='VETO'||r==='BLOQUEADO'?'#ef4444':r==='PRECAUCION'||r==='CERRAR'?'#f59e0b':r==='MANTENER'?'#38bdf8':'#7fb2e5';
-function wallChart(w,h,r,seed){let v=.5,p=[];for(let i=0;i<10;i++){const d=r==='COMPRAR'||r==='OK'?-.06:r==='VENDER'||r==='VETO'||r==='BLOQUEADO'?.06:0;v=Math.min(.85,Math.max(.15,v+d+Math.sin(i*1.9+seed)*.13));p.push(`${(.2+i*(w-.4)/9).toFixed(2)},${(.2+v*(h-.4)).toFixed(2)}`)}
-  const bars=Array.from({length:7},(_,i)=>`<rect x="${(.3+i*(w-.6)/7).toFixed(2)}" y="${(h-.25-((i*7+seed)%5)*.12).toFixed(2)}" width="${((w-.6)/7*.6).toFixed(2)}" height="${(((i*7+seed)%5)*.12+.05).toFixed(2)}" fill="#3b5b7d"/>`).join('');
-  return `<rect width="${w}" height="${h}" rx=".12" fill="#0b1626" stroke="#33465f" stroke-width=".12"/>${bars}<polyline class="ln" points="${p.join(' ')}" fill="none" stroke="${recColor(r)}" stroke-width=".13" stroke-linejoin="round"/>`}
-const LOOK={bollinger:{shirt:'#2A8CC4',hair:'#4a2f22',skin:'#f3c8a4',style:'short'},tendencia:{shirt:'#e9edf2',hair:'#d9a441',skin:'#f6d2b5',style:'bob',tie:'#0670A8'},momentum:{shirt:'#7a4cc2',hair:'#1f1a17',skin:'#c98d66',style:'curly'},
-  fundamental:{shirt:'#0e7c86',hair:'#8a8f96',skin:'#efc29f',style:'short',glasses:1},volatilidad:{shirt:'#d98b2b',hair:'#6b3e26',skin:'#f2c6a0',style:'pony'},riesgo:{shirt:'#f2f4f7',hair:'#2b1d14',skin:'#e2a982',style:'short',tie:'#b23a3a',glasses:1}};
-function head(cx,cy,L,k){ // cabeza grande de caricatura, mirando al frente
-  const id='sk'+k;let hair='';
-  if(L.style==='short')hair=`<path d="M${cx-21} ${cy-2}q-2-24 21-25q23 1 21 25q-6-12-21-13q-15 1-21 13z" fill="${L.hair}"/>`;
-  if(L.style==='bob')hair=`<path d="M${cx-23} ${cy+12}q-6-38 23-39q29 1 23 39q-3-6-5-14q-2-14-18-16q-16 2-18 16q-2 8-5 14z" fill="${L.hair}"/>`;
-  if(L.style==='curly')hair=[-16,-8,0,8,16].map((d,i)=>`<circle cx="${cx+d}" cy="${cy-19+Math.abs(d)*.35}" r="${9-Math.abs(d)*.12}" fill="${L.hair}"/>`).join('');
-  if(L.style==='pony')hair=`<path d="M${cx-21} ${cy}q-2-26 21-26q23 0 21 26q-7-13-21-14q-14 1-21 14z" fill="${L.hair}"/><ellipse cx="${cx+22}" cy="${cy+4}" rx="6" ry="12" fill="${L.hair}"/>`;
-  const gl=L.glasses?`<g fill="none" stroke="#1d1d1d" stroke-width="1.8"><circle cx="${cx-8}" cy="${cy+2}" r="6.5"/><circle cx="${cx+8}" cy="${cy+2}" r="6.5"/><line x1="${cx-1.5}" y1="${cy+2}" x2="${cx+1.5}" y2="${cy+2}"/></g>`:'';
-  return `<radialGradient id="${id}" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".35" stop-color="${L.skin}" stop-opacity="0"/></radialGradient>
-   <circle cx="${cx-21}" cy="${cy+3}" r="5" fill="${L.skin}"/><circle cx="${cx+21}" cy="${cy+3}" r="5" fill="${L.skin}"/>
-   <ellipse cx="${cx}" cy="${cy}" rx="21" ry="22" fill="${L.skin}"/><ellipse cx="${cx}" cy="${cy}" rx="21" ry="22" fill="url(#${id})"/><ellipse cx="${cx}" cy="${cy}" rx="21" ry="22" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
-   ${hair}<ellipse cx="${cx-6}" cy="${cy-17}" rx="12" ry="6" fill="url(#hairHi)"/>
-   <ellipse cx="${cx-8}" cy="${cy+2}" rx="4" ry="5" fill="#fff"/><ellipse cx="${cx+8}" cy="${cy+2}" rx="4" ry="5" fill="#fff"/>
-   <circle cx="${cx-7.4}" cy="${cy+3}" r="2.4" fill="#222"/><circle cx="${cx+8.6}" cy="${cy+3}" r="2.4" fill="#222"/><circle cx="${cx-6.8}" cy="${cy+2.2}" r=".8" fill="#fff"/><circle cx="${cx+9.2}" cy="${cy+2.2}" r=".8" fill="#fff"/>
-   <path d="M${cx-12} ${cy-6}q4-3 8 0M${cx+4} ${cy-6}q4-3 8 0" stroke="${L.hair}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-   <circle cx="${cx-13}" cy="${cy+11}" r="3.5" fill="#f08a7e" opacity=".35"/><circle cx="${cx+13}" cy="${cy+11}" r="3.5" fill="#f08a7e" opacity=".35"/>
-   <ellipse cx="${cx}" cy="${cy+8}" rx="3.2" ry="2.4" fill="rgba(160,80,50,.25)"/><ellipse cx="${cx-1}" cy="${cy+7}" rx="1.2" ry=".8" fill="#fff" opacity=".5"/>
-   <g class="mouth" style="transform-origin:${cx}px ${cy+13}px"><path d="M${cx-6} ${cy+12}q6 6 12 0z" fill="#8c3b32"/></g>${gl}`}
-let CUSTOM=new Set();
-function analyst(key,X,Y,k){const L=LOOK[key]||LOOK.bollinger,s=S/18;
-  if(CUSTOM.has(key))return `<g transform="translate(${X.toFixed(1)},${Y.toFixed(1)}) scale(${s})" data-ag="${key}" class="who" style="cursor:pointer" filter="url(#ds)"><image href="personajes/${key}.png" x="-62" y="-170" width="124" height="150" preserveAspectRatio="xMidYMax meet"/></g>`;
-  return `<g transform="translate(${X.toFixed(1)},${Y.toFixed(1)}) scale(${s*1.08})" data-ag="${key}" class="who" style="cursor:pointer" filter="url(#ds)">
-   <rect x="-24" y="-118" width="48" height="66" rx="12" fill="#2c3440"/><rect x="-24" y="-118" width="48" height="66" rx="12" fill="url(#chairG)"/>
-   <path d="M-32 -40q0-36 32-38q32 2 32 38z" fill="${L.shirt}"/><path d="M-32 -40q0-36 32-38q32 2 32 38z" fill="url(#cloth)"/><path d="M-32 -40q0-36 32-38q32 2 32 38z" fill="url(#shade)"/>
-   <path d="M-30 -48q-8 6 -6 14M30 -48q8 6 6 14" stroke="rgba(0,0,0,.18)" stroke-width="3" fill="none" stroke-linecap="round"/>
-   <path d="M-8 -75l8 10l8-10z" fill="#fff" opacity=".9"/>${L.tie?`<path d="M0 -66l-4 4l4 20l4-20z" fill="${L.tie}"/>`:''}
-   <rect x="-6" y="-84" width="12" height="10" fill="${L.skin}"/>
-   <g transform="translate(0,-104)">${head(0,0,L,k)}
-   <path d="M-23 0q0-30 23-31q23 1 23 31" fill="none" stroke="#1b1f24" stroke-width="4"/>
-   <rect x="-28" y="-6" width="9" height="15" rx="4" fill="#1b1f24"/><rect x="19" y="-6" width="9" height="15" rx="4" fill="#1b1f24"/>
-   <path d="M-23 8q2 12 14 13" fill="none" stroke="#1b1f24" stroke-width="2.2"/><circle cx="-8" cy="21" r="2.6" fill="#1b1f24"/></g></g>`}
-function boss(X,Y,dec){const s=S/18,L={skin:'#f1c6a2',hair:'#e6e6e6'};
-  if(CUSTOM.has('jefe'))return `<g transform="translate(${X.toFixed(1)},${Y.toFixed(1)}) scale(${s})" data-ag="jefe" class="who" style="cursor:pointer" filter="url(#ds)"><image href="personajes/jefe.png" x="-80" y="-200" width="160" height="205" preserveAspectRatio="xMidYMax meet"/></g>`;
-  return `<g transform="translate(${X.toFixed(1)},${Y.toFixed(1)}) scale(${s*1.08})" data-ag="jefe" class="who" style="cursor:pointer" filter="url(#ds)">
-   <ellipse cx="0" cy="2" rx="26" ry="7" fill="rgba(0,0,0,.18)"/>
-   <rect x="-15" y="-58" width="13" height="58" rx="4" fill="#2b3240"/><rect x="2" y="-58" width="13" height="58" rx="4" fill="#2b3240"/>
-   <ellipse cx="-9" cy="0" rx="10" ry="4" fill="#111"/><ellipse cx="9" cy="0" rx="10" ry="4" fill="#111"/>
-   <path d="M-26 -55q0-46 26-48q26 2 26 48z" fill="#a9c8ea"/><path d="M-26 -55q0-46 26-48q26 2 26 48z" fill="url(#cloth)"/><path d="M-20 -55l2-40q18-8 36 0l2 40z" fill="#4b5563"/><path d="M-26 -55q0-46 26-48q26 2 26 48z" fill="url(#shade)"/>
-   <path d="M0 -98l-4 5l4 28l4-28z" fill="#C99A4B"/>
-   <path d="M22 -90q22 0 26 30" fill="none" stroke="#a9c8ea" stroke-width="11" stroke-linecap="round"/><circle cx="48" cy="-58" r="6" fill="${L.skin}"/>
-   <path d="M-22 -92q-22-12 -40 -44" fill="none" stroke="#a9c8ea" stroke-width="11" stroke-linecap="round"/><circle cx="-62" cy="-138" r="6.5" fill="${L.skin}"/><path d="M-64 -142l-9-10" stroke="${L.skin}" stroke-width="4.5" stroke-linecap="round"/>
-   <rect x="-6" y="-112" width="12" height="12" fill="${L.skin}"/>
-   <g transform="translate(0,-130)">
-    <radialGradient id="skB" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".35" stop-color="${L.skin}" stop-opacity="0"/></radialGradient>
-    <circle cx="-22" cy="3" r="5" fill="${L.skin}"/><circle cx="22" cy="3" r="5" fill="${L.skin}"/><ellipse cx="0" cy="0" rx="22" ry="23" fill="${L.skin}"/><ellipse cx="0" cy="0" rx="22" ry="23" fill="url(#skB)"/>
-    <path d="M-22 4q-3-14 4-18q-2 10 2 14zM22 4q3-14 -4-18q2 10 -2 14z" fill="${L.hair}"/>
-    <g fill="none" stroke="#111" stroke-width="2"><rect x="-15" y="-3" width="12" height="10" rx="3"/><rect x="3" y="-3" width="12" height="10" rx="3"/><line x1="-3" y1="1" x2="3" y2="1"/></g>
-    <circle cx="-9" cy="2" r="2.3" fill="#222"/><circle cx="9" cy="2" r="2.3" fill="#222"/>
-    <path d="M-14 -7q5-4 10 0M4 -7q5-4 10 0" stroke="#bbb" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-    <path d="M-8 11q8-5 16 0q-8 3 -16 0z" fill="#d9d9d9"/>
-    <g class="mouth" style="transform-origin:0px 15px"><path d="M-5 14q5 5 10 0z" fill="#8c3b32"/></g></g></g>`}
+// x,y = punto de apoyo en el piso (px de la sala), w = ancho
+const DESKS=[['bollinger',700,470],['tendencia',860,560],['riesgo',1020,650],['momentum',440,590],['fundamental',600,680],['volatilidad',190,700]];
+const PROPS=[['oficina/dispensador.webp',60,500,55,''],['oficina/plantas.webp',1270,690,110,''],['oficina/cafe.webp',290,420,95,'']];
+const JEFE=[520,385,120];
+function img(src,x,y,w,ratio,extra=''){const h=w*ratio;return `<img src="${src}" alt="" draggable="false" style="left:${((x-w/2)/VW*100).toFixed(2)}%;top:${((y-h)/VH*100).toFixed(2)}%;width:${(w/VW*100).toFixed(2)}%;z-index:${Math.round(y)}" ${extra}>`}
 function scene(a){
   const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o])),dec=a.consenso.decision;
-  let g=`<defs><linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
-   <linearGradient id="chairG" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
-   <filter id="ds" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0D1A2E" flood-opacity=".28"/></filter><radialGradient id="hairHi" cx=".35" cy=".25" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient><pattern id="carpet" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="var(--carpet)"/><circle cx="2" cy="2" r=".9" fill="var(--carpet2)"/><circle cx="6" cy="6" r=".9" fill="var(--carpet2)"/></pattern></defs>`;
-  g+=poly([[0,0,0],[40,0,0],[40,26,0],[0,26,0]],'url(#carpet)');
-  g+=poly([[0,0,0],[40,0,0],[40,0,10],[0,0,10]],'var(--wallA)')+poly([[0,0,0],[0,26,0],[0,26,10],[0,0,10]],'var(--wallB)');
-  [[13,17.5],[19.5,24]].forEach(([a1,b1])=>{g+=poly([[0,a1,3],[0,b1,3],[0,b1,7],[0,a1,7]],'#9fd0ef','opacity=".75"')+poly([[0,(a1+b1)/2,3],[0,(a1+b1)/2,7]],'none','stroke="#fff" stroke-width="2"')});
-  // Logo en la pared
-  g+=onPlaneY(17,0,9.6,`<rect width="16" height="2.6" rx=".2" fill="#0D1A2E"/><text x="8" y="1.75" text-anchor="middle" font-size="1.2" font-weight="700" font-family="Inter Tight,sans-serif" letter-spacing=".18" fill="#fff">VALTARIS · <tspan fill="#C99A4B">TRADING GROUP</tspan></text>`);
-  // Oficina del jefe
-  g+=onPlaneY(1,0,6.8,`<rect width="9.5" height="4.6" rx=".2" fill="#0b1626" stroke="#C99A4B" stroke-width=".15"/><text x="4.75" y="1.2" text-anchor="middle" font-size=".7" fill="#9fb3c8" font-family="Inter,sans-serif">${esc(a.nombre.toUpperCase())}</text><text x="4.75" y="2.5" text-anchor="middle" font-size="1.1" font-weight="700" fill="${recColor(dec==='NO OPERAR'?'':dec)}" font-family="Inter Tight,sans-serif">${esc(dec)}</text><g transform="translate(.6,2.9)">${wallChart(8.3,1.4,dec,3).replace('<rect','<rect opacity="0"')}</g>`);
-  g+=box(2,6.5,0,6,2.4,2.4,'var(--wood)','var(--woodf)','var(--woods)')+box(2.6,6.9,2.4,1.8,.9,.15,'#f4f4f4','#ddd','#ccc')+box(5.6,6.8,2.4,1.4,.2,1.1,'#1a2433','#111a26','#0f1722');
-  g+=box(11,1,0,1.3,1.3,1.5,'#7a5a3c','#5e432c','#4f3825')+`<circle cx="${P(11.65,1.65,2.7)[0]}" cy="${P(11.65,1.65,2.7)[1]}" r="20" fill="#3c9a5c"/><circle cx="${P(11.3,1.4,3.4)[0]}" cy="${P(11.3,1.4,3.4)[1]}" r="13" fill="#2f7d4a"/>`;
-  const [bx,by]=P(10,5.2,0);g+=boss(bx,by,dec);
-  g+=poly([[13,0,0],[13,11,0],[13,11,7],[13,0,7]],'var(--glass)','stroke="#9cc3df" stroke-width="2"')+poly([[0,11,0],[8,11,0],[8,11,7],[0,11,7]],'var(--glass)','stroke="#9cc3df" stroke-width="2"')+poly([[11.5,11,0],[13,11,0],[13,11,7],[11.5,11,7]],'var(--glass)','stroke="#9cc3df" stroke-width="2"');
-  // Escritorios de analistas
-  const pods=[['bollinger',16,3],['tendencia',24.5,3],['momentum',33,3],['fundamental',6,17],['volatilidad',17,17],['riesgo',28,17]];
+  let g=`<img src="oficina/logo.webp" alt="Valtaris Trading Group" class="logo3d" style="left:${(860/VW*100).toFixed(2)}%;top:${(250/VH*100).toFixed(2)}%;width:${(300/VW*100).toFixed(2)}%;z-index:1">`;
+  g+=`<div class="wscreen" style="z-index:2"><small>${esc(a.nombre.toUpperCase())}</small><b style="color:${recColor(dec==='NO OPERAR'?'':dec)}">${esc(dec)}</b></div>`;
+  PROPS.forEach(([src,x,y,w])=>{g+=img(src,x,y,w,src.includes('dispensador')?308/120:src.includes('plantas')?1:232/200)});
   const pos={};
-  pods.filter(([k])=>ag[k]).forEach(([k,x,y],i)=>{const r=ag[k].rec;
-    g+=box(x-.3,y-1.6,0,7.6,.35,4.6,'#c9d2dc','#aab6c3','#8e9cab');
-    g+=onPlaneY(x+.4,y-1.24,4.3,`${wallChart(3.1,1.9,r,i*2)}<g transform="translate(3.6,0)">${wallChart(3.1,1.9,i%2?'NADA':r,i*2+1)}</g>`);
-    g+=box(x+2.7,y-1.2,0,1.6,1.4,1.3,'#3a4350','#2c3440','#252c36');
-    const [ax,ay]=P(x+3.5,y-.2,0);pos[k]=P(x+3.5,y-.2,7.4);g+=analyst(k,ax,ay,i);
-    g+=box(x,y,0,7,2.6,2.4,'var(--wood)','var(--woodf)','var(--woods)');
-    g+=box(x+.4,y+.3,2.4,2,.25,1.5,'#2a3340','#1d2530','#161d26')+box(x+4.6,y+.3,2.4,2,.25,1.5,'#2a3340','#1d2530','#161d26');
-    g+=box(x+2.8,y+1.1,2.4,1.4,.5,.08,'#222a35','#1a212b','#141a22')+box(x+5.6,y+1.5,2.4,.4,.4,.45,'#f5f5f5','#ddd','#ccc');
-    g+=box(x+.2,y+.2,2.4+1.5,.3,.3,.3,recColor(r),recColor(r),recColor(r),'class="blink"');});
-  g+=box(37,21,0,1.3,1.3,2.6,'#eef3f8','#cfd9e3','#b8c5d2')+box(37.2,21.2,2.6,.9,.9,1.4,'#bfe3f5','#9fd0ef','#7cc4ea','opacity=".9"');
-  g+=box(1.5,23,0,1.4,1.4,1.4,'#7a5a3c','#5e432c','#4f3825')+`<circle cx="${P(2.2,23.7,2.8)[0]}" cy="${P(2.2,23.7,2.8)[1]}" r="22" fill="#3c9a5c"/><circle cx="${P(2,23.5,3.6)[0]}" cy="${P(2,23.5,3.6)[1]}" r="14" fill="#2f7d4a"/>`;
-  pos.jefe=P(3.5,9.5,10.5);
+  DESKS.filter(([k])=>ag[k]).forEach(([k,x,y])=>{const r=ag[k].rec;
+    g+=img('oficina/escritorio.webp',x,y,200,381/400);
+    g+=`<span class="led blink" style="left:${((x-62)/VW*100).toFixed(2)}%;top:${((y-150)/VH*100).toFixed(2)}%;background:${recColor(r)};z-index:${y}"></span>`;
+    g+=`<button type="button" class="who" data-ag="${k}" aria-label="${esc(PEOPLE[k][1])}" style="left:${((x-50-41)/VW*100).toFixed(2)}%;top:${((y+35-152)/VH*100).toFixed(2)}%;width:${(82/VW*100).toFixed(2)}%;z-index:${y+35}"><img src="personajes/${k}.webp" alt="" draggable="false"></button>`;
+    pos[k]=[x-50,y+35-150]});
+  const [jx,jy,jw]=JEFE;g+=`<button type="button" class="who" data-ag="jefe" aria-label="Jefe de mesa" style="left:${((jx-jw/2)/VW*100).toFixed(2)}%;top:${((jy-jw*375/260)/VH*100).toFixed(2)}%;width:${(jw/VW*100).toFixed(2)}%;z-index:${jy}"><img src="personajes/jefe.webp" alt="" draggable="false"></button>`;
+  pos.jefe=[jx-60,jy-178];
   return {svg:g,pos}}
 function renderOffice(){
   if(!data)return;const a=data.activos.find(x=>x.id===sel);if(!a)return;
   $('otabs').innerHTML=data.activos.map(x=>`<button type="button" data-id="${esc(x.id)}" aria-pressed="${x.id===sel}">${esc(x.nombre)}</button>`).join('');
   const c=cfg(a),cs=a.consenso,sz=cs.entry!=null?sizeLocal(cs.entry,cs.sl,c,a):null;
-  const {svg,pos}=scene(a);$('officeSvg').setAttribute('viewBox',`0 0 ${VW} ${VH}`);$('officeSvg').innerHTML=svg;
+  const {svg,pos}=scene(a);$('olayer').innerHTML=svg;
   const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o]));
   const at=([X,Y],w)=>`left:${(X/VW*100-w/2).toFixed(2)}%;top:${(Y/VH*100).toFixed(2)}%;width:${w}%`;
   const det=mode==='detalle';speechQueue=[{k:'jefe',text:`Jefe de mesa. ${a.nombre}: ${cs.decision.toLowerCase()}. ${det?detailMsg('jefe',a,c,sz):bossLine(cs)}`},...Object.keys(pos).filter(k=>k!=='jefe'&&ag[k]).map(k=>({k,text:`${PEOPLE[k][1]}. ${det?detailMsg(k,a,c,sz):shortMsg(ag[k],k==='riesgo'?sz:null,a)}`}))];renderDetail(a,c,sz);
