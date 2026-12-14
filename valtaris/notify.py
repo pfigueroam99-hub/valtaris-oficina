@@ -48,7 +48,8 @@ def message(asset: dict, res: dict, panel_url: str | None) -> str:
         lines += [f"Entrada {fmt(c['entry'])} | Stop {fmt(c['sl'])} | TP {fmt(c['tp'])} (media, se mueve)",
                   f"{tam} · confianza {c['confianza']}",
                   "Pon el stop en el ticket ANTES de confirmar. Ajusta niveles a la diferencia de precio con XTB.",
-                  "No entres si hoy ya pierdes 3% o tienes otra posición abierta."]
+                  "No entres si hoy ya pierdes 3%, si ya tienes 2 posiciones o una en un activo que se mueve junto (oro-plata, Brent-WTI).",
+                  "Anótala en la bitácora del panel (Mesa)."]
     lines.append(c["why"])
     if panel_url:
         lines.append(panel_url)

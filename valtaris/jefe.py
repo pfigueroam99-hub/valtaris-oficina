@@ -40,6 +40,6 @@ def resumen(activos: list[dict], mercado: dict) -> dict:
     hay = [x for x in acciones if x["tipo"] in ("COMPRAR", "VENDER")]
     titular = (f"Hay {len(hay)} operación{'es' if len(hay) != 1 else ''} lista{'s' if len(hay) != 1 else ''} para ejecutar"
                if hay else "Hoy, por ahora, la mesa no tiene entradas validadas: paciencia")
-    cierre = ("Regla de la casa: stop puesto antes de confirmar, máximo una posición y fuera del mercado si el día va −3%."
+    cierre = ("Regla de la casa: stop puesto antes de confirmar, máximo 2 posiciones (nunca dos que se muevan juntos), fuera del mercado si el día va −3% y anota todo en la bitácora."
               if hay else "Seguimos vigilando cada 15 minutos. Si aparece una señal validada, llega por Telegram.")
     return {"titular": titular, "contexto": contexto, "foco": foco, "acciones": acciones, "cierre": cierre}

@@ -1,0 +1,50 @@
+name: Laboratorio de estrategias
+# Cada domingo: prueba la seguidora de tendencia y la de ruptura con años de historia en cada activo.
+# Solo se adoptan las que pasan las 4 pruebas (ver valtaris/estrategias.py). Escribe docs/data/estrategias.json.
+# Usa la misma caché de historial que la evaluación larga.
+
+on:
+  workflow_dispatch:
+    inputs:
+      anios:
+        description: "Años de historial (2 a 5)"
+        default: "5"
+  schedule:
+    - cron: "30 8 * * 0"     # domingo 08:30 UTC, después de la evaluación larga
+  push:
+    branches: [main]
+    paths: ["valtaris/estrategias.py", "probar_estrategias.py"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estrategias
+  cancel-in-progress: false
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pruebas
+        run: python -m unittest discover -s tests -q
+      - name: Recuperar historial guardado
+        uses: actions/cache@v4
+        with:
+          path: datos/historia
+          key: historia-${{ github.run_id }}
+          restore-keys: historia-
+      - name: Probar estrategias
+        run: python probar_estrategias.py --anios "${{ inputs.anios || '5' }}"
+      - name: Guardar resultados para el panel
+        run: |
+          git config user.name "valtaris-bot"
+          git config user.email "valtaris-bot@users.noreply.github.com"
+          git add docs/data/estrategias.json
+          git diff --cached --quiet || git commit -m "Laboratorio de estrategias $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done

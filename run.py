@@ -5,6 +5,7 @@ Uso:
   python run.py --sin-avisos       analiza y guarda, sin Telegram
   python run.py --demo             velas y mercado simulados (para probar sin internet)
   python run.py --prueba-telegram  solo envía un mensaje de prueba
+  python run.py --reporte diario   envía ya el plan del día (o "semanal": balance de la semana)
 
 GitHub Actions lo ejecuta cada 15 minutos (ver .github/workflows/analizar.yml).
 """
@@ -19,7 +20,8 @@ import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
 
-from valtaris import backtest, cot, data, jefe, markets, news, notify, registro, store
+from valtaris import (backtest, calendario, comite, cot, data, estrategias, jefe, markets, news, notify, registro, reporte,
+                      risk, sesiones, store)
 from valtaris.agents import Market, build
 from valtaris.consensus import decide
 from valtaris.risk import evaluate
@@ -54,17 +56,25 @@ def demo_market(cfg: dict) -> dict:
     return out
 
 
-def get_backtests(cfg: dict, now_ms: int, demo: bool) -> dict:
+def get_backtests(cfg: dict, now_ms: int, demo: bool, ses: dict | None = None) -> dict:
+    """Backtest de 90 días por activo (cada 20 h). Con las mismas velas, el analista de sesiones mide los horarios."""
     cache = store.read(OUT / "backtest.json", {})
     for a in cfg["activos"]:
         old = cache.get(a["id"])
-        if old and now_ms - old.get("calculado_ms", 0) < BACKTEST_EVERY_H * 3_600_000 and not demo:
+        if (old and now_ms - old.get("calculado_ms", 0) < BACKTEST_EVERY_H * 3_600_000 and not demo
+                and (ses is None or a["id"] in ses)):
             continue
         try:
             k = demo_candles("15m", 8000, now_ms, False, 2000) if demo else data.history(a, "15m", BACKTEST_DAYS)
             res = backtest.run(k, a.get("coste_pct", 0.1), (a.get("parametros") or {}).get("bollinger"))
             cache[a["id"]] = {**res, "calculado_ms": now_ms}
             print(f"backtest {a['id']}: {res['veredicto']}")
+            if ses is not None:
+                try:
+                    ses[a["id"]] = {**sesiones.analizar(k, a.get("coste_pct", 0.1), (a.get("parametros") or {}).get("bollinger"), now_ms),
+                                    "calculado_ms": now_ms}
+                except Exception as e:
+                    print(f"[error] sesiones {a['id']}: {e}", file=sys.stderr)
         except Exception as e:
             print(f"[error] backtest {a['id']}: {e}", file=sys.stderr)
             if not old:
@@ -73,12 +83,13 @@ def get_backtests(cfg: dict, now_ms: int, demo: bool) -> dict:
 
 
 def analyze_asset(asset: dict, account: dict, now_ms: int, demo: bool, macro: dict | None = None,
-                  headlines: list | None = None, validation: dict | None = None, sentiment: dict | None = None, candles_out: dict | None = None) -> dict:
+                  headlines: list | None = None, validation: dict | None = None, sentiment: dict | None = None, candles_out: dict | None = None,
+                  ctx_out: dict | None = None) -> dict:
     tf, ctx = asset.get("temporalidad", "15m"), asset.get("contexto", "1h")
     if demo:
         src, candles = "Demo", {tf: demo_candles(tf, 500, now_ms, True), ctx: demo_candles(ctx, 300, now_ms, False)}
     else:
-        src, candles = data.load(asset, {tf: 500, ctx: 300})
+        src, candles = data.load(asset, {tf: 500, ctx: 400})
     m = Market(asset=asset, candles=candles, tf=tf, ctx_tf=ctx, now_ms=now_ms, macro=macro or {}, news=headlines or [],
                sentiment=sentiment or {})
     agents = build(asset["agentes"], asset.get("parametros"))
@@ -91,6 +102,8 @@ def analyze_asset(asset: dict, account: dict, now_ms: int, demo: bool, macro: di
     last = m.main[-1]
     if candles_out is not None:
         candles_out[asset["id"]] = m.main   # para el registro de la demo
+    if ctx_out is not None:
+        ctx_out[asset["id"]] = candles[ctx]   # 1 h: comité (correlaciones) y estrategias nuevas
     return {
         "id": asset["id"], "nombre": asset.get("nombre", asset["id"]), "activo_xtb": asset.get("activo_xtb", asset["id"]),
         "perfil": asset.get("perfil"), "tradingview": asset.get("tradingview"), "binance": asset.get("binance"), "cnbc": asset.get("cnbc"),
@@ -103,11 +116,70 @@ def analyze_asset(asset: dict, account: dict, now_ms: int, demo: bool, macro: di
     }
 
 
+def live_strategies(asset: dict, res: dict, k1h: list, adopted: dict, account: dict, log: list) -> list[dict]:
+    """Señales de las estrategias nuevas que pasaron las pruebas en este activo (ver valtaris/estrategias.py)."""
+    out = []
+    kinds = [k for k, e in (adopted.get(asset["id"]) or {}).items() if isinstance(e, dict) and e.get("adoptada")]
+    veto = next((o for o in res["agentes"] if o["kind"] == "filtro" and o["rec"] == "VETO"), None)
+    for kind in kinds:
+        cost = asset.get("coste_pct", 0.1)
+        estrategias.seguir(log, asset["id"], kind, k1h, cost)
+        ev = estrategias.en_vivo(k1h, kind, cost)
+        name = estrategias.ESTRATEGIAS[kind]["nombre"]
+        e = {"estrategia": kind, "nombre": name, "evento": ev["evento"], "vela_ms": k1h[-1].t + 3_600_000 if k1h else 0}
+        if ev["evento"] == "entrada":
+            d = "COMPRAR" if ev["lado"] == 1 else "VENDER"
+            e.update(decision=d, entry=ev["entrada"], sl=ev["stop"], tp=None, direction=ev["lado"], confianza="media")
+            if veto:
+                e.update(decision="NO OPERAR", observacion=d, why=f"{name}: señal de {d.lower()}, pero {veto['name']} la vetó: {veto['why']}")
+            elif account.get("capital_usd", 0) > 0:
+                sz = risk.size(ev["entrada"], ev["stop"], account, asset)
+                if sz["lotes"] < asset.get("lote_min", 0.01):
+                    e.update(decision="NO OPERAR", observacion=d,
+                             why=f"{name}: señal de {d.lower()}, pero el tamaño correcto queda bajo el lote mínimo de XTB.")
+                else:
+                    e["size"] = sz
+            e.setdefault("why", f"{name}: {ESTR_TXT[kind]} Stop {store_n(ev['stop'])}. Sin take profit fijo: la salida la da la regla.")
+        elif ev["evento"] == "salida":
+            e.update(decision="CERRAR", why=f"{name}: {ev['motivo']}. Si tienes la posición abierta en XTB, ciérrala.")
+        elif ev["evento"] == "mantener":
+            e.update(decision="MANTENER", entry=ev["entrada"], sl=ev["stop"], direction=ev["lado"],
+                     why=f"{name}: posición {'compradora' if ev['lado'] == 1 else 'vendedora'} abierta desde {store_n(ev['entrada'])}.")
+        else:
+            e.update(decision="NADA", why=f"{name}: sin señal.")
+        out.append(e)
+    return out
+
+
+ESTR_TXT = {"ruptura": "la vela de 1 h rompió el rango de las últimas 20 horas a favor de la tendencia.",
+            "tendencia": "retroceso a la EMA 20 terminado dentro de una tendencia con fuerza (ADX)."}
+
+
+def store_n(x):
+    from valtaris.agents.base import n
+    return n(x) if isinstance(x, (int, float)) else "-"
+
+
+def strategy_message(asset: dict, e: dict, panel_url: str | None) -> str:
+    lines = [f"{e['decision']} {asset['activo_xtb']} · {e['nombre']} (1 h)"]
+    if e["decision"] in ("COMPRAR", "VENDER"):
+        s = e.get("size") or {}
+        tam = (f"Tamaño {s['lotes']:.2f} lotes · riesgo {store_n(s['riesgo_usd'])} USD" if s.get("lotes") is not None
+               else "Tamaño: calcúlalo en el panel con tu capital")
+        lines += [f"Entrada {store_n(e['entry'])} | Stop {store_n(e['sl'])} | Salida por regla (te aviso)", tam,
+                  "Pon el stop en el ticket ANTES de confirmar y anótala en la bitácora."]
+    lines.append(e["why"])
+    if panel_url:
+        lines.append(panel_url + "mesa.html")
+    return "\n".join(lines)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sin-avisos", action="store_true")
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--prueba-telegram", action="store_true")
+    ap.add_argument("--reporte", choices=["diario", "semanal"], help="envía ese reporte ahora, aunque no sea la hora")
     args = ap.parse_args()
     if args.prueba_telegram:
         ok = notify.telegram("Valtaris: prueba de avisos OK. Desde ahora te escribo cuando haya COMPRAR, VENDER o CERRAR.")
@@ -121,6 +193,7 @@ def main() -> int:
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     panel_url = os.environ.get("PANEL_URL") or (
         f"https://{repo.split('/')[0]}.github.io/{repo.split('/')[1]}/" if "/" in repo else None)
+    send = not args.sin_avisos and not args.demo
 
     now_ms = int(time.time() * 1000)
     mercado = demo_market(cfg.get("mercado", {})) if args.demo else markets.snapshot(cfg.get("mercado", {}))
@@ -128,15 +201,21 @@ def main() -> int:
     if "capital_usd" not in account:
         cap = float(account.get("capital", 0))
         account["capital_usd"] = cap / usdclp if account.get("moneda", "USD") == "CLP" else cap
-    tests = get_backtests(cfg, now_ms, args.demo)
+    ses = store.read(OUT / "sesiones.json", {})
+    tests = get_backtests(cfg, now_ms, args.demo, ses)
     sentiment = store.read(OUT / "cot.json", {})
     if not args.demo:
         sentiment = cot.snapshot(cfg["activos"], sentiment, now_ms)
+    cal = calendario.snapshot(store.read(OUT / "calendario.json", {}), now_ms, args.demo)
+    adopted = (store.read(OUT / "estrategias.json", {}) or {}).get("activos", {})
     signals = store.read(OUT / "senales.json", [])
+    estr_log = store.read(OUT / "senales_estrategias.json", [])
     state = store.read(OUT / "estado.json", {})
     history = store.read(OUT / "historial.json", [])
-    results, errors, velas = [], [], {}
+    results, errors, velas, velas_1h = [], [], {}, {}
+    by_id = {a["id"]: a for a in cfg["activos"]}
 
+    # 1) Cada mesa analiza su activo.
     for asset in cfg["activos"]:
         heads = []
         if not args.demo and asset.get("noticias"):
@@ -146,16 +225,28 @@ def main() -> int:
                 print(f"[aviso] noticias {asset['id']}: {type(e).__name__}", file=sys.stderr)
         try:
             res = analyze_asset(asset, account, now_ms, args.demo, mercado.get("macro"), heads, tests.get(asset["id"]),
-                                sentiment.get(asset["id"]), velas)
+                                sentiment.get(asset["id"]), velas, velas_1h)
+            res["estrategias"] = live_strategies(asset, res, velas_1h.get(asset["id"]) or [], adopted, account, estr_log)
         except Exception as e:
             errors.append({"id": asset["id"], "error": str(e)[:200]})
             print(f"[error] {asset['id']}: {e}", file=sys.stderr)
             continue
+        res["sesiones"] = (ses.get(asset["id"]) or {}).get("texto")
+        # Registro de la demo: primero se siguen las señales abiertas hasta su salida real.
+        registro.update(signals, res["id"], velas[res["id"]], ((asset.get("parametros") or {}).get("bollinger") or {}).get("bb_len", 20))
         results.append(res)
-        # Registro de la demo: anota la señal nueva y sigue las abiertas hasta su salida real.
+
+    # 2) El comité de riesgo mira la cartera completa y puede frenar entradas nuevas.
+    abiertas = [s for s in signals + estr_log if s.get("estado") == "abierta"]
+    com = comite.evaluar(results, abiertas, cal["eventos"], velas_1h, account, cfg.get("comite"), signals + estr_log, now_ms)
+    for b in com["bloqueos"]:
+        print(f"comité: {b['activo']} ({b['origen']}) {b['decision']} bloqueada · {b['motivo']}")
+
+    # 3) Se anotan las señales y se avisa.
+    for res in results:
+        asset = by_id[res["id"]]
         principal = next(o for o in res["agentes"] if o["kind"] == "principal")
         registro.record(signals, res, principal, asset.get("coste_pct", 0.1))
-        registro.update(signals, res["id"], velas[res["id"]], ((asset.get("parametros") or {}).get("bollinger") or {}).get("bb_len", 20))
         c = res["consenso"]
         print(f"{res['id']}: {c['decision']} · {res['precio_fuente']:,.2f} ({res['fuente']})")
 
@@ -167,21 +258,65 @@ def main() -> int:
                 "activo": res["id"], "decision": c["decision"], "precio": res["precio_fuente"],
                 "entry": c.get("entry"), "sl": c.get("sl"), "tp": c.get("tp"),
                 "lotes": (c.get("size") or {}).get("lotes"), "confianza": c.get("confianza"), "motivo": c["why"]}))
-            if not args.sin_avisos and not args.demo:
+            if send:
                 notify.telegram(notify.message(asset, res, panel_url))
             state[res["id"]] = key
+        for e in res.get("estrategias", []):
+            if e.get("evento") == "entrada":
+                estrategias.registrar(estr_log, res["id"], e["estrategia"],
+                                      {"evento": "entrada", "lado": e["direction"], "entrada": e["entry"], "stop": e["sl"],
+                                       "t_in": e["vela_ms"]}, e["decision"] in ("COMPRAR", "VENDER"), asset.get("coste_pct", 0.1))
+            skey, k2 = f"{res['id']}:{e['estrategia']}", f"{e['decision']}@{e['vela_ms']}"
+            if e["decision"] in ALERT_DECISIONS and state.get(skey) != k2:
+                history.append(store.clean({
+                    "fecha": datetime.fromtimestamp(e["vela_ms"] / 1000, timezone.utc).isoformat(), "activo": res["id"],
+                    "estrategia": e["estrategia"], "decision": e["decision"], "precio": res["precio_fuente"], "entry": e.get("entry"),
+                    "sl": e.get("sl"), "lotes": (e.get("size") or {}).get("lotes"), "confianza": e.get("confianza"), "motivo": e["why"]}))
+                if send:
+                    notify.telegram(strategy_message(asset, e, panel_url))
+                state[skey] = k2
 
-    store.write(OUT / "ultimo.json", store.clean({
+    # 4) Calendario: aviso una hora antes de cada dato fuerte (una sola vez por dato).
+    avisados = state.get("_calendario", [])
+    for ev in calendario.proximos(cal["eventos"], now_ms, 60):
+        if ev["clave"] not in avisados:
+            if send:
+                notify.telegram(calendario.aviso(ev, now_ms))
+            avisados.append(ev["clave"])
+    state["_calendario"] = avisados[-60:]
+
+    ultimo = store.clean({
         "generado_ms": now_ms, "usdclp": usdclp,
         "cuenta": {k: v for k, v in account.items() if k not in ("capital_usd", "capital")},
-        "jefe": jefe.resumen(results, mercado), "mercado": mercado, "activos": results, "errores": errors}))
+        "jefe": jefe.resumen(results, mercado), "mercado": mercado, "activos": results, "errores": errors,
+        "comite": {k: com[k] for k in ("estado", "texto", "bloqueos")}})
+    signals = signals[-registro.MAX_SENALES:]
+    forward = store.clean({"generado_ms": now_ms, **registro.stats(signals, account["riesgo_pct"], tests)})
+    estr_log = estr_log[-registro.MAX_SENALES:]
+
+    # 5) Reportes del jefe de mesa: plan del día a las 8:00 y balance del viernes (hora de Chile).
+    pendientes = [args.reporte] if args.reporte else reporte.toca(state, now_ms, cfg.get("reportes"))
+    for tipo in pendientes:
+        if tipo == "diario":
+            txt = reporte.diario(ultimo, com, cal, ses, forward, {"activos": adopted}, panel_url, now_ms)
+        else:
+            txt = reporte.semanal(signals, estr_log, account["riesgo_pct"], cal, {"activos": adopted}, panel_url, now_ms)
+        ok = notify.telegram(txt) if send else (print(txt) or False)
+        print(f"reporte {tipo}: {'enviado' if ok else 'no enviado'}")
+        if ok and not args.reporte:
+            state[f"_reporte_{tipo}"] = datetime.fromtimestamp(now_ms / 1000, reporte.CL).date().isoformat()
+
+    store.write(OUT / "ultimo.json", ultimo)
     store.write(OUT / "historial.json", history[-store.MAX_HISTORY:])
     store.write(OUT / "estado.json", state)
     store.write(OUT / "backtest.json", store.clean(tests))
+    store.write(OUT / "sesiones.json", store.clean(ses))
     store.write(OUT / "cot.json", store.clean(sentiment))
-    signals = signals[-registro.MAX_SENALES:]
+    store.write(OUT / "calendario.json", store.clean(cal))
+    store.write(OUT / "comite.json", store.clean(com))
     store.write(OUT / "senales.json", store.clean(signals))
-    store.write(OUT / "forward.json", store.clean({"generado_ms": now_ms, **registro.stats(signals, account["riesgo_pct"], tests)}))
+    store.write(OUT / "senales_estrategias.json", store.clean(estr_log))
+    store.write(OUT / "forward.json", forward)
     return 1 if errors and not results else 0
 
 
