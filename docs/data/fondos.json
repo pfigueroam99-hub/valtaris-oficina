@@ -1,33 +1,61 @@
 {
- "generado_ms": 1797303333652,
+ "generado_ms": 1797303720272,
  "fondos": {
   "largo": {
    "nombre": "Fondo largo plazo (núcleo)",
-   "reparto_pct": 70,
+   "reparto_pct": 50,
    "cartera": [
     "SP500",
     "ORO"
    ],
    "como": "ETF de S&P 500 y de oro en partes iguales, sin apalancamiento. El último día de cada mes: se mantiene cada uno si cierra sobre su promedio de 10 meses; si no, ese dinero pasa a efectivo hasta que vuelva a subir.",
    "resultado": {
-    "anual_pct": 8.23,
-    "max_caida_pct": -14.7,
-    "anios": 19.5,
+    "anual_pct": 8.11,
+    "max_caida_pct": -15.1,
+    "anios": 19.6,
     "peor_anio_pct": -13.6,
     "desde": "2007-01"
    },
    "sin_filtro": {
-    "anual_pct": 9.95,
+    "anual_pct": 9.63,
     "max_caida_pct": -25.9,
-    "anios": 19.5,
+    "anios": 19.6,
     "peor_anio_pct": -18.0,
     "desde": "2007-01"
    },
    "fuente": "Regla publicada en 2007 (Faber) y aplicada sin ajustes a datos de Dukascopy y Binance; se compara con comprar y mantener."
   },
+  "renta": {
+   "nombre": "Fondo renta y dividendos",
+   "reparto_pct": 25,
+   "peso_acciones": 0.5,
+   "como": "Mitad en un ETF de acciones que reparte dividendos (S&P 500 o de dividendos) y mitad en bonos del Tesoro de EE. UU. de mediano plazo. Se mantiene siempre y se rebalancea a 50/50 una vez al año. Paga ingresos (dividendos e intereses) que se pueden reinvertir o retirar.",
+   "impuestos": "Dividendos de EE. UU.: allá retienen 15% si llenas el formulario W-8BEN (por el convenio Chile–EE. UU., vigente desde 2024; sin él, 30%). En Chile se declaran en el Global Complementario y se descuenta lo pagado afuera. Los ETF de Irlanda que acumulan (no reparten) evitan esa retención directa. Confírmalo con un contador.",
+   "resultado": {
+    "anual_pct": 8.02,
+    "max_caida_pct": -20.8,
+    "peor_anio_pct": -14.5,
+    "anios_positivos": 31,
+    "anios": 37,
+    "ingreso_anual_pct": 3.11,
+    "ingreso_hoy_pct": 3.04,
+    "desde": "1990-01"
+   },
+   "desde_2007": {
+    "anual_pct": 6.9,
+    "max_caida_pct": -20.8,
+    "peor_anio_pct": -14.5,
+    "anios_positivos": 17,
+    "anios": 20,
+    "ingreso_anual_pct": 2.37,
+    "ingreso_hoy_pct": 3.04,
+    "desde": "2007-01"
+   },
+   "fuente": "Datos mensuales de R. Shiller (Yale): S&P 500 con dividendos y bono del Tesoro a 10 años. Son promedios mensuales: la peor caída real fue algo mayor."
+  },
   "mediano": {
    "nombre": "Fondo mediano plazo (la mesa)",
-   "reparto_pct": 20,
+   "reparto_pct": 15,
    "como": "Las estrategias diarias aprobadas de la mesa en CFD de XTB, con 0,5% de riesgo por operación, stop obligatorio y el comité (máximo 2 posiciones, nunca dos del mismo grupo, topes −3% día y −6% semana).",
    "resultado": {
     "operaciones": 226,
@@ -73,6 +101,6 @@
    "fuente": "Regla publicada en 2007 (Faber) y aplicada sin ajustes a datos de Dukascopy y Binance; se compara con comprar y mantener."
   }
  },
- "mezcla_anual_pct": 8.29,
+ "mezcla_anual_pct": 8.55,
  "nota": "Rentabilidades del pasado, no promesas. La peor caída es lo máximo que bajó cada fondo desde un máximo: hay que estar preparado para verla de nuevo."
 }
