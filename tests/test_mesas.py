@@ -79,3 +79,23 @@ class Mesas(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WalkForwardLab(unittest.TestCase):
+    def test_estrategias_1h_sin_walk_forward_quedan_en_observacion(self):
+        from valtaris import estrategias
+        viejo = {"adoptada": True, "pruebas": {"total": True, "fuera_de_muestra": True, "anios": True, "robustez": True}}
+        self.assertFalse(estrategias.operable(viejo))
+        self.assertTrue(estrategias.operable({**viejo, "pruebas": {**viejo["pruebas"], "walk_forward": True}}))
+        r = mesas.resumen(CFG, [], {"activos": {}}, {"ORO": {"tendencia": viejo}}, {}, None)
+        self.assertEqual(r[0]["activos"][0]["estado"], "observacion")
+
+    def test_evaluar_incluye_walk_forward_por_etapas(self):
+        import evaluar
+        from valtaris import estrategias
+        k = evaluar.demo_candles(96 * 365 * 5, 3)
+        r = estrategias.evaluar(k, "ruptura", 0.03)
+        self.assertIn("walk_forward", r["pruebas"])
+        self.assertGreater(len(r["ventanas"]), 3)
+        self.assertEqual(r["walk_forward"]["operaciones"], sum(v["operaciones"] for v in r["ventanas"]))
+        self.assertEqual(r["parametros_vivo"], r["ventanas"][-1]["parametros"])

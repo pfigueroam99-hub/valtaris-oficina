@@ -54,7 +54,7 @@ def aprobadas(asset: dict, horiz: dict, lab: dict, long_eval: dict, rev: dict | 
         hz = horizontes.HORIZONTES[e["horizonte"]]["nombre"].lower()
         out.append({"estrategia": kind, "nombre": f"{e['nombre']} ({hz})", "apagada": revision.apagada(rev, aid, kind)})
     for kind, r in ((lab or {}).get(aid) or {}).items():
-        if isinstance(r, dict) and r.get("adoptada") and kind in estrategias.ESTRATEGIAS:
+        if estrategias.operable(r) and kind in estrategias.ESTRATEGIAS:
             out.append({"estrategia": kind, "nombre": f"{estrategias.ESTRATEGIAS[kind]['nombre']} (1 h)",
                         "apagada": revision.apagada(rev, aid, kind)})
     lv = ((long_eval or {}).get("activos") or {}).get(aid) or {}

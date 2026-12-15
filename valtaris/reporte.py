@@ -50,7 +50,7 @@ def diario(ultimo: dict, comite: dict, cal: dict, sesiones: dict, forward: dict,
     else:
         L.append("• Ningún activo tiene la reversión validada en los últimos 90 días: hoy solo observación.")
     adopt = [(aid, k) for aid, v in (estrategias.get("activos") or {}).items() for k, e in v.items()
-             if isinstance(e, dict) and e.get("adoptada")]
+             if isinstance(e, dict) and e.get("adoptada") and (e.get("pruebas") or {}).get("walk_forward") is True]
     if adopt:
         L.append("• Estrategias nuevas activas: " + ", ".join(f"{k} en {aid}" for aid, k in adopt) + ".")
     for x in (j.get("acciones") or []):
@@ -117,7 +117,7 @@ def semanal(senales: list[dict], senales_estr: list[dict], riesgo_pct: float, ca
         L.append(f"Quedan {len(abiertas)} abiertas para el fin de semana: " + ", ".join(s["activo"] for s in abiertas) +
                  ". Ojo con el hueco del lunes (el stop puede saltar más lejos).")
     adopt = [(aid, e["nombre"]) for aid, v in (estrategias.get("activos") or {}).items() for e in v.values()
-             if isinstance(e, dict) and e.get("adoptada")]
+             if isinstance(e, dict) and e.get("adoptada") and (e.get("pruebas") or {}).get("walk_forward") is True]
     L += ["", "🧪 Laboratorio de estrategias: " + (", ".join(f"{n} en {a}" for a, n in adopt) + " adoptadas."
                                                   if adopt else "ninguna estrategia nueva pasó las pruebas todavía.")]
     prox = [e for e in cal.get("eventos", []) if e["impacto"] == "alto" and 0 < e["ms"] - now_ms <= 10 * 86_400_000]
