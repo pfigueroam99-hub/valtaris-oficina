@@ -152,7 +152,7 @@ FONDOS = {
                       "si cierra sobre su promedio de 10 meses; si no, ese dinero pasa a efectivo hasta que vuelva a subir."},
     "renta": {"nombre": "Fondo renta y dividendos", "reparto_pct": 25, "peso_acciones": 0.5,
               "como": "Mitad en un ETF de acciones que reparte dividendos (S&P 500 o de dividendos) y mitad en bonos del Tesoro "
-                      "de EE. UU. de mediano plazo. Se mantiene siempre y se rebalancea a 50/50 una vez al año. Paga ingresos "
+                      "de EE. UU. de mediano plazo. Se mantiene siempre y se vuelve a 50/50 cada mes. Paga ingresos "
                       "(dividendos e intereses) que se pueden reinvertir o retirar.",
               "impuestos": "Dividendos de EE. UU.: allá retienen 15% si llenas el formulario W-8BEN (por el convenio Chile–EE. UU., "
                            "vigente desde 2024; sin él, 30%). En Chile se declaran en el Global Complementario y se descuenta lo "
