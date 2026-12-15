@@ -160,12 +160,15 @@ def live_strategies(asset: dict, res: dict, k1h: list, adopted: dict, account: d
                     rev: dict | None = None) -> list[dict]:
     """Señales de las estrategias nuevas que pasaron las pruebas en este activo (ver valtaris/estrategias.py)."""
     out = []
-    kinds = [k for k, e in (adopted.get(asset["id"]) or {}).items() if isinstance(e, dict) and e.get("adoptada")]
+    # Solo las que pasaron también el walk-forward por etapas (estrategias.operable); las demás quedan en observación.
+    lab = adopted.get(asset["id"]) or {}
+    kinds = [k for k, e in lab.items() if estrategias.operable(e)]
     veto = next((o for o in res["agentes"] if o["kind"] == "filtro" and o["rec"] == "VETO"), None)
     for kind in kinds:
         cost = asset.get("coste_pct", 0.1)
-        estrategias.seguir(log, asset["id"], kind, k1h, cost)
-        ev = estrategias.en_vivo(k1h, kind, cost)
+        params = lab[kind].get("parametros_vivo")
+        estrategias.seguir(log, asset["id"], kind, k1h, cost, params)
+        ev = estrategias.en_vivo(k1h, kind, cost, params)
         name = estrategias.ESTRATEGIAS[kind]["nombre"]
         e = {"estrategia": kind, "nombre": name, "evento": ev["evento"], "vela_ms": k1h[-1].t + 3_600_000 if k1h else 0}
         if ev["evento"] == "entrada":

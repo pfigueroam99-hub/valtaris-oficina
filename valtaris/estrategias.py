@@ -7,6 +7,10 @@ en un activo si pasan todas estas pruebas, con el coste (spread) de ese activo:
   3. La mitad de los años o más en positivo.
   4. Robustez: con parámetros vecinos (más cortos y más largos) al menos 2 de cada 3 variantes siguen
      con profit factor ≥ 1. Si solo gana con una combinación exacta, es suerte y no se adopta.
+  5. Walk-forward por etapas (la misma prueba que las estrategias por perfil, desde el 15-12-2026): se eligen los
+     parámetros con 24 meses, se prueban en los 6 meses siguientes que no se usaron, y así se avanza por todo el
+     período. Lo que sale de esas etapas debe sumar ≥ 30 operaciones, profit factor ≥ 1,2 y resultado positivo.
+     Sin esta prueba aprobada la estrategia queda en solo observación (ver operable()).
 
 Los parámetros son los clásicos de cada estrategia y no se ajustan al activo (así no se "acomodan" al pasado).
 Una estrategia adoptada genera señales en vivo (ver run.py) con aviso por Telegram, pasa por el comité de
@@ -23,6 +27,7 @@ from .data import resample
 from .evaluacion import by_year, stats
 
 MIN_OPS, MIN_PF = 30, 1.2
+WF_ENTRENO_MESES, WF_PRUEBA_MESES, WF_MIN_OPS, WF_MIN_PF = 24, 6, 30, 1.2
 MIN_OPS_OOS, MIN_PF_OOS = 10, 1.1
 OOS_FRAC = 0.30
 
@@ -134,33 +139,86 @@ def evaluar(candles_15m, kind: str, cost_pct: float, params: dict | None = None)
     base = {**ESTRATEGIAS[kind]["defaults"], **(params or {})}
     vec = ESTRATEGIAS[kind]["vecinos"]
     variantes = []
+    sims = []
     for vals in itertools.product(*vec.values()):
         pp = {**base, **dict(zip(vec, vals))}
-        s = stats(simulate(k1, kind, cost_pct, pp)[0])
+        tr = simulate(k1, kind, cost_pct, pp)[0]
+        sims.append((pp, tr))
+        s = stats(tr)
         variantes.append({"parametros": dict(zip(vec, vals)), "operaciones": s["operaciones"], "profit_factor": s["profit_factor"],
                           "resultado_r": s["resultado_r"]})
     robustas = sum(1 for v in variantes if v["operaciones"] >= 10 and _pf(v) >= 1.0)
+    wf_ops, ventanas = walk_forward(k1, kind, cost_pct, base, sims)
+    wf = stats(wf_ops)
     pos_years = sum(1 for y in years if y["resultado_r"] > 0)
     pruebas = {
         "total": st["operaciones"] >= MIN_OPS and _pf(st) >= MIN_PF,
         "fuera_de_muestra": oos["operaciones"] >= MIN_OPS_OOS and _pf(oos) >= MIN_PF_OOS,
         "anios": bool(years) and pos_years >= math.ceil(len(years) / 2),
         "robustez": robustas >= math.ceil(len(variantes) * 2 / 3),
+        "walk_forward": wf["operaciones"] >= WF_MIN_OPS and _pf(wf) >= WF_MIN_PF and wf["resultado_r"] > 0,
     }
     adoptada = all(pruebas.values())
     fallas = {"total": f"profit factor {_pf(st):.2f} con {st['operaciones']} operaciones (se exige ≥ {MIN_PF} y ≥ {MIN_OPS})",
               "fuera_de_muestra": f"en el último 30% da profit factor {_pf(oos):.2f} con {oos['operaciones']} operaciones",
               "anios": f"solo {pos_years} de {len(years)} años en positivo",
-              "robustez": f"solo {robustas} de {len(variantes)} variantes de parámetros ganan"}
+              "robustez": f"solo {robustas} de {len(variantes)} variantes de parámetros ganan",
+              "walk_forward": f"en el walk-forward por etapas da profit factor {_pf(wf):.2f}, {wf['resultado_r']:+.1f} R con "
+                              f"{wf['operaciones']} operaciones (se exige ≥ {WF_MIN_PF}, ≥ {WF_MIN_OPS} y resultado positivo)"}
     if adoptada:
         veredicto = (f"Adoptada: {st['operaciones']} operaciones, profit factor {_pf(st):.2f}, {st['resultado_r']:+.1f} R; "
-                     f"fuera de muestra {_pf(oos):.2f}; {pos_years}/{len(years)} años positivos; {robustas}/{len(variantes)} variantes ganan.")
+                     f"fuera de muestra {_pf(oos):.2f}; {pos_years}/{len(years)} años positivos; {robustas}/{len(variantes)} variantes ganan; "
+                     f"walk-forward {wf['operaciones']} operaciones, profit factor {_pf(wf):.2f}, {wf['resultado_r']:+.1f} R.")
     else:
         veredicto = "No se adopta: " + "; ".join(fallas[k] for k, ok in pruebas.items() if not ok) + "."
     return {"estrategia": kind, "nombre": ESTRATEGIAS[kind]["nombre"], "parametros": base, "total": st, "dentro_muestra": ins,
             "fuera_de_muestra": oos, "corte_oos": datetime.fromtimestamp(cut / 1000, timezone.utc).strftime("%Y-%m-%d") if cut else None,
             "por_anio": years, "anios_positivos": pos_years, "variantes": variantes, "variantes_robustas": robustas,
+            "walk_forward": wf, "ventanas": ventanas, "parametros_vivo": ventanas[-1]["parametros"] if ventanas else base,
             "pruebas": pruebas, "adoptada": adoptada, "veredicto": veredicto}
+
+
+def _mes(t_ms: int, n: int) -> int:
+    d = datetime.fromtimestamp(t_ms / 1000, timezone.utc)
+    m = d.month - 1 + n
+    return int(datetime(d.year + m // 12, m % 12 + 1, 1, tzinfo=timezone.utc).timestamp() * 1000)
+
+
+def walk_forward(k1, kind: str, cost_pct: float, base: dict, sims: list | None = None):
+    """Por etapas: con los 24 meses previos elige la variante de parámetros que más ganó y la usa en los 6 meses
+    siguientes (que no se usaron para elegir). Devuelve (operaciones de las etapas de prueba, ventanas)."""
+    if not k1:
+        return [], []
+    if sims is None:
+        vec = ESTRATEGIAS[kind]["vecinos"]
+        sims = [({**base, **dict(zip(vec, v))}, simulate(k1, kind, cost_pct, {**base, **dict(zip(vec, v))})[0])
+                for v in itertools.product(*vec.values())]
+    test0, end = _mes(k1[0].t, WF_ENTRENO_MESES + 1), k1[-1].t
+    oos, ventanas = [], []
+    while test0 < end:
+        test1, tr0 = _mes(test0, WF_PRUEBA_MESES), _mes(test0, -WF_ENTRENO_MESES)
+        best, best_score = base, -math.inf
+        for pp, tr in sims:
+            sel = [x for x in tr if tr0 <= x["t_in"] < test0]
+            if len(sel) < 5:
+                continue
+            score = sum(x["r"] for x in sel)
+            if score > best_score or (score == best_score and pp == base):
+                best, best_score = pp, score
+        trades = next((tr for pp, tr in sims if pp == best), None)
+        if trades is None:
+            trades = simulate(k1, kind, cost_pct, best)[0]
+        got = [x for x in trades if test0 <= x["t_in"] < test1]
+        oos += got
+        ventanas.append({"desde": datetime.fromtimestamp(test0 / 1000, timezone.utc).strftime("%Y-%m"), "parametros": best,
+                         **{k: v for k, v in stats(got).items() if k in ("operaciones", "profit_factor", "resultado_r")}})
+        test0 = test1
+    return oos, ventanas
+
+
+def operable(r: dict | None) -> bool:
+    """Solo opera en vivo si se adoptó Y pasó el walk-forward por etapas. Resultados viejos sin esa prueba: observación."""
+    return isinstance(r, dict) and bool(r.get("adoptada")) and (r.get("pruebas") or {}).get("walk_forward") is True
 
 
 # ---------------- en vivo ----------------
