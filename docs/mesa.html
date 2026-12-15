@@ -354,8 +354,10 @@ function renderFondos(){const fs=FON.fondos||{};
     return `<div class="tile" style="min-width:240px"><span>${esc(f.nombre)} · ${f.reparto_pct}% del capital</span>
       <b class="${cls(r.anual_pct)}">${pct(r.anual_pct)} al año</b>
       <small>Peor caída ${pct(r.max_caida_pct)} · peor año ${pct(r.peor_anio_pct)}${r.anios_positivos!=null?` · ${r.anios_positivos}/${r.anios} años positivos`:''} · desde ${esc(r.desde||'–')}</small>
+      ${r.ingreso_hoy_pct!=null?`<small>Ingreso (dividendos + intereses): ${f(r.ingreso_anual_pct,1)}% al año en promedio, hoy cerca de ${f(r.ingreso_hoy_pct,1)}%</small>`:''}
+      ${f.desde_2007?.anual_pct!=null?`<small>Desde 2007: ${pct(f.desde_2007.anual_pct)} al año</small>`:''}
       ${s&&s.anual_pct!=null?`<small>Sin el filtro (comprar y mantener): ${pct(s.anual_pct)} al año, peor caída ${pct(s.max_caida_pct)}</small>`:''}
-      <p class="sub" style="margin:6px 0 0">${esc(f.como)}</p></div>`}).join('')}</div>
+      <p class="sub" style="margin:6px 0 0">${esc(f.como)}</p>${f.impuestos?`<p class="sub" style="margin:4px 0 0"><b>Impuestos:</b> ${esc(f.impuestos)}</p>`:''}</div>`}).join('')}</div>
     <p class="sub">Mezcla sugerida: cerca de ${pct(FON.mezcla_anual_pct)} al año. ${esc(FON.nota||'')}</p>`}
 
 async function init(){

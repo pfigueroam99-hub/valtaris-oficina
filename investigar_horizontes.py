@@ -17,7 +17,7 @@ import time
 import tomllib
 from pathlib import Path
 
-from valtaris import data, diario, historia, horizontes, store
+from valtaris import data, diario, historia, horizontes, renta, store
 from valtaris.data import Candle
 
 ROOT = Path(__file__).parent
@@ -147,10 +147,18 @@ CARTERA_ETF = ["SP500", "NASDAQ", "ORO", "BONO_EEUU"]
 
 # Los tres fondos de Valtaris. Solo usan lo que pasó las pruebas; ver `fondos()`.
 FONDOS = {
-    "largo": {"nombre": "Fondo largo plazo (núcleo)", "reparto_pct": 70, "cartera": ["SP500", "ORO"],
+    "largo": {"nombre": "Fondo largo plazo (núcleo)", "reparto_pct": 50, "cartera": ["SP500", "ORO"],
               "como": "ETF de S&P 500 y de oro en partes iguales, sin apalancamiento. El último día de cada mes: se mantiene cada uno "
                       "si cierra sobre su promedio de 10 meses; si no, ese dinero pasa a efectivo hasta que vuelva a subir."},
-    "mediano": {"nombre": "Fondo mediano plazo (la mesa)", "reparto_pct": 20,
+    "renta": {"nombre": "Fondo renta y dividendos", "reparto_pct": 25, "peso_acciones": 0.5,
+              "como": "Mitad en un ETF de acciones que reparte dividendos (S&P 500 o de dividendos) y mitad en bonos del Tesoro "
+                      "de EE. UU. de mediano plazo. Se mantiene siempre y se rebalancea a 50/50 una vez al año. Paga ingresos "
+                      "(dividendos e intereses) que se pueden reinvertir o retirar.",
+              "impuestos": "Dividendos de EE. UU.: allá retienen 15% si llenas el formulario W-8BEN (por el convenio Chile–EE. UU., "
+                           "vigente desde 2024; sin él, 30%). En Chile se declaran en el Global Complementario y se descuenta lo "
+                           "pagado afuera. Los ETF de Irlanda que acumulan (no reparten) evitan esa retención directa. "
+                           "Confírmalo con un contador."},
+    "mediano": {"nombre": "Fondo mediano plazo (la mesa)", "reparto_pct": 15,
                 "como": "Las estrategias diarias aprobadas de la mesa en CFD de XTB, con 0,5% de riesgo por operación, "
                         "stop obligatorio y el comité (máximo 2 posiciones, nunca dos del mismo grupo, topes −3% día y −6% semana)."},
     "riesgoso": {"nombre": "Fondo riesgoso (crecimiento)", "reparto_pct": 10, "cartera": ["NASDAQ", "BTC"],
@@ -183,7 +191,16 @@ def fondos(cfg: dict, asig: dict) -> dict:
     out = {"generado_ms": int(time.time() * 1000), "fondos": {}}
     for k, f in FONDOS.items():
         row = {k2: v for k2, v in f.items()}
-        if k == "mediano":
+        if k == "renta":
+            try:
+                rr = renta.retornos(renta.cargar())
+                row["resultado"] = renta.resumen(rr, f["peso_acciones"], "1990-01")
+                row["desde_2007"] = renta.resumen(rr, f["peso_acciones"], "2007-01")
+            except Exception as e:
+                row["resultado"] = {"error": str(e)[:200]}
+            row["fuente"] = ("Datos mensuales de R. Shiller (Yale): S&P 500 con dividendos y bono del Tesoro a 10 años. Son promedios "
+                             "mensuales: la peor caída real fue algo mayor.")
+        elif k == "mediano":
             grupos = cfg.get("comite", {}).get("grupos", [])
             row["resultado"] = horizontes.simular_mesa(horiz.get("activos", {}), grupos, cfg.get("comite", {}).get("posiciones_max", 2))
             row["fuente"] = "Prueba fuera de muestra (walk-forward) con costos de XTB, simulando las reglas del comité."

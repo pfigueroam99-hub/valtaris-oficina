@@ -78,3 +78,15 @@ class TestHorizontes(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRenta(unittest.TestCase):
+    def test_bono_y_resumen(self):
+        from valtaris import renta
+        self.assertAlmostEqual(renta._precio_bono(0.04, 0.04), 1.0, places=9)
+        self.assertLess(renta._precio_bono(0.04, 0.05), 1.0)      # suben las tasas: el bono vale menos
+        txt = "Date,SP500,Dividend,Earnings,Consumer Price Index,Long Interest Rate\n" + "\n".join(
+            f"20{y:02d}-{m:02d}-01,{100 * 1.005 ** (y * 12 + m)},2,,,4.0" for y in range(0, 3) for m in range(1, 13))
+        r = renta.resumen(renta.retornos(renta.cargar(txt)), 0.5, "2000-01")
+        self.assertGreater(r["anual_pct"], 0)
+        self.assertGreater(r["ingreso_anual_pct"], 0)
