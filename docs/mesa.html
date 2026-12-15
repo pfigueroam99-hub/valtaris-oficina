@@ -182,7 +182,7 @@ const reglas=()=>({max:U.cuenta?.posiciones_max||CM.reglas?.posiciones_max||2,di
 
 /* ---------- Bitácora ---------- */
 function units(t){const a=A(t.activo);const s=load('valtarisAsset',{})[t.activo]||{};const upl=parseFloat(s.upl)||a.unidades_por_lote||1;return t.lotes*upl}
-const conv=t=>A(t.activo).moneda_precio==='CLP'?1:usdclp();
+const conv=t=>{const m=A(t.activo).moneda_precio||'USD';return m==='CLP'?1:m==='USD'?usdclp():usdclp()/(Number(t.entrada)||1)};
 const riskClp=t=>Math.abs(t.entrada-t.stop)*units(t)*conv(t);
 function pnl(t){if(t.salida==null)return null;return t.pnl_clp!=null&&t.pnl_clp!==''?Number(t.pnl_clp):(t.salida-t.entrada)*t.lado*units(t)*conv(t)}
 function rReal(t){const p=pnl(t),rk=riskClp(t);return p==null||!rk?null:p/rk}

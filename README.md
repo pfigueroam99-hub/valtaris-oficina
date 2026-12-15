@@ -158,5 +158,6 @@ Una estrategia se activa en un activo solo si: gana **fuera de muestra** en walk
 siguiente) con profit factor ≥ 1,2 (≥ 1,3 en largo plazo), también gana con los parámetros del estudio, y la mitad de los años salen
 positivos. Las activas dan señales en la mesa (`run.py`), pasan por el comité y se anotan en `docs/data/senales_horizontes.json`.
 Las velas diarias de la mesa las actualiza *Velas diarias* (martes a sábado, 00:40 UTC).
-`[[canasta]]` en config.toml son mercados de diversificación que solo se investigan. `docs/data/asignacion.json` compara,
+`[[canasta]]` en config.toml son mercados de diversificación que solo se investigan. Nasdaq y dólar/yen pasaron a la mesa
+(`reversion = false`: ahí solo operan las estrategias por perfil aprobadas, nunca la reversión Bollinger). `docs/data/asignacion.json` compara,
 con ETF y sin swap, comprar y mantener contra el filtro de 10 meses.

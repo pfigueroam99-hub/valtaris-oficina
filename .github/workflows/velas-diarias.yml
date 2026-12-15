@@ -6,7 +6,10 @@ name: Velas diarias
 on:
   workflow_dispatch:
   schedule:
-    - cron: "40 0 * * 2-6"   # martes a sábado 00:40 UTC (cierre del día hábil anterior)
+    - cron: "40 0,4,8 * * 2-6"   # martes a sábado, 00:40 UTC (cierre del día) y dos respaldos por si GitHub se salta una
+  push:
+    branches: [main]
+    paths: ["config.toml", "investigar_horizontes.py", ".github/workflows/velas-diarias.yml"]
 
 permissions:
   contents: write
@@ -31,6 +34,7 @@ jobs:
           key: diario-vivo-${{ github.run_id }}
           restore-keys: |
             diario-vivo-
+            diario-
       - name: Actualizar velas diarias
         run: python investigar_horizontes.py --velas
       - name: Guardar historial diario

@@ -23,7 +23,7 @@ perdida_diaria_max_pct = 3.0      # si la cartera pierde esto en el día, no se 
 perdida_semanal_max_pct = 6.0     # y esto en la semana, hasta el lunes
 minutos_noticias = 30             # sin entradas nuevas 30 min antes y después de un dato de impacto alto
 correlacion_umbral = 0.7          # pares que se mueven juntos (retornos de 1 h, últimas semanas)
-grupos = [["ORO", "PLATA"], ["BRENT", "WTI"]]   # grupos fijos: nunca dos posiciones del mismo grupo
+grupos = [["ORO", "PLATA"], ["BRENT", "WTI"], ["SP500", "NASDAQ"]]   # grupos fijos: nunca dos posiciones del mismo grupo
 
 # ---------- Reportes del jefe de mesa por Telegram (hora de Chile) ----------
 [reportes]
@@ -165,6 +165,42 @@ temporalidad = "15m"
 contexto = "1h"
 agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental", "sentimiento"]
 
+[[activos]]
+id = "NASDAQ"
+nombre = "Nasdaq 100"
+activo_xtb = "US100"
+perfil = "indice"
+cnbc = "@ND.1"
+tradingview = "PEPPERSTONE:NAS100"
+noticias = "Nasdaq 100 Wall Street"
+unidades_por_lote = 20         # USD por punto (verifícalo en xStation)
+lote_min = 0.01
+dukascopy = "USATECHIDXUSD"     # historial largo (años)
+coste_pct = 0.02
+temporalidad = "15m"
+contexto = "1h"
+reversion = false        # la reversión Bollinger no está aprobada aquí: solo operan las estrategias por perfil que pasaron
+agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental"]
+
+[[activos]]
+id = "USDJPY"
+nombre = "Dólar / yen"
+activo_xtb = "USDJPY"
+perfil = "usdclp"
+cnbc = "JPY="
+macro_id = "usdjpy"
+moneda_precio = "JPY"
+tradingview = "FX:USDJPY"
+noticias = "dólar yen Banco de Japón"
+unidades_por_lote = 100000     # dólares por lote (verifícalo en xStation)
+lote_min = 0.01
+dukascopy = "USDJPY"     # historial largo (años)
+coste_pct = 0.012
+temporalidad = "15m"
+contexto = "1h"
+reversion = false        # la reversión Bollinger no está aprobada aquí: solo operan las estrategias por perfil que pasaron
+agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental"]
+
 # ---------- Canasta de diversificación (SOLO investigación, la mesa no la opera todavía) ----------
 # Mercados líquidos y poco correlacionados con los nuestros, disponibles en XTB e IBKR. investigar_horizontes.py
 # prueba en ellos las estrategias de mediano y largo plazo (velas diarias de Dukascopy) y mide la cartera completa.
@@ -177,24 +213,6 @@ perfil = "usdclp"
 dukascopy = "EURUSD"
 ref = 1.1
 coste_pct = 0.01
-
-[[canasta]]
-id = "USDJPY"
-nombre = "Dólar / yen"
-activo_xtb = "USDJPY"
-perfil = "usdclp"
-dukascopy = "USDJPY"
-ref = 150
-coste_pct = 0.012
-
-[[canasta]]
-id = "NASDAQ"
-nombre = "Nasdaq 100"
-activo_xtb = "US100"
-perfil = "indice"
-dukascopy = "USATECHIDXUSD"
-ref = 20000
-coste_pct = 0.02
 
 [[canasta]]
 id = "DAX"
@@ -347,4 +365,13 @@ bolsa = "NYMEX"
 multiplicador = 1000
 minimo = 1
 activo = false
+[ibkr.contratos.NASDAQ]
+tipo = "FUT"
+simbolo = "MNQ"            # Micro E-mini Nasdaq 100: 2 USD por punto
+bolsa = "CME"
+multiplicador = 2
+minimo = 1
+tick = 0.25
+
+# USDJPY: en IBKR es forex (mínimo práctico 25.000 USD), muy grande para el capital de referencia: no se ejecuta.
 # USDCLP: IBKR no ofrece dólar/peso chileno para operar. Se queda solo en XTB.

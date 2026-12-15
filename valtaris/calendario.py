@@ -31,7 +31,8 @@ FOMC = ["2026-12-09", "2027-01-27", "2027-03-17", "2027-04-28", "2027-06-09", "2
 
 # Qué activos mueve cada moneda o tema. Los de impacto alto de EE. UU. mueven a casi todo.
 AFECTA = {
-    "USD": ["ORO", "PLATA", "SP500", "USDCLP", "BTC", "BRENT", "WTI"],
+    "USD": ["ORO", "PLATA", "SP500", "NASDAQ", "USDJPY", "USDCLP", "BTC", "BRENT", "WTI"],
+    "JPY": ["USDJPY"],
     "CLP": ["USDCLP"],
     "CNY": ["ORO", "PLATA", "BRENT", "WTI", "USDCLP"],   # China: demanda de materias primas y cobre (peso chileno)
     "PETROLEO": ["BRENT", "WTI"],

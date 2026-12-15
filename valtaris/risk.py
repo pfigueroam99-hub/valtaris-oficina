@@ -16,7 +16,8 @@ BLOQUEADO = "BLOQUEADO"
 def size(entry: float, sl: float, account: dict, asset: dict) -> dict:
     dist = abs(entry - sl)
     capital = account["capital_usd"]
-    conv = 1 / entry if asset.get("moneda_precio") == "CLP" else 1.0   # pasa ganancias en pesos a dólares
+    # USDCLP y USDJPY cotizan en pesos o yenes: la ganancia por unidad se pasa a dólares dividiendo por el precio.
+    conv = 1 / entry if asset.get("moneda_precio", "USD") != "USD" else 1.0
     q_risk = capital * account["riesgo_pct"] / 100 / (dist * conv)
     q_cap = capital * account["tope_pct"] / 100 / (entry * conv)
     q = min(q_risk, q_cap)
