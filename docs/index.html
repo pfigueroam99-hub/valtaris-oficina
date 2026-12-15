@@ -32,6 +32,13 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 section{margin-top:18px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
 .sub{color:var(--mute);font-size:14px}
+.desks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.desk{border-top:4px solid var(--gold)}.desk h3{margin:0;font:700 17px "Inter Tight",sans-serif}
+.desk .boss2{font-size:13px;color:var(--mute);margin:2px 0 8px}.desk .boss2 b{color:var(--ink)}
+.drow{border-top:1px solid var(--line);padding:8px 0;font-size:14px}.drow .t{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.drow small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+.st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}.st.ok{background:#0f8a4a22;color:var(--buy)}.st.obs{background:#68737d22;color:var(--mute)}.st.prop{background:#C99A4B33;color:#9a6f22}
+.desk .cand{margin-top:6px;font-size:13px;color:var(--mute)}.desk .cand b{color:var(--ink)}
 .err{color:var(--sell);font-weight:600}
 .boss{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;background:#0D1A2E;color:#f2f5f9;border:0;border-top:4px solid var(--gold)}
 @media(max-width:860px){.boss{grid-template-columns:minmax(0,1fr)}}
@@ -209,6 +216,12 @@ footer{color:var(--mute);font-size:13px;margin:22px 0 14px}
     </div>
     <div class="acts" id="bActs"></div>
   </div>
+</section>
+
+<section>
+  <div class="colh"><h2>Mesas de trading</h2><span class="sub" id="deskSub">cada mesa vigila su mercado cada 15 minutos</span></div>
+  <p class="sub" style="margin:0 0 10px">Un especialista solo opera con estrategias que pasaron la prueba de 5 años en su activo. Si ninguna pasó, su mercado queda en observación. Los candidatos son mercados nuevos que la mesa está probando.</p>
+  <div class="desks" id="desks"><div class="card">Cargando mesas…</div></div>
 </section>
 
 <section>
@@ -626,7 +639,19 @@ function setMode(m){mode=m;save('valtarisModo',m);$('mResumen').setAttribute('ar
 $('mResumen').addEventListener('click',()=>setMode('resumen'));$('mDetalle').addEventListener('click',()=>setMode('detalle'));
 $('odetail').addEventListener('click',e=>{const sb=e.target.closest('[data-say]');if(sb){const it=speechQueue.find(x=>x.k===sb.dataset.say);if(it)say([it])}});
 
-function renderAll(){renderBoss();const a=data.activos.find(x=>x.id===sel);if(a)fillAssetCfg(a);render();renderFeed();renderMarkets();renderHist()}
+const DLBL={COMPRAR:'Comprar',VENDER:'Vender',CERRAR:'Cerrar',MANTENER:'Mantener',OBSERVACION:'Vigilando',NADA:'Vigilando','SIN DATOS':'Sin datos'};
+const CLBL={aprobado:['prop','Pasó: propone sumarlo'],no_paso:['obs','No pasó la prueba'],en_prueba:['obs','En prueba']};
+function renderDesks(){const ms=data.mesas||[];if(!ms.length){$('desks').innerHTML='<div class="card">Las mesas aparecen después del próximo análisis.</div>';return}
+  if(data.jefe?.equipo)$('deskSub').textContent=data.jefe.equipo;
+  $('desks').innerHTML=ms.map(m=>{
+    const rows=m.activos.map(a=>{const ok=a.estado==='operativo',est=a.aprobadas.filter(x=>!x.apagada).map(x=>x.nombre),off=a.aprobadas.filter(x=>x.apagada).map(x=>x.nombre);
+      const tag=['COMPRAR','VENDER','CERRAR','MANTENER'].includes(a.decision)?`<span class="tag ${esc(a.decision)}">${esc(DLBL[a.decision])}</span>`:`<span class="sub" style="font-size:13px">${esc(DLBL[a.decision]||a.decision)}</span>`;
+      return `<div class="drow"><div class="t"><span><b>${esc(a.nombre)}</b> · ${esc(a.especialista)}</span><span style="display:flex;gap:6px;align-items:center">${tag}<span class="st ${ok?'ok':'obs'}">${ok?'Operativo':'Solo observación'}</span></span></div>
+        <small>${ok?'Opera con: '+esc(est.join(' · ')):'Ninguna estrategia pasó la prueba de 5 años en este mercado.'}${off.length?' Apagadas por la revisión semanal: '+esc(off.join(' · '))+'.':''}</small>
+        ${['COMPRAR','VENDER','CERRAR','MANTENER'].includes(a.decision)?`<small>${esc(a.texto)}</small>`:''}</div>`}).join('')||'<div class="drow"><small>Todavía sin mercados operativos: la mesa está probando candidatos.</small></div>';
+    const cands=m.candidatos.map(c=>{const [k,l]=CLBL[c.estado]||['obs',c.estado];return `<div class="cand" title="${esc(c.texto)}"><b>${esc(c.nombre)}</b> · ${esc(c.especialista)} <span class="st ${k}">${esc(l)}</span></div>`}).join('');
+    return `<article class="card desk"><h3>${esc(m.nombre)}</h3><div class="boss2">Jefe de mesa: <b>${esc(m.jefe)}</b>${m.sector?' · '+esc(m.sector):''}</div>${rows}${cands?'<div style="margin-top:8px;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.05em">Candidatos</div>'+cands:''}</article>`}).join('')}
+function renderAll(){renderBoss();renderDesks();const a=data.activos.find(x=>x.id===sel);if(a)fillAssetCfg(a);render();renderFeed();renderMarkets();renderHist()}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;sel=b.dataset.id;save('valtarisSel',sel);fillAssetCfg(data.activos.find(x=>x.id===sel));render()});
 $('refresh').addEventListener('click',refresh);
 function tick(){$('clk').textContent=new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ})+' en Chile';if(data&&new Date().getSeconds()===0)renderSched()}

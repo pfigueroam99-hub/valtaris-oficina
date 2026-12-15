@@ -40,9 +40,10 @@ class ValidacionLarga(unittest.TestCase):
                            "WTI": {"error": "sin datos"}, "BTC": {"validada_larga": True, "total": {}}}}
         self.assertFalse(run.apply_long(bt, ev_, "ORO")["validada"])
         self.assertIn("954", run.apply_long(bt, ev_, "ORO")["veredicto"])
-        self.assertTrue(run.apply_long(bt, ev_, "WTI")["validada"])     # sin resultado largo: manda el de 90 días
+        self.assertFalse(run.apply_long(bt, ev_, "WTI")["validada"])    # sin resultado largo: solo observación
         self.assertTrue(run.apply_long(bt, ev_, "BTC")["validada"])
-        self.assertTrue(run.apply_long(bt, {}, "ORO")["validada"])
+        self.assertFalse(run.apply_long(bt, {}, "ORO")["validada"])
+        self.assertFalse(run.apply_long(None, {}, "ORO")["validada"])
 
 
 class Modelo(unittest.TestCase):

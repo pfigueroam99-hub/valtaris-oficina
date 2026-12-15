@@ -21,8 +21,8 @@ import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
 
-from valtaris import (backtest, calendario, comite, cot, data, estrategias, horizontes, jefe, markets, news, notify, registro, reporte,
-                      revision, risk, sesiones, store)
+from valtaris import (backtest, calendario, comite, cot, data, estrategias, horizontes, jefe, markets, mesas, news, notify, registro,
+                      reporte, revision, risk, sesiones, store)
 from valtaris.agents import Market, build
 from valtaris.consensus import decide
 from valtaris.risk import evaluate
@@ -120,10 +120,15 @@ def analyze_asset(asset: dict, account: dict, now_ms: int, demo: bool, macro: di
 def apply_long(validation: dict | None, long_eval: dict | None, asset_id: str) -> dict | None:
     """Regla de Pato (14-12-2026): si el backtest de 5 años dice que la estrategia pierde en este activo,
     sus señales salen como solo observación aunque los últimos 90 días hayan sido buenos.
-    Si la evaluación larga todavía no tiene resultado para el activo, manda el backtest de 90 días."""
+    Mesas (15-12-2026): solo operan estrategias que PASARON la prueba de 5 años en ese activo. Si la evaluación
+    larga no tiene resultado para el activo (error o sin datos), también queda en solo observación."""
     lv = ((long_eval or {}).get("activos") or {}).get(asset_id) or {}
-    if not validation or "error" in lv or "validada_larga" not in lv or lv["validada_larga"]:
+    if lv.get("validada_larga") is True and "error" not in lv:
         return validation
+    validation = validation or {}
+    if "error" in lv or "validada_larga" not in lv:
+        return {**(validation or {}), "validada": False, "bloqueada_por_backtest_largo": True,
+                "veredicto": "Sin resultado de la prueba de 5 años en este activo: solo observación hasta que la pase."}
     t = lv.get("total") or {}
     pf = t.get("profit_factor")
     return {**validation, "validada": False, "bloqueada_por_backtest_largo": True,
@@ -292,6 +297,8 @@ def main() -> int:
         return 0 if ok else 1
 
     cfg = tomllib.loads((ROOT / "config.toml").read_text())
+    for err in mesas.validar(cfg):
+        print(f"[aviso] mesas: {err}", file=sys.stderr)
     account = dict(cfg["cuenta"])
     if os.environ.get("VALTARIS_CAPITAL"):
         account["capital"] = float(os.environ["VALTARIS_CAPITAL"])
@@ -356,7 +363,14 @@ def main() -> int:
     for b in com["bloqueos"]:
         print(f"comité: {b['activo']} ({b['origen']}) {b['decision']} bloqueada · {b['motivo']}")
 
-    # 3) Se anotan las señales y se avisa.
+    # 3) Cada mesa revisa sus mercados (solo estrategias que pasaron 5 años en su activo) y reporta al jefe general.
+    desks = mesas.resumen(cfg, results, horiz, adopted, long_eval, rev)
+
+    def firmado(asset_id: str, txt: str) -> str:
+        f = mesas.firma(desks, asset_id)
+        return f"{f}\n{txt}" if f else txt
+
+    # 4) Se anotan las señales y se avisa.
     for res in results:
         asset = by_id[res["id"]]
         principal = next(o for o in res["agentes"] if o["kind"] == "principal")
@@ -373,7 +387,7 @@ def main() -> int:
                 "entry": c.get("entry"), "sl": c.get("sl"), "tp": c.get("tp"),
                 "lotes": (c.get("size") or {}).get("lotes"), "confianza": c.get("confianza"), "motivo": c["why"]}))
             if send:
-                notify.telegram(notify.message(asset, res, panel_url, usdclp))
+                notify.telegram(firmado(res["id"], notify.message(asset, res, panel_url, usdclp)))
             state[res["id"]] = key
         for e in res.get("estrategias", []):
             if e.get("evento") == "entrada":
@@ -387,10 +401,10 @@ def main() -> int:
                     "estrategia": e["estrategia"], "decision": e["decision"], "precio": res["precio_fuente"], "entry": e.get("entry"),
                     "sl": e.get("sl"), "lotes": (e.get("size") or {}).get("lotes"), "confianza": e.get("confianza"), "motivo": e["why"]}))
                 if send:
-                    notify.telegram(strategy_message(asset, e, panel_url, usdclp))
+                    notify.telegram(firmado(res["id"], strategy_message(asset, e, panel_url, usdclp)))
                 state[skey] = k2
 
-    # 4) Calendario: aviso una hora antes de cada dato fuerte (una sola vez por dato).
+    # 5) Calendario: aviso una hora antes de cada dato fuerte (una sola vez por dato).
     avisados = state.get("_calendario", [])
     for ev in calendario.proximos(cal["eventos"], now_ms, 60):
         if ev["clave"] not in avisados:
@@ -402,13 +416,13 @@ def main() -> int:
     ultimo = store.clean({
         "generado_ms": now_ms, "usdclp": usdclp,
         "cuenta": {k: v for k, v in account.items() if k not in ("capital_usd", "capital")},
-        "jefe": jefe.resumen(results, mercado), "mercado": mercado, "activos": results, "errores": errors,
+        "jefe": jefe.resumen(results, mercado, desks), "mesas": desks, "mercado": mercado, "activos": results, "errores": errors,
         "comite": {k: com[k] for k in ("estado", "texto", "bloqueos")}})
     signals = signals[-registro.MAX_SENALES:]
     forward = store.clean({"generado_ms": now_ms, **registro.stats(signals, account["riesgo_pct"], tests)})
     estr_log = estr_log[-registro.MAX_SENALES:]
 
-    # 5) Reportes del jefe de mesa: plan del día a las 8:00 y balance del viernes (hora de Chile).
+    # 6) Reportes del jefe de mesa: plan del día a las 8:00 y balance del viernes (hora de Chile).
     pendientes = [args.reporte] if args.reporte else reporte.toca(state, now_ms, cfg.get("reportes"))
     for tipo in pendientes:
         textos = []

@@ -48,6 +48,28 @@ docs/data/                último análisis, historial de señales y estado
 | Riesgo | reglas | 0,5% de riesgo por operación, tope del 20% del capital y lote mínimo de XTB. En el panel también aplica el −3% diario y el máximo de posiciones. |
 | Comité de riesgo | cartera | Mira todas las mesas juntas: máximo 2 posiciones y 1% de riesgo abierto, nunca dos del mismo grupo (oro-plata, Brent-WTI o pares con correlación ≥ 0,7), topes −3% diario y −6% semanal, y sin entradas 30 min antes y después de datos fuertes. |
 
+## Mesas por tipo de activo
+
+Los analistas están organizados en mesas (`[[mesas]]` en `config.toml`, lógica en `valtaris/mesas.py`):
+
+| Mesa | Jefe de mesa | Mercados que opera o vigila | Candidatos en prueba |
+|---|---|---|---|
+| Metales | Valeria Orrego | Oro (Martín Fuentes), Plata (Camila Rojas) | Cobre (Diego Salinas) |
+| Energía | Andrés Molina | Brent (Sofía Herrera), WTI (Joaquín Vidal) | Gas natural (Paula Torres) |
+| Índices | Isabel Cárdenas | S&P 500 (Lucas Navarro), Nasdaq 100 (Antonia Pizarro) | DAX (Felipe Brandt) |
+| Divisas | Ricardo Sáez | Dólar/yen (Kenji Morales), Dólar/peso (Francisca Muñoz) | Euro/dólar (Matías Lagos) |
+| Tasas y bonos | Carolina Vega | (ninguno todavía) | Bono del Tesoro EE. UU. (Benjamín Ortiz) |
+| Cripto | Nicolás Araya | Bitcoin (Valentina Soto) | Ethereum (Tomás Riquelme) |
+
+Reglas:
+- Cada especialista vigila su mercado en cada pasada (cada 15 minutos) y **solo da señales operables con estrategias que
+  pasaron la prueba de años en su activo**. Si ninguna pasó, el mercado queda en "solo observación". La reversión
+  Bollinger también queda en observación si no tiene resultado de la prueba de 5 años.
+- Cada mesa propone candidatos de su sector (de `[[canasta]]`). Se prueban cada domingo; si pasan, el jefe de mesa
+  lo avisa y tú decides si se mueve a `[[activos]]`.
+- El riesgo no cambia: 0,5% por operación, pérdida diaria máxima y el comité de la cartera mandan sobre todas las mesas.
+- Los jefes de mesa reportan al jefe general (panel, Telegram y plan del día). Los avisos llevan la firma de la mesa.
+
 ## Validación por activo
 Cada día se corre un backtest de 90 días de la estrategia principal en cada activo, con su coste (spread).
 Si un activo no tiene al menos 15 operaciones y profit factor 1,2, sus señales salen como
