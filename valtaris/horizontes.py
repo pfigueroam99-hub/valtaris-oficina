@@ -645,10 +645,10 @@ def _resumen(rets):
             "desde": rets[0][0]}
 
 
-def asignacion(series: dict, costes: dict, cartera: list[str]) -> dict:
+def asignacion(series: dict, costes: dict, cartera: list[str], carteras: dict | None = None) -> dict:
     """Largo plazo con ETF (sin swap): comprar y mantener contra el filtro de 10 meses de Faber, por activo y
-    para una cartera de partes iguales rebalanceada cada mes."""
-    out = {"activos": {}, "cartera": {}}
+    para carteras de partes iguales rebalanceadas cada mes."""
+    out = {"activos": {}, "cartera": {}, "carteras": {}}
     curvas = {}
     for aid, cs in series.items():
         bh = _curva_mensual(cs, None, 0)
@@ -661,4 +661,46 @@ def asignacion(series: dict, costes: dict, cartera: list[str]) -> dict:
         for j, nombre in ((0, "comprar_y_mantener"), (1, "filtro_10_meses")):
             out["cartera"][nombre] = _resumen([(m, sum(curvas[a][j][m] for a in ids) / len(ids)) for m in meses])
         out["cartera"]["activos"] = ids
+    for nombre_c, ids_c in (carteras or {}).items():
+        ids_c = [a for a in ids_c if a in curvas]
+        if not ids_c:
+            continue
+        meses = sorted(set.intersection(*[set(curvas[a][0]) for a in ids_c]))
+        out["carteras"][nombre_c] = {"activos": ids_c, **{
+            nombre: _resumen([(m, sum(curvas[a][j][m] for a in ids_c) / len(ids_c)) for m in meses])
+            for j, nombre in ((0, "comprar_y_mantener"), (1, "filtro_10_meses"))}}
     return out
+
+
+def simular_mesa(activos: dict, grupos: list[list[str]], max_pos: int = 2, riesgo_pct: float = 0.5) -> dict:
+    """Cartera de la mesa con las reglas del comité: solo las estrategias adoptadas, fuera de muestra, como máximo
+    `max_pos` posiciones a la vez y nunca dos del mismo grupo (ni del mismo activo)."""
+    grupo = {a: i for i, g in enumerate(grupos) for a in g}
+    tr = sorted((t0, t1, r, aid) for aid, v in activos.items() for k, e in (v.get("estrategias") or {}).items()
+                if isinstance(e, dict) and e.get("adoptada") for t0, t1, r in (e.get("oos") or []))
+    if not tr:
+        return {}
+    abiertas, tomadas = [], []
+    for t in tr:
+        abiertas = [o for o in abiertas if o[1] > t[0]]
+        g = grupo.get(t[3], t[3])
+        if len(abiertas) >= max_pos or any(grupo.get(o[3], o[3]) == g for o in abiertas):
+            continue
+        abiertas.append(t)
+        tomadas.append(t)
+    tomadas.sort(key=lambda x: x[1])
+    eq = peak = dd = 0.0
+    anual: dict = {}
+    for t in tomadas:
+        eq += t[2] * riesgo_pct / 100
+        peak = max(peak, eq)
+        dd = min(dd, eq - peak)
+        y = datetime.fromtimestamp(t[1] / 1000, timezone.utc).year
+        anual[y] = anual.get(y, 0.0) + t[2] * riesgo_pct
+    anios = (max(t[1] for t in tomadas) - min(t[0] for t in tomadas)) / (365.25 * DAY_MS)
+    st = stats([{"r": t[2]} for t in tomadas])
+    return {"operaciones": len(tomadas), "profit_factor": st["profit_factor"], "riesgo_pct": riesgo_pct,
+            "anual_pct": round(100 * eq / anios, 2), "max_caida_pct": round(100 * dd, 1),
+            "anios_positivos": sum(1 for v in anual.values() if v > 0), "anios": len(anual),
+            "peor_anio_pct": round(min(anual.values()), 1), "desde": str(min(anual)),
+            "activos": sorted({t[3] for t in tomadas})}

@@ -145,6 +145,19 @@ def reglas() -> dict:
 
 CARTERA_ETF = ["SP500", "NASDAQ", "ORO", "BONO_EEUU"]
 
+# Los tres fondos de Valtaris. Solo usan lo que pasó las pruebas; ver `fondos()`.
+FONDOS = {
+    "largo": {"nombre": "Fondo largo plazo (núcleo)", "reparto_pct": 70, "cartera": ["SP500", "ORO"],
+              "como": "ETF de S&P 500 y de oro en partes iguales, sin apalancamiento. El último día de cada mes: se mantiene cada uno "
+                      "si cierra sobre su promedio de 10 meses; si no, ese dinero pasa a efectivo hasta que vuelva a subir."},
+    "mediano": {"nombre": "Fondo mediano plazo (la mesa)", "reparto_pct": 20,
+                "como": "Las estrategias diarias aprobadas de la mesa en CFD de XTB, con 0,5% de riesgo por operación, "
+                        "stop obligatorio y el comité (máximo 2 posiciones, nunca dos del mismo grupo, topes −3% día y −6% semana)."},
+    "riesgoso": {"nombre": "Fondo riesgoso (crecimiento)", "reparto_pct": 10, "cartera": ["NASDAQ", "BTC"],
+                 "como": "Nasdaq 100 y Bitcoin en partes iguales, al contado o en ETF (sin apalancamiento ni swap), con el mismo "
+                         "filtro de 10 meses. Sube y baja mucho más: es la parte que puede crecer fuerte y también caer a la mitad."},
+}
+
 
 def asignacion(cfg: dict) -> int:
     """Lee el historial diario guardado (caché de Actions) y compara, con ETF y sin apalancamiento, comprar y
@@ -154,13 +167,39 @@ def asignacion(cfg: dict) -> int:
         cs = diario._read(CACHE_1D / f"{a['id']}_1d.csv.gz")
         if len(cs) > 500:
             series[a["id"]], costes[a["id"]] = cs, a.get("coste_pct", 0.05)
-    res = horizontes.asignacion(series, costes, CARTERA_ETF)
+    res = horizontes.asignacion(series, costes, CARTERA_ETF, {k: f["cartera"] for k, f in FONDOS.items() if f.get("cartera")})
     res["generado_ms"] = int(time.time() * 1000)
     store.write(ROOT / "docs" / "data" / "asignacion.json", store.clean(res))
+    store.write(ROOT / "docs" / "data" / "fondos.json", store.clean(fondos(cfg, res)))
     for k, v in res["activos"].items():
         print(f"{k:9s} comprar {v['comprar_y_mantener']}  filtro {v['filtro_10_meses']}")
     print("CARTERA", res["cartera"])
     return 0
+
+
+def fondos(cfg: dict, asig: dict) -> dict:
+    """Los tres fondos con lo que dicen los datos: rentabilidad anual, peor caída y peor año de cada uno."""
+    horiz = store.read(OUT, {})
+    out = {"generado_ms": int(time.time() * 1000), "fondos": {}}
+    for k, f in FONDOS.items():
+        row = {k2: v for k2, v in f.items()}
+        if k == "mediano":
+            grupos = cfg.get("comite", {}).get("grupos", [])
+            row["resultado"] = horizontes.simular_mesa(horiz.get("activos", {}), grupos, cfg.get("comite", {}).get("posiciones_max", 2))
+            row["fuente"] = "Prueba fuera de muestra (walk-forward) con costos de XTB, simulando las reglas del comité."
+        else:
+            c = (asig.get("carteras") or {}).get(k) or {}
+            row["resultado"] = c.get("filtro_10_meses") or {}
+            row["sin_filtro"] = c.get("comprar_y_mantener") or {}
+            row["fuente"] = ("Regla publicada en 2007 (Faber) y aplicada sin ajustes a datos de Dukascopy y Binance; se compara con "
+                             "comprar y mantener.")
+        out["fondos"][k] = row
+    # Mezcla sugerida (aproximada: promedio ponderado de la rentabilidad anual de cada fondo).
+    tot = sum(f["reparto_pct"] for f in out["fondos"].values())
+    out["mezcla_anual_pct"] = round(sum(f["reparto_pct"] * (f["resultado"].get("anual_pct") or 0) for f in out["fondos"].values()) / tot, 2)
+    out["nota"] = ("Rentabilidades del pasado, no promesas. La peor caída es lo máximo que bajó cada fondo desde un máximo: "
+                   "hay que estar preparado para verla de nuevo.")
+    return out
 
 
 def velas(cfg: dict) -> int:
