@@ -346,7 +346,7 @@ async function refresh(){
   renderAll();minute()}
 
 /* ---------- Riesgo con la cuenta local ---------- */
-function sizeLocal(entry,sl,c,a){const dist=Math.abs(entry-sl),cv=a&&a.moneda_precio==='CLP'?1/entry:1;
+function sizeLocal(entry,sl,c,a){const dist=Math.abs(entry-sl),cv=a&&a.moneda_precio&&a.moneda_precio!=='USD'?1/entry:1;
   const q=Math.min(c.capUsd*c.riesgo/100/(dist*cv),c.capUsd*c.tope/100/(entry*cv));
   const lots=Math.floor(q/c.upl*100)/100,u=lots*c.upl;
   const capMin=Math.max(c.lmin*c.upl*dist*cv/(c.riesgo/100),c.lmin*c.upl*entry*cv/(c.tope/100));

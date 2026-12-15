@@ -133,6 +133,15 @@ def apply_long(validation: dict | None, long_eval: dict | None, asset_id: str) -
             if pf is not None else "No validada en el backtest de años. Solo observación."}
 
 
+def apply_reversion_off(validation: dict | None, asset: dict) -> dict | None:
+    """Activos sumados por las estrategias por perfil (reversion = false en config.toml): la reversión Bollinger
+    no está aprobada ahí, así que sus señales salen siempre como solo observación."""
+    if asset.get("reversion", True):
+        return validation
+    return {**(validation or {}), "validada": False, "veredicto": "La reversión Bollinger no está aprobada en este activo: "
+            "aquí solo operan las estrategias por perfil que pasaron su prueba fuera de muestra. Solo observación."}
+
+
 def apply_review(validation: dict | None, rev: dict | None, asset_id: str) -> dict | None:
     """Si la revisión semanal apagó la reversión en este activo, sus señales salen como solo observación."""
     if validation and validation.get("validada") and revision.apagada(rev, asset_id, "reversion"):
@@ -324,7 +333,7 @@ def main() -> int:
                 print(f"[aviso] noticias {asset['id']}: {type(e).__name__}", file=sys.stderr)
         try:
             res = analyze_asset(asset, account, now_ms, args.demo, mercado.get("macro"), heads,
-                                apply_review(apply_long(tests.get(asset["id"]), long_eval, asset["id"]), rev, asset["id"]), sentiment.get(asset["id"]), velas, velas_1h)
+                                apply_reversion_off(apply_review(apply_long(tests.get(asset["id"]), long_eval, asset["id"]), rev, asset["id"]), asset), sentiment.get(asset["id"]), velas, velas_1h)
             res["estrategias"] = live_strategies(asset, res, velas_1h.get(asset["id"]) or [], adopted, account, estr_log, rev)
             if horizontes.adoptadas(horiz, asset["id"]):
                 res["estrategias"] += live_horizontes(
