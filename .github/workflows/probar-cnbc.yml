@@ -1,0 +1,20 @@
+name: Probar símbolos CNBC
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["tools/probar_cnbc.py", ".github/workflows/probar-cnbc.yml"]
+permissions:
+  contents: write
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/probar_cnbc.py @ND.1 @NQ.1 .NDX JPY= @HG.1 > cnbc.txt; cat cnbc.txt
+      - run: |
+          git config user.name "valtaris-bot"; git config user.email "valtaris-bot@users.noreply.github.com"
+          git add cnbc.txt; git commit -m "Prueba CNBC"; git push origin "HEAD:${GITHUB_REF_NAME}"
