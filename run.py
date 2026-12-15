@@ -245,7 +245,9 @@ def velas_diarias(guardadas: dict, asset_id: str, k1h: list) -> list:
     armados con las velas de 1 h de esta pasada (solo días UTC ya cerrados)."""
     rows = (guardadas.get("activos") or {}).get(asset_id) or []
     out = [data.Candle(int(r[0]), r[1], r[2], r[3], r[4], int(r[0]) + horizontes.DAY_MS - 1) for r in rows]
-    if out and k1h:
+    # Solo se completan con las velas de 1 h si vienen de la misma fuente (Binance). CNBC usa futuros, que cotizan
+    # distinto que el contado de Dukascopy: mezclarlos inventaría saltos de precio y señales falsas.
+    if out and k1h and guardadas.get("fuentes", {}).get(asset_id) == "Binance":
         last = out[-1].t
         now = int(time.time() * 1000)
         extra = [k for k in horizontes.resample_dia(k1h) if k.t > last and k.ct < now]

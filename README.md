@@ -163,6 +163,7 @@ Las velas diarias de la mesa las actualiza *Velas diarias* (martes a sábado, 00
 con ETF y sin swap, comprar y mantener contra el filtro de 10 meses.
 
 ## Fondos Valtaris
-`docs/data/fondos.json` (cada domingo, *Asignación de largo plazo*): **largo plazo** (70%, ETF de S&P 500 y oro con filtro de 10 meses),
-**mediano** (20%, la mesa con sus estrategias diarias aprobadas, 0,5% por operación y comité) y **riesgoso** (10%, Nasdaq 100 y Bitcoin al
+`docs/data/fondos.json` (cada domingo, *Asignación de largo plazo*): **largo plazo** (50%, ETF de S&P 500 y oro con filtro de 10 meses),
+**renta y dividendos** (25%, mitad ETF que reparte dividendos y mitad bonos del Tesoro; `valtaris/renta.py`, datos de Shiller),
+**mediano** (15%, la mesa con sus estrategias diarias aprobadas, 0,5% por operación y comité) y **riesgoso** (10%, Nasdaq 100 y Bitcoin al
 contado o ETF con filtro de 10 meses). Se definen en `FONDOS` de `investigar_horizontes.py`. Ninguno usa estrategias intradía: ninguna pasó.

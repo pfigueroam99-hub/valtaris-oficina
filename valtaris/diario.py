@@ -162,6 +162,14 @@ def load(asset: dict, years: float, folder: Path, ref: float | None) -> tuple[st
         raise RuntimeError("sin historial diario: " + " | ".join(errs))
     now_ms = int(now.timestamp() * 1000)
     out = [k for k in out if k.t >= since and k.ct < now_ms]
+    if out and src == "Dukascopy" and now_ms - out[-1].t > 2 * DAY_MS:
+        # El archivo por hora del mes en curso todavía no existe: los últimos días salen de los archivos por minuto.
+        try:
+            merged = {k.t: k for k in out}
+            merged.update({k.t: k for k in actualizar(asset, out, ref)})
+            out = [merged[t] for t in sorted(merged) if merged[t].ct < now_ms]
+        except Exception as e:
+            print(f"[aviso] diario {asset['id']}: no se pudieron completar los últimos días ({e})", file=sys.stderr)
     _write(path, out)
     print(f"diario {asset['id']}: {len(out)} velas desde {src} ({' | '.join(errs) or 'ok'})", file=sys.stderr)
     return src, out
