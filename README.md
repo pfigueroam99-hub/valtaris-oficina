@@ -161,3 +161,8 @@ Las velas diarias de la mesa las actualiza *Velas diarias* (martes a sábado, 00
 `[[canasta]]` en config.toml son mercados de diversificación que solo se investigan. Nasdaq y dólar/yen pasaron a la mesa
 (`reversion = false`: ahí solo operan las estrategias por perfil aprobadas, nunca la reversión Bollinger). `docs/data/asignacion.json` compara,
 con ETF y sin swap, comprar y mantener contra el filtro de 10 meses.
+
+## Fondos Valtaris
+`docs/data/fondos.json` (cada domingo, *Asignación de largo plazo*): **largo plazo** (70%, ETF de S&P 500 y oro con filtro de 10 meses),
+**mediano** (20%, la mesa con sus estrategias diarias aprobadas, 0,5% por operación y comité) y **riesgoso** (10%, Nasdaq 100 y Bitcoin al
+contado o ETF con filtro de 10 meses). Se definen en `FONDOS` de `investigar_horizontes.py`. Ninguno usa estrategias intradía: ninguna pasó.

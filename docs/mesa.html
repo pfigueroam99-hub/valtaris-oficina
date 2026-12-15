@@ -132,6 +132,12 @@ dialog::backdrop{background:#0008}
 </section>
 
 <section class="card">
+  <h2>Fondos Valtaris</h2>
+  <p class="sub">Tres fondos armados solo con lo que pasó las pruebas. El reparto es una sugerencia: el núcleo es el de largo plazo. Las cifras son lo que dieron los datos del pasado, no una promesa.</p>
+  <div id="fondos"></div>
+</section>
+
+<section class="card">
   <h2>Estrategias por perfil: intradía, mediano y largo plazo</h2>
   <p class="sub">Estrategias con evidencia pública (estudios académicos y fondos de tendencia), probadas con hasta 20 años de historia y los costos de XTB: spread con deslizamiento y swap por cada noche abierta. Solo se activan en un activo si ganan <b>fuera de muestra</b> (walk-forward: se ajusta con el pasado y se prueba en el período siguiente, que el ajuste no vio), también ganan con los parámetros del estudio y la mitad de los años salen positivos. Riesgo 0,5% por operación y pasan por el comité. Se repite cada domingo.</p>
   <div id="hz"></div>
@@ -339,13 +345,27 @@ function renderHz(){const acts=HZ.activos||{};
   const sr=SIGH.slice().sort((a,b)=>b.fecha_ms-a.fecha_ms).slice(0,30);
   $('hzLive').innerHTML=sr.length?`<div class="scroll"><table><tr><th>Entrada</th><th>Activo</th><th>Estrategia</th><th>Lado</th><th class="n">Entrada</th><th class="n">Stop</th><th>Estado</th><th class="n">R</th></tr>${sr.map(s=>`<tr><td>${dt(s.fecha_ms)}</td><td>${esc(s.activo)}</td><td>${esc(reg[s.estrategia]?.nombre||s.estrategia)}</td><td>${s.lado===1?'Compra':'Venta'}</td><td class="n">${f(s.entrada)}</td><td class="n">${f(s.stop)}</td><td>${s.estado==='abierta'?'Abierta':esc(s.motivo_salida||'Cerrada')}</td><td class="n ${cls(s.r??s.r_abierta)}">${sg(s.r??s.r_abierta,2)}</td></tr>`).join('')}</table></div>`:'<div class="empty">Sin señales todavía.</div>'}
 
+/* ---------- Fondos ---------- */
+let FON={};
+function renderFondos(){const fs=FON.fondos||{};
+  if(!Object.keys(fs).length){$('fondos').innerHTML='<div class="empty">Se calcula cada domingo (GitHub: Actions → Asignación de largo plazo).</div>';return}
+  const pct=v=>v==null?'–':sg(v,1)+'%';
+  $('fondos').innerHTML=`<div class="tiles">${Object.values(fs).map(f=>{const r=f.resultado||{},s=f.sin_filtro;
+    return `<div class="tile" style="min-width:240px"><span>${esc(f.nombre)} · ${f.reparto_pct}% del capital</span>
+      <b class="${cls(r.anual_pct)}">${pct(r.anual_pct)} al año</b>
+      <small>Peor caída ${pct(r.max_caida_pct)} · peor año ${pct(r.peor_anio_pct)}${r.anios_positivos!=null?` · ${r.anios_positivos}/${r.anios} años positivos`:''} · desde ${esc(r.desde||'–')}</small>
+      ${s&&s.anual_pct!=null?`<small>Sin el filtro (comprar y mantener): ${pct(s.anual_pct)} al año, peor caída ${pct(s.max_caida_pct)}</small>`:''}
+      <p class="sub" style="margin:6px 0 0">${esc(f.como)}</p></div>`}).join('')}</div>
+    <p class="sub">Mezcla sugerida: cerca de ${pct(FON.mezcla_anual_pct)} al año. ${esc(FON.nota||'')}</p>`}
+
 async function init(){
   const [u,cm,cal,ses,lab,sig,sige,rev]=await Promise.all(['ultimo','comite','calendario','sesiones','estrategias','senales','senales_estrategias','revision'].map(n=>get(n).catch(()=>null)));
   U=u||{};CM=cm||{};CAL=cal||{};SES=ses||{};LAB=lab||{};SIG=sig||[];SIGE=sige||[];REV=rev||{};
   const opts=assets().map(a=>`<option value="${esc(a.id)}">${esc(a.nombre)} (${esc(a.activo_xtb)})</option>`).join('');
   if(!$('nAct').options.length){$('nAct').innerHTML=opts;$('sesAct').innerHTML=opts;$('nT').value=localInput(Date.now());suggest()}
   renderComite();renderCal();renderSes();renderLab();renderLog();renderRev();
-  const [hz,sh]=await Promise.all(['horizontes','senales_horizontes'].map(n=>get(n).catch(()=>null)));HZ=hz||{};SIGH=sh||[];renderHz()}
+  const [hz,sh]=await Promise.all(['horizontes','senales_horizontes'].map(n=>get(n).catch(()=>null)));HZ=hz||{};SIGH=sh||[];renderHz();
+  FON=await get('fondos').catch(()=>({}));renderFondos()}
 $('sesAct').addEventListener('change',renderSes);
 init();setInterval(init,5*60e3);
 </script>

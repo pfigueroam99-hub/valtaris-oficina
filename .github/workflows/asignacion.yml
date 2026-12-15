@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "15 13 * * 0"    # domingo, después de las estrategias por perfil
+  push:
+    branches: [main, "claude/**"]
+    paths: [".github/workflows/asignacion.yml"]
 
 permissions:
   contents: write
@@ -90,6 +93,6 @@ jobs:
         run: |
           git config user.name "valtaris-bot"
           git config user.email "valtaris-bot@users.noreply.github.com"
-          git add docs/data/asignacion.json
+          git add docs/data/asignacion.json docs/data/fondos.json
           git diff --cached --quiet || git commit -m "Asignación de largo plazo $(date -u +%Y-%m-%d)"
           for i in 1 2 3; do git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
