@@ -231,7 +231,8 @@ def velas(cfg: dict) -> int:
         except Exception:
             ref = None
         try:
-            _, d1 = diario.load(a, 2, CACHE_1D, ref)
+            src, d1 = diario.load(a, 2, CACHE_1D, ref)
+            out.setdefault("fuentes", {})[a["id"]] = "Binance" if a.get("binance") else "Dukascopy"
             out["activos"][a["id"]] = [[k.t, round(k.o, 6), round(k.h, 6), round(k.l, 6), round(k.c, 6)] for k in d1[-400:]]
             print(f"{a['id']}: {len(d1)} velas diarias, última {_f(d1[-1].t)}")
         except Exception as e:
