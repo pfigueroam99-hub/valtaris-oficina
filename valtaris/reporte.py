@@ -56,6 +56,8 @@ def diario(ultimo: dict, comite: dict, cal: dict, sesiones: dict, forward: dict,
     for x in (j.get("acciones") or []):
         if x["tipo"] in ("COMPRAR", "VENDER", "MANTENER"):
             L.append(f"• {x['texto']}")
+    if j.get("mesas"):
+        L += ["", "🏢 Reporte de las mesas", j.get("equipo", "")] + [f"• {t}" for t in j["mesas"]]
     ev = calendario.del_dia(cal.get("eventos", []), now.date())
     L += ["", "📅 Datos de hoy (hora Chile)"]
     if ev:

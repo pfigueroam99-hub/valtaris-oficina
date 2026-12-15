@@ -1,4 +1,5 @@
-"""Jefe de traders: resume en lenguaje simple lo que dicen todas las mesas. Plantillas fijas, sin IA."""
+"""Jefe de traders: resume en lenguaje simple lo que dicen todas las mesas. Plantillas fijas, sin IA.
+Cada jefe de mesa le reporta (ver valtaris/mesas.py) y él consolida en un solo informe."""
 from __future__ import annotations
 
 from .agents.base import n
@@ -9,7 +10,7 @@ def _pct(q: dict | None) -> str:
     return "s/d" if v is None else f"{v:+.2f}%".replace(".", ",")
 
 
-def resumen(activos: list[dict], mercado: dict) -> dict:
+def resumen(activos: list[dict], mercado: dict, mesas: list[dict] | None = None) -> dict:
     macro = mercado.get("macro", {})
     acciones, foco = [], []
     for a in activos:
@@ -31,6 +32,13 @@ def resumen(activos: list[dict], mercado: dict) -> dict:
         tend = {1: "alcista", -1: "bajista"}.get((tec or {}).get("direction"), "lateral")
         foco.append(f"{a['nombre']}: {n(a['precio_fuente'])} ({_pct(macro.get(a.get('macro_id') or ''))} en el día), "
                     f"tendencia {tend}, sesgo fundamental {bias}. Decisión: {d.lower()}.")
+    # Señales de las estrategias aprobadas de cada mesa (las de la reversión ya están arriba).
+    ya = {x["activo"] for x in acciones if x["tipo"] != "OBS"}
+    for m in mesas or []:
+        for a in m["activos"]:
+            if a["id"] not in ya and a["decision"] in ("COMPRAR", "VENDER", "CERRAR", "MANTENER"):
+                acciones.append({"activo": a["id"], "tipo": a["decision"], "mesa": m["nombre"],
+                                 "texto": f"{m['nombre']} · {a['especialista']}: {a['texto']}"})
     vix = (macro.get("vix") or {}).get("precio")
     tono = ("con nervios en el mercado" if vix and vix >= 22 else "con el mercado tranquilo" if vix and vix <= 15 else "con volatilidad normal")
     dxy, clp = macro.get("dxy"), macro.get("usdclp")
@@ -42,4 +50,13 @@ def resumen(activos: list[dict], mercado: dict) -> dict:
                if hay else "Hoy, por ahora, la mesa no tiene entradas validadas: paciencia")
     cierre = ("Regla de la casa: stop puesto antes de confirmar, máximo 2 posiciones (nunca dos que se muevan juntos), fuera del mercado si el día va −3% y anota todo en la bitácora."
               if hay else "Seguimos vigilando cada 15 minutos. Si aparece una señal validada, llega por Telegram.")
-    return {"titular": titular, "contexto": contexto, "foco": foco, "acciones": acciones, "cierre": cierre}
+    out = {"titular": titular, "contexto": contexto, "foco": foco, "acciones": acciones, "cierre": cierre}
+    if mesas:
+        operativos = sum(1 for m in mesas for a in m["activos"] if a["estado"] == "operativo")
+        total = sum(len(m["activos"]) for m in mesas)
+        propuestas = [c["nombre"] for m in mesas for c in m["candidatos"] if c["estado"] == "aprobado"]
+        out["mesas"] = [m["texto"] for m in mesas]
+        out["equipo"] = (f"{len(mesas)} mesas vigilan {total} mercados cada 15 minutos: {operativos} con estrategias aprobadas "
+                         f"en 5 años, {total - operativos} solo en observación."
+                         + (f" Las mesas proponen sumar {', '.join(propuestas)}: pasaron la prueba, falta tu OK." if propuestas else ""))
+    return out

@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        activo: [ORO, PLATA, BRENT, WTI, USDCLP, BTC, SP500, EURUSD, USDJPY, NASDAQ, DAX, COBRE, GAS, BONO_EEUU]
+        activo: [ORO, PLATA, BRENT, WTI, USDCLP, BTC, SP500, EURUSD, USDJPY, NASDAQ, DAX, COBRE, GAS, BONO_EEUU, ETH]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -250,6 +250,77 @@ dukascopy = "USTBONDTRUSD"
 ref = 115
 coste_pct = 0.03
 
+[[canasta]]
+id = "ETH"
+nombre = "Ethereum"
+activo_xtb = "ETHEREUM"
+perfil = "cripto"
+binance = "ETHUSDT"      # velas diarias de Binance (gratis)
+ref = 3000
+coste_pct = 0.2
+
+# ---------- Mesas por tipo de activo (valtaris/mesas.py) ----------
+# Cada mesa tiene un jefe y un especialista por mercado. Vigilan su mercado en cada pasada (cada 15 min).
+# Un especialista solo da señales operables con las estrategias que pasaron la prueba de 5 años EN SU ACTIVO;
+# si ninguna pasó, su activo queda en "solo observación". Los "candidatos" son activos de la canasta que la mesa
+# propone: se prueban cada domingo y, si pasan, la mesa avisa. Para operarlo hay que moverlo a [[activos]].
+# El riesgo es el mismo para todas: 0,5% por operación, pérdida diaria máxima y el comité de la cartera.
+# Mesa nueva: copia un bloque [[mesas]]. Cada activo debe estar en una sola mesa (lo revisan las pruebas).
+
+[[mesas]]
+id = "metales"
+nombre = "Mesa de metales"
+sector = "Oro, plata y metales industriales"
+jefe = "Valeria Orrego"
+activos = ["ORO", "PLATA"]
+candidatos = ["COBRE"]
+especialistas = { ORO = "Martín Fuentes", PLATA = "Camila Rojas", COBRE = "Diego Salinas" }
+
+[[mesas]]
+id = "energia"
+nombre = "Mesa de energía"
+sector = "Petróleo y gas"
+jefe = "Andrés Molina"
+activos = ["BRENT", "WTI"]
+candidatos = ["GAS"]
+especialistas = { BRENT = "Sofía Herrera", WTI = "Joaquín Vidal", GAS = "Paula Torres" }
+
+[[mesas]]
+id = "indices"
+nombre = "Mesa de índices"
+sector = "Bolsas de EE. UU. y Europa"
+jefe = "Isabel Cárdenas"
+activos = ["SP500", "NASDAQ"]
+candidatos = ["DAX"]
+especialistas = { SP500 = "Lucas Navarro", NASDAQ = "Antonia Pizarro", DAX = "Felipe Brandt" }
+
+[[mesas]]
+id = "divisas"
+nombre = "Mesa de divisas"
+sector = "Monedas"
+jefe = "Ricardo Sáez"
+activos = ["USDJPY", "USDCLP"]
+candidatos = ["EURUSD"]
+especialistas = { USDJPY = "Kenji Morales", USDCLP = "Francisca Muñoz", EURUSD = "Matías Lagos" }
+
+[[mesas]]
+id = "tasas"
+nombre = "Mesa de tasas y bonos"
+sector = "Bonos del Tesoro"
+jefe = "Carolina Vega"
+activos = []
+candidatos = ["BONO_EEUU"]
+especialistas = { BONO_EEUU = "Benjamín Ortiz" }
+
+[[mesas]]
+id = "cripto"
+nombre = "Mesa cripto"
+sector = "Criptomonedas"
+jefe = "Nicolás Araya"
+activos = ["BTC"]
+candidatos = ["ETH"]
+especialistas = { BTC = "Valentina Soto", ETH = "Tomás Riquelme" }
+
 # ---------- Evaluación larga (evaluar.py, cada domingo) ----------
 # Backtest de varios años, walk-forward (12 meses para ajustar, 3 para probar) y modelo predictivo.
 [evaluacion]
