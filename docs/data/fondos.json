@@ -1,0 +1,78 @@
+{
+ "generado_ms": 1797302975834,
+ "fondos": {
+  "largo": {
+   "nombre": "Fondo largo plazo (núcleo)",
+   "reparto_pct": 70,
+   "cartera": [
+    "SP500",
+    "ORO"
+   ],
+   "como": "ETF de S&P 500 y de oro en partes iguales, sin apalancamiento. El último día de cada mes: se mantiene cada uno si cierra sobre su promedio de 10 meses; si no, ese dinero pasa a efectivo hasta que vuelva a subir.",
+   "resultado": {
+    "anual_pct": 8.23,
+    "max_caida_pct": -14.7,
+    "anios": 19.5,
+    "peor_anio_pct": -13.6,
+    "desde": "2007-01"
+   },
+   "sin_filtro": {
+    "anual_pct": 9.95,
+    "max_caida_pct": -25.9,
+    "anios": 19.5,
+    "peor_anio_pct": -18.0,
+    "desde": "2007-01"
+   },
+   "fuente": "Regla publicada en 2007 (Faber) y aplicada sin ajustes a datos de Dukascopy y Binance; se compara con comprar y mantener."
+  },
+  "mediano": {
+   "nombre": "Fondo mediano plazo (la mesa)",
+   "reparto_pct": 20,
+   "como": "Las estrategias diarias aprobadas de la mesa en CFD de XTB, con 0,5% de riesgo por operación, stop obligatorio y el comité (máximo 2 posiciones, nunca dos del mismo grupo, topes −3% día y −6% semana).",
+   "resultado": {
+    "operaciones": 226,
+    "profit_factor": 1.314,
+    "riesgo_pct": 0.5,
+    "anual_pct": 0.74,
+    "max_caida_pct": -4.4,
+    "anios_positivos": 6,
+    "anios": 15,
+    "peor_anio_pct": -2.0,
+    "desde": "2012",
+    "activos": [
+     "BRENT",
+     "NASDAQ",
+     "SP500",
+     "USDJPY"
+    ]
+   },
+   "fuente": "Prueba fuera de muestra (walk-forward) con costos de XTB, simulando las reglas del comité."
+  },
+  "riesgoso": {
+   "nombre": "Fondo riesgoso (crecimiento)",
+   "reparto_pct": 10,
+   "cartera": [
+    "NASDAQ",
+    "BTC"
+   ],
+   "como": "Nasdaq 100 y Bitcoin en partes iguales, al contado o en ETF (sin apalancamiento ni swap), con el mismo filtro de 10 meses. Sube y baja mucho más: es la parte que puede crecer fuerte y también caer a la mitad.",
+   "resultado": {
+    "anual_pct": 23.78,
+    "max_caida_pct": -28.5,
+    "anios": 8.8,
+    "peor_anio_pct": -4.5,
+    "desde": "2017-09"
+   },
+   "sin_filtro": {
+    "anual_pct": 37.94,
+    "max_caida_pct": -55.1,
+    "anios": 8.8,
+    "peor_anio_pct": -49.4,
+    "desde": "2017-09"
+   },
+   "fuente": "Regla publicada en 2007 (Faber) y aplicada sin ajustes a datos de Dukascopy y Binance; se compara con comprar y mantener."
+  }
+ },
+ "mezcla_anual_pct": 8.29,
+ "nota": "Rentabilidades del pasado, no promesas. La peor caída es lo máximo que bajó cada fondo desde un máximo: hay que estar preparado para verla de nuevo."
+}
