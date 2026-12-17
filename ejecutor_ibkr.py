@@ -86,7 +86,8 @@ def descargar(url: str) -> dict:
 def reglas_desde(cfg: dict) -> ibkr.Reglas:
     c = cfg.get("ibkr", {})
     r = ibkr.Reglas()
-    for k in ("riesgo_pct", "tope_pct", "posiciones_max", "perdida_diaria_max_pct", "max_edad_min", "max_desvio_stop"):
+    for k in ("riesgo_pct", "tope_pct", "posiciones_max", "perdida_diaria_max_pct", "max_edad_min", "max_edad_diaria_h",
+              "max_desvio_stop"):
         if k in c:
             setattr(r, k, type(getattr(r, k))(c[k]))
     if r.riesgo_pct > 1:
