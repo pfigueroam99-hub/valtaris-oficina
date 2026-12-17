@@ -70,3 +70,47 @@ class Ejecutor(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Reconexion(unittest.TestCase):
+    def test_sobrevive_a_una_desconexion(self):
+        """Si IB Gateway se cae mientras el bot espera, avisa, reintenta y se reconecta en vez de terminar."""
+        import tempfile
+        from unittest import mock
+        import ejecutor_ibkr as ej
+
+        class IB:
+            def __init__(self, n):
+                self.n = n
+            def isConnected(self):
+                return True
+            def sleep(self, s):
+                if self.n == 1:
+                    raise ConnectionError("Socket disconnect")
+                raise KeyboardInterrupt   # segunda conexión: termina la prueba
+
+        conexiones, intentos = [], {"n": 0}
+
+        def nuevo(*a):
+            intentos["n"] += 1
+            if intentos["n"] == 2:
+                raise ConnectionRefusedError("IB Gateway todavía no está")
+            b = mock.Mock()
+            b.ib = IB(len(conexiones) + 1)
+            b.cuenta.return_value = "DU123"
+            conexiones.append(b)
+            return b
+
+        avisos = []
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.object(ej.ibkr, "IBKR", side_effect=nuevo), \
+                mock.patch.object(ej, "pasada"), mock.patch.object(ej, "ESTADO", Path(d) / "e.json"), \
+                mock.patch.object(ej, "LOGS", Path(d)), mock.patch.object(ej.time, "sleep"), \
+                mock.patch.object(ej, "aviso", side_effect=avisos.append), \
+                mock.patch.object(sys, "argv", ["ejecutor_ibkr.py"]):
+            self.assertEqual(ej.main(), 0)
+        self.assertEqual(len(conexiones), 2)
+        self.assertEqual(intentos["n"], 3)
+        self.assertIn("se cortó", avisos[0])
+        self.assertIn("volví a conectarme", avisos[1])
+        self.assertEqual(len(avisos), 2)   # un solo aviso de caída aunque falle más de un intento

@@ -181,6 +181,27 @@ class Simulado:
         return [0]
 
 
+def _conectado(broker) -> bool:
+    try:
+        return broker.ib.isConnected()
+    except Exception:
+        return False
+
+
+def _perdida(broker, caido_desde, e) -> None:
+    """Cierra lo que quede de la conexión y avisa por Telegram la primera vez. Devuelve None (sin conexión)."""
+    if broker is not None:
+        try:
+            broker.desconectar()
+        except Exception:
+            pass
+    if caido_desde is None:
+        aviso("⚠️ IBKR paper: se cortó la conexión con IB Gateway. Reintento solo cada pocos minutos. "
+              "Si no vuelve, revisa que IB Gateway esté abierto y con la sesión iniciada. "
+              "Las posiciones abiertas siguen protegidas por su stop en IBKR.")
+    return None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--simular", action="store_true", help="sin IBKR, solo muestra qué haría")
@@ -209,6 +230,8 @@ def main() -> int:
 
     est = ibkr.leer_estado(ESTADO)
     broker = None
+    caido_desde = None      # cuándo se perdió la conexión (para avisar una sola vez y esperar cada vez más)
+    fallos = 0
     while True:
         try:
             if broker is None:
@@ -219,6 +242,10 @@ def main() -> int:
                     broker.desconectar()
                     raise SystemExit(f"La cuenta {cuenta} NO es de práctica. Este ejecutor solo opera cuentas paper (DU…).")
                 log.info(f"conectado a la cuenta de práctica {cuenta}")
+                if caido_desde is not None:
+                    minutos = (time.time() - caido_desde) / 60
+                    aviso(f"✅ IBKR paper: volví a conectarme con IB Gateway tras {minutos:.0f} min. Sigo operando.")
+                caido_desde, fallos = None, 0
             if args.probar_conexion:
                 log.info(f"patrimonio {broker.patrimonio_usd():,.2f} USD · posiciones {broker.posiciones(contratos)}")
                 for a, c in contratos.items():
@@ -242,14 +269,26 @@ def main() -> int:
             break
         except Exception as e:
             log.error(f"error en la pasada: {type(e).__name__}: {e}")
-            if broker is not None and not broker.ib.isConnected():
-                broker = None   # se reconecta en la próxima vuelta (IB Gateway se reinicia una vez al día)
-        if args.una_vez:
+            if broker is None or not _conectado(broker):
+                broker = _perdida(broker, caido_desde, e)
+                caido_desde = caido_desde or time.time()
+                fallos += 1
+        if args.una_vez or args.probar_conexion or args.cerrar_todo:
             break
+        espera = cada if broker is not None else min(300, 30 * max(1, fallos))   # sin conexión: 30 s, 60 s… hasta 5 min
         try:
-            (broker.ib.sleep if broker else time.sleep)(cada)
+            if broker is not None:
+                broker.ib.sleep(espera)
+            else:
+                time.sleep(espera)
         except KeyboardInterrupt:
             break
+        except Exception as e:
+            # IB Gateway se cayó o se reinició mientras el bot esperaba: no se detiene, se reconecta.
+            log.error(f"se perdió la conexión con IB Gateway: {type(e).__name__}: {e}")
+            broker = _perdida(broker, caido_desde, e)
+            caido_desde = caido_desde or time.time()
+            fallos += 1
     if broker:
         broker.desconectar()
     return 0
