@@ -38,8 +38,8 @@ class Ejecutor(unittest.TestCase):
         p = ibkr.planificar(ultimo(), C, {}, {"ORO": 3001.0}, 1_000_000, 0, set(), ibkr.Reglas(), NOW)
         o = p.ordenes[0]
         self.assertEqual((o.accion, o.lado), ("ABRIR", 1))
-        self.assertAlmostEqual(o.stop, 2991.0)        # misma distancia (10) desde el precio de IBKR
-        self.assertAlmostEqual(o.objetivo, 3021.0)
+        self.assertAlmostEqual(o.stop, 3001 * (1 - 10 / 3000))     # mismo % de distancia desde el precio de IBKR
+        self.assertAlmostEqual(o.objetivo, 3001 * (1 + 20 / 3000))
         self.assertEqual(o.cantidad, 66)               # tope 20% de 1.000.000 / 3.001
 
     def test_no_repite_y_reglas(self):
@@ -70,3 +70,76 @@ class Ejecutor(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EstrategiasDiariasYEtf(unittest.TestCase):
+    SPY = ibkr.Contrato("SP500", "STK", "SPY", "SMART", primaria="ARCA")
+
+    def senal(self, edad_h, entry=7100.0, sl=6910.0, fuente=7105.0):
+        e = [{"estrategia": "rsi2", "horizonte": "mediano", "decision": "COMPRAR", "entry": entry, "sl": sl, "tp": None,
+              "vela_ms": NOW - int(edad_h * 3_600_000), "why": "RSI-2"}]
+        return {"activos": [{"id": "SP500", "precio_fuente": fuente, "vela_cerrada_ms": NOW, "estrategias": e,
+                             "consenso": {"decision": "NO OPERAR"}}]}
+
+    def plan(self, u, px=710.0):
+        return ibkr.planificar(u, {"SP500": self.SPY}, {}, {"SP500": px}, 10_500, 0, set(), ibkr.Reglas(tope_pct=300), NOW)
+
+    def test_diaria_con_horas_de_atraso_se_ejecuta_en_etf(self):
+        o = self.plan(self.senal(edad_h=2)).ordenes[0]
+        # Stop de 190 puntos sobre 7.100 = 2,68%: en SPY a 710 son 19 USD por acción → 52,5 / 19 = 2 acciones.
+        self.assertAlmostEqual(o.stop, 710 * (1 - 190 / 7100))
+        self.assertEqual(o.cantidad, 2)
+
+    def test_diaria_demasiado_vieja_y_tarde(self):
+        self.assertIn("20 h", self.plan(self.senal(edad_h=21)).omitidas[0][1])
+        self.assertIn("tarde", self.plan(self.senal(edad_h=2, fuente=7200.0)).omitidas[0][1])
+
+    def test_futuro_explica_por_que_no_alcanza(self):
+        mes = ibkr.Contrato("SP500", "FUT", "MES", "CME", multiplicador=5, tick=0.25)
+        p = ibkr.planificar(self.senal(edad_h=2), {"SP500": mes}, {}, {"SP500": 7100.0}, 10_500, 0, set(),
+                            ibkr.Reglas(tope_pct=300), NOW)
+        self.assertIn("arriesga 950 USD", p.omitidas[0][1])
+
+
+class Reconexion(unittest.TestCase):
+    def test_sobrevive_a_una_desconexion(self):
+        """Si IB Gateway se cae mientras el bot espera, avisa, reintenta y se reconecta en vez de terminar."""
+        import tempfile
+        from unittest import mock
+        import ejecutor_ibkr as ej
+
+        class IB:
+            def __init__(self, n):
+                self.n = n
+            def isConnected(self):
+                return True
+            def sleep(self, s):
+                if self.n == 1:
+                    raise ConnectionError("Socket disconnect")
+                raise KeyboardInterrupt   # segunda conexión: termina la prueba
+
+        conexiones, intentos = [], {"n": 0}
+
+        def nuevo(*a):
+            intentos["n"] += 1
+            if intentos["n"] == 2:
+                raise ConnectionRefusedError("IB Gateway todavía no está")
+            b = mock.Mock()
+            b.ib = IB(len(conexiones) + 1)
+            b.cuenta.return_value = "DU123"
+            conexiones.append(b)
+            return b
+
+        avisos = []
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.object(ej.ibkr, "IBKR", side_effect=nuevo), \
+                mock.patch.object(ej, "pasada"), mock.patch.object(ej, "ESTADO", Path(d) / "e.json"), \
+                mock.patch.object(ej, "LOGS", Path(d)), mock.patch.object(ej.time, "sleep"), \
+                mock.patch.object(ej, "aviso", side_effect=avisos.append), \
+                mock.patch.object(sys, "argv", ["ejecutor_ibkr.py"]):
+            self.assertEqual(ej.main(), 0)
+        self.assertEqual(len(conexiones), 2)
+        self.assertEqual(intentos["n"], 3)
+        self.assertIn("se cortó", avisos[0])
+        self.assertIn("volví a conectarme", avisos[1])
+        self.assertEqual(len(avisos), 2)   # un solo aviso de caída aunque falle más de un intento

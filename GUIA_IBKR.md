@@ -23,8 +23,14 @@ GitHub (cada 15 min)                         Tu máquina siempre encendida
 - **Stop obligatorio:** cada entrada va con su stop en el mismo envío. Si el stop no se puede poner, no se envía nada.
 - **Tamaño como tu cuenta real:** la cuenta de práctica trae 1.000.000 USD ficticios, pero el ejecutor opera como si
   tuvieras unos 10.500 USD (≈ 10.000.000 CLP). Se cambia en `config.toml` → `[ibkr]` → `capital_referencia_usd`.
-- **Qué activos:** oro (XAUUSD), plata (XAGUSD), S&P 500 (micro futuro MES) y WTI (micro futuro MCL).
-  Brent y Bitcoin quedan apagados (sus contratos son muy grandes para esta cuenta) y el dólar/peso chileno no existe en IBKR.
+- **Qué activos:** S&P 500 con el ETF **SPY**, Nasdaq con **QQQ** y Brent con **BNO** (las estrategias diarias de esos activos
+  tienen stops amplios y los micro futuros arriesgan 10 a 100 veces más que el 0,5% permitido; los ETF se compran por acciones
+  y el riesgo calza). También oro (XAUUSD), plata (XAGUSD) y micro WTI (MCL). Bitcoin apagado; el dólar/peso chileno y el
+  dólar/yen no se ejecutan en IBKR.
+- **Cuántas operaciones esperar:** pocas. Hoy solo operan las estrategias que pasaron las pruebas de años fuera de muestra
+  (RSI-2 y Faber en S&P y Nasdaq, Donchian en Brent): unas 40 a 50 al año entre todas, 3 o 4 al mes. Pueden pasar
+  semanas sin órdenes y es normal. Las señales diarias llegan después de la medianoche (hora UTC) y, como la bolsa de EE. UU.
+  está cerrada, la orden queda en espera y se ejecuta en la apertura (11:30 o 12:30 de Chile).
 - **Por qué no en GitHub:** IB Gateway es un programa que tiene que estar abierto con tu sesión iniciada, todo el día.
   GitHub Actions se apaga cada pocas horas, así que el ejecutor vive en una máquina tuya.
 
