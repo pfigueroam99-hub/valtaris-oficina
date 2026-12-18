@@ -1,5 +1,5 @@
 {
- "generado_ms": 1797583561031,
+ "generado_ms": 1797584461128,
  "usdclp": 1012.0,
  "cuenta": {
   "moneda": "CLP",
@@ -10,19 +10,29 @@
  },
  "jefe": {
   "titular": "Hoy, por ahora, la mesa no tiene entradas validadas: paciencia",
-  "contexto": "Arrancamos con volatilidad normal (VIX 21,03). El dólar global (DXY) va +0,02% y el dólar en Chile cotiza 1.012,00 pesos (-0,07%). S&P 500 +3,19%, tasa 10 años EE. UU. 4,97%.",
+  "contexto": "Arrancamos con volatilidad normal (VIX 20,94). El dólar global (DXY) va +0,07% y el dólar en Chile cotiza 1.012,00 pesos (-0,07%). S&P 500 +3,19%, tasa 10 años EE. UU. 4,97%.",
   "foco": [
-   "Oro: 3.687,30 (-1,32% en el día), tendencia bajista, sesgo fundamental neutral. Decisión: no operar.",
-   "Plata: 42,88 (-2,04% en el día), tendencia bajista, sesgo fundamental neutral. Decisión: no operar.",
-   "Petróleo Brent: 88,93 (-0,62% en el día), tendencia lateral, sesgo fundamental neutral. Decisión: no operar.",
-   "Petróleo WTI: 80,90 (-0,69% en el día), tendencia lateral, sesgo fundamental neutral. Decisión: no operar.",
+   "Oro: 3.678,50 (-1,33% en el día), tendencia bajista, sesgo fundamental neutral. Decisión: no operar.",
+   "Plata: 42,81 (-1,90% en el día), tendencia bajista, sesgo fundamental neutral. Decisión: no operar.",
+   "Petróleo Brent: 88,62 (-0,81% en el día), tendencia lateral, sesgo fundamental neutral. Decisión: no operar.",
+   "Petróleo WTI: 80,57 (-0,87% en el día), tendencia alcista, sesgo fundamental neutral. Decisión: no operar.",
    "Dólar / peso chileno: 1.012,00 (-0,07% en el día), tendencia lateral, sesgo fundamental neutral. Decisión: no operar.",
-   "Bitcoin: 44.608,44 (s/d en el día), tendencia bajista, sesgo fundamental alcista. Decisión: no operar.",
-   "S&P 500: 7.238,00 (+3,19% en el día), tendencia lateral, sesgo fundamental neutral. Decisión: no operar.",
-   "Nasdaq 100: 27.510,25 (s/d en el día), tendencia alcista, sesgo fundamental neutral. Decisión: no operar.",
-   "Dólar / yen: 161,29 (-0,14% en el día), tendencia lateral, sesgo fundamental neutral. Decisión: no operar."
+   "Bitcoin: 44.711,57 (s/d en el día), tendencia bajista, sesgo fundamental neutral. Decisión: no operar.",
+   "S&P 500: 7.238,50 (+3,19% en el día), tendencia lateral, sesgo fundamental neutral. Decisión: no operar.",
+   "Nasdaq 100: 27.516,75 (s/d en el día), tendencia alcista, sesgo fundamental neutral. Decisión: no operar.",
+   "Dólar / yen: 161,44 (-0,04% en el día), tendencia lateral, sesgo fundamental neutral. Decisión: no operar."
   ],
   "acciones": [
+   {
+    "activo": "ORO",
+    "texto": "Observación en GOLD: señal técnica de comprar en 3.678,50 (stop 3.669,12, TP 3.689,99), sin validar. No operar.",
+    "tipo": "OBS"
+   },
+   {
+    "activo": "WTI",
+    "texto": "Observación en OIL.WTI: señal técnica de comprar en 80,57 (stop 80,30, TP 81,19), sin validar. No operar.",
+    "tipo": "OBS"
+   },
    {
     "activo": "BRENT",
     "tipo": "MANTENER",
@@ -60,8 +70,8 @@
      "especialista": "Martín Fuentes",
      "estado": "observacion",
      "aprobadas": [],
-     "decision": "NADA",
-     "texto": "Sin señal: vigilando."
+     "decision": "OBSERVACION",
+     "texto": "Señal técnica de comprar sin validar: no se opera."
     },
     {
      "id": "PLATA",
@@ -111,8 +121,8 @@
      "especialista": "Joaquín Vidal",
      "estado": "observacion",
      "aprobadas": [],
-     "decision": "NADA",
-     "texto": "Sin señal: vigilando."
+     "decision": "OBSERVACION",
+     "texto": "Señal técnica de comprar sin validar: no se opera."
     }
    ],
    "candidatos": [
@@ -277,7 +287,9 @@
   }
  ],
  "mercado": {
-  "errores": [],
+  "errores": [
+   "mindicador: TimeoutError"
+  ],
   "divisas": [
    {
     "id": "usdclp",
@@ -293,50 +305,50 @@
     "id": "dxy",
     "nombre": "ICE U.S. Dollar Index",
     "cnbc": ".DXY",
-    "precio": 106.063,
-    "cambio": 0.018,
-    "cambio_pct": 0.02,
-    "hora": "2026-12-18T03:46:00.000-0500",
+    "precio": 106.118,
+    "cambio": 0.073,
+    "cambio_pct": 0.07,
+    "hora": "2026-12-18T04:01:00.000-0500",
     "estado": "REG_MKT"
    },
    {
     "id": "eurusd",
     "nombre": "EUR/USD",
     "cnbc": "EUR=",
-    "precio": 1.072,
-    "cambio": -0.0003,
-    "cambio_pct": -0.028,
-    "hora": "2026-12-18T03:46:00.000-0500",
+    "precio": 1.0715,
+    "cambio": -0.0008,
+    "cambio_pct": -0.0746,
+    "hora": "2026-12-18T04:01:00.000-0500",
     "estado": "REG_MKT"
    },
    {
     "id": "usdbrl",
     "nombre": "US Dollar/Brazilian Real FX Spot Rate",
     "cnbc": "BRL=",
-    "precio": 5.6676,
-    "cambio": 0.0003,
-    "cambio_pct": 0.01,
-    "hora": "2026-12-18T03:42:00.000-0500",
+    "precio": 5.6692,
+    "cambio": 0.0019,
+    "cambio_pct": 0.03,
+    "hora": "2026-12-18T03:55:00.000-0500",
     "estado": "REG_MKT"
    },
    {
     "id": "usdmxn",
     "nombre": "US Dollar/Mexican Peso FX Spot Rate",
     "cnbc": "MXN=",
-    "precio": 19.9341,
-    "cambio": 0.0292,
-    "cambio_pct": 0.15,
-    "hora": "2026-12-18T03:45:00.000-0500",
+    "precio": 19.945,
+    "cambio": 0.0401,
+    "cambio_pct": 0.2,
+    "hora": "2026-12-18T04:01:00.000-0500",
     "estado": "REG_MKT"
    },
    {
     "id": "usdjpy",
     "nombre": "USD/JPY",
     "cnbc": "JPY=",
-    "precio": 161.29,
-    "cambio": -0.22,
-    "cambio_pct": -0.1362,
-    "hora": "2026-12-18T03:46:00.000-0500",
+    "precio": 161.44,
+    "cambio": -0.07,
+    "cambio_pct": -0.0433,
+    "hora": "2026-12-18T04:01:00.000-0500",
     "estado": "REG_MKT"
    }
   ],
@@ -345,10 +357,10 @@
     "id": "us10y",
     "nombre": "U.S. 10 Year Treasury",
     "cnbc": "US10Y",
-    "precio": 4.973,
-    "cambio": 0.002,
-    "cambio_pct": 0.0402,
-    "hora": "2026-12-18T03:44:40.000-0500",
+    "precio": 4.971,
+    "cambio": 0.0,
+    "cambio_pct": 0.0,
+    "hora": "2026-12-18T04:00:51.000-0500",
     "estado": "REG_MKT"
    },
    {
@@ -358,17 +370,17 @@
     "precio": 4.794,
     "cambio": 0.003,
     "cambio_pct": -0.0039,
-    "hora": "2026-12-18T03:44:41.000-0500",
+    "hora": "2026-12-18T03:57:11.000-0500",
     "estado": "REG_MKT"
    },
    {
     "id": "vix",
     "nombre": "CBOE Volatility Index",
     "cnbc": ".VIX",
-    "precio": 21.03,
-    "cambio": 0.65,
-    "cambio_pct": 3.19,
-    "hora": "2026-12-18T03:45:46.000-0500",
+    "precio": 20.94,
+    "cambio": 0.56,
+    "cambio_pct": 2.75,
+    "hora": "2026-12-18T04:00:46.000-0500",
     "estado": "REG_MKT"
    }
   ],
@@ -377,50 +389,50 @@
     "id": "oro",
     "nombre": "Gold COMEX (Feb'27)",
     "cnbc": "@GC.1",
-    "precio": 3685.3,
-    "cambio": -49.3,
-    "cambio_pct": -1.32,
-    "hora": "2026-12-18T03:35:57.000-0500",
+    "precio": 3684.8,
+    "cambio": -49.8,
+    "cambio_pct": -1.33,
+    "hora": "2026-12-18T03:50:59.000-0500",
     "estado": "REG_MKT"
    },
    {
     "id": "plata",
     "nombre": "Silver COMEX (Mar'27)",
     "cnbc": "@SI.1",
-    "precio": 42.83,
-    "cambio": -0.892,
-    "cambio_pct": -2.04,
-    "hora": "2026-12-18T03:36:00.000-0500",
+    "precio": 42.89,
+    "cambio": -0.832,
+    "cambio_pct": -1.9,
+    "hora": "2026-12-18T03:50:56.000-0500",
     "estado": "REG_MKT"
    },
    {
     "id": "cobre",
     "nombre": "Copper (Mar'27)",
     "cnbc": "@HG.1",
-    "precio": 5.4555,
-    "cambio": -0.0255,
-    "cambio_pct": -0.47,
-    "hora": "2026-12-18T03:35:45.000-0500",
+    "precio": 5.458,
+    "cambio": -0.023,
+    "cambio_pct": -0.42,
+    "hora": "2026-12-18T03:50:51.000-0500",
     "estado": "REG_MKT"
    },
    {
     "id": "brent",
     "nombre": "ICE Brent Crude (Feb'27)",
     "cnbc": "@LCO.1",
-    "precio": 89.1,
-    "cambio": -0.56,
-    "cambio_pct": -0.62,
-    "hora": "2026-12-18T09:35:57.000+0100",
+    "precio": 88.93,
+    "cambio": -0.73,
+    "cambio_pct": -0.81,
+    "hora": "2026-12-18T09:50:58.000+0100",
     "estado": "REG_MKT"
    },
    {
     "id": "wti",
     "nombre": "WTI Crude (Jan'27)",
     "cnbc": "@CL.1",
-    "precio": 80.95,
-    "cambio": -0.56,
-    "cambio_pct": -0.69,
-    "hora": "2026-12-18T03:35:48.000-0500",
+    "precio": 80.8,
+    "cambio": -0.71,
+    "cambio_pct": -0.87,
+    "hora": "2026-12-18T03:49:06.000-0500",
     "estado": "REG_MKT"
    }
   ],
@@ -546,10 +558,10 @@
     "tz": "Europe/London",
     "abre": "08:00",
     "cierra": "16:30",
-    "precio": 10607.91,
-    "cambio": 11.66,
-    "cambio_pct": 0.11,
-    "hora": "2026-12-18T08:31:00.000+0000",
+    "precio": 10621.47,
+    "cambio": 25.22,
+    "cambio_pct": 0.24,
+    "hora": "2026-12-18T08:46:00.000+0000",
     "estado": "REG_MKT"
    },
    {
@@ -560,10 +572,10 @@
     "tz": "Europe/Berlin",
     "abre": "09:00",
     "cierra": "17:30",
-    "precio": 25211.86,
-    "cambio": 36.35,
-    "cambio_pct": 0.14,
-    "hora": "2026-12-18T09:30:00.000+0100",
+    "precio": 25254.94,
+    "cambio": 79.43,
+    "cambio_pct": 0.32,
+    "hora": "2026-12-18T09:45:00.000+0100",
     "estado": "REG_MKT"
    },
    {
@@ -574,10 +586,10 @@
     "tz": "Europe/Paris",
     "abre": "09:00",
     "cierra": "17:30",
-    "precio": 8076.63,
-    "cambio": 2.18,
-    "cambio_pct": 0.03,
-    "hora": "2026-12-18T09:31:00.000+0100",
+    "precio": 8089.14,
+    "cambio": 14.69,
+    "cambio_pct": 0.18,
+    "hora": "2026-12-18T09:46:00.000+0100",
     "estado": "REG_MKT"
    },
    {
@@ -588,10 +600,10 @@
     "tz": "Europe/Berlin",
     "abre": "09:00",
     "cierra": "17:30",
-    "precio": 6049.4,
-    "cambio": -1.88,
-    "cambio_pct": -0.03,
-    "hora": "2026-12-18T08:30:00.000+0000",
+    "precio": 6062.32,
+    "cambio": 11.04,
+    "cambio_pct": 0.18,
+    "hora": "2026-12-18T08:45:00.000+0000",
     "estado": "REG_MKT"
    },
    {
@@ -658,10 +670,10 @@
     "tz": "Asia/Kolkata",
     "abre": "09:15",
     "cierra": "15:30",
-    "precio": 25756.0,
-    "cambio": 95.75,
-    "cambio_pct": 0.37,
-    "hora": "2026-12-18T13:31:00.000+0500",
+    "precio": 25765.2,
+    "cambio": 104.95,
+    "cambio_pct": 0.41,
+    "hora": "2026-12-18T13:46:00.000+0500",
     "estado": "REG_MKT"
    },
    {
@@ -679,62 +691,7 @@
     "estado": "REG_MKT"
    }
   ],
-  "chile": {
-   "dolar": {
-    "nombre": "Dólar observado",
-    "valor": 1012.7,
-    "unidad": "Pesos",
-    "fecha": "2026-12-18T03:00:00.000Z"
-   },
-   "euro": {
-    "nombre": "Euro",
-    "valor": 1084.96,
-    "unidad": "Pesos",
-    "fecha": "2026-12-18T03:00:00.000Z"
-   },
-   "uf": {
-    "nombre": "UF",
-    "valor": 41574.08,
-    "unidad": "Pesos",
-    "fecha": "2026-12-18T03:00:00.000Z"
-   },
-   "utm": {
-    "nombre": "UTM",
-    "valor": 72802,
-    "unidad": "Pesos",
-    "fecha": "2026-12-01T03:00:00.000Z"
-   },
-   "tpm": {
-    "nombre": "Tasa de política monetaria",
-    "valor": 4.75,
-    "unidad": "Porcentaje",
-    "fecha": "2026-12-18T03:00:00.000Z"
-   },
-   "ipc": {
-    "nombre": "IPC mensual",
-    "valor": -0.2,
-    "unidad": "Porcentaje",
-    "fecha": "2025-12-01T03:00:00.000Z"
-   },
-   "imacec": {
-    "nombre": "Imacec",
-    "valor": -1.7,
-    "unidad": "Porcentaje",
-    "fecha": "2026-10-01T03:00:00.000Z"
-   },
-   "libra_cobre": {
-    "nombre": "Cobre (USD/lb)",
-    "valor": 5.25,
-    "unidad": "Dólar",
-    "fecha": "2026-12-18T03:00:00.000Z"
-   },
-   "tasa_desempleo": {
-    "nombre": "Desempleo",
-    "valor": 9.98,
-    "unidad": "Porcentaje",
-    "fecha": "2026-10-01T03:00:00.000Z"
-   }
-  },
+  "chile": {},
   "macro": {
    "usdclp": {
     "nombre": "US Dollar/Chilean Peso FX Spot Rate",
@@ -746,50 +703,50 @@
    },
    "dxy": {
     "nombre": "ICE U.S. Dollar Index",
-    "precio": 106.063,
-    "cambio": 0.018,
-    "cambio_pct": 0.02,
-    "hora": "2026-12-18T03:46:00.000-0500",
+    "precio": 106.118,
+    "cambio": 0.073,
+    "cambio_pct": 0.07,
+    "hora": "2026-12-18T04:01:00.000-0500",
     "estado": "REG_MKT"
    },
    "eurusd": {
     "nombre": "EUR/USD",
-    "precio": 1.072,
-    "cambio": -0.0003,
-    "cambio_pct": -0.028,
-    "hora": "2026-12-18T03:46:00.000-0500",
+    "precio": 1.0715,
+    "cambio": -0.0008,
+    "cambio_pct": -0.0746,
+    "hora": "2026-12-18T04:01:00.000-0500",
     "estado": "REG_MKT"
    },
    "usdbrl": {
     "nombre": "US Dollar/Brazilian Real FX Spot Rate",
-    "precio": 5.6676,
-    "cambio": 0.0003,
-    "cambio_pct": 0.01,
-    "hora": "2026-12-18T03:42:00.000-0500",
+    "precio": 5.6692,
+    "cambio": 0.0019,
+    "cambio_pct": 0.03,
+    "hora": "2026-12-18T03:55:00.000-0500",
     "estado": "REG_MKT"
    },
    "usdmxn": {
     "nombre": "US Dollar/Mexican Peso FX Spot Rate",
-    "precio": 19.9341,
-    "cambio": 0.0292,
-    "cambio_pct": 0.15,
-    "hora": "2026-12-18T03:45:00.000-0500",
+    "precio": 19.945,
+    "cambio": 0.0401,
+    "cambio_pct": 0.2,
+    "hora": "2026-12-18T04:01:00.000-0500",
     "estado": "REG_MKT"
    },
    "usdjpy": {
     "nombre": "USD/JPY",
-    "precio": 161.29,
-    "cambio": -0.22,
-    "cambio_pct": -0.1362,
-    "hora": "2026-12-18T03:46:00.000-0500",
+    "precio": 161.44,
+    "cambio": -0.07,
+    "cambio_pct": -0.0433,
+    "hora": "2026-12-18T04:01:00.000-0500",
     "estado": "REG_MKT"
    },
    "us10y": {
     "nombre": "U.S. 10 Year Treasury",
-    "precio": 4.973,
-    "cambio": 0.002,
-    "cambio_pct": 0.0402,
-    "hora": "2026-12-18T03:44:40.000-0500",
+    "precio": 4.971,
+    "cambio": 0.0,
+    "cambio_pct": 0.0,
+    "hora": "2026-12-18T04:00:51.000-0500",
     "estado": "REG_MKT"
    },
    "us2y": {
@@ -797,55 +754,55 @@
     "precio": 4.794,
     "cambio": 0.003,
     "cambio_pct": -0.0039,
-    "hora": "2026-12-18T03:44:41.000-0500",
+    "hora": "2026-12-18T03:57:11.000-0500",
     "estado": "REG_MKT"
    },
    "vix": {
     "nombre": "CBOE Volatility Index",
-    "precio": 21.03,
-    "cambio": 0.65,
-    "cambio_pct": 3.19,
-    "hora": "2026-12-18T03:45:46.000-0500",
+    "precio": 20.94,
+    "cambio": 0.56,
+    "cambio_pct": 2.75,
+    "hora": "2026-12-18T04:00:46.000-0500",
     "estado": "REG_MKT"
    },
    "oro": {
     "nombre": "Gold COMEX (Feb'27)",
-    "precio": 3685.3,
-    "cambio": -49.3,
-    "cambio_pct": -1.32,
-    "hora": "2026-12-18T03:35:57.000-0500",
+    "precio": 3684.8,
+    "cambio": -49.8,
+    "cambio_pct": -1.33,
+    "hora": "2026-12-18T03:50:59.000-0500",
     "estado": "REG_MKT"
    },
    "plata": {
     "nombre": "Silver COMEX (Mar'27)",
-    "precio": 42.83,
-    "cambio": -0.892,
-    "cambio_pct": -2.04,
-    "hora": "2026-12-18T03:36:00.000-0500",
+    "precio": 42.89,
+    "cambio": -0.832,
+    "cambio_pct": -1.9,
+    "hora": "2026-12-18T03:50:56.000-0500",
     "estado": "REG_MKT"
    },
    "cobre": {
     "nombre": "Copper (Mar'27)",
-    "precio": 5.4555,
-    "cambio": -0.0255,
-    "cambio_pct": -0.47,
-    "hora": "2026-12-18T03:35:45.000-0500",
+    "precio": 5.458,
+    "cambio": -0.023,
+    "cambio_pct": -0.42,
+    "hora": "2026-12-18T03:50:51.000-0500",
     "estado": "REG_MKT"
    },
    "brent": {
     "nombre": "ICE Brent Crude (Feb'27)",
-    "precio": 89.1,
-    "cambio": -0.56,
-    "cambio_pct": -0.62,
-    "hora": "2026-12-18T09:35:57.000+0100",
+    "precio": 88.93,
+    "cambio": -0.73,
+    "cambio_pct": -0.81,
+    "hora": "2026-12-18T09:50:58.000+0100",
     "estado": "REG_MKT"
    },
    "wti": {
     "nombre": "WTI Crude (Jan'27)",
-    "precio": 80.95,
-    "cambio": -0.56,
-    "cambio_pct": -0.69,
-    "hora": "2026-12-18T03:35:48.000-0500",
+    "precio": 80.8,
+    "cambio": -0.71,
+    "cambio_pct": -0.87,
+    "hora": "2026-12-18T03:49:06.000-0500",
     "estado": "REG_MKT"
    },
    "spx": {
@@ -914,34 +871,34 @@
    },
    "ftse": {
     "nombre": "FTSE 100",
-    "precio": 10607.91,
-    "cambio": 11.66,
-    "cambio_pct": 0.11,
-    "hora": "2026-12-18T08:31:00.000+0000",
+    "precio": 10621.47,
+    "cambio": 25.22,
+    "cambio_pct": 0.24,
+    "hora": "2026-12-18T08:46:00.000+0000",
     "estado": "REG_MKT"
    },
    "dax": {
     "nombre": "Germany DAX",
-    "precio": 25211.86,
-    "cambio": 36.35,
-    "cambio_pct": 0.14,
-    "hora": "2026-12-18T09:30:00.000+0100",
+    "precio": 25254.94,
+    "cambio": 79.43,
+    "cambio_pct": 0.32,
+    "hora": "2026-12-18T09:45:00.000+0100",
     "estado": "REG_MKT"
    },
    "cac": {
     "nombre": "CAC 40 Index",
-    "precio": 8076.63,
-    "cambio": 2.18,
-    "cambio_pct": 0.03,
-    "hora": "2026-12-18T09:31:00.000+0100",
+    "precio": 8089.14,
+    "cambio": 14.69,
+    "cambio_pct": 0.18,
+    "hora": "2026-12-18T09:46:00.000+0100",
     "estado": "REG_MKT"
    },
    "stoxx": {
     "nombre": "Euro STOXX 50 Index",
-    "precio": 6049.4,
-    "cambio": -1.88,
-    "cambio_pct": -0.03,
-    "hora": "2026-12-18T08:30:00.000+0000",
+    "precio": 6062.32,
+    "cambio": 11.04,
+    "cambio_pct": 0.18,
+    "hora": "2026-12-18T08:45:00.000+0000",
     "estado": "REG_MKT"
    },
    "nikkei": {
@@ -978,10 +935,10 @@
    },
    "nifty": {
     "nombre": "NIFTY 50",
-    "precio": 25756.0,
-    "cambio": 95.75,
-    "cambio_pct": 0.37,
-    "hora": "2026-12-18T13:31:00.000+0500",
+    "precio": 25765.2,
+    "cambio": 104.95,
+    "cambio_pct": 0.41,
+    "hora": "2026-12-18T13:46:00.000+0500",
     "estado": "REG_MKT"
    },
    "asx": {
@@ -1009,12 +966,17 @@
    "lote_min": 0.01,
    "fuente": "CNBC",
    "temporalidad": "15m",
-   "precio_fuente": 3687.3,
-   "vela_cerrada_ms": 1797583500000,
+   "precio_fuente": 3678.5,
+   "vela_cerrada_ms": 1797584400000,
    "consenso": {
     "decision": "NO OPERAR",
-    "why": "La estrategia principal no tiene señal. El precio está dentro de las bandas: a 1.7 ATR de la superior y 0.5 ATR de la inferior. Sin señal.",
-    "confianza": null
+    "observacion": "COMPRAR",
+    "why": "Hay señal técnica de compra, pero la estrategia no está validada en este activo. No validada en 5 años: 957 operaciones, profit factor 0.70, -205 R. Solo observación aunque los últimos 90 días hayan sido buenos.",
+    "confianza": null,
+    "entry": 3678.5,
+    "sl": 3669.120387,
+    "tp": 3689.99,
+    "direction": 1
    },
    "agentes": [
     {
@@ -1022,25 +984,24 @@
      "name": "Bollinger 3σ",
      "role": "Estrategia principal · con backtest",
      "kind": "principal",
-     "rec": "NADA",
-     "why": "El precio está dentro de las bandas: a 1.7 ATR de la superior y 0.5 ATR de la inferior. Sin señal.",
-     "entry": null,
-     "sl": null,
-     "tp": null,
-     "direction": 0,
-     "signal": false,
+     "rec": "COMPRAR",
+     "why": "La vela cerró bajo la banda inferior (3.678,50) con ADX 19.8 < 25: mercado en rango, se espera vuelta a la media.",
+     "entry": 3678.5,
+     "sl": 3669.120387,
+     "tp": 3689.99,
+     "direction": 1,
+     "signal": true,
      "metrics": {
-      "banda_sup": 3697.393943,
-      "media": 3690.71,
-      "banda_inf": 3684.026057,
-      "adx": 18.584817,
-      "atr": 6.018696
+      "banda_sup": 3700.233979,
+      "media": 3689.99,
+      "banda_inf": 3679.746021,
+      "adx": 19.803867,
+      "atr": 6.253075
      },
      "extra": {
-      "atr": 6.018696,
+      "atr": 6.253075,
       "bands": {
        "up": [
-        3707.239768,
         3707.189195,
         3707.060745,
         3706.925489,
@@ -1068,26 +1029,26 @@
         3714.236213,
         3715.436024,
         3714.06968,
-        3714.807347,
-        3714.868375,
-        3714.799161,
-        3714.834902,
-        3714.845975,
-        3714.537265,
-        3715.914799,
-        3717.644529,
-        3720.274791,
-        3727.64316,
-        3734.331776,
-        3742.974467,
-        3748.236874,
-        3751.477331,
-        3754.994796,
-        3758.578423,
-        3760.905612,
-        3763.714874,
-        3765.351114,
-        3766.188387,
+        3714.825219,
+        3714.884153,
+        3714.813688,
+        3714.850056,
+        3714.861495,
+        3714.552443,
+        3715.929972,
+        3717.659346,
+        3720.288659,
+        3727.654893,
+        3734.34206,
+        3742.983801,
+        3748.246326,
+        3751.487514,
+        3755.005953,
+        3758.590756,
+        3760.919525,
+        3763.730156,
+        3765.368828,
+        3766.207999,
         3765.318636,
         3763.684521,
         3760.68481,
@@ -1104,26 +1065,26 @@
         3745.317862,
         3745.497022,
         3744.573602,
-        3743.373568,
-        3740.964195,
-        3738.22276,
-        3739.172942,
-        3738.438036,
-        3735.950108,
-        3735.065154,
-        3735.893873,
-        3737.061044,
-        3738.52229,
-        3739.720738,
-        3740.595147,
-        3741.410444,
-        3742.234367,
-        3743.525424,
-        3743.63158,
-        3744.054922,
-        3744.023664,
-        3743.991951,
-        3743.836925,
+        3743.36496,
+        3740.954028,
+        3738.21107,
+        3739.161807,
+        3738.426449,
+        3735.936392,
+        3735.049479,
+        3735.877121,
+        3737.043388,
+        3738.504319,
+        3739.702287,
+        3740.576112,
+        3741.390659,
+        3742.214072,
+        3743.504934,
+        3743.610252,
+        3744.033006,
+        3744.001204,
+        3743.969016,
+        3743.813442,
         3741.616992,
         3739.195924,
         3734.173001,
@@ -1135,10 +1096,10 @@
         3700.206426,
         3699.108199,
         3698.134277,
-        3697.393943
+        3697.393943,
+        3700.233979
        ],
        "mid": [
-        3698.62,
         3698.645,
         3698.575,
         3698.355,
@@ -1166,26 +1127,26 @@
         3697.425,
         3696.705,
         3696.11,
-        3695.68,
-        3695.09,
-        3694.685,
-        3694.89,
-        3695.005,
-        3694.805,
-        3695.23,
-        3695.645,
-        3696.095,
-        3697.255,
-        3698.22,
-        3699.73,
-        3701.095,
-        3702.485,
-        3704.195,
-        3706.15,
-        3708.135,
-        3710.115,
-        3712.59,
-        3714.325,
+        3695.675,
+        3695.085,
+        3694.68,
+        3694.885,
+        3695.0,
+        3694.8,
+        3695.225,
+        3695.64,
+        3696.09,
+        3697.25,
+        3698.215,
+        3699.725,
+        3701.09,
+        3702.48,
+        3704.19,
+        3706.145,
+        3708.13,
+        3710.11,
+        3712.585,
+        3714.32,
         3716.48,
         3718.6,
         3720.37,
@@ -1202,26 +1163,26 @@
         3720.48,
         3719.515,
         3718.415,
-        3718.02,
-        3717.34,
-        3716.88,
-        3717.035,
-        3716.9,
-        3716.235,
-        3715.385,
-        3714.455,
-        3713.4,
-        3712.575,
-        3711.67,
-        3710.745,
-        3709.605,
-        3708.635,
-        3707.735,
-        3706.63,
-        3705.6,
-        3704.86,
-        3704.195,
-        3703.48,
+        3718.015,
+        3717.335,
+        3716.875,
+        3717.03,
+        3716.895,
+        3716.23,
+        3715.38,
+        3714.45,
+        3713.395,
+        3712.57,
+        3711.665,
+        3710.74,
+        3709.6,
+        3708.63,
+        3707.73,
+        3706.625,
+        3705.595,
+        3704.855,
+        3704.19,
+        3703.475,
         3701.935,
         3700.715,
         3699.0,
@@ -1233,10 +1194,10 @@
         3691.8,
         3691.42,
         3691.13,
-        3690.71
+        3690.71,
+        3689.99
        ],
        "lo": [
-        3690.000232,
         3690.100805,
         3690.089255,
         3689.784511,
@@ -1264,26 +1225,26 @@
         3680.613787,
         3677.973976,
         3678.15032,
-        3676.552653,
-        3675.311625,
-        3674.570839,
-        3674.945098,
-        3675.164025,
-        3675.072735,
-        3674.545201,
-        3673.645471,
-        3671.915209,
-        3666.86684,
-        3662.108224,
-        3656.485533,
-        3653.953126,
-        3653.492669,
-        3653.395204,
-        3653.721577,
-        3655.364388,
-        3656.515126,
-        3659.828886,
-        3662.461613,
+        3676.524781,
+        3675.285847,
+        3674.546312,
+        3674.919944,
+        3675.138505,
+        3675.047557,
+        3674.520028,
+        3673.620654,
+        3671.891341,
+        3666.845107,
+        3662.08794,
+        3656.466199,
+        3653.933674,
+        3653.472486,
+        3653.374047,
+        3653.699244,
+        3655.340475,
+        3656.489844,
+        3659.801172,
+        3662.432001,
         3667.641364,
         3673.515479,
         3680.05519,
@@ -1300,26 +1261,26 @@
         3695.642138,
         3693.532978,
         3692.256398,
-        3692.666432,
-        3693.715805,
-        3695.53724,
-        3694.897058,
-        3695.361964,
-        3696.519892,
-        3695.704846,
-        3693.016127,
-        3689.738956,
-        3686.62771,
-        3683.619262,
-        3680.894853,
-        3677.799556,
-        3675.035633,
-        3671.944576,
-        3669.62842,
-        3667.145078,
-        3665.696336,
-        3664.398049,
-        3663.123075,
+        3692.66504,
+        3693.715972,
+        3695.53893,
+        3694.898193,
+        3695.363551,
+        3696.523608,
+        3695.710521,
+        3693.022879,
+        3689.746612,
+        3686.635681,
+        3683.627713,
+        3680.903888,
+        3677.809341,
+        3675.045928,
+        3671.955066,
+        3669.639748,
+        3667.156994,
+        3665.708796,
+        3664.410984,
+        3663.136558,
         3662.253008,
         3662.234076,
         3663.826999,
@@ -1331,10 +1292,10 @@
         3683.393574,
         3683.731801,
         3684.125723,
-        3684.026057
+        3684.026057,
+        3679.746021
        ],
        "close": [
-        3692.7,
         3696.0,
         3698.7,
         3695.9,
@@ -1362,7 +1323,7 @@
         3691.8,
         3684.6,
         3693.1,
-        3686.0,
+        3685.9,
         3687.1,
         3689.0,
         3695.0,
@@ -1398,7 +1359,7 @@
         3708.5,
         3707.0,
         3707.5,
-        3720.1,
+        3720.0,
         3717.8,
         3724.9,
         3730.9,
@@ -1429,7 +1390,8 @@
         3686.7,
         3689.5,
         3690.3,
-        3687.3
+        3687.3,
+        3678.5
        ]
       }
      }
@@ -1440,16 +1402,16 @@
      "role": "Contexto · EMA 50/200 + ADX en temporalidad mayor",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sesgo bajista pero débil (ADX 15.5 < 20).",
+     "why": "Sesgo bajista pero débil (ADX 18.3 < 20).",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": -1,
      "signal": false,
      "metrics": {
-      "ema50": 3699.98436,
-      "ema200": 3713.949026,
-      "adx": 15.527067,
+      "ema50": 3699.477339,
+      "ema200": 3713.993631,
+      "adx": 18.29407,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -1460,16 +1422,16 @@
      "role": "Contexto · RSI 14 + MACD",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "RSI 39.2 sin extremo confirmado por el MACD.",
+     "why": "RSI 31.2 sin extremo confirmado por el MACD.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "rsi": 39.170455,
-      "macd_hist": 0.521265,
-      "macd_hist_prev": 0.576573
+      "rsi": 31.174208,
+      "macd_hist": -0.057514,
+      "macd_hist_prev": 0.521112
      },
      "extra": {}
     },
@@ -1486,10 +1448,10 @@
      "direction": 0,
      "signal": false,
      "metrics": {
-      "atr_pct": 0.163228,
+      "atr_pct": 0.16999,
       "atr_pct_habitual": 0.208392,
-      "ratio": 0.783273,
-      "antiguedad_min": 1.0172
+      "ratio": 0.815721,
+      "antiguedad_min": 1.018817
      },
      "extra": {}
     },
@@ -1499,7 +1461,7 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje +0): dólar estable (+0.02%); titulares mixtos (+0).",
+     "why": "Sin sesgo fundamental claro (puntaje +0): dólar estable (+0.07%); titulares mixtos (+0).",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -1511,7 +1473,7 @@
      },
      "extra": {
       "factores": [
-       "• dólar estable (+0.02%)",
+       "• dólar estable (+0.07%)",
        "• titulares mixtos (+0)"
       ]
      }
@@ -1752,14 +1714,22 @@
      "name": "Riesgo",
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
-     "rec": "OK",
-     "why": "Reglas en orden. Esperando señal de la estrategia principal.",
+     "rec": "BLOQUEADO",
+     "why": "El tamaño correcto (0.00 lotes) queda bajo el mínimo de XTB (0.01). Con este capital no se puede respetar el riesgo: no entres.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
-     "metrics": {},
+     "metrics": {
+      "lotes": 0.0,
+      "unidades": 0.0,
+      "nocional_usd": 0.0,
+      "riesgo_usd": 0.0,
+      "riesgo_pct_real": 0.0,
+      "limitado_por_tope": true,
+      "distancia_stop": 9.379613
+     },
      "extra": {}
     }
    ],
@@ -1778,6 +1748,13 @@
     "bloqueada_por_backtest_largo": true
    },
    "noticias": [
+    {
+     "titulo": "Precio del oro en España: la cotización máxima y mínima por gramo hoy 18 de diciembre",
+     "fuente": "Infobae",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPcUZ4dUN2NTQwWE9mZHl0OEtyV1RyaU9tTWRIRm81Mkl6aHlMQTJheC1nbGZaUldMQ19RMjl6MHdfYjBJQjlWUy16NS01YmFiaGFNZGhuSEhRQk5yYjE2RDR1VnVVTFQ1Y2Rnbk82SmpNdFlKaVRrWFVfTWxUbkZmdW9LeFRHQzRMQmtVXy04RFRQOHpGU2tuWUlLSmxxQ1VMcnRrNzg3UUNRMFBuTUNLYkRZUmNSZEJrdjAySXFXQ0VRVjBia0HSAeABQVVfeXFMTXdLeG56TkZuSmIzd1EyVFYyTzhZTHRNc1NwN2JsUVpPYUhkMjJNVjdvZWpaWGxCcUpTT21ZVzcxamtkNE9mdEREMVVSZ2l3ZDdjVXBsemlKM1BuN1M2VnFMRHkwTEJKUUt6Y2ZaWEI5bV9pdU5DaVJndjJQYVZUSmhmV0N3aGdvbUhIeV9xcndvTUdBaEFtRFl1SURTTzJnNmhLSG5Xa2JtbGFqb2FaMTNOODE2eDlhdkF4Nnh3bmZOU1lYQWUwWDFTMk0xQkpkU2VhMjM4cDJ5OEx0czhWVWk?oc=5",
+     "ms": 1797583560000,
+     "tono": 0
+    },
     {
      "titulo": "Mercado del oro: de la moderación de la especulación a una mayor transparencia en las transacciones.",
      "fuente": "Vietnam.vn",
@@ -1826,13 +1803,6 @@
      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPQWJwU093dW1xcEhXM2RlVUtZTjZiR1QtSmExbzJQVUJ2aFZrNEhmTzUtc09oLXhGeWQ5cGc3WFozalR0SnBFZkRKWWdlRWVyQWVna282T0pWdFRrdndLMFd0b3Z5M1pLT1dPel9RcC1ELS1tX29pdlBuTEtiYmJQOGJwOA?oc=5",
      "ms": 1797571312000,
      "tono": 0
-    },
-    {
-     "titulo": "La renta variable, más popular que nunca",
-     "fuente": "El Asesor Financiero",
-     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5uZ2dIa0ZKcHplSlFhTk11Y3ltRm1HX28wQ1hFTl9BSmtoUi1LZ2dRRmNkMUk5WHZkclpyckxFZnRsWmhXbGI0X2xBQ1hJYUxOaEFoRHVMMExmSEVnNHd2OGZqaVYwWVA4OGU1UjlkTnNJX2F4a1BiWm05VQ?oc=5",
-     "ms": 1797570099000,
-     "tono": 0
     }
    ],
    "estrategias": [],
@@ -1852,11 +1822,11 @@
    "lote_min": 0.01,
    "fuente": "CNBC",
    "temporalidad": "15m",
-   "precio_fuente": 42.875,
-   "vela_cerrada_ms": 1797583500000,
+   "precio_fuente": 42.815,
+   "vela_cerrada_ms": 1797584400000,
    "consenso": {
     "decision": "NO OPERAR",
-    "why": "La estrategia principal no tiene señal. El precio está dentro de las bandas: a 1.1 ATR de la superior y 0.7 ATR de la inferior. Sin señal. (Tendencia dice vender, Sentimiento (COT) dice comprar: solo contexto, sin backtest, no abre operaciones.)",
+    "why": "La estrategia principal no tiene señal. El precio está dentro de las bandas: a 1.6 ATR de la superior y 0.4 ATR de la inferior. Sin señal. (Tendencia dice vender, Sentimiento (COT) dice comprar: solo contexto, sin backtest, no abre operaciones.)",
     "confianza": null
    },
    "agentes": [
@@ -1866,24 +1836,23 @@
      "role": "Estrategia principal · con backtest",
      "kind": "principal",
      "rec": "NADA",
-     "why": "El precio está dentro de las bandas: a 1.1 ATR de la superior y 0.7 ATR de la inferior. Sin señal.",
+     "why": "El precio está dentro de las bandas: a 1.6 ATR de la superior y 0.4 ATR de la inferior. Sin señal.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "banda_sup": 43.018977,
-      "media": 42.901,
-      "banda_inf": 42.783023,
-      "adx": 17.178847,
-      "atr": 0.133952
+      "banda_sup": 43.024787,
+      "media": 42.8955,
+      "banda_inf": 42.766213,
+      "adx": 16.378799,
+      "atr": 0.13367
      },
      "extra": {
-      "atr": 0.133952,
+      "atr": 0.13367,
       "bands": {
        "up": [
-        43.596161,
         43.582633,
         43.618698,
         43.636364,
@@ -1978,10 +1947,10 @@
         43.050571,
         43.039641,
         43.030464,
-        43.018977
+        43.018977,
+        43.024787
        ],
        "mid": [
-        43.20325,
         43.22175,
         43.24025,
         43.2545,
@@ -2076,10 +2045,10 @@
         42.9145,
         42.90825,
         42.90575,
-        42.901
+        42.901,
+        42.8955
        ],
        "lo": [
-        42.810339,
         42.860867,
         42.861802,
         42.872636,
@@ -2174,10 +2143,10 @@
         42.778429,
         42.776859,
         42.781036,
-        42.783023
+        42.783023,
+        42.766213
        ],
        "close": [
-        43.23,
         43.325,
         43.455,
         43.4,
@@ -2272,7 +2241,8 @@
         42.82,
         42.86,
         42.92,
-        42.875
+        42.875,
+        42.815
        ]
       }
      }
@@ -2283,16 +2253,16 @@
      "role": "Contexto · EMA 50/200 + ADX en temporalidad mayor",
      "kind": "contexto",
      "rec": "VENDER",
-     "why": "Tendencia bajista en 1h: precio bajo EMA50 y EMA50 bajo EMA200, ADX 23.3.",
-     "entry": 42.875,
-     "sl": 43.455752,
-     "tp": 41.713496,
+     "why": "Tendencia bajista en 1h: precio bajo EMA50 y EMA50 bajo EMA200, ADX 22.8.",
+     "entry": 42.815,
+     "sl": 43.37335,
+     "tp": 41.698301,
      "direction": -1,
      "signal": false,
      "metrics": {
-      "ema50": 43.099165,
-      "ema200": 43.515759,
-      "adx": 23.253442,
+      "ema50": 43.094271,
+      "ema200": 43.510821,
+      "adx": 22.757151,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -2303,16 +2273,16 @@
      "role": "Contexto · RSI 14 + MACD",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "RSI 40.6 sin extremo confirmado por el MACD.",
+     "why": "RSI 37.1 sin extremo confirmado por el MACD.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "rsi": 40.584614,
-      "macd_hist": 0.019448,
-      "macd_hist_prev": 0.019453
+      "rsi": 37.096036,
+      "macd_hist": 0.015594,
+      "macd_hist_prev": 0.019448
      },
      "extra": {}
     },
@@ -2329,10 +2299,10 @@
      "direction": 0,
      "signal": false,
      "metrics": {
-      "atr_pct": 0.312424,
-      "atr_pct_habitual": 0.39283,
-      "ratio": 0.795316,
-      "antiguedad_min": 1.0172
+      "atr_pct": 0.312203,
+      "atr_pct_habitual": 0.391192,
+      "ratio": 0.798081,
+      "antiguedad_min": 1.018817
      },
      "extra": {}
     },
@@ -2342,7 +2312,7 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje +0): dólar estable (+0.02%); titulares mixtos (-1).",
+     "why": "Sin sesgo fundamental claro (puntaje +0): dólar estable (+0.07%).",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -2350,12 +2320,11 @@
      "signal": false,
      "metrics": {
       "puntaje": 0,
-      "tono_noticias": -1
+      "tono_noticias": 0
      },
      "extra": {
       "factores": [
-       "• dólar estable (+0.02%)",
-       "• titulares mixtos (-1)"
+       "• dólar estable (+0.07%)"
       ]
      }
     },
@@ -2620,64 +2589,7 @@
     "calculado_ms": 1797536760926,
     "bloqueada_por_backtest_largo": true
    },
-   "noticias": [
-    {
-     "titulo": "Plata Previsión del Precio: XAG/USD se desploma cerca de 42.60$ mientras los rendimientos de los bonos estadounidenses se mantienen firmes",
-     "fuente": "FXStreet",
-     "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPLVJHb0p6Z2JsU2FPLXF5MG02cVZxelhQMXEtWTNpZjNyalhKWXdKLXdwZjJOVHhSSHVxemdyWHBSdnZmM3I3RnZGZXR2bGVLeERfbEk0aFJHWFdidnBvcXFFYl9zOGw4WmJXSV9pR3hQNGJOOXZuQVJFaEM1LW43UUNqTDVHTW5wQjVFSkMxNm0tRnl0NFp1eEd2bktDZDdMaGZVWjlJSjBXMlp1Rk5oMnplVXRxeGNBVjlKQi1TczJaU1NYM0d0VWZYTzJoVVNSMGhMeGFsVE9TVzc3MTNmRVJ1RjJPNUxCUWFzQktjN2MyMHhyRmlqdUtGTE5TcXM0MHBURm4zSC1NNDBo?oc=5",
-     "ms": 1797582915000,
-     "tono": 0
-    },
-    {
-     "titulo": "Previsión del precio del gas natural: Los alcistas defienden la media de 20 días",
-     "fuente": "FXEmpire",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNUGhseno0OU1zOEJ3akJicTVkVnNIajVSN0Zpbk1UT3VNSnh2cUZ3WmVZMEV4VlpMbHdrY0psSWNTekN3Rl9yZTVxT2JNMUp1aFhMQTY3aWdweDdqcVBvTW5DOTRuY3dQX3J4RGY0V2JDbEc0NTY2U080ODJfV1FFeU8zd0FkQUZLaGtYUDRKclJxS0tuVG8yYmdsc3EyWng0WjJVbWdrU05XMXFmREYxUkVBNEFkR2RkQTh5aEl2V3ZlbS1ZaFZZ?oc=5",
-     "ms": 1797574920000,
-     "tono": 0
-    },
-    {
-     "titulo": "Precios y promociones marcan la búsqueda de regalos navideños",
-     "fuente": "Diario El Día de La Plata",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOTW9jQWhzVHVGMGpNVVZWWDlIRHJoZGVXMm42YWtzaHhqRmZNUzlKbUh6eUdUUk9wQzI5Vlg3SnNESHRaTHdXTXpEaHAzWURGVjNrREdwZDFhS1BwendQaG12QVVZNTJXYjlaTkVPaXkwcmJHUE0ybExGSTQwYlZjdEdfVWZYUHNQbGluMGpSQ2czVEZOT1J4TVQxVWxRM19lb0ZVSE9MaUk0U0NHS0VuSXRDYlg?oc=5",
-     "ms": 1797572560000,
-     "tono": 0
-    },
-    {
-     "titulo": "Precio de la plata hoy (1,29 €/g) · Plata 925, 999 y onza",
-     "fuente": "Euribor.com.es",
-     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBGQVcwM3otSW9EV2l5ai1QbFZuZm9kTXVHUVNua1pkdld0OC1Cb3Y5Mk5XVUg2clJQVjZMX25vUDBLVDIxQmdQRldJb2gxdFF4OGc?oc=5",
-     "ms": 1797571617000,
-     "tono": 0
-    },
-    {
-     "titulo": "Previsión del precio del oro y la plata: El rebote pierde fuerza ante las persistentes apuestas por subidas de la Fed",
-     "fuente": "FXEmpire",
-     "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNcVFkYXV4anQyTnptQWFBbjFqblUwak04ZWs5NEVkU3JJTUdqYVhfREJHVElxMjdpVmc4WFdGUzVON3RWZzA4dk8tMGpvUzdmaU5seVpTa2hoUXpxX3h0R3U3bVdMWWNZZy1uRW55WGpWZnNJMDc0Nkc4WmxTTlNGbmhBcXNPTVBaSElVZzhhX2ItN3hHeHpCYjM2UEE2ekdGMnZiemFVejlaYjJxQ1JjTi1GaU9OVzBSakQ2YlpCeEk3QzdhU3FaN2JuTjhYSjZ3anFBWmhLUmxKWjNvWVJRT05laTF5M3drUDV3MzdYWTVoQUVoZGJsT1RkcGkxWmVEcTl1cDdB?oc=5",
-     "ms": 1797570075000,
-     "tono": -1
-    },
-    {
-     "titulo": "Precios de la plata el 18 de diciembre: La plata se recupera a pesar del alza del dólar estadounidense; los precios nacionales de la plata fluctúan.",
-     "fuente": "Vietnam.vn",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTWs4Zm1aR1RLTlRmaXVrUFVtQU9iOTZ6ZWNqUVZDVXZveER6bHNyYmRoN0NfUy1uTEhUUDh4elNIUm96OVdmOU1ZRC16Rk1NRkNkZ2xQaV9YWTFXNlFWZjA0VXBLQm5wZm9PbGkxYnp0dkU1NDlBdHFuTC14UllFNVFjcFQ4cDlPcGZTNDRQR2ZNblNINXE3aUFFREl3VDlZaTlObExkSG1LNWVJTlYw?oc=5",
-     "ms": 1797569354000,
-     "tono": 1
-    },
-    {
-     "titulo": "Previsión del precio del oro (XAUUSD) y la plata: Heraeus prevé un suelo, ¿podrá el oro mantenerse en 3.651,63 dólares?",
-     "fuente": "FXEmpire",
-     "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOZ0g1TWxNVDdQek1GNWFVM3p4UjViQ0hmRXhDaXp4ZzY4bUNQNHBRb18tZG9FYWp4N29XemtNSGM4TldKVDBXYkhidVpMNEtCOVMwZmxGQzBEUFZGWDB4T2JodWlBdlZrR3RadUtoYmZYNWNRbVlxSlNWeDlKd2pZNm9pemw5eTdmLVlkNHJ2SV9QQ25Cb3l3dVBMTzhwcUxGZURXc2lCV2FqY1ZzTzRfLXVyT1p2N0JoNHpKeVpMeVVBZGNMMlVFNVpUMTZscGpIUzhSSlk5cUtReTdOczJhdDctNGlnaXZlaXlxa0plU0dDWDQ?oc=5",
-     "ms": 1797568282000,
-     "tono": 0
-    },
-    {
-     "titulo": "Previsión del Precio de la Plata: El XAG/USD cae por debajo de 43.00$ en medio del impulso de las perspectivas de línea dura de la Fed",
-     "fuente": "FXStreet",
-     "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOMmV1aWpya0c3a0RCRnBUeEcyV0YxUnFaTGhkWWRLOXZkclhQeW5YQ2VlWm9lOGRfdVAxTDdXSV9yRnQyR2pCRTFkNlZ6dlhjYlBYdXdTQjNFOVpwdUFMdTZmS3B6WUxXMVpqV3JCZElNLUNreUpoOXVjcTBKNGJ4TnRJd01acEhRaUpSd0lqc0UwcVRIUHU5VjVWSHEzaFVUTXZiN1BvOGFxd1VmLW9MVHpPc2swYng4OU4tVlBWcHM4cWdDeWlBVXA0Uk1vNDFpQndaTVRGaGdOM0JVUFhBWnpGMTVCc3BNdjhIOEdSU0RCMVk?oc=5",
-     "ms": 1797565959000,
-     "tono": -1
-    }
-   ],
+   "noticias": [],
    "estrategias": [],
    "sesiones": "Mejor horario para la reversión: Asia (21:00–04:00 hora Chile), 24 operaciones con +11,8 R en 90 días. Más movimiento: Londres + Nueva York (09:00–13:00)."
   },
@@ -2695,11 +2607,11 @@
    "lote_min": 0.01,
    "fuente": "CNBC",
    "temporalidad": "15m",
-   "precio_fuente": 88.93,
-   "vela_cerrada_ms": 1797583500000,
+   "precio_fuente": 88.62,
+   "vela_cerrada_ms": 1797584400000,
    "consenso": {
     "decision": "NO OPERAR",
-    "why": "La estrategia principal no tiene señal. El precio está dentro de las bandas: a 3.9 ATR de la superior y 0.4 ATR de la inferior. Sin señal.",
+    "why": "La estrategia principal no tiene señal. ADX 26.1 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal.",
     "confianza": null
    },
    "agentes": [
@@ -2709,24 +2621,23 @@
      "role": "Estrategia principal · con backtest",
      "kind": "principal",
      "rec": "NADA",
-     "why": "El precio está dentro de las bandas: a 3.9 ATR de la superior y 0.4 ATR de la inferior. Sin señal.",
+     "why": "ADX 26.1 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "banda_sup": 89.826832,
-      "media": 89.3285,
-      "banda_inf": 88.830168,
-      "adx": 23.980502,
-      "atr": 0.232651
+      "banda_sup": 89.929831,
+      "media": 89.28,
+      "banda_inf": 88.630169,
+      "adx": 26.060587,
+      "atr": 0.243891
      },
      "extra": {
-      "atr": 0.232651,
+      "atr": 0.243891,
       "bands": {
        "up": [
-        88.469983,
         88.405125,
         88.365754,
         88.338524,
@@ -2821,10 +2732,10 @@
         89.735305,
         89.752471,
         89.78455,
-        89.826832
+        89.826832,
+        89.929831
        ],
        "mid": [
-        87.9415,
         87.9565,
         87.964,
         87.97,
@@ -2919,10 +2830,10 @@
         89.4035,
         89.3845,
         89.357,
-        89.3285
+        89.3285,
+        89.28
        ],
        "lo": [
-        87.413017,
         87.507875,
         87.562246,
         87.601476,
@@ -3017,10 +2928,10 @@
         89.071695,
         89.016529,
         88.92945,
-        88.830168
+        88.830168,
+        88.630169
        ],
        "close": [
-        87.91,
         87.81,
         87.74,
         87.79,
@@ -3115,7 +3026,8 @@
         89.4,
         89.13,
         89.0,
-        88.93
+        88.93,
+        88.62
        ]
       }
      }
@@ -3133,9 +3045,9 @@
      "direction": 0,
      "signal": false,
      "metrics": {
-      "ema50": 87.781825,
-      "ema200": 87.918154,
-      "adx": 46.480881,
+      "ema50": 87.796536,
+      "ema200": 87.922385,
+      "adx": 48.627148,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -3146,16 +3058,16 @@
      "role": "Contexto · RSI 14 + MACD",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "RSI 37.8 sin extremo confirmado por el MACD.",
+     "why": "RSI 31.4 sin extremo confirmado por el MACD.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "rsi": 37.838564,
-      "macd_hist": -0.050254,
-      "macd_hist_prev": -0.03868
+      "rsi": 31.416545,
+      "macd_hist": -0.074447,
+      "macd_hist_prev": -0.050254
      },
      "extra": {}
     },
@@ -3165,17 +3077,17 @@
      "role": "Filtro · ATR actual vs habitual",
      "kind": "filtro",
      "rec": "OK",
-     "why": "Volatilidad normal (1.0 veces la habitual).",
+     "why": "Volatilidad normal (1.1 veces la habitual).",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "atr_pct": 0.261612,
+      "atr_pct": 0.275209,
       "atr_pct_habitual": 0.257479,
-      "ratio": 1.016049,
-      "antiguedad_min": 1.0172
+      "ratio": 1.06886,
+      "antiguedad_min": 1.018817
      },
      "extra": {}
     },
@@ -3185,7 +3097,7 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje +1): dólar estable (+0.02%); apetito por riesgo: S&P 500 +3.19%; titulares mixtos (+1).",
+     "why": "Sin sesgo fundamental claro (puntaje +1): dólar estable (+0.07%); apetito por riesgo: S&P 500 +3.19%; titulares mixtos (+1).",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -3197,7 +3109,7 @@
      },
      "extra": {
       "factores": [
-       "• dólar estable (+0.02%)",
+       "• dólar estable (+0.07%)",
        "▲ apetito por riesgo: S&P 500 +3.19%",
        "• titulares mixtos (+1)"
       ]
@@ -3552,13 +3464,16 @@
    "lote_min": 0.01,
    "fuente": "CNBC",
    "temporalidad": "15m",
-   "precio_fuente": 80.9,
-   "vela_cerrada_ms": 1797583500000,
+   "precio_fuente": 80.57,
+   "vela_cerrada_ms": 1797584400000,
    "consenso": {
     "decision": "NO OPERAR",
-    "observacion": null,
-    "why": "Hay una posición teórica abierta, pero la estrategia no está validada en este activo. Sin resultado de la prueba de 5 años en este activo: solo observación hasta que la pase.",
+    "observacion": "COMPRAR",
+    "why": "Hay señal técnica de compra, pero la estrategia no está validada en este activo. Sin resultado de la prueba de 5 años en este activo: solo observación hasta que la pase.",
     "confianza": null,
+    "entry": 80.57,
+    "sl": 80.297149,
+    "tp": 81.1925,
     "direction": 1
    },
    "agentes": [
@@ -3567,25 +3482,24 @@
      "name": "Bollinger 3σ",
      "role": "Estrategia principal · con backtest",
      "kind": "principal",
-     "rec": "MANTENER",
-     "why": "Hay una compra abierta desde 80,87. Mantener hasta que cierre en la media (81,23) o toque el stop (80,61). No abrir otra.",
-     "entry": 80.87,
-     "sl": 80.610984,
-     "tp": 81.2325,
+     "rec": "COMPRAR",
+     "why": "La vela cerró bajo la banda inferior (80,57) con ADX 17.6 < 25: mercado en rango, se espera vuelta a la media.",
+     "entry": 80.57,
+     "sl": 80.297149,
+     "tp": 81.1925,
      "direction": 1,
-     "signal": false,
+     "signal": true,
      "metrics": {
-      "banda_sup": 81.649368,
-      "media": 81.2325,
-      "banda_inf": 80.815632,
-      "adx": 14.994879,
-      "atr": 0.1682
+      "banda_sup": 81.782736,
+      "media": 81.1925,
+      "banda_inf": 80.602264,
+      "adx": 17.554753,
+      "atr": 0.1819
      },
      "extra": {
-      "atr": 0.1682,
+      "atr": 0.1819,
       "bands": {
        "up": [
-        80.145992,
         80.145153,
         80.140436,
         80.19421,
@@ -3680,10 +3594,10 @@
         81.513618,
         81.541592,
         81.604932,
-        81.649368
+        81.649368,
+        81.782736
        ],
        "mid": [
-        79.901,
         79.9085,
         79.911,
         79.894,
@@ -3778,10 +3692,10 @@
         81.2945,
         81.2825,
         81.2535,
-        81.2325
+        81.2325,
+        81.1925
        ],
        "lo": [
-        79.656008,
         79.671847,
         79.681564,
         79.59379,
@@ -3876,10 +3790,10 @@
         81.075382,
         81.023408,
         80.902068,
-        80.815632
+        80.815632,
+        80.602264
        ],
        "close": [
-        79.91,
         79.95,
         79.86,
         79.61,
@@ -3974,7 +3888,8 @@
         81.27,
         81.08,
         80.87,
-        80.9
+        80.9,
+        80.57
        ]
       }
      }
@@ -3984,17 +3899,17 @@
      "name": "Tendencia",
      "role": "Contexto · EMA 50/200 + ADX en temporalidad mayor",
      "kind": "contexto",
-     "rec": "NADA",
-     "why": "Medias cruzadas o precio entre ellas: sin tendencia clara.",
-     "entry": null,
-     "sl": null,
-     "tp": null,
-     "direction": 0,
+     "rec": "COMPRAR",
+     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 39.6.",
+     "entry": 80.57,
+     "sl": 79.815595,
+     "tp": 82.07881,
+     "direction": 1,
      "signal": false,
      "metrics": {
-      "ema50": 79.980127,
-      "ema200": 80.001181,
-      "adx": 43.085532,
+      "ema50": 79.998774,
+      "ema200": 79.98777,
+      "adx": 39.595661,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -4005,16 +3920,16 @@
      "role": "Contexto · RSI 14 + MACD",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "RSI 35.7 sin extremo confirmado por el MACD.",
+     "why": "RSI 27.1 sin extremo confirmado por el MACD.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "rsi": 35.660567,
-      "macd_hist": -0.04513,
-      "macd_hist_prev": -0.036267
+      "rsi": 27.050763,
+      "macd_hist": -0.069286,
+      "macd_hist_prev": -0.04513
      },
      "extra": {}
     },
@@ -4024,17 +3939,17 @@
      "role": "Filtro · ATR actual vs habitual",
      "kind": "filtro",
      "rec": "OK",
-     "why": "Volatilidad normal (0.8 veces la habitual).",
+     "why": "Volatilidad normal (0.9 veces la habitual).",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "atr_pct": 0.207911,
+      "atr_pct": 0.225767,
       "atr_pct_habitual": 0.246403,
-      "ratio": 0.843785,
-      "antiguedad_min": 1.0172
+      "ratio": 0.91625,
+      "antiguedad_min": 1.018817
      },
      "extra": {}
     },
@@ -4044,7 +3959,7 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje +1): dólar estable (+0.02%); apetito por riesgo: S&P 500 +3.19%; titulares mixtos (+0).",
+     "why": "Sin sesgo fundamental claro (puntaje +1): dólar estable (+0.07%); apetito por riesgo: S&P 500 +3.19%; titulares mixtos (+0).",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -4056,7 +3971,7 @@
      },
      "extra": {
       "factores": [
-       "• dólar estable (+0.02%)",
+       "• dólar estable (+0.07%)",
        "▲ apetito por riesgo: S&P 500 +3.19%",
        "• titulares mixtos (+0)"
       ]
@@ -4299,13 +4214,21 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "OK",
-     "why": "Reglas en orden. Esperando señal de la estrategia principal.",
+     "why": "Abre 0.02 lotes (unos 1.611,40 USD). Si salta el stop pierdes unos 5,46 USD (0.06% del capital). Limitado por el tope del 20% del capital.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
-     "metrics": {},
+     "metrics": {
+      "lotes": 0.02,
+      "unidades": 20.0,
+      "nocional_usd": 1611.4,
+      "riesgo_usd": 5.457011,
+      "riesgo_pct_real": 0.055225,
+      "limitado_por_tope": true,
+      "distancia_stop": 0.272851
+     },
      "extra": {}
     }
    ],
@@ -4836,9 +4759,9 @@
      "direction": 0,
      "signal": false,
      "metrics": {
-      "ema50": 1017.336151,
+      "ema50": 1017.037992,
       "ema200": null,
-      "adx": 18.810711,
+      "adx": 16.094659,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -4868,7 +4791,7 @@
      "role": "Filtro · ATR actual vs habitual",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 331 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 346 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -4878,7 +4801,7 @@
       "atr_pct": 0.166512,
       "atr_pct_habitual": 0.186462,
       "ratio": 0.893009,
-      "antiguedad_min": 331.0172
+      "antiguedad_min": 346.018817
      },
      "extra": {}
     },
@@ -4888,7 +4811,7 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje +0): dólar global estable (+0.02%).",
+     "why": "Sin sesgo fundamental claro (puntaje +0): dólar global estable (+0.07%).",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -4900,7 +4823,7 @@
      },
      "extra": {
       "factores": [
-       "• dólar global estable (+0.02%)"
+       "• dólar global estable (+0.07%)"
       ]
      }
     },
@@ -4925,7 +4848,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 331 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 346 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -4967,11 +4890,11 @@
    "lote_min": 0.01,
    "fuente": "Binance",
    "temporalidad": "15m",
-   "precio_fuente": 44608.44,
-   "vela_cerrada_ms": 1797583500000,
+   "precio_fuente": 44711.57,
+   "vela_cerrada_ms": 1797584400000,
    "consenso": {
     "decision": "NO OPERAR",
-    "why": "La estrategia principal no tiene señal. El precio está dentro de las bandas: a 2.7 ATR de la superior y 0.9 ATR de la inferior. Sin señal. (Tendencia dice vender, Fundamental dice comprar: solo contexto, sin backtest, no abre operaciones.)",
+    "why": "La estrategia principal no tiene señal. El precio está dentro de las bandas: a 2.1 ATR de la superior y 1.5 ATR de la inferior. Sin señal. (Tendencia dice vender: solo contexto, sin backtest, no abre operaciones.)",
     "confianza": null
    },
    "agentes": [
@@ -4981,24 +4904,23 @@
      "role": "Estrategia principal · con backtest",
      "kind": "principal",
      "rec": "NADA",
-     "why": "El precio está dentro de las bandas: a 2.7 ATR de la superior y 0.9 ATR de la inferior. Sin señal.",
+     "why": "El precio está dentro de las bandas: a 2.1 ATR de la superior y 1.5 ATR de la inferior. Sin señal.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "banda_sup": 45109.282484,
-      "media": 44771.928,
-      "banda_inf": 44434.573516,
-      "adx": 15.211842,
-      "atr": 184.75495
+      "banda_sup": 45109.541935,
+      "media": 44770.3465,
+      "banda_inf": 44431.151065,
+      "adx": 14.801519,
+      "atr": 187.685311
      },
      "extra": {
-      "atr": 184.75495,
+      "atr": 187.685311,
       "bands": {
        "up": [
-        45394.178295,
         45421.786625,
         45427.121924,
         45429.665525,
@@ -5093,10 +5015,10 @@
         45153.49713,
         45132.932085,
         45101.472358,
-        45109.282484
+        45109.282484,
+        45109.541935
        ],
        "mid": [
-        45109.103,
         45103.3655,
         45098.644,
         45094.785,
@@ -5191,10 +5113,10 @@
         44753.482,
         44766.859,
         44774.84,
-        44771.928
+        44771.928,
+        44770.3465
        ],
        "lo": [
-        44824.027705,
         44784.944375,
         44770.166076,
         44759.904475,
@@ -5289,10 +5211,10 @@
         44353.46687,
         44400.785915,
         44448.207642,
-        44434.573516
+        44434.573516,
+        44431.151065
        ],
        "close": [
-        44896.05,
         44854.0,
         44977.24,
         44996.98,
@@ -5387,7 +5309,8 @@
         44831.15,
         44785.95,
         44660.48,
-        44608.44
+        44608.44,
+        44711.57
        ]
       }
      }
@@ -5398,16 +5321,16 @@
      "role": "Contexto · EMA 50/200 + ADX en temporalidad mayor",
      "kind": "contexto",
      "rec": "VENDER",
-     "why": "Tendencia bajista en 1h: precio bajo EMA50 y EMA50 bajo EMA200, ADX 27.7.",
-     "entry": 44608.44,
-     "sl": 45611.233712,
-     "tp": 42602.852575,
+     "why": "Tendencia bajista en 1h: precio bajo EMA50 y EMA50 bajo EMA200, ADX 27.3.",
+     "entry": 44711.57,
+     "sl": 45689.117019,
+     "tp": 42756.475963,
      "direction": -1,
      "signal": false,
      "metrics": {
-      "ema50": 45100.890583,
-      "ema200": 46372.369107,
-      "adx": 27.667642,
+      "ema50": 45085.623181,
+      "ema200": 46349.548397,
+      "adx": 27.277004,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -5418,16 +5341,16 @@
      "role": "Contexto · RSI 14 + MACD",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "RSI 38.1 sin extremo confirmado por el MACD.",
+     "why": "RSI 43.6 sin extremo confirmado por el MACD.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "rsi": 38.10416,
-      "macd_hist": 10.278787,
-      "macd_hist_prev": 22.109011
+      "rsi": 43.639267,
+      "macd_hist": 9.770787,
+      "macd_hist_prev": 10.278787
      },
      "extra": {}
     },
@@ -5444,10 +5367,10 @@
      "direction": 0,
      "signal": false,
      "metrics": {
-      "atr_pct": 0.41417,
+      "atr_pct": 0.419769,
       "atr_pct_habitual": 0.572823,
-      "ratio": 0.723034,
-      "antiguedad_min": 1.0172
+      "ratio": 0.732808,
+      "antiguedad_min": 1.018817
      },
      "extra": {}
     },
@@ -5456,22 +5379,22 @@
      "name": "Fundamental",
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
-     "rec": "COMPRAR",
-     "why": "Sesgo fundamental alcista (puntaje +2): dólar estable (+0.02%); apetito por riesgo: Nasdaq +4.14%; titulares mayormente alcistas (+2).",
+     "rec": "NADA",
+     "why": "Sin sesgo fundamental claro (puntaje +1): dólar estable (+0.07%); apetito por riesgo: Nasdaq +4.14%; titulares mixtos (+1).",
      "entry": null,
      "sl": null,
      "tp": null,
-     "direction": 1,
+     "direction": 0,
      "signal": false,
      "metrics": {
-      "puntaje": 2,
-      "tono_noticias": 2
+      "puntaje": 1,
+      "tono_noticias": 1
      },
      "extra": {
       "factores": [
-       "• dólar estable (+0.02%)",
+       "• dólar estable (+0.07%)",
        "▲ apetito por riesgo: Nasdaq +4.14%",
-       "▲ titulares mayormente alcistas (+2)"
+       "• titulares mixtos (+1)"
       ]
      }
     },
@@ -5738,6 +5661,13 @@
    },
    "noticias": [
     {
+     "titulo": "Bitcoin (BTC) hoy: baja 0,47 % y roza su mínimo anual",
+     "fuente": "Criptotendencias",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNZml2RTMweklpa1ZvaUptRUFzZlMySXdNQUxrbnQwemVLWTVacjlKaVVQR3JyMnFQNEM3STB5UFRGRmRMX1dQYzFvbjBEVmFxNjJ4RWlnUWlIWlBiVklTalRTZnl5d1YzaVZpNFNnZG1VemNsSFYzeDVVOFhDUXlnV1BrOUtrbWNZdUcxOHNUYUo?oc=5",
+     "ms": 1797583570000,
+     "tono": 0
+    },
+    {
      "titulo": "Mercado cripto 18 de diciembre de 2026: bitcoin y Nvidia",
      "fuente": "CryptoTicker.io",
      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9Va0hjaWpwQmphQjBqZnpjaUxmUElsWWhVaDhXUG95MzRTTkNMLW80cDd0UWVTMmVfWVhWZnNFUmxxTHFKMlBiUkxqYVRXQlR1T2FPbHU0VW5vZ1VEN05vX214WVhwUURrZkd2bA?oc=5",
@@ -5785,13 +5715,6 @@
      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNaWtSLU9mNVVHN1c2TWZmRmxSZ211dVZ3XzFXeEdFV2I0TEFraGJQOWxvNHd3ejI5TmsxWDVId3U5dm4wVGx4Z3JrNFFGSzRVRUxieVdiMkdkNldyUzhROGh1MDR5bkNKOEdyeThoaHRaUEJKdWFRdEt5Nm9mLVlmdVlJNlFsTGRrMTNMUFhBVkgxUzRpdVc4QnFfdTVxcm5IZHQtQlhPZmVRODZ5QzFkNmczSzJXZlJSUWxrclAwbllRUQ?oc=5",
      "ms": 1797571233000,
      "tono": 0
-    },
-    {
-     "titulo": "Rally de bitcoin: supera 46.000 dólares y MSTR sube 10%",
-     "fuente": "Criptotendencias",
-     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5YVDNzS0VrUnRoenJTbElXdUFwV2FOeTJlN28xWHpScHVSbVo1RUV5dFZZZjNkMWR2UG1wcmRfR0Jmb0pCWDNmbmUxZnROcW1CZkhERkFpM3pFSU9Jbmh0QzFCLVdyYzBBamVQUmc1VXJRZw?oc=5",
-     "ms": 1797570090000,
-     "tono": 1
     }
    ],
    "estrategias": [],
@@ -5811,11 +5734,11 @@
    "lote_min": 0.01,
    "fuente": "CNBC",
    "temporalidad": "15m",
-   "precio_fuente": 7238.0,
-   "vela_cerrada_ms": 1797583500000,
+   "precio_fuente": 7238.5,
+   "vela_cerrada_ms": 1797584400000,
    "consenso": {
     "decision": "NO OPERAR",
-    "why": "La estrategia principal no tiene señal. El precio está dentro de las bandas: a 0.5 ATR de la superior y 2.8 ATR de la inferior. Sin señal.",
+    "why": "La estrategia principal no tiene señal. El precio está dentro de las bandas: a 0.7 ATR de la superior y 2.9 ATR de la inferior. Sin señal.",
     "confianza": null
    },
    "agentes": [
@@ -5825,24 +5748,23 @@
      "role": "Estrategia principal · con backtest",
      "kind": "principal",
      "rec": "NADA",
-     "why": "El precio está dentro de las bandas: a 0.5 ATR de la superior y 2.8 ATR de la inferior. Sin señal.",
+     "why": "El precio está dentro de las bandas: a 0.7 ATR de la superior y 2.9 ATR de la inferior. Sin señal.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "banda_sup": 7241.467548,
-      "media": 7230.3375,
-      "banda_inf": 7219.207452,
-      "adx": 13.330445,
-      "atr": 6.831705
+      "banda_sup": 7243.022378,
+      "media": 7230.6875,
+      "banda_inf": 7218.352622,
+      "adx": 14.450077,
+      "atr": 6.915155
      },
      "extra": {
-      "atr": 6.831705,
+      "atr": 6.915155,
       "bands": {
        "up": [
-        7093.918454,
         7097.515657,
         7101.794504,
         7105.848491,
@@ -5937,10 +5859,10 @@
         7239.181148,
         7239.125168,
         7240.138239,
-        7241.467548
+        7241.467548,
+        7243.022378
        ],
        "mid": [
-        7075.6125,
         7076.75,
         7078.5125,
         7079.75,
@@ -6035,10 +5957,10 @@
         7229.775,
         7229.85,
         7230.1,
-        7230.3375
+        7230.3375,
+        7230.6875
        ],
        "lo": [
-        7057.306546,
         7055.984343,
         7055.230496,
         7053.651509,
@@ -6133,10 +6055,10 @@
         7220.368852,
         7220.574832,
         7220.061761,
-        7219.207452
+        7219.207452,
+        7218.352622
        ],
        "close": [
-        7092.5,
         7092.25,
         7098.75,
         7097.75,
@@ -6231,7 +6153,8 @@
         7227.25,
         7228.75,
         7235.75,
-        7238.0
+        7238.0,
+        7238.5
        ]
       }
      }
@@ -6249,9 +6172,9 @@
      "direction": 0,
      "signal": false,
      "metrics": {
-      "ema50": 7151.223973,
-      "ema200": 7176.616847,
-      "adx": 43.955142,
+      "ema50": 7152.095129,
+      "ema200": 7176.094747,
+      "adx": 43.291744,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -6262,16 +6185,16 @@
      "role": "Contexto · RSI 14 + MACD",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "RSI 58.6 sin extremo confirmado por el MACD.",
+     "why": "RSI 59.1 sin extremo confirmado por el MACD.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "rsi": 58.616549,
-      "macd_hist": 0.805704,
-      "macd_hist_prev": 0.42058
+      "rsi": 59.085078,
+      "macd_hist": 1.035601,
+      "macd_hist_prev": 0.805704
      },
      "extra": {}
     },
@@ -6288,10 +6211,10 @@
      "direction": 0,
      "signal": false,
      "metrics": {
-      "atr_pct": 0.094387,
-      "atr_pct_habitual": 0.144853,
-      "ratio": 0.651602,
-      "antiguedad_min": 1.0172
+      "atr_pct": 0.095533,
+      "atr_pct_habitual": 0.143655,
+      "ratio": 0.665019,
+      "antiguedad_min": 1.018817
      },
      "extra": {}
     },
@@ -6672,11 +6595,11 @@
    "lote_min": 0.01,
    "fuente": "CNBC",
    "temporalidad": "15m",
-   "precio_fuente": 27510.25,
-   "vela_cerrada_ms": 1797583500000,
+   "precio_fuente": 27516.75,
+   "vela_cerrada_ms": 1797584400000,
    "consenso": {
     "decision": "NO OPERAR",
-    "why": "La estrategia principal no tiene señal. El precio está dentro de las bandas: a 0.5 ATR de la superior y 4.5 ATR de la inferior. Sin señal. (Tendencia dice comprar: solo contexto, sin backtest, no abre operaciones.)",
+    "why": "La estrategia principal no tiene señal. El precio está dentro de las bandas: a 0.8 ATR de la superior y 4.8 ATR de la inferior. Sin señal. (Tendencia dice comprar: solo contexto, sin backtest, no abre operaciones.)",
     "confianza": null
    },
    "agentes": [
@@ -6686,24 +6609,23 @@
      "role": "Estrategia principal · con backtest",
      "kind": "principal",
      "rec": "NADA",
-     "why": "El precio está dentro de las bandas: a 0.5 ATR de la superior y 4.5 ATR de la inferior. Sin señal.",
+     "why": "El precio está dentro de las bandas: a 0.8 ATR de la superior y 4.8 ATR de la inferior. Sin señal.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "banda_sup": 27532.067249,
-      "media": 27432.125,
-      "banda_inf": 27332.182751,
-      "adx": 17.809137,
-      "atr": 39.700065
+      "banda_sup": 27550.061785,
+      "media": 27435.8625,
+      "banda_inf": 27321.663215,
+      "adx": 19.583919,
+      "atr": 40.346489
      },
      "extra": {
-      "atr": 39.700065,
+      "atr": 40.346489,
       "bands": {
        "up": [
-        26919.960736,
         26928.755239,
         26939.341068,
         26953.386805,
@@ -6798,10 +6720,10 @@
         27487.588593,
         27497.555364,
         27514.821236,
-        27532.067249
+        27532.067249,
+        27550.061785
        ],
        "mid": [
-        26809.35,
         26815.2625,
         26824.2625,
         26830.95,
@@ -6896,10 +6818,10 @@
         27423.875,
         27426.125,
         27429.1875,
-        27432.125
+        27432.125,
+        27435.8625
        ],
        "lo": [
-        26698.739264,
         26701.769761,
         26709.183932,
         26708.513195,
@@ -6994,10 +6916,10 @@
         27360.161407,
         27354.694636,
         27343.553764,
-        27332.182751
+        27332.182751,
+        27321.663215
        ],
        "close": [
-        26874.75,
         26877.5,
         26912.0,
         26909.0,
@@ -7092,7 +7014,8 @@
         27450.0,
         27473.25,
         27498.75,
-        27510.25
+        27510.25,
+        27516.75
        ]
       }
      }
@@ -7103,16 +7026,16 @@
      "role": "Contexto · EMA 50/200 + ADX en temporalidad mayor",
      "kind": "contexto",
      "rec": "COMPRAR",
-     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 35.6.",
-     "entry": 27510.25,
-     "sl": 27302.861915,
-     "tp": 27925.026171,
+     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 34.9.",
+     "entry": 27516.75,
+     "sl": 27306.574059,
+     "tp": 27937.101882,
      "direction": 1,
      "signal": false,
      "metrics": {
-      "ema50": 27056.496785,
-      "ema200": 26846.189795,
-      "adx": 35.599269,
+      "ema50": 27060.745034,
+      "ema200": 26842.857642,
+      "adx": 34.888126,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -7123,16 +7046,16 @@
      "role": "Contexto · RSI 14 + MACD",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "RSI 64.4 sin extremo confirmado por el MACD.",
+     "why": "RSI 65.4 sin extremo confirmado por el MACD.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "rsi": 64.36836,
-      "macd_hist": 12.317397,
-      "macd_hist_prev": 10.631207
+      "rsi": 65.353635,
+      "macd_hist": 13.160785,
+      "macd_hist_prev": 12.317397
      },
      "extra": {}
     },
@@ -7149,10 +7072,10 @@
      "direction": 0,
      "signal": false,
      "metrics": {
-      "atr_pct": 0.14431,
-      "atr_pct_habitual": 0.214257,
-      "ratio": 0.673539,
-      "antiguedad_min": 1.0172
+      "atr_pct": 0.146625,
+      "atr_pct_habitual": 0.214015,
+      "ratio": 0.685116,
+      "antiguedad_min": 1.018817
      },
      "extra": {}
     },
@@ -7302,11 +7225,11 @@
    "lote_min": 0.01,
    "fuente": "CNBC",
    "temporalidad": "15m",
-   "precio_fuente": 161.29,
-   "vela_cerrada_ms": 1797583500000,
+   "precio_fuente": 161.44,
+   "vela_cerrada_ms": 1797584400000,
    "consenso": {
     "decision": "NO OPERAR",
-    "why": "La estrategia principal no tiene señal. ADX 28.1 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal.",
+    "why": "La estrategia principal no tiene señal. ADX 28.9 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal.",
     "confianza": null
    },
    "agentes": [
@@ -7316,24 +7239,23 @@
      "role": "Estrategia principal · con backtest",
      "kind": "principal",
      "rec": "NADA",
-     "why": "ADX 28.1 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal.",
+     "why": "ADX 28.9 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "banda_sup": 161.501095,
-      "media": 161.0565,
-      "banda_inf": 160.611905,
-      "adx": 28.110703,
-      "atr": 0.150164
+      "banda_sup": 161.583789,
+      "media": 161.0735,
+      "banda_inf": 160.563211,
+      "adx": 28.873046,
+      "atr": 0.150867
      },
      "extra": {
-      "atr": 0.150164,
+      "atr": 0.150867,
       "bands": {
        "up": [
-        162.182694,
         162.183926,
         162.198644,
         162.222844,
@@ -7428,10 +7350,10 @@
         161.38673,
         161.423637,
         161.459663,
-        161.501095
+        161.501095,
+        161.583789
        ],
        "mid": [
-        162.0955,
         162.0925,
         162.085,
         162.079,
@@ -7526,10 +7448,10 @@
         161.029,
         161.0365,
         161.045,
-        161.0565
+        161.0565,
+        161.0735
        ],
        "lo": [
-        162.008306,
         162.001074,
         161.971356,
         161.935156,
@@ -7624,10 +7546,10 @@
         160.67127,
         160.649363,
         160.630337,
-        160.611905
+        160.611905,
+        160.563211
        ],
        "close": [
-        162.06,
         162.05,
         161.98,
         161.95,
@@ -7722,7 +7644,8 @@
         161.14,
         161.27,
         161.27,
-        161.29
+        161.29,
+        161.44
        ]
       }
      }
@@ -7740,9 +7663,9 @@
      "direction": 0,
      "signal": false,
      "metrics": {
-      "ema50": 161.591217,
-      "ema200": 161.434076,
-      "adx": 36.049121,
+      "ema50": 161.601245,
+      "ema200": 161.436194,
+      "adx": 40.014384,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -7753,16 +7676,16 @@
      "role": "Contexto · RSI 14 + MACD",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "RSI 59.3 sin extremo confirmado por el MACD.",
+     "why": "RSI 65.9 sin extremo confirmado por el MACD.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "rsi": 59.293919,
-      "macd_hist": 0.052977,
-      "macd_hist_prev": 0.052796
+      "rsi": 65.865443,
+      "macd_hist": 0.060289,
+      "macd_hist_prev": 0.052977
      },
      "extra": {}
     },
@@ -7772,17 +7695,17 @@
      "role": "Filtro · ATR actual vs habitual",
      "kind": "filtro",
      "rec": "PRECAUCION",
-     "why": "Volatilidad 1.9 veces la habitual. Revisa el spread en xStation antes de entrar.",
+     "why": "Volatilidad 2.0 veces la habitual. Revisa el spread en xStation antes de entrar.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "atr_pct": 0.093102,
-      "atr_pct_habitual": 0.047822,
-      "ratio": 1.94685,
-      "antiguedad_min": 1.0172
+      "atr_pct": 0.093451,
+      "atr_pct_habitual": 0.047898,
+      "ratio": 1.951041,
+      "antiguedad_min": 1.018817
      },
      "extra": {}
     },
@@ -7792,7 +7715,7 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje +0): dólar global estable (+0.02%); titulares mixtos (+0).",
+     "why": "Sin sesgo fundamental claro (puntaje +0): dólar global estable (+0.07%).",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -7804,8 +7727,7 @@
      },
      "extra": {
       "factores": [
-       "• dólar global estable (+0.02%)",
-       "• titulares mixtos (+0)"
+       "• dólar global estable (+0.07%)"
       ]
      }
     },
@@ -7839,64 +7761,7 @@
     "calculado_ms": 1797520560375,
     "bloqueada_por_backtest_largo": true
    },
-   "noticias": [
-    {
-     "titulo": "El BOJ se prepara para subir los tipos mientras el yen se mantiene cerca de su mínimo de cuatro meses",
-     "fuente": "IDNFinancials",
-     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPVVRkT0VmVXU5ZkwtOTlLU1lsdlhJYjRmYUN0dEtOQUtRbXZiV2h2ZXdRQTFwS3pld01SY0JILV9rRTRDd0lLdFhJeUtjOC1yQlZXOVRKenZaTUFCQ1ltRjk0WW5zVWZMMG95ZFd4YUVuY1lhNExNd3pDenc1NXFiNnRyeXVFRHliWDVSOFZCa19zUVNrRVViVkxPdld0U3U2TVZOZFFQOURRTDAxY01oY29pU0pZV3JvNl9BMjg5Z0tKSDZjVDgzWFBNcXV0bXdJOUdsUHU0ZG54ZFpKbmJYcVg0cWQ?oc=5",
-     "ms": 1797580800000,
-     "tono": 0
-    },
-    {
-     "titulo": "Yen japonés: la subida de tipos ofrece un impulso limitado frente al Dólar estadounidense – Commerzbank",
-     "fuente": "FXStreet",
-     "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNcjVHSTFSWWZiN045c1Q5VUFDOUdtYkV0SUNIbGNsZzY0ZF9EQWtYSHlZY0dEU1luVExNMWYycy1qWkNHRTVfZzh0NWg2V1VYdDBrVzMxc3V5UUdQVzZMTHlidk42OUdLMFF5dkdZa0dLWEg1TTRKQ3cxLW5IUHNpQzdLQlJjV1dDM3ZpRFdZWm15YWhwdnV0bko4Y0Z2WEVKbUF4SjdwWkE2ZW9hWW9DTU1taHhWRXdNTGJXT010YXQ2MnFmVHNYanl3eHQ0dXpvQ0cxM2NOWUlPZw?oc=5",
-     "ms": 1797580601000,
-     "tono": 0
-    },
-    {
-     "titulo": "Calendario económico: El Banco de Japón sube los tipos de interés",
-     "fuente": "XTB.com",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZk85N0ZSczNEdHFnN3ZkYndMeFJlTFN1aW4yeURvWDRRTFRlQ2dqZUhUQ0tfOFUzNXpuT2lrc1NPQW9JNjlwaWhBWkFCOFpIeFczWFhXUW5ZdzZ5UVFVdjluVnlHZzJzdlFDUm9JNm5CNkZLVzVBZFRnS20tbW1JeTIzLW5KNHBTUlc1N1ByQmRxYUNQMHhnZ1Q0eVVCSE4yOTFpbXNXNnNSZEQyMjUyNDBlSHVKUnctSjJZRW5Jb1dtNmtESFE?oc=5",
-     "ms": 1797579869000,
-     "tono": 0
-    },
-    {
-     "titulo": "Forex Hoy: El Yen japonés cobra fuerza tras la subida del BoJ, el Dólar estadounidense extiende la corrección",
-     "fuente": "FXStreet",
-     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPT3NZNWpNRFp2Umg2ejc1VVNnTm56NF9YR1gxejMyQkNzLVFiekZHS2gzTndGVmNEdU8wMHVzeU03WkcyQW1mYmg3S3BPdXRHN0dFbnhPS0dzZDVyVW9BVlNOVkVreDd0T1YwVWhTMkFwRW43Q2FOd3h6QTM0VVpWWEh2eW50bzlSeE9lbGFGVWRGQnVkek9ZNFkySzQtblNVMVJQUEM4M2UtdmV5dk1tdTdSQnFHUTFFOEJKU0tqd2JCcWFWUTRwdEdHNmxLYS1tSlZTSl84b2FNMGkyYkNhVFpQUQ?oc=5",
-     "ms": 1797577756000,
-     "tono": 0
-    },
-    {
-     "titulo": "El Banco de Japón sube la tasa a 1,50% y el yen apenas reacciona",
-     "fuente": "DiarioBitcoin",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQamIxY1BFdXAxalg2VHdaRDhQVmNybzJZYW9kTWFzRW1hREdFV1pWMmxuRXNfSlA0ZGVEblV4VzJWcDR0NjZWSVJwZ1B5a2ZvQVlOTXV6S3pTVWhHVy1JUUEwcDRkT0RCbk9zRUh1NWFZRFpobTBvLTBWTlNUXzdhNFhYMl8yMW90YklqS21fbFFoRW1JaVJ4b2RMZlJSZUpfSFhOTg?oc=5",
-     "ms": 1797573749000,
-     "tono": 0
-    },
-    {
-     "titulo": "Pronóstico del Precio del USD/JPY: Extiende la corrección tras la política de línea dura del BoJ",
-     "fuente": "FXStreet",
-     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOWlVha1VHd3NoVjl5V3dIM29fd2hLQ3dZMEkycE8tTVpHdXdGZm5FZGJvQWhSSGU4SWNfLTBZU2N0M3pNSjZhRFpXLTh0MjlCWDdHMlhQaDVXblU4MThKQS1kSF9UV0dCTk1pUXNfTDRsMlhLSFU3M3RaUnJTOVQ5Sk4wYXNoRzZ2cW91N2VvbGEyNDZCQ0RRcGdydVdUSExDbHFOQ2tSNmRzZ3o1Z1FZZlMyd0tuNGdaSVdXQk5IMkg1Si1jb1JFVDZ5ZDEtRWpXbm5n?oc=5",
-     "ms": 1797573303000,
-     "tono": 0
-    },
-    {
-     "titulo": "El Banco de Japón subió las tasas de interés al 1,5% por el avance de la inflación y la caída del yen",
-     "fuente": "Infobae",
-     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQTU1Yd2VwRnFsSnY5N3VQR19jSEVKbjljcUFGVHdPbzdpamp1YVlTTWhOcHNMc0VlLVBwRUotZ25Fb2pXeUExS05hMVJTZnhuYnZRMFpkNTFKUUd3ZlBudlFSQkVKc2VrbzRyQjY3ekNHblM1NTdndTRjUm16MkNsRi1lTUxVb3MtQmVYbXhMeGE2eHpYSXdxcnBwelVyYWhBXzg0bFpSSzFGNjBiS09iWlZqLTY2UHRSYXhKVV9EUVVLZk5uZFlNTzBCdUFRc2pkMFJXMXVqak5fWkw1NmdMSW5LONIB_gFBVV95cUxNdjlWc1ZZZmdYQmJhX0pCLUI0Ui1hMlFVcU84N0xRbTR0bE8wemZJM0ZlTUt1YUtaaXNTRUpxMUdzbnp5eS1aWFV5NDBUTXZJT2tuams2eUJlMTRsSW91ejdOZHJxbW4xWDBrUmFSQm5fTjJJWjVJRVU0cVEzYmgzb0RkYk9JWmI3Y01vcm9yZVd5Q2J3allmZEM4WTVUSzBqODFEMmNfOWN5QTdHWlNuSmlWQVhETzBqLU9KbW1HSUEwOXloc3ZOTjNfaV9fcl9SSTlrazlseVVzNk9fN1hsa3N4U2hYNHhJci1jLTA0M2NKbi05eG5WWHVFSDZlZw?oc=5",
-     "ms": 1797571200000,
-     "tono": 0
-    },
-    {
-     "titulo": "Las ganancias del yen frente al dólar tras la decisión del BOJ parecen carecer de convicción -- Market Talk",
-     "fuente": "MarketScreener España",
-     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOQlRJNHRBX1o5V1lwOWVGaDRaME5BN2Mwd1dpY3VxYUJqbDNtYnNobHV6cXQyNFZON2tNMTJQOTVwVldYQUM2U1FRMVROaUl0Qmpzd21uTHpPX1VkMFNSRVZ0WmdzYjdWZzVCZ3FNYm5ZOE1PTnFwX0NqeW9vNjYyc3V3VUV2VEt4NHJheHlQaThFbDIwZzd3NGhKNE54YlNpam9Ga3NCemwwd1pSSEJ3WGkweDN4RTcxUU1SdDA0ZzVmeTJQeVdIUjVnRm1wWUU5Q1hSMTA4Q1loY19ZZ1ExbFRpdENUaU5F?oc=5",
-     "ms": 1797570680000,
-     "tono": 0
-    }
-   ],
+   "noticias": [],
    "estrategias": [
     {
      "estrategia": "tsmom",
