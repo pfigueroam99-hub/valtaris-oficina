@@ -1,5 +1,5 @@
 {
- "generado_ms": 1797656460413,
+ "generado_ms": 1797657360642,
  "usdclp": 1013.2,
  "cuenta": {
   "moneda": "CLP",
@@ -12,11 +12,9 @@
   "titular": "Hoy, por ahora, la mesa no tiene entradas validadas: paciencia",
   "contexto": "Arrancamos con volatilidad normal (VIX 17,39). El dólar global (DXY) va +0,37% y el dólar en Chile cotiza 1.013,20 pesos (+0,00%). S&P 500 +1,46%, tasa 10 años EE. UU. 4,99%.",
   "foco": [
-   "Plata: 43,10 (-1,41% en el día), tendencia lateral, sesgo fundamental neutral. Decisión: no operar.",
    "Petróleo Brent: 90,60 (+0,00% en el día), tendencia alcista, sesgo fundamental neutral. Decisión: no operar.",
-   "Petróleo WTI: 81,60 (+0,11% en el día), tendencia alcista, sesgo fundamental neutral. Decisión: no operar.",
    "Dólar / peso chileno: 1.013,20 (+0,00% en el día), tendencia lateral, sesgo fundamental neutral. Decisión: no operar.",
-   "Bitcoin: 46.909,81 (s/d en el día), tendencia lateral, sesgo fundamental neutral. Decisión: no operar.",
+   "Bitcoin: 46.893,51 (s/d en el día), tendencia lateral, sesgo fundamental neutral. Decisión: no operar.",
    "S&P 500: 7.373,00 (+1,46% en el día), tendencia alcista, sesgo fundamental neutral. Decisión: no operar.",
    "Nasdaq 100: 28.126,00 (s/d en el día), tendencia alcista, sesgo fundamental neutral. Decisión: no operar.",
    "Dólar / yen: 161,78 (+0,17% en el día), tendencia alcista, sesgo fundamental neutral. Decisión: no operar."
@@ -68,8 +66,8 @@
      "especialista": "Camila Rojas",
      "estado": "observacion",
      "aprobadas": [],
-     "decision": "NADA",
-     "texto": "Sin señal: vigilando."
+     "decision": "SIN DATOS",
+     "texto": "Sin datos en esta pasada."
     }
    ],
    "candidatos": [
@@ -110,8 +108,8 @@
      "especialista": "Joaquín Vidal",
      "estado": "observacion",
      "aprobadas": [],
-     "decision": "NADA",
-     "texto": "Sin señal: vigilando."
+     "decision": "SIN DATOS",
+     "texto": "Sin datos en esta pasada."
     }
    ],
    "candidatos": [
@@ -995,791 +993,6 @@
  },
  "activos": [
   {
-   "id": "PLATA",
-   "nombre": "Plata",
-   "activo_xtb": "SILVER",
-   "perfil": "metal",
-   "tradingview": "TVC:SILVER",
-   "binance": null,
-   "cnbc": "@SI.1",
-   "macro_id": "plata",
-   "moneda_precio": "USD",
-   "unidades_por_lote": 5000,
-   "lote_min": 0.01,
-   "fuente": "CNBC",
-   "temporalidad": "15m",
-   "precio_fuente": 43.105,
-   "vela_cerrada_ms": 1797656400000,
-   "consenso": {
-    "decision": "NO OPERAR",
-    "why": "La estrategia principal no tiene señal. El precio está dentro de las bandas: a 2.0 ATR de la superior y 2.8 ATR de la inferior. Sin señal. (Sentimiento (COT) dice comprar: solo contexto, sin backtest, no abre operaciones.)",
-    "confianza": null
-   },
-   "agentes": [
-    {
-     "agent": "bollinger",
-     "name": "Bollinger 3σ",
-     "role": "Estrategia principal · con backtest",
-     "kind": "principal",
-     "rec": "NADA",
-     "why": "El precio está dentro de las bandas: a 2.0 ATR de la superior y 2.8 ATR de la inferior. Sin señal.",
-     "entry": null,
-     "sl": null,
-     "tp": null,
-     "direction": 0,
-     "signal": false,
-     "metrics": {
-      "banda_sup": 43.289823,
-      "media": 43.06525,
-      "banda_inf": 42.840677,
-      "adx": 16.571631,
-      "atr": 0.094204
-     },
-     "extra": {
-      "atr": 0.094204,
-      "bands": {
-       "up": [
-        44.039866,
-        44.067014,
-        44.081391,
-        44.070672,
-        44.083322,
-        44.099866,
-        44.122252,
-        44.137732,
-        44.124109,
-        44.078584,
-        44.017591,
-        43.967149,
-        43.914089,
-        43.892485,
-        43.915176,
-        43.981371,
-        44.001398,
-        44.025355,
-        44.03254,
-        44.0244,
-        44.008991,
-        44.011161,
-        44.001429,
-        43.964333,
-        43.942066,
-        43.911411,
-        43.88115,
-        43.844115,
-        43.753593,
-        43.688592,
-        43.613418,
-        43.412933,
-        43.222051,
-        43.099298,
-        43.046287,
-        43.055705,
-        43.050571,
-        43.039641,
-        43.030464,
-        43.018977,
-        43.024787,
-        43.060891,
-        43.072508,
-        43.104929,
-        43.108343,
-        43.131568,
-        43.129763,
-        43.117597,
-        43.11501,
-        43.092111,
-        43.077183,
-        43.05553,
-        43.039302,
-        43.016811,
-        42.987369,
-        42.985201,
-        42.987683,
-        42.976429,
-        42.965413,
-        42.942527,
-        43.002229,
-        43.038628,
-        43.041554,
-        43.051796,
-        43.055333,
-        43.059937,
-        43.054076,
-        43.041895,
-        43.015525,
-        43.014816,
-        43.042215,
-        43.080269,
-        43.119046,
-        43.137804,
-        43.172373,
-        43.270437,
-        43.375284,
-        43.464909,
-        43.535915,
-        43.568112,
-        43.585027,
-        43.586475,
-        43.581568,
-        43.571912,
-        43.539805,
-        43.50636,
-        43.480564,
-        43.422831,
-        43.369686,
-        43.32322,
-        43.313962,
-        43.313254,
-        43.310339,
-        43.301911,
-        43.296484,
-        43.289823
-       ],
-       "mid": [
-        43.7225,
-        43.71525,
-        43.7005,
-        43.687,
-        43.679,
-        43.672,
-        43.66025,
-        43.64525,
-        43.63525,
-        43.6105,
-        43.5855,
-        43.574,
-        43.5565,
-        43.5295,
-        43.4955,
-        43.459,
-        43.425,
-        43.3945,
-        43.3625,
-        43.3305,
-        43.296,
-        43.2685,
-        43.2405,
-        43.20975,
-        43.1775,
-        43.14975,
-        43.12475,
-        43.1015,
-        43.0665,
-        43.044,
-        43.01875,
-        42.98475,
-        42.9565,
-        42.9395,
-        42.93075,
-        42.92375,
-        42.9145,
-        42.90825,
-        42.90575,
-        42.901,
-        42.8955,
-        42.885,
-        42.87625,
-        42.86175,
-        42.858,
-        42.84525,
-        42.83625,
-        42.828,
-        42.82625,
-        42.814,
-        42.807,
-        42.796,
-        42.78575,
-        42.7805,
-        42.773,
-        42.77225,
-        42.773,
-        42.76475,
-        42.7475,
-        42.737,
-        42.71725,
-        42.70425,
-        42.69475,
-        42.68875,
-        42.67475,
-        42.66975,
-        42.665,
-        42.65625,
-        42.64775,
-        42.6475,
-        42.65275,
-        42.6615,
-        42.6715,
-        42.6755,
-        42.6835,
-        42.70025,
-        42.719,
-        42.74325,
-        42.773,
-        42.79125,
-        42.82575,
-        42.857,
-        42.8785,
-        42.90475,
-        42.93225,
-        42.958,
-        42.97875,
-        42.998,
-        43.0115,
-        43.02375,
-        43.028,
-        43.0385,
-        43.0485,
-        43.05875,
-        43.06725,
-        43.06525
-       ],
-       "lo": [
-        43.405134,
-        43.363486,
-        43.319609,
-        43.303328,
-        43.274678,
-        43.244134,
-        43.198248,
-        43.152768,
-        43.146391,
-        43.142416,
-        43.153409,
-        43.180851,
-        43.198911,
-        43.166515,
-        43.075824,
-        42.936629,
-        42.848602,
-        42.763645,
-        42.69246,
-        42.6366,
-        42.583009,
-        42.525839,
-        42.479571,
-        42.455167,
-        42.412934,
-        42.388089,
-        42.36835,
-        42.358885,
-        42.379407,
-        42.399408,
-        42.424082,
-        42.556567,
-        42.690949,
-        42.779702,
-        42.815213,
-        42.791795,
-        42.778429,
-        42.776859,
-        42.781036,
-        42.783023,
-        42.766213,
-        42.709109,
-        42.679992,
-        42.618571,
-        42.607657,
-        42.558932,
-        42.542737,
-        42.538403,
-        42.53749,
-        42.535889,
-        42.536817,
-        42.53647,
-        42.532198,
-        42.544189,
-        42.558631,
-        42.559299,
-        42.558317,
-        42.553071,
-        42.529587,
-        42.531473,
-        42.432271,
-        42.369872,
-        42.347946,
-        42.325704,
-        42.294167,
-        42.279563,
-        42.275924,
-        42.270605,
-        42.279975,
-        42.280184,
-        42.263285,
-        42.242731,
-        42.223954,
-        42.213196,
-        42.194627,
-        42.130063,
-        42.062716,
-        42.021591,
-        42.010085,
-        42.014388,
-        42.066473,
-        42.127525,
-        42.175432,
-        42.237588,
-        42.324695,
-        42.40964,
-        42.476936,
-        42.573169,
-        42.653314,
-        42.72428,
-        42.742038,
-        42.763746,
-        42.786661,
-        42.815589,
-        42.838016,
-        42.840677
-       ],
-       "close": [
-        43.615,
-        43.47,
-        43.48,
-        43.55,
-        43.49,
-        43.45,
-        43.405,
-        43.395,
-        43.56,
-        43.42,
-        43.42,
-        43.62,
-        43.475,
-        43.265,
-        43.1,
-        42.965,
-        43.005,
-        42.985,
-        42.97,
-        42.97,
-        42.925,
-        42.92,
-        42.92,
-        42.935,
-        42.845,
-        42.895,
-        42.905,
-        42.93,
-        42.86,
-        42.97,
-        42.915,
-        42.94,
-        42.91,
-        42.925,
-        42.925,
-        42.825,
-        42.82,
-        42.86,
-        42.92,
-        42.875,
-        42.815,
-        42.71,
-        42.745,
-        42.645,
-        42.77,
-        42.64,
-        42.725,
-        42.765,
-        42.825,
-        42.725,
-        42.775,
-        42.72,
-        42.705,
-        42.82,
-        42.775,
-        42.81,
-        42.835,
-        42.695,
-        42.575,
-        42.665,
-        42.42,
-        42.45,
-        42.555,
-        42.525,
-        42.49,
-        42.54,
-        42.63,
-        42.59,
-        42.655,
-        42.72,
-        42.88,
-        42.895,
-        42.905,
-        42.9,
-        42.935,
-        43.145,
-        43.21,
-        43.18,
-        43.17,
-        43.03,
-        43.11,
-        43.075,
-        42.985,
-        43.05,
-        43.04,
-        43.055,
-        43.045,
-        42.975,
-        42.925,
-        42.965,
-        42.965,
-        43.105,
-        43.105,
-        43.105,
-        43.105,
-        43.105
-       ]
-      }
-     }
-    },
-    {
-     "agent": "tendencia",
-     "name": "Tendencia",
-     "role": "Contexto · EMA 50/200 + ADX en temporalidad mayor",
-     "kind": "contexto",
-     "rec": "NADA",
-     "why": "Medias cruzadas o precio entre ellas: sin tendencia clara.",
-     "entry": null,
-     "sl": null,
-     "tp": null,
-     "direction": 0,
-     "signal": false,
-     "metrics": {
-      "ema50": 43.009951,
-      "ema200": 43.423405,
-      "adx": 16.165574,
-      "temporalidad": "1h"
-     },
-     "extra": {}
-    },
-    {
-     "agent": "momentum",
-     "name": "Momentum",
-     "role": "Contexto · RSI 14 + MACD",
-     "kind": "contexto",
-     "rec": "NADA",
-     "why": "RSI 59.6 sin extremo confirmado por el MACD.",
-     "entry": null,
-     "sl": null,
-     "tp": null,
-     "direction": 0,
-     "signal": false,
-     "metrics": {
-      "rsi": 59.587688,
-      "macd_hist": -0.00169,
-      "macd_hist_prev": -0.002427
-     },
-     "extra": {}
-    },
-    {
-     "agent": "volatilidad",
-     "name": "Volatilidad",
-     "role": "Filtro · ATR actual vs habitual",
-     "kind": "filtro",
-     "rec": "OK",
-     "why": "Volatilidad normal (0.6 veces la habitual).",
-     "entry": null,
-     "sl": null,
-     "tp": null,
-     "direction": 0,
-     "signal": false,
-     "metrics": {
-      "atr_pct": 0.218546,
-      "atr_pct_habitual": 0.362676,
-      "ratio": 0.602593,
-      "antiguedad_min": 1.0069
-     },
-     "extra": {}
-    },
-    {
-     "agent": "fundamental",
-     "name": "Fundamental",
-     "role": "Contexto · dólar, tasas, riesgo y noticias",
-     "kind": "contexto",
-     "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje -1): el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas.",
-     "entry": null,
-     "sl": null,
-     "tp": null,
-     "direction": 0,
-     "signal": false,
-     "metrics": {
-      "puntaje": -1,
-      "tono_noticias": 0
-     },
-     "extra": {
-      "factores": [
-       "▼ el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas"
-      ]
-     }
-    },
-    {
-     "agent": "sentimiento",
-     "name": "Sentimiento (COT)",
-     "role": "Contexto · posición de fondos y especuladores en futuros",
-     "kind": "contexto",
-     "rec": "COMPRAR",
-     "why": "Los especuladores grandes tienen un neto de +13,9 mil contratos (+12.2% del interés abierto), subiendo 1,3 mil en la semana. Índice COT 3/100 frente a los últimos 3 años (informe del 2026-12-14). Posición muy cargada a ventas: hay espacio para un rebote. Sesgo alcista como contexto.",
-     "entry": null,
-     "sl": null,
-     "tp": null,
-     "direction": 1,
-     "signal": false,
-     "metrics": {
-      "indice_cot": 2.703246,
-      "neto_contratos": 13905.0,
-      "neto_pct_oi": 12.18006,
-      "cambio_semana": 1278.0
-     },
-     "extra": {
-      "serie": [
-       {
-        "fecha": "2025-12-23",
-        "neto": 35884.0
-       },
-       {
-        "fecha": "2025-12-30",
-        "neto": 30063.0
-       },
-       {
-        "fecha": "2026-01-06",
-        "neto": 29271.0
-       },
-       {
-        "fecha": "2026-01-13",
-        "neto": 32060.0
-       },
-       {
-        "fecha": "2026-01-20",
-        "neto": 25214.0
-       },
-       {
-        "fecha": "2026-01-27",
-        "neto": 23703.0
-       },
-       {
-        "fecha": "2026-02-03",
-        "neto": 25877.0
-       },
-       {
-        "fecha": "2026-02-10",
-        "neto": 22955.0
-       },
-       {
-        "fecha": "2026-02-17",
-        "neto": 24003.0
-       },
-       {
-        "fecha": "2026-02-24",
-        "neto": 22260.0
-       },
-       {
-        "fecha": "2026-03-03",
-        "neto": 23338.0
-       },
-       {
-        "fecha": "2026-03-10",
-        "neto": 24578.0
-       },
-       {
-        "fecha": "2026-03-17",
-        "neto": 21881.0
-       },
-       {
-        "fecha": "2026-03-24",
-        "neto": 24673.0
-       },
-       {
-        "fecha": "2026-03-31",
-        "neto": 23904.0
-       },
-       {
-        "fecha": "2026-04-07",
-        "neto": 23417.0
-       },
-       {
-        "fecha": "2026-04-14",
-        "neto": 23562.0
-       },
-       {
-        "fecha": "2026-04-21",
-        "neto": 23720.0
-       },
-       {
-        "fecha": "2026-04-28",
-        "neto": 24160.0
-       },
-       {
-        "fecha": "2026-05-05",
-        "neto": 23892.0
-       },
-       {
-        "fecha": "2026-05-12",
-        "neto": 26111.0
-       },
-       {
-        "fecha": "2026-05-19",
-        "neto": 24671.0
-       },
-       {
-        "fecha": "2026-05-26",
-        "neto": 22223.0
-       },
-       {
-        "fecha": "2026-06-02",
-        "neto": 23926.0
-       },
-       {
-        "fecha": "2026-06-09",
-        "neto": 22214.0
-       },
-       {
-        "fecha": "2026-06-16",
-        "neto": 24544.0
-       },
-       {
-        "fecha": "2026-06-23",
-        "neto": 23751.0
-       },
-       {
-        "fecha": "2026-06-30",
-        "neto": 27368.0
-       },
-       {
-        "fecha": "2026-07-07",
-        "neto": 28015.0
-       },
-       {
-        "fecha": "2026-07-14",
-        "neto": 25074.0
-       },
-       {
-        "fecha": "2026-07-21",
-        "neto": 23465.0
-       },
-       {
-        "fecha": "2026-07-28",
-        "neto": 22217.0
-       },
-       {
-        "fecha": "2026-08-04",
-        "neto": 22280.0
-       },
-       {
-        "fecha": "2026-08-11",
-        "neto": 23646.0
-       },
-       {
-        "fecha": "2026-08-18",
-        "neto": 23625.0
-       },
-       {
-        "fecha": "2026-08-25",
-        "neto": 25261.0
-       },
-       {
-        "fecha": "2026-09-01",
-        "neto": 26739.0
-       },
-       {
-        "fecha": "2026-09-08",
-        "neto": 26049.0
-       },
-       {
-        "fecha": "2026-09-15",
-        "neto": 25326.0
-       },
-       {
-        "fecha": "2026-09-22",
-        "neto": 25444.0
-       },
-       {
-        "fecha": "2026-09-29",
-        "neto": 22083.0
-       },
-       {
-        "fecha": "2026-10-06",
-        "neto": 23153.0
-       },
-       {
-        "fecha": "2026-10-13",
-        "neto": 22631.0
-       },
-       {
-        "fecha": "2026-10-20",
-        "neto": 19795.0
-       },
-       {
-        "fecha": "2026-10-27",
-        "neto": 19703.0
-       },
-       {
-        "fecha": "2026-11-03",
-        "neto": 21251.0
-       },
-       {
-        "fecha": "2026-11-10",
-        "neto": 19364.0
-       },
-       {
-        "fecha": "2026-11-17",
-        "neto": 18291.0
-       },
-       {
-        "fecha": "2026-11-24",
-        "neto": 15839.0
-       },
-       {
-        "fecha": "2026-12-01",
-        "neto": 14527.0
-       },
-       {
-        "fecha": "2026-12-08",
-        "neto": 12627.0
-       },
-       {
-        "fecha": "2026-12-14",
-        "neto": 13905.0
-       }
-      ]
-     }
-    },
-    {
-     "agent": "riesgo",
-     "name": "Riesgo",
-     "role": "Reglas de la cuenta · tamaño",
-     "kind": "riesgo",
-     "rec": "OK",
-     "why": "Reglas en orden. Esperando señal de la estrategia principal.",
-     "entry": null,
-     "sl": null,
-     "tp": null,
-     "direction": 0,
-     "signal": false,
-     "metrics": {},
-     "extra": {}
-    }
-   ],
-   "backtest": {
-    "dias": 100.5,
-    "operaciones": 56,
-    "aciertos_pct": 46.428571,
-    "profit_factor": 1.475935,
-    "resultado_r": 16.254229,
-    "media_r": 0.290254,
-    "max_caida_r": -5.680365,
-    "coste_pct": 0.06,
-    "validada": false,
-    "veredicto": "No validada en 5 años: 982 operaciones, profit factor 0.79, -138 R. Solo observación aunque los últimos 90 días hayan sido buenos.",
-    "calculado_ms": 1797608761054,
-    "bloqueada_por_backtest_largo": true
-   },
-   "noticias": [],
-   "estrategias": [],
-   "sesiones": "Mejor horario para la reversión: Asia (21:00–04:00 hora Chile), 25 operaciones con +10,8 R en 90 días. Más movimiento: Londres + Nueva York (09:00–13:00)."
-  },
-  {
    "id": "BRENT",
    "nombre": "Petróleo Brent",
    "activo_xtb": "OIL",
@@ -2224,16 +1437,16 @@
      "role": "Contexto · EMA 50/200 + ADX en temporalidad mayor",
      "kind": "contexto",
      "rec": "COMPRAR",
-     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 36.9.",
+     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 34.1.",
      "entry": 90.6,
-     "sl": 89.705593,
-     "tp": 92.388814,
+     "sl": 89.707332,
+     "tp": 92.385336,
      "direction": 1,
      "signal": false,
      "metrics": {
-      "ema50": 88.724738,
-      "ema200": 88.180621,
-      "adx": 36.934902,
+      "ema50": 88.74346,
+      "ema200": 88.184909,
+      "adx": 34.109001,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -2263,7 +1476,7 @@
      "role": "Filtro · ATR actual vs habitual",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 361 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 376 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -2273,7 +1486,7 @@
       "atr_pct": 0.1832,
       "atr_pct_habitual": 0.261612,
       "ratio": 0.700274,
-      "antiguedad_min": 361.0069
+      "antiguedad_min": 376.010717
      },
      "extra": {}
     },
@@ -2538,7 +1751,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 361 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 376 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -2634,792 +1847,6 @@
      "why": "Ruptura de canal (Tortugas) (mediano plazo): posición vendedora abierta desde 84,47 con stop en 96,08."
     }
    ],
-   "sesiones": "Todavía no hay una sesión con resultado positivo y operaciones suficientes. Evitar: Asia (21:00–04:00), Londres (04:00–09:00), Londres + Nueva York (09:00–13:00). Más movimiento: Londres + Nueva York (09:00–13:00)."
-  },
-  {
-   "id": "WTI",
-   "nombre": "Petróleo WTI",
-   "activo_xtb": "OIL.WTI",
-   "perfil": "petroleo",
-   "tradingview": "TVC:USOIL",
-   "binance": null,
-   "cnbc": "@CL.1",
-   "macro_id": "wti",
-   "moneda_precio": "USD",
-   "unidades_por_lote": 1000,
-   "lote_min": 0.01,
-   "fuente": "CNBC",
-   "temporalidad": "15m",
-   "precio_fuente": 81.6,
-   "vela_cerrada_ms": 1797656400000,
-   "consenso": {
-    "decision": "NO OPERAR",
-    "why": "La estrategia principal no tiene señal. El precio está dentro de las bandas: a 3.3 ATR de la superior y 3.8 ATR de la inferior. Sin señal. (Tendencia dice comprar, Sentimiento (COT) dice comprar: solo contexto, sin backtest, no abre operaciones.)",
-    "confianza": null
-   },
-   "agentes": [
-    {
-     "agent": "bollinger",
-     "name": "Bollinger 3σ",
-     "role": "Estrategia principal · con backtest",
-     "kind": "principal",
-     "rec": "NADA",
-     "why": "El precio está dentro de las bandas: a 3.3 ATR de la superior y 3.8 ATR de la inferior. Sin señal.",
-     "entry": null,
-     "sl": null,
-     "tp": null,
-     "direction": 0,
-     "signal": false,
-     "metrics": {
-      "banda_sup": 82.060481,
-      "media": 81.5695,
-      "banda_inf": 81.078519,
-      "adx": 10.57925,
-      "atr": 0.138056
-     },
-     "extra": {
-      "atr": 0.138056,
-      "bands": {
-       "up": [
-        81.679987,
-        81.572177,
-        81.503528,
-        81.50133,
-        81.515908,
-        81.515519,
-        81.490085,
-        81.487464,
-        81.487642,
-        81.486977,
-        81.456045,
-        81.395434,
-        81.380721,
-        81.359451,
-        81.402456,
-        81.423496,
-        81.453595,
-        81.470581,
-        81.486832,
-        81.545191,
-        81.562223,
-        81.588224,
-        81.60703,
-        81.633939,
-        81.63307,
-        81.612086,
-        81.59175,
-        81.583321,
-        81.588753,
-        81.589271,
-        81.588704,
-        81.584757,
-        81.559703,
-        81.526055,
-        81.519025,
-        81.517554,
-        81.514486,
-        81.513618,
-        81.541592,
-        81.604932,
-        81.649368,
-        81.782736,
-        81.862365,
-        81.957966,
-        81.981002,
-        81.946365,
-        81.930567,
-        81.896716,
-        81.897152,
-        81.895592,
-        81.874245,
-        81.836598,
-        81.781881,
-        81.722846,
-        81.621893,
-        81.508639,
-        81.39363,
-        81.268381,
-        81.215209,
-        81.264146,
-        81.368516,
-        81.562894,
-        81.695925,
-        81.740174,
-        81.833327,
-        81.968191,
-        82.206828,
-        82.448865,
-        82.650965,
-        82.707871,
-        82.726262,
-        82.743771,
-        82.723204,
-        82.674204,
-        82.603529,
-        82.546161,
-        82.531676,
-        82.475023,
-        82.396371,
-        82.368348,
-        82.336427,
-        82.334873,
-        82.33925,
-        82.346152,
-        82.357427,
-        82.377776,
-        82.346084,
-        82.261519,
-        82.143481,
-        82.101856,
-        82.074957,
-        82.066378,
-        82.070369,
-        82.065731,
-        82.066715,
-        82.060481
-       ],
-       "mid": [
-        81.285,
-        81.261,
-        81.2435,
-        81.2365,
-        81.232,
-        81.212,
-        81.195,
-        81.1895,
-        81.1925,
-        81.1945,
-        81.1865,
-        81.1735,
-        81.1635,
-        81.1525,
-        81.1585,
-        81.1625,
-        81.1705,
-        81.1755,
-        81.1795,
-        81.191,
-        81.199,
-        81.209,
-        81.218,
-        81.2305,
-        81.2435,
-        81.2605,
-        81.268,
-        81.276,
-        81.2735,
-        81.281,
-        81.2855,
-        81.287,
-        81.2945,
-        81.3015,
-        81.299,
-        81.298,
-        81.296,
-        81.2945,
-        81.2825,
-        81.2535,
-        81.2325,
-        81.1925,
-        81.153,
-        81.101,
-        81.0615,
-        81.039,
-        81.0205,
-        81.0005,
-        80.975,
-        80.928,
-        80.884,
-        80.858,
-        80.8285,
-        80.8005,
-        80.765,
-        80.734,
-        80.7125,
-        80.6925,
-        80.6835,
-        80.6925,
-        80.709,
-        80.753,
-        80.795,
-        80.8405,
-        80.885,
-        80.9195,
-        80.974,
-        81.0325,
-        81.1055,
-        81.178,
-        81.246,
-        81.2965,
-        81.3415,
-        81.377,
-        81.4185,
-        81.4675,
-        81.5155,
-        81.5565,
-        81.595,
-        81.6375,
-        81.661,
-        81.6745,
-        81.673,
-        81.6715,
-        81.6675,
-        81.6555,
-        81.6295,
-        81.6015,
-        81.5755,
-        81.5615,
-        81.553,
-        81.5495,
-        81.5525,
-        81.5645,
-        81.5725,
-        81.5695
-       ],
-       "lo": [
-        80.890013,
-        80.949823,
-        80.983472,
-        80.97167,
-        80.948092,
-        80.908481,
-        80.899915,
-        80.891536,
-        80.897358,
-        80.902023,
-        80.916955,
-        80.951566,
-        80.946279,
-        80.945549,
-        80.914544,
-        80.901504,
-        80.887405,
-        80.880419,
-        80.872168,
-        80.836809,
-        80.835777,
-        80.829776,
-        80.82897,
-        80.827061,
-        80.85393,
-        80.908914,
-        80.94425,
-        80.968679,
-        80.958247,
-        80.972729,
-        80.982296,
-        80.989243,
-        81.029297,
-        81.076945,
-        81.078975,
-        81.078446,
-        81.077514,
-        81.075382,
-        81.023408,
-        80.902068,
-        80.815632,
-        80.602264,
-        80.443635,
-        80.244034,
-        80.141998,
-        80.131635,
-        80.110433,
-        80.104284,
-        80.052848,
-        79.960408,
-        79.893755,
-        79.879402,
-        79.875119,
-        79.878154,
-        79.908107,
-        79.959361,
-        80.03137,
-        80.116619,
-        80.151791,
-        80.120854,
-        80.049484,
-        79.943106,
-        79.894075,
-        79.940826,
-        79.936673,
-        79.870809,
-        79.741172,
-        79.616135,
-        79.560035,
-        79.648129,
-        79.765738,
-        79.849229,
-        79.959796,
-        80.079796,
-        80.233471,
-        80.388839,
-        80.499324,
-        80.637977,
-        80.793629,
-        80.906652,
-        80.985573,
-        81.014127,
-        81.00675,
-        80.996848,
-        80.977573,
-        80.933224,
-        80.912916,
-        80.941481,
-        81.007519,
-        81.021144,
-        81.031043,
-        81.032622,
-        81.034631,
-        81.063269,
-        81.078285,
-        81.078519
-       ],
-       "close": [
-        81.16,
-        81.17,
-        81.17,
-        81.15,
-        81.06,
-        80.99,
-        81.05,
-        81.12,
-        81.19,
-        81.17,
-        81.2,
-        81.15,
-        81.08,
-        81.07,
-        81.37,
-        81.32,
-        81.33,
-        81.3,
-        81.32,
-        81.45,
-        81.32,
-        81.37,
-        81.35,
-        81.4,
-        81.32,
-        81.33,
-        81.2,
-        81.28,
-        81.14,
-        81.32,
-        81.29,
-        81.18,
-        81.23,
-        81.21,
-        81.32,
-        81.3,
-        81.29,
-        81.27,
-        81.08,
-        80.87,
-        80.9,
-        80.57,
-        80.56,
-        80.36,
-        80.53,
-        80.88,
-        80.83,
-        80.88,
-        80.63,
-        80.38,
-        80.41,
-        80.66,
-        80.64,
-        80.65,
-        80.61,
-        80.68,
-        80.86,
-        80.87,
-        80.9,
-        81.05,
-        81.23,
-        81.45,
-        81.4,
-        81.27,
-        81.42,
-        81.57,
-        81.92,
-        82.05,
-        82.09,
-        81.83,
-        81.77,
-        81.67,
-        81.54,
-        81.36,
-        81.44,
-        81.66,
-        81.82,
-        81.69,
-        81.67,
-        81.9,
-        81.7,
-        81.72,
-        81.37,
-        81.24,
-        81.34,
-        81.33,
-        81.4,
-        81.49,
-        81.57,
-        81.55,
-        81.6,
-        81.6,
-        81.6,
-        81.6,
-        81.6,
-        81.6
-       ]
-      }
-     }
-    },
-    {
-     "agent": "tendencia",
-     "name": "Tendencia",
-     "role": "Contexto · EMA 50/200 + ADX en temporalidad mayor",
-     "kind": "contexto",
-     "rec": "COMPRAR",
-     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 26.0.",
-     "entry": 81.6,
-     "sl": 80.881876,
-     "tp": 83.036249,
-     "direction": 1,
-     "signal": false,
-     "metrics": {
-      "ema50": 80.625783,
-      "ema200": 80.182363,
-      "adx": 26.024066,
-      "temporalidad": "1h"
-     },
-     "extra": {}
-    },
-    {
-     "agent": "momentum",
-     "name": "Momentum",
-     "role": "Contexto · RSI 14 + MACD",
-     "kind": "contexto",
-     "rec": "NADA",
-     "why": "RSI 54.0 sin extremo confirmado por el MACD.",
-     "entry": null,
-     "sl": null,
-     "tp": null,
-     "direction": 0,
-     "signal": false,
-     "metrics": {
-      "rsi": 54.02625,
-      "macd_hist": -0.003313,
-      "macd_hist_prev": -0.00419
-     },
-     "extra": {}
-    },
-    {
-     "agent": "volatilidad",
-     "name": "Volatilidad",
-     "role": "Filtro · ATR actual vs habitual",
-     "kind": "filtro",
-     "rec": "OK",
-     "why": "Volatilidad normal (0.7 veces la habitual).",
-     "entry": null,
-     "sl": null,
-     "tp": null,
-     "direction": 0,
-     "signal": false,
-     "metrics": {
-      "atr_pct": 0.169187,
-      "atr_pct_habitual": 0.242081,
-      "ratio": 0.698884,
-      "antiguedad_min": 1.0069
-     },
-     "extra": {}
-    },
-    {
-     "agent": "fundamental",
-     "name": "Fundamental",
-     "role": "Contexto · dólar, tasas, riesgo y noticias",
-     "kind": "contexto",
-     "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje +0): el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas; apetito por riesgo: S&P 500 +1.46%.",
-     "entry": null,
-     "sl": null,
-     "tp": null,
-     "direction": 0,
-     "signal": false,
-     "metrics": {
-      "puntaje": 0,
-      "tono_noticias": 0
-     },
-     "extra": {
-      "factores": [
-       "▼ el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas",
-       "▲ apetito por riesgo: S&P 500 +1.46%"
-      ]
-     }
-    },
-    {
-     "agent": "sentimiento",
-     "name": "Sentimiento (COT)",
-     "role": "Contexto · posición de fondos y especuladores en futuros",
-     "kind": "contexto",
-     "rec": "COMPRAR",
-     "why": "Los especuladores grandes tienen un neto de +32,0 mil contratos (+1.7% del interés abierto), bajando 9,9 mil en la semana. Índice COT 0/100 frente a los últimos 3 años (informe del 2026-12-14). Posición muy cargada a ventas: hay espacio para un rebote. Sesgo alcista como contexto.",
-     "entry": null,
-     "sl": null,
-     "tp": null,
-     "direction": 1,
-     "signal": false,
-     "metrics": {
-      "indice_cot": 0.0,
-      "neto_contratos": 32008.0,
-      "neto_pct_oi": 1.733567,
-      "cambio_semana": -9902.0
-     },
-     "extra": {
-      "serie": [
-       {
-        "fecha": "2025-12-23",
-        "neto": 64898.0
-       },
-       {
-        "fecha": "2025-12-30",
-        "neto": 64591.0
-       },
-       {
-        "fecha": "2026-01-06",
-        "neto": 57352.0
-       },
-       {
-        "fecha": "2026-01-13",
-        "neto": 58128.0
-       },
-       {
-        "fecha": "2026-01-20",
-        "neto": 78792.0
-       },
-       {
-        "fecha": "2026-01-27",
-        "neto": 96982.0
-       },
-       {
-        "fecha": "2026-02-03",
-        "neto": 124565.0
-       },
-       {
-        "fecha": "2026-02-10",
-        "neto": 117814.0
-       },
-       {
-        "fecha": "2026-02-17",
-        "neto": 141343.0
-       },
-       {
-        "fecha": "2026-02-24",
-        "neto": 172712.0
-       },
-       {
-        "fecha": "2026-03-03",
-        "neto": 172150.0
-       },
-       {
-        "fecha": "2026-03-10",
-        "neto": 228015.0
-       },
-       {
-        "fecha": "2026-03-17",
-        "neto": 218688.0
-       },
-       {
-        "fecha": "2026-03-24",
-        "neto": 233620.0
-       },
-       {
-        "fecha": "2026-03-31",
-        "neto": 213488.0
-       },
-       {
-        "fecha": "2026-04-07",
-        "neto": 202153.0
-       },
-       {
-        "fecha": "2026-04-14",
-        "neto": 206541.0
-       },
-       {
-        "fecha": "2026-04-21",
-        "neto": 192302.0
-       },
-       {
-        "fecha": "2026-04-28",
-        "neto": 191911.0
-       },
-       {
-        "fecha": "2026-05-05",
-        "neto": 178786.0
-       },
-       {
-        "fecha": "2026-05-12",
-        "neto": 169877.0
-       },
-       {
-        "fecha": "2026-05-19",
-        "neto": 172580.0
-       },
-       {
-        "fecha": "2026-05-26",
-        "neto": 160998.0
-       },
-       {
-        "fecha": "2026-06-02",
-        "neto": 155874.0
-       },
-       {
-        "fecha": "2026-06-09",
-        "neto": 130301.0
-       },
-       {
-        "fecha": "2026-06-16",
-        "neto": 124483.0
-       },
-       {
-        "fecha": "2026-06-23",
-        "neto": 114633.0
-       },
-       {
-        "fecha": "2026-06-30",
-        "neto": 110531.0
-       },
-       {
-        "fecha": "2026-07-07",
-        "neto": 75749.0
-       },
-       {
-        "fecha": "2026-07-14",
-        "neto": 62683.0
-       },
-       {
-        "fecha": "2026-07-21",
-        "neto": 81689.0
-       },
-       {
-        "fecha": "2026-07-28",
-        "neto": 120108.0
-       },
-       {
-        "fecha": "2026-08-04",
-        "neto": 112443.0
-       },
-       {
-        "fecha": "2026-08-11",
-        "neto": 99196.0
-       },
-       {
-        "fecha": "2026-08-18",
-        "neto": 122090.0
-       },
-       {
-        "fecha": "2026-08-25",
-        "neto": 123449.0
-       },
-       {
-        "fecha": "2026-09-01",
-        "neto": 129911.0
-       },
-       {
-        "fecha": "2026-09-08",
-        "neto": 136579.0
-       },
-       {
-        "fecha": "2026-09-15",
-        "neto": 135905.0
-       },
-       {
-        "fecha": "2026-09-22",
-        "neto": 141106.0
-       },
-       {
-        "fecha": "2026-09-29",
-        "neto": 109463.0
-       },
-       {
-        "fecha": "2026-10-06",
-        "neto": 99060.0
-       },
-       {
-        "fecha": "2026-10-13",
-        "neto": 100343.0
-       },
-       {
-        "fecha": "2026-10-20",
-        "neto": 89325.0
-       },
-       {
-        "fecha": "2026-10-27",
-        "neto": 74343.0
-       },
-       {
-        "fecha": "2026-11-03",
-        "neto": 80289.0
-       },
-       {
-        "fecha": "2026-11-10",
-        "neto": 73982.0
-       },
-       {
-        "fecha": "2026-11-17",
-        "neto": 63136.0
-       },
-       {
-        "fecha": "2026-11-24",
-        "neto": 52435.0
-       },
-       {
-        "fecha": "2026-12-01",
-        "neto": 41590.0
-       },
-       {
-        "fecha": "2026-12-08",
-        "neto": 41910.0
-       },
-       {
-        "fecha": "2026-12-14",
-        "neto": 32008.0
-       }
-      ]
-     }
-    },
-    {
-     "agent": "riesgo",
-     "name": "Riesgo",
-     "role": "Reglas de la cuenta · tamaño",
-     "kind": "riesgo",
-     "rec": "OK",
-     "why": "Reglas en orden. Esperando señal de la estrategia principal.",
-     "entry": null,
-     "sl": null,
-     "tp": null,
-     "direction": 0,
-     "signal": false,
-     "metrics": {},
-     "extra": {}
-    }
-   ],
-   "backtest": {
-    "dias": 100.5,
-    "operaciones": 35,
-    "aciertos_pct": 34.285714,
-    "profit_factor": 0.691362,
-    "resultado_r": -8.007726,
-    "media_r": -0.228792,
-    "max_caida_r": -10.75473,
-    "coste_pct": 0.06,
-    "validada": false,
-    "veredicto": "Sin resultado de la prueba de 5 años en este activo: solo observación hasta que la pase.",
-    "calculado_ms": 1797608761054,
-    "bloqueada_por_backtest_largo": true
-   },
-   "noticias": [],
-   "estrategias": [],
    "sesiones": "Todavía no hay una sesión con resultado positivo y operaciones suficientes. Evitar: Asia (21:00–04:00), Londres (04:00–09:00), Londres + Nueva York (09:00–13:00). Más movimiento: Londres + Nueva York (09:00–13:00)."
   },
   {
@@ -3874,9 +2301,9 @@
      "direction": 0,
      "signal": false,
      "metrics": {
-      "ema50": 1015.416593,
+      "ema50": 1015.740901,
       "ema200": null,
-      "adx": 18.6749,
+      "adx": 12.621732,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -3906,7 +2333,7 @@
      "role": "Filtro · ATR actual vs habitual",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 526 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 541 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -3916,7 +2343,7 @@
       "atr_pct": 0.224399,
       "atr_pct_habitual": 0.179501,
       "ratio": 1.250127,
-      "antiguedad_min": 526.0069
+      "antiguedad_min": 541.010717
      },
      "extra": {}
     },
@@ -3964,7 +2391,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 526 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 541 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -4063,11 +2490,11 @@
    "lote_min": 0.01,
    "fuente": "Binance",
    "temporalidad": "15m",
-   "precio_fuente": 46909.81,
-   "vela_cerrada_ms": 1797656400000,
+   "precio_fuente": 46893.51,
+   "vela_cerrada_ms": 1797657300000,
    "consenso": {
     "decision": "NO OPERAR",
-    "why": "La estrategia principal no tiene señal. ADX 46.3 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal.",
+    "why": "La estrategia principal no tiene señal. ADX 45.5 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal.",
     "confianza": null
    },
    "agentes": [
@@ -4077,24 +2504,23 @@
      "role": "Estrategia principal · con backtest",
      "kind": "principal",
      "rec": "NADA",
-     "why": "ADX 46.3 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal.",
+     "why": "ADX 45.5 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "banda_sup": 47935.894156,
-      "media": 46728.7915,
-      "banda_inf": 45521.688844,
-      "adx": 46.323509,
-      "atr": 226.719873
+      "banda_sup": 47821.427845,
+      "media": 46781.9575,
+      "banda_inf": 45742.487155,
+      "adx": 45.531658,
+      "atr": 221.662025
      },
      "extra": {
-      "atr": 226.719873,
+      "atr": 221.662025,
       "bands": {
        "up": [
-        45871.420824,
         45799.248813,
         45747.994951,
         45672.48685,
@@ -4189,10 +2615,10 @@
         48092.624109,
         48070.449818,
         48030.590712,
-        47935.894156
+        47935.894156,
+        47821.427845
        ],
        "mid": [
-        44885.374,
         44843.2235,
         44824.0275,
         44802.064,
@@ -4287,10 +2713,10 @@
         46551.9255,
         46614.321,
         46670.3825,
-        46728.7915
+        46728.7915,
+        46781.9575
        ],
        "lo": [
-        43899.327176,
         43887.198187,
         43900.060049,
         43931.64115,
@@ -4385,10 +2811,10 @@
         45011.226891,
         45158.192182,
         45310.174288,
-        45521.688844
+        45521.688844,
+        45742.487155
        ],
        "close": [
-        44600.51,
         44519.64,
         44816.09,
         44836.44,
@@ -4483,7 +2909,8 @@
         47023.01,
         46981.42,
         46935.26,
-        46909.81
+        46909.81,
+        46893.51
        ]
       }
      }
@@ -4514,16 +2941,16 @@
      "role": "Contexto · RSI 14 + MACD",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "RSI 62.9 sin extremo confirmado por el MACD.",
+     "why": "RSI 62.1 sin extremo confirmado por el MACD.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": -1,
      "signal": false,
      "metrics": {
-      "rsi": 62.889321,
-      "macd_hist": -29.460037,
-      "macd_hist_prev": -19.726666
+      "rsi": 62.1438,
+      "macd_hist": -37.871066,
+      "macd_hist_prev": -29.460037
      },
      "extra": {}
     },
@@ -4540,10 +2967,10 @@
      "direction": 0,
      "signal": false,
      "metrics": {
-      "atr_pct": 0.48331,
-      "atr_pct_habitual": 0.534766,
-      "ratio": 0.903779,
-      "antiguedad_min": 1.0069
+      "atr_pct": 0.472692,
+      "atr_pct_habitual": 0.531211,
+      "ratio": 0.889839,
+      "antiguedad_min": 1.010717
      },
      "extra": {}
     },
@@ -4553,20 +2980,21 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje +0): el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas; apetito por riesgo: Nasdaq +1.92%.",
+     "why": "Sin sesgo fundamental claro (puntaje +1): el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas; apetito por riesgo: Nasdaq +1.92%; titulares mayormente alcistas (+2).",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "puntaje": 0,
-      "tono_noticias": 0
+      "puntaje": 1,
+      "tono_noticias": 2
      },
      "extra": {
       "factores": [
        "▼ el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas",
-       "▲ apetito por riesgo: Nasdaq +1.92%"
+       "▲ apetito por riesgo: Nasdaq +1.92%",
+       "▲ titulares mayormente alcistas (+2)"
       ]
      }
     },
@@ -4831,7 +3259,64 @@
     "calculado_ms": 1797608761054,
     "bloqueada_por_backtest_largo": true
    },
-   "noticias": [],
+   "noticias": [
+    {
+     "titulo": "Precio del Ethereum hoy: actualización en tiempo real al 19 de diciembre",
+     "fuente": "La Nación",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOazAzMk9ocDMyeFRwWExjX0w4QjNWcmZaRGRNVnZLT2FhREdIekNMUmNYMjRWUGpydTNRNjBkR2xVd2hwX0FERUJOWEVET1AyZjFVdUZ4X3JPNU1sWEVVbzAxYUNacEtraWR1dmN0X29KajZtUGt6YWl2RGh5UzVqZmF1Q0RqR3lCd2J4UFNqb3JzQWFuQUFwU1ZxVnFNZ0hreVRvLURWNWJZS3h1NGhrN2FEVnZiMUZUWll6ejdTa0FoZw?oc=5",
+     "ms": 1797652800000,
+     "tono": 0
+    },
+    {
+     "titulo": "PEPE, en $4,2e-06, cruza un nivel aritmético de precio según datos de CMC",
+     "fuente": "CoinMarketCap",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5DYzI0c0Y5MGpGYWNmSXhSdmZyNHl2MVFMdjZqOGxGZVctNjhQRjBNT2dCVWhTaG5JSnZuM0xpQVZEejJQSHNXQUxYbkxuY1B1YldKNl9FbV9GSTZ3VVo3RmQ0M3lvRnNxV0NQR0UtN2VfNFI5?oc=5",
+     "ms": 1797647580000,
+     "tono": 0
+    },
+    {
+     "titulo": "Precio del Bitcoin hoy: actualización en tiempo real al 18 de diciembre",
+     "fuente": "La Nación",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPQ01wYV91TWVBVW1iWkw1ZmY5MEZqS2xYUVVLLUQ1YkN0NzU4NDgyYjJ3d05CNjRoUDQtX01hZDBfZlc3WHZZMnRHVHFOTmM4RGxnWXBvVUFpQnowRkp3SjdQb1d4Q2hxTTlQcXNLaElQYkF4STVwY1lBTlM4QTU2ZTlLbmdXUU5uSlgyR2lXVkNkT3B2cV9sc05kUDNNSTNVZ2VraHdpdHBTRHAyeDZWMFlYbGFkX0tnZGE2TjlNdHU?oc=5",
+     "ms": 1797645600000,
+     "tono": 0
+    },
+    {
+     "titulo": "Las posiciones cortas en el ETF de bitcoin de BlackRock crecieron un 123 % en noviembre",
+     "fuente": "https://fomoera.com/",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8tNFFQN3c5QjFoMC14V1ZQYUtQS0E0SHZJZVVYd0xCOXJtZzAzU1kyTTgwRlBZa1pMSkdTSkZybjI0MUl2SERDUVlaZzJ0OFpKYWQ2ekRvRjNtMVJtOGdMRTJzOHBRSVFxNVE?oc=5",
+     "ms": 1797645300000,
+     "tono": 1
+    },
+    {
+     "titulo": "SOL en $59,19: el movimiento del precio y el volumen negociado, bajo la lupa en los datos de CMC",
+     "fuente": "CoinMarketCap",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBnSDNreU5MeDEybXBtQzB0SzBCanpIa2ljR2FMYmxEVU1UbTA4X1FLcHNya2NiSEh4WEZDQ1VkT3VKT1g2Nk1ZR2JzSmN5dkhhYWVSM19iQTR4YnBGNHJEUEVXck1HWmJRN3hOd2g1SVJRcUhO?oc=5",
+     "ms": 1797643980000,
+     "tono": 0
+    },
+    {
+     "titulo": "ETF de bitcoin: cortos récord en IBIT de BlackRock",
+     "fuente": "Criptotendencias",
+     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE4zdzVtQUtON2c0WW1RaVhOeVBfLWNkWGxPcjlqUXNiNm9vd01oQjN4VEhjcnVtUUhScTlKVzBrd0N6NTRSdUJVeUxLQWd6d0xaQUhZT24wd2JYaDd5Q2w0anZXdFZsUHozVm5yeEFOTVdscUwzZEpv?oc=5",
+     "ms": 1797638491000,
+     "tono": 1
+    },
+    {
+     "titulo": "Bitcoin: ¿dinero para gastar o activo para invertir?",
+     "fuente": "IDNFinancials",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQLWh0dFVQdTJSS2JwOHdJYVN4S1EwWTZ5UkUtN2E2N3pLOWxtc1VManVCQUViMGVOVGdmM3ZHNERoSHUzekdzR19VeXRETUhsSjB6VnA1VWpMNHd6THdEMFRXQ0U5azRtUTBfc0wxZDV0TWVMUUZXWWw2ZU51aEVxR3ZwRW9pQTd4UjZ3bC1RVERITTRZNnctaGphbk9RajhmbzRmaw?oc=5",
+     "ms": 1797638400000,
+     "tono": 0
+    },
+    {
+     "titulo": "Bitcoin rebota 2,70% el 18 de diciembre, pero sigue bajo presión técnica",
+     "fuente": "DiarioBitcoin",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdjhsalEwRndNTDc2WF9TNTJCSjNESWVWQjVpVWRvdnNEMWZwbUxPTlRfVUlqN0owRjJoVWVaa1JqbmdmLWdMSDVNOWliUmcxTjBVbUNYOHdiZXZmMFFDdTAtTmtMeG10d2YtbmJBbnFGbTV6SVlVOXZNMXZ0WVlaUTBfb3A3ekdHS0xjbnVmN202dWhZaVRFanBHRG5iUVlPbUhQTXV6SW9HdWlZVnc?oc=5",
+     "ms": 1797635428000,
+     "tono": 0
+    }
+   ],
    "estrategias": [],
    "sesiones": "Todavía no hay una sesión con resultado positivo y operaciones suficientes. Evitar: Asia (21:00–04:00), Londres (04:00–09:00), Londres + Nueva York (09:00–13:00), Cierre / pausa (18:00–21:00). Más movimiento: Londres + Nueva York (09:00–13:00)."
   },
@@ -4874,10 +3359,10 @@
       "media": 7367.5625,
       "banda_inf": 7348.844214,
       "adx": 33.771094,
-      "atr": 8.353893
+      "atr": 8.353894
      },
      "extra": {
-      "atr": 8.353893,
+      "atr": 8.353894,
       "bands": {
        "up": [
         7276.505095,
@@ -5280,16 +3765,16 @@
      "role": "Contexto · EMA 50/200 + ADX en temporalidad mayor",
      "kind": "contexto",
      "rec": "COMPRAR",
-     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 61.5.",
+     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 61.8.",
      "entry": 7373.0,
-     "sl": 7332.64707,
-     "tp": 7453.70586,
+     "sl": 7334.248282,
+     "tp": 7450.503436,
      "direction": 1,
      "signal": false,
      "metrics": {
-      "ema50": 7232.494462,
-      "ema200": 7196.779847,
-      "adx": 61.531321,
+      "ema50": 7232.883383,
+      "ema200": 7196.854563,
+      "adx": 61.762453,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -5307,8 +3792,8 @@
      "direction": 0,
      "signal": false,
      "metrics": {
-      "rsi": 67.588253,
-      "macd_hist": -3.337374,
+      "rsi": 67.588242,
+      "macd_hist": -3.337373,
       "macd_hist_prev": -3.350914
      },
      "extra": {}
@@ -5329,7 +3814,7 @@
       "atr_pct": 0.113304,
       "atr_pct_habitual": 0.147193,
       "ratio": 0.769764,
-      "antiguedad_min": 1.0069
+      "antiguedad_min": 16.010717
      },
      "extra": {}
     },
@@ -5339,18 +3824,20 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin datos macro disponibles.",
+     "why": "Sin sesgo fundamental claro (puntaje +1): titulares mayormente alcistas (+4).",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "puntaje": 0,
-      "tono_noticias": 0
+      "puntaje": 1,
+      "tono_noticias": 4
      },
      "extra": {
-      "factores": []
+      "factores": [
+       "▲ titulares mayormente alcistas (+4)"
+      ]
      }
     },
     {
@@ -5614,7 +4101,64 @@
     "calculado_ms": 1797608761054,
     "bloqueada_por_backtest_largo": true
    },
-   "noticias": [],
+   "noticias": [
+    {
+     "titulo": "Wall Street extendió su rally y el Nasdaq ganó más del 5% en la semana, pese al traspié de Micron",
+     "fuente": "Ambito",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSlFIRnRKR3pKNnhDVWhwYUx5VkV0LWsxeEozZExxUHQ0b3puU2thVlMtWUMzUWxoNXpqSWZURmJrQzRNS3FTcDdTd3BpbmtzNWt6VWxfbHBSZVA5azAxNVB5TnNYeFhlT2VUNlRHUkJUTXhEeW5tRExTQnlZRzVNSmE5QU10Rm16MzhQMmM1RXNUYUNUNmpIdy1oM3E1R29GcVBVUzJhUFVfNEtwQzcwV0pFMGtJYXEzMlQ4SWg4NGdLcVJlUEQtUdIBzgFBVV95cUxOQnI1YVdwVDJDSHVtSF8wUTNUNzBGZzdCQTBiWXg3MHVNNzJPUWs5U2t5OEhmdVRLYlJmVEdmak4ySnhqd1d6UEtkTlRDMmtMc0Q1YXlLWW9pQUg5cUh0UzJHcnFaRnIzVnF6ZWJIdGpyRnFIUk5ISWNxWHNNZ1ZTYXJ3WVluNWtUT2VGYnQ0TldnZk1NVXROT29wX1FwZWZHREtfOU5nQWc3ZzZTbktYczRfNWpubTY4b0VjQkd3c09yMWRHUzdyM05MRHVNZw?oc=5",
+     "ms": 1797640775000,
+     "tono": 1
+    },
+    {
+     "titulo": "Wall Street cierra al alza y Anthropic supera los 2 billones de dólares en valor",
+     "fuente": "LatinUS",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNbTZFdFRWRVpYOEpncWtFYlpIVFhRZTJKLTgzN2trTVJVdEFlcDhpcUx1eHJBQ3o3My0xZEZwbmJMM1FvZ2VKV1cwT3VvTHJma2NuQ09uRml1YVRBY09mdjZ2TGtNWG5KMGg4N29zTUNiZG1BcTlIV1Z1U2tOZ2xqZkRxTk9Vek9QZm1DOTU1emdmTlpEWkhBQ3Q4VG9SUGVPU1FtZUNET1lLOVdGMkdwQjVaRGZRU0wxWlp5dkc2TVlDWGxFU3BFQThNNA?oc=5",
+     "ms": 1797638091000,
+     "tono": 1
+    },
+    {
+     "titulo": "‘Fiesta’ para Wall Street: Nasdaq sube 5.5% semanal; BMV avanza más de 1%",
+     "fuente": "El Financiero",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQajNiazBXcnJnRGc4eVhYaHZaeElURzY5ai1rMmN5LUxwd2Z6cjNjTExycXlkOWZIaV8ydFNSQ1FpOTJSYnpQOWNia3ROdTBPQkY4UXJETUU2cWFUTFRjb0h5c242eXI4Rk80a2ZXbjBja0gtT3RvVXduZi14VFNSZzRneF9GZXpWVVdpa2dMTnJ1SW1YLVFlQ3JYODJzcTJDQ1phRlFteUFiLXhnVTV1VFRvVGtTNXBfNkxoUXpQNVNheWxZQWc?oc=5",
+     "ms": 1797637736000,
+     "tono": 1
+    },
+    {
+     "titulo": "Wall Street cierra en verde y Anthropic subió un 12,78%",
+     "fuente": "Banca y Negocios",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQdTVTYkxNWlhsWWpZUDNPZGFrbTJkTklzTVRsWkMyOUd6ZUdMN3RPV25QNmxRcGcxZV8wSk92bmVjZWxEbXZBdGVDXzdBay1aV0xfQThQbkVzekQzSkU2T01mcWhqQmVUcXFlek9ENnlweFl6Q3hSREdOSk1ZYVVUS0Z6Z2NKN3pJQnpfNl9MRlBhLU41T0tLXzRTdVJsT3hTUVE?oc=5",
+     "ms": 1797634093000,
+     "tono": 0
+    },
+    {
+     "titulo": "Las dudas sobre Nvidia ponen en jaque al S&P 500... y a todo Wall Street",
+     "fuente": "Estrategias de Inversión",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNWWVGNzRXTTNPY1c2c1BNcklsOWJTLWY4c0t0NjF6LWNTeDZzWXE0bzNGMDJ2RG5vN1NhQ1lqaDB2TWxnOUFXM1lWVEtmcXhBdGduQ2hOb3ExY3lVUGlzQVZBb0VqRy0yaGd2THo4RXZ2UHJhdjhMYnpvN01FZXJaZnkxbFFrbWhDYUhNWkxVRG1Ca211ZU1qOW1JWWtCdnJ3Sm9SVFRBZUhzRHBCcGxrN1FINVdvbXdfd21GRW5rVy1HY0hB0gGgAUFVX3lxTE8wODRYc1FuUFdHdThTN3VSeU0wVzBnRmlsRGRPS041SUx5R25iY2JLcEFvZmF4RjM0b2h1UDhMWVl2Yjg5UEV0V3JWX3JkYWlYOWFJNGxGcGFCcjZ5blBCUGdrR3VQeFdvR25nNmhMNUlMX1ViUTE2RW15MkJHSW9XYUNZbURVOF83clpjM3daSFNKc0k0UmZrLTYzMTREUlk?oc=5",
+     "ms": 1797631800000,
+     "tono": 0
+    },
+    {
+     "titulo": "Wall Street prolonga el rebote y el Nasdaq se dispara un 5,51% en la semana",
+     "fuente": "El Boletín",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNMFBXazd5LVF4bHhYZk5EVFE3X2xFQlJzem9qLTB3dDB6VkxyZWU1X3VHTnRrUHFUWFFNY2tQa1d3aTVmSFV5bl9wMVpaOWFEa3k0bk5BYlpUZktZeFlJNVNqV1J3R0syNlJ5RDMyNUhvMEdMUm55OHhFN0dsU3dzRlRoaDdhSmpIeUlYSmZPdTE4U1VpSVJYOWN6aG4tR0pEZEHSAacBQVVfeXFMTk1xZGgtRDdXSGxyZkQ5ODZyUkN6M1AxNVI5dUZTMUd0d1NLM3NaQUFzTVRvU0g1cG5Gc3lsZTYwRDluTkpLaWNaNGg5TG12V1BqSHl0blVHcHJnbWo3NWtoU0tMLXd3YnZwb2xVSmFtT1ZBYm9ia0FYaFQ4NFAtTm9QcDVBTVRtLUJKR1dnZnNybmxwOHEtYlgzVEUtNl9mYWlZMmxOcG8?oc=5",
+     "ms": 1797630647000,
+     "tono": 0
+    },
+    {
+     "titulo": "Riesgo país de Argentina baja a 805 puntos y acciones repuntan; Wall Street y el swap con EE. UU. impulsan…",
+     "fuente": "Columna Digital",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPRWZ3eWVzNzBTUnRyZWxUOUNfTWEtUDlweTVWWlk1V2JKTDBIdnl6QXQxZUJfc1E5YlpMcVZqa2lOczZYMkp3QjM3THpGaE4xWlZhTUFWTXc3Zk9VNng5UVR0ODdjWHhRNG1ESFczcnZjV1I3XzU1SEVpOFFoT04tUGxkcnY3bUs4eWE1ZWpCckFWeEdEQ2V4bzhkMA?oc=5",
+     "ms": 1797630305000,
+     "tono": 0
+    },
+    {
+     "titulo": "Wall Street supera la decepción de Micron y prolonga ganancias en un ‘triple witching’ récord",
+     "fuente": "Bloomberg Línea",
+     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQcUktdDVOUTFTSi1Gc1dNQTZkSHoxZVBvU0tvVjdHSlpDbV9pVXp5TEwyNHFuLXBNU3R5VGdmUi05Y3VlZElpZ3Vla2tsdUpHaW1rbTl3S1A4SS1ZX0FwQmo5TEs1VDF3dWdKdmtOZFU3dkRUWm1zdjFnMUpHbTRZV20tWDZ0eExMbVVyN1pkQWFvcDg5cHJETWJ3dU9fYkJ0c20wbjZlakpTNzVOMzVYTGR3aUFDU1B1MUtXNEI5WXlBcTViQlk1UVlpZUk0NEXSAeMBQVVfeXFMTkRRTXBSMlJENUtfdDlSUDFxazFVYjh4eURTanhYcVI0andYQkI0YkhoWW5vQUR5QUJwZjdvUGt4RkhCYzQtc0w4R0ZHZktPUng0aDJMZlRzbUxYOTJlR1JONHJkLVc0NkdTWWtjQVNxOXMtSEZDTVlEVV9hMzZRQUJ1bXdCVGVUT3hxOTMwUFZzT2xqckJ3U204bG5fZFF4cWRROElPVFJyd3Jod2pkNGV4MHEzTFBFM095TmdjYnZTMVg1YkR4Wk9WZUs0bENsem1HdS11OWdYR3h1bUlxSVJzdW8?oc=5",
+     "ms": 1797630057000,
+     "tono": 1
+    }
+   ],
    "estrategias": [
     {
      "estrategia": "rsi2",
@@ -6082,16 +4626,16 @@
      "role": "Contexto · EMA 50/200 + ADX en temporalidad mayor",
      "kind": "contexto",
      "rec": "COMPRAR",
-     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 52.7.",
+     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 55.6.",
      "entry": 28126.0,
-     "sl": 27936.299371,
-     "tp": 28505.401259,
+     "sl": 27929.108063,
+     "tp": 28519.783874,
      "direction": 1,
      "signal": false,
      "metrics": {
-      "ema50": 27468.52514,
-      "ema200": 26998.546731,
-      "adx": 52.734801,
+      "ema50": 27445.333444,
+      "ema200": 26989.578005,
+      "adx": 55.607028,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -6131,7 +4675,7 @@
       "atr_pct": 0.140566,
       "atr_pct_habitual": 0.213229,
       "ratio": 0.659227,
-      "antiguedad_min": 1.0069
+      "antiguedad_min": 16.010717
      },
      "extra": {}
     },
@@ -6141,7 +4685,7 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin datos macro disponibles.",
+     "why": "Sin sesgo fundamental claro (puntaje +0): titulares mixtos (+0).",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -6152,7 +4696,9 @@
       "tono_noticias": 0
      },
      "extra": {
-      "factores": []
+      "factores": [
+       "• titulares mixtos (+0)"
+      ]
      }
     },
     {
@@ -6185,7 +4731,64 @@
     "calculado_ms": 1797592560531,
     "bloqueada_por_backtest_largo": true
    },
-   "noticias": [],
+   "noticias": [
+    {
+     "titulo": "Wall Street extendió su rally y el Nasdaq ganó más del 5% en la semana, pese al traspié de Micron",
+     "fuente": "Ambito",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSlFIRnRKR3pKNnhDVWhwYUx5VkV0LWsxeEozZExxUHQ0b3puU2thVlMtWUMzUWxoNXpqSWZURmJrQzRNS3FTcDdTd3BpbmtzNWt6VWxfbHBSZVA5azAxNVB5TnNYeFhlT2VUNlRHUkJUTXhEeW5tRExTQnlZRzVNSmE5QU10Rm16MzhQMmM1RXNUYUNUNmpIdy1oM3E1R29GcVBVUzJhUFVfNEtwQzcwV0pFMGtJYXEzMlQ4SWg4NGdLcVJlUEQtUdIBzgFBVV95cUxOQnI1YVdwVDJDSHVtSF8wUTNUNzBGZzdCQTBiWXg3MHVNNzJPUWs5U2t5OEhmdVRLYlJmVEdmak4ySnhqd1d6UEtkTlRDMmtMc0Q1YXlLWW9pQUg5cUh0UzJHcnFaRnIzVnF6ZWJIdGpyRnFIUk5ISWNxWHNNZ1ZTYXJ3WVluNWtUT2VGYnQ0TldnZk1NVXROT29wX1FwZWZHREtfOU5nQWc3ZzZTbktYczRfNWpubTY4b0VjQkd3c09yMWRHUzdyM05MRHVNZw?oc=5",
+     "ms": 1797640775000,
+     "tono": 1
+    },
+    {
+     "titulo": "Wall Street prolonga el rebote y el Nasdaq se dispara un 5,51% en la semana",
+     "fuente": "El Boletín",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNMFBXazd5LVF4bHhYZk5EVFE3X2xFQlJzem9qLTB3dDB6VkxyZWU1X3VHTnRrUHFUWFFNY2tQa1d3aTVmSFV5bl9wMVpaOWFEa3k0bk5BYlpUZktZeFlJNVNqV1J3R0syNlJ5RDMyNUhvMEdMUm55OHhFN0dsU3dzRlRoaDdhSmpIeUlYSmZPdTE4U1VpSVJYOWN6aG4tR0pEZEHSAacBQVVfeXFMTk1xZGgtRDdXSGxyZkQ5ODZyUkN6M1AxNVI5dUZTMUd0d1NLM3NaQUFzTVRvU0g1cG5Gc3lsZTYwRDluTkpLaWNaNGg5TG12V1BqSHl0blVHcHJnbWo3NWtoU0tMLXd3YnZwb2xVSmFtT1ZBYm9ia0FYaFQ4NFAtTm9QcDVBTVRtLUJKR1dnZnNybmxwOHEtYlgzVEUtNl9mYWlZMmxOcG8?oc=5",
+     "ms": 1797630647000,
+     "tono": 0
+    },
+    {
+     "titulo": "El riesgo país bajó a 798 puntos: jornada positiva para los mercados",
+     "fuente": "FM Luzu 92.3",
+     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1TTW9HOFJhTHRMdWh1U1Y1WWZ0eXBWWnM2U0haRDhRMHpqTm1sNlJGaU5QQWFFX3phby0ybmlCNGNEU0VldU1CdWx5eTRUN3VNbTM3ZlRkVWpxRGNra2ROXzFqS3EtbTRaQ0tkTlB6V0pWVjg?oc=5",
+     "ms": 1797629947000,
+     "tono": 0
+    },
+    {
+     "titulo": "Wall Street sube por tercer día: el S&P 500 gana 1.46% con Carnival y Darden; Micron y Nike caen más de 6%",
+     "fuente": "Comercio TV",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOcU56SzJfdXVBMWw4X2paSTBrZGlWelBTaVVCQ2FaZk9TQml4d2czNEJTWm93UkhZel9WdVZZM0dKTDdydmRCY2xnVWdUdTMzV1FGRWh3U0x4dU9lSFFrRldsbVdwbjVpWmE3bzhUalY1NlNjZnphZEtPN2U0WGZMc1NaV2ZwQQ?oc=5",
+     "ms": 1797629593000,
+     "tono": 0
+    },
+    {
+     "titulo": "BMV y Wall Street hoy: así abren las bolsas este 18 de diciembre de 2026",
+     "fuente": "EL CEO",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOV2c4X2E5TV9ZUndVY3l2cUdiLWJDWURSMnF1YVo2dDFzZXVfcFg1NTlHZ1FVYnZJRXBZa0phTENPbGR4S1BpeUxqTllJeUZ2Mk5wVm04YkhBWlZNdmlwUDNIclp3MVBzSlduOWV2d01ySHlNXzV5UFRpOUJRVVRCTUVFQktlbm1rMkpSZg?oc=5",
+     "ms": 1797629406000,
+     "tono": 0
+    },
+    {
+     "titulo": "Anthropic: Wall Street ve US$1 billón y la regulación avanza",
+     "fuente": "El Ecosistema Startup",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPcnBTZXoybXdNanVDUnJrR2tMeTZxUHZ6M3VCMkVfWkctc3p1YTlOQkpvaUk2TnR0dEdMb291WURtSUV3dVctbnJBZndOU0RidFBfWTI0ZHRYS2M4UzNwLXIxZ2thSGIxZVlFOWNxeTdFVzRCNXpJdTBnY3VmLWkxbV83LUdDVkRwWFd1d2I3MUZMTjQ?oc=5",
+     "ms": 1797628005000,
+     "tono": 0
+    },
+    {
+     "titulo": "Wall Street: El Dow Jones, el Nasdaq 100 y S&P 500 extienden sus ganancias por tercera jornada consecutiva",
+     "fuente": "FXStreet",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOZjVaT1kyeEZTcUY2cWZOMTRtOVpTRWw3Ni1peDJkenFUbEpGV01NejEzTXppV1hhMVEtaVpkRXdpZUVSM1RkbGN5NTNrVUhJR0szaGlZQTZyZ0M5VmViSzFJckJIUnlqcEZhUFRIeWZKRXhMeV9qVFlObFQxaHVsa2dPR0U0WHprdFVnUUVYcVVpUjN3aG5ndENaWEdaTW5sTEhmdC0tLUdkSlE2UlREWUM1MS0wdzhlNlMtSE9ab3JYSlRSb0xZVm90QkRrdw?oc=5",
+     "ms": 1797616935000,
+     "tono": 0
+    },
+    {
+     "titulo": "Anthropic alcanza máximo histórico mientras Wall Street cae, horas antes de una compra en el índice de 18.7 mil millones de dólares",
+     "fuente": "BeInCrypto",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQM085UXFtZVljRGRxaEtOc3ZTbUtJRFI1WGFFc1d0dkk2S3c2VF9Yc0RfdlIweDl3bVI0NU5OY2stUEhCUjFsUDliNm1iei1VVFZTTHdXbUN1Z2VVV3g1dl9OdkU4Q2d0NjBBaUFGVUdqUkFwb2luWFY3NzI0c1hBcEhjMVVnREpsZzRJ?oc=5",
+     "ms": 1797616140000,
+     "tono": -1
+    }
+   ],
    "estrategias": [
     {
      "estrategia": "rsi2",
@@ -6653,16 +5256,16 @@
      "role": "Contexto · EMA 50/200 + ADX en temporalidad mayor",
      "kind": "contexto",
      "rec": "COMPRAR",
-     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 22.5.",
+     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 23.0.",
      "entry": 161.78,
-     "sl": 161.424975,
-     "tp": 162.49005,
+     "sl": 161.445629,
+     "tp": 162.448743,
      "direction": 1,
      "signal": false,
      "metrics": {
-      "ema50": 161.612802,
-      "ema200": 161.458478,
-      "adx": 22.490141,
+      "ema50": 161.611913,
+      "ema200": 161.45834,
+      "adx": 23.011777,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -6692,7 +5295,7 @@
      "role": "Filtro · ATR actual vs habitual",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 421 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 436 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -6702,7 +5305,7 @@
       "atr_pct": 0.040492,
       "atr_pct_habitual": 0.052968,
       "ratio": 0.764458,
-      "antiguedad_min": 421.0069
+      "antiguedad_min": 436.010717
      },
      "extra": {}
     },
@@ -6735,7 +5338,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 421 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 436 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -6849,7 +5452,15 @@
  "errores": [
   {
    "id": "ORO",
-   "error": "Ninguna fuente respondió para ORO · CNBC: 'barData'"
+   "error": "Ninguna fuente respondió para ORO · CNBC: HTTP Error 503: Service Unavailable"
+  },
+  {
+   "id": "PLATA",
+   "error": "Ninguna fuente respondió para PLATA · CNBC: HTTP Error 503: Service Unavailable"
+  },
+  {
+   "id": "WTI",
+   "error": "Ninguna fuente respondió para WTI · CNBC: 'barData'"
   }
  ],
  "comite": {
