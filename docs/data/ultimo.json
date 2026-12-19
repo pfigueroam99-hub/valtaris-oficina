@@ -1,5 +1,5 @@
 {
- "generado_ms": 1797658260902,
+ "generado_ms": 1797659160820,
  "usdclp": 1013.2,
  "cuenta": {
   "moneda": "CLP",
@@ -17,7 +17,7 @@
    "Petróleo Brent: 90,60 (+0,00% en el día), tendencia alcista, sesgo fundamental neutral. Decisión: no operar.",
    "Petróleo WTI: 81,60 (+0,11% en el día), tendencia alcista, sesgo fundamental neutral. Decisión: no operar.",
    "Dólar / peso chileno: 1.013,20 (+0,00% en el día), tendencia lateral, sesgo fundamental neutral. Decisión: no operar.",
-   "Bitcoin: 46.973,42 (s/d en el día), tendencia lateral, sesgo fundamental neutral. Decisión: no operar.",
+   "Bitcoin: 46.973,29 (s/d en el día), tendencia lateral, sesgo fundamental neutral. Decisión: no operar.",
    "S&P 500: 7.373,00 (+1,46% en el día), tendencia alcista, sesgo fundamental neutral. Decisión: no operar.",
    "Nasdaq 100: 28.126,00 (s/d en el día), tendencia alcista, sesgo fundamental neutral. Decisión: no operar.",
    "Dólar / yen: 161,78 (+0,17% en el día), tendencia alcista, sesgo fundamental neutral. Decisión: no operar."
@@ -1440,16 +1440,16 @@
      "role": "Contexto · EMA 50/200 + ADX en temporalidad mayor",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sesgo bajista pero débil (ADX 14.9 < 20).",
+     "why": "Sesgo bajista pero débil (ADX 15.2 < 20).",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": -1,
      "signal": false,
      "metrics": {
-      "ema50": 3685.280152,
-      "ema200": 3707.109389,
-      "adx": 14.92359,
+      "ema50": 3685.443273,
+      "ema200": 3707.236753,
+      "adx": 15.179217,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -1478,8 +1478,8 @@
      "name": "Volatilidad",
      "role": "Filtro · ATR actual vs habitual",
      "kind": "filtro",
-     "rec": "OK",
-     "why": "Volatilidad normal (0.6 veces la habitual).",
+     "rec": "VETO",
+     "why": "Los datos tienen 46 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -1489,7 +1489,7 @@
       "atr_pct": 0.120325,
       "atr_pct_habitual": 0.197568,
       "ratio": 0.609029,
-      "antiguedad_min": 31.01505
+      "antiguedad_min": 46.013683
      },
      "extra": {}
     },
@@ -1752,8 +1752,8 @@
      "name": "Riesgo",
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
-     "rec": "OK",
-     "why": "Reglas en orden. Esperando señal de la estrategia principal.",
+     "rec": "BLOQUEADO",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 46 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -2290,9 +2290,9 @@
      "direction": 0,
      "signal": false,
      "metrics": {
-      "ema50": 43.001426,
-      "ema200": 43.414343,
-      "adx": 15.606942,
+      "ema50": 43.01461,
+      "ema200": 43.424856,
+      "adx": 18.162224,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -2321,8 +2321,8 @@
      "name": "Volatilidad",
      "role": "Filtro · ATR actual vs habitual",
      "kind": "filtro",
-     "rec": "OK",
-     "why": "Volatilidad normal (0.6 veces la habitual).",
+     "rec": "VETO",
+     "why": "Los datos tienen 46 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -2332,7 +2332,7 @@
       "atr_pct": 0.218546,
       "atr_pct_habitual": 0.362676,
       "ratio": 0.602593,
-      "antiguedad_min": 31.01505
+      "antiguedad_min": 46.013683
      },
      "extra": {}
     },
@@ -2595,8 +2595,8 @@
      "name": "Riesgo",
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
-     "rec": "OK",
-     "why": "Reglas en orden. Esperando señal de la estrategia principal.",
+     "rec": "BLOQUEADO",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 46 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -3126,16 +3126,16 @@
      "role": "Contexto · EMA 50/200 + ADX en temporalidad mayor",
      "kind": "contexto",
      "rec": "COMPRAR",
-     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 37.2.",
+     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 42.3.",
      "entry": 90.6,
-     "sl": 89.714,
-     "tp": 92.372,
+     "sl": 89.738309,
+     "tp": 92.323382,
      "direction": 1,
      "signal": false,
      "metrics": {
-      "ema50": 88.762373,
-      "ema200": 88.189303,
-      "adx": 37.206448,
+      "ema50": 88.782578,
+      "ema200": 88.197765,
+      "adx": 42.292659,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -3165,7 +3165,7 @@
      "role": "Filtro · ATR actual vs habitual",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 391 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 406 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -3175,7 +3175,7 @@
       "atr_pct": 0.1832,
       "atr_pct_habitual": 0.261612,
       "ratio": 0.700274,
-      "antiguedad_min": 391.01505
+      "antiguedad_min": 406.013683
      },
      "extra": {}
     },
@@ -3440,7 +3440,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 391 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 406 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -3466,6 +3466,13 @@
    },
    "noticias": [
     {
+     "titulo": "Precio del Crudo Brent Hoy. Cotización en Tiempo Real",
+     "fuente": "Mundo Petróleo",
+     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5IejJ2R0M5aHlXTmtLZzhZZTh6UkRWRkVWRTFFeUVOckhmQUo3dXQ1ZVZXRmxvWlE3YW5WOGJOX0R4cE5HUE8tV01xVG5RZUlFQ01lLUc3Y1ZWbHV0SGZmUGpMYw?oc=5",
+     "ms": 1797652109000,
+     "tono": 0
+    },
+    {
      "titulo": "Petróleo repunta en la semana por ataques en Ormuz",
      "fuente": "Extra News Mundo",
      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBxczJ4T3A1LUdQZUVSNlVIbV9YMjhPcUJ5Y3JKMnB6WHBkTnZNdlhoRTMwbG00c25yZnRESXZJam1lTmh6UnRGY2hHRm9KVHFqNzIzMlNsUW1zWUpDTDQzSnY4enFaMTh2LWhqX2FzY1lPMVk?oc=5",
@@ -3473,25 +3480,11 @@
      "tono": 1
     },
     {
-     "titulo": "Precio del Crudo Brent Hoy. Cotización en Tiempo Real",
-     "fuente": "Mundo Petróleo",
-     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5IejJ2R0M5aHlXTmtLZzhZZTh6UkRWRkVWRTFFeUVOckhmQUo3dXQ1ZVZXRmxvWlE3YW5WOGJOX0R4cE5HUE8tV01xVG5RZUlFQ01lLUc3Y1ZWbHV0SGZmUGpMYw?oc=5",
-     "ms": 1797609490000,
-     "tono": 0
-    },
-    {
      "titulo": "¡PETRÓLEO EN CIFRAS! Verifica los valores referencia del Brent, WTI, Cesta Opep y crudo venezolano || #18DIC",
      "fuente": "Howl.Link",
      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1jVHlRUUNhaUxlVk5DOGRfOGxFNVFkUEdoVFdtX3lSbWppa2xUalpKU1BEd08yeUQzd1B3?oc=5",
      "ms": 1797586910000,
      "tono": 0
-    },
-    {
-     "titulo": "¡DÓLAR SUBE SOLO UN PUNTO! Se mantiene la tendencia estable de la divisa americana a tasa oficial del BCV || #18DIC",
-     "fuente": "Howl.Link",
-     "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5OVFp3YTBsR2RXeHd0NjduRDRUTG9xblVHQWlTNk5DSmVuZTA2SE9TV2pkN2c3ZE1tYllj?oc=5",
-     "ms": 1797585996000,
-     "tono": 1
     },
     {
      "titulo": "El Brent rebota a 87,75 $ mientras Ormuz se queda en un solo tránsito",
@@ -3515,10 +3508,17 @@
      "tono": 0
     },
     {
-     "titulo": "¡EL DÓLAR PERMANECE ESTABLE! Sigue en el mismo valor desde el pasado viernes con variaciones muy minúsculas || #17DIC",
-     "fuente": "Howl.Link",
-     "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1iV2l6QmtEUUdCLVBuOFM0ZS1CS055RE0zVFJrdkdIWDNGUUdTQ1JOcVpISDE5QnFaV1Zn?oc=5",
-     "ms": 1797499778000,
+     "titulo": "El petróleo sube por los ataques de Irán: ¿adiós a la gasolina barata?",
+     "fuente": "Euribor.com.es",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOeDYwQUkyRWdyX1R1bml1V0FySTRBd3kxWGVENGhGalJaWVFuYnphRFo4Mk83OThzaldfUDZkZWYyeUwzSUR6U0lyT0JlVzV2dlVWeVZBYWtFUnJBZzZwbXZLc0lxTTBEX0lwTVVpanZESlo5Mk5KOG1SMWFDQndBSE1n?oc=5",
+     "ms": 1797495640000,
+     "tono": 1
+    },
+    {
+     "titulo": "La AIE prevé un exceso de petróleo de 3,8 millones de b/d en 2027: la oferta crece 6,6 y la demanda suma 2",
+     "fuente": "MONCLOA.COM",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQNTBXN0FrU0Zmdi1ibVFTVlpnSHVYN2U2RTY0MjZqSzNQdXFYM1Nkd09lODlHbDVHbHlqeUt5RU9MamUzRURfN2h0X1N2UEFhVHhRakZWOEdrZU5KQVU3QzRURUszbUhnX3hib2xsUjc3c1NmWjBDOXBsWUVxaHRWM2FISks?oc=5",
+     "ms": 1797494815000,
      "tono": 0
     }
    ],
@@ -3983,16 +3983,16 @@
      "role": "Contexto · EMA 50/200 + ADX en temporalidad mayor",
      "kind": "contexto",
      "rec": "COMPRAR",
-     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 26.6.",
+     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 28.1.",
      "entry": 81.6,
-     "sl": 80.879814,
-     "tp": 83.040371,
+     "sl": 80.90575,
+     "tp": 82.988499,
      "direction": 1,
      "signal": false,
      "metrics": {
-      "ema50": 80.638616,
-      "ema200": 80.196912,
-      "adx": 26.632177,
+      "ema50": 80.658713,
+      "ema200": 80.20918,
+      "adx": 28.075728,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -4021,8 +4021,8 @@
      "name": "Volatilidad",
      "role": "Filtro · ATR actual vs habitual",
      "kind": "filtro",
-     "rec": "OK",
-     "why": "Volatilidad normal (0.7 veces la habitual).",
+     "rec": "VETO",
+     "why": "Los datos tienen 46 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -4032,7 +4032,7 @@
       "atr_pct": 0.169187,
       "atr_pct_habitual": 0.242081,
       "ratio": 0.698884,
-      "antiguedad_min": 31.01505
+      "antiguedad_min": 46.013683
      },
      "extra": {}
     },
@@ -4296,8 +4296,8 @@
      "name": "Riesgo",
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
-     "rec": "OK",
-     "why": "Reglas en orden. Esperando señal de la estrategia principal.",
+     "rec": "BLOQUEADO",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 46 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -4323,6 +4323,13 @@
    },
    "noticias": [
     {
+     "titulo": "El precio de los combustibles podría reducirse en el 2027,pero es un pronóstico con alta incertidumbre",
+     "fuente": "Revista SUMMA",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPcGJVOUhpcHFSMVFzUlFJM0FUZ21EY3FDODdfQTZTTEtQN0J1cmlRZUZ3TS00THp6bHZlNDlBQlBHQW0zTlFHOU1aNDQzYVgwUjNpd0RYbjNPVFl4MUo1MTBISm1Md1J0TWVSaGZWOUZiUEFNdFIzcGN6SGlBSlA2OEpDc0FhS3RLcEgwVUxvR1dYLUZLT0liUE1uTHNnU204TkpqOGtpNEQwRGJXR3k0QVRZNUJOQkNWN2hQdE1YQ1FCcG4yX3c?oc=5",
+     "ms": 1797655555000,
+     "tono": 0
+    },
+    {
      "titulo": "Precios de los combustibles hoy, 19 de diciembre: Tendencias globales mixtas, la gasolina E5 vuelve a los 17.000 VND/litro.",
      "fuente": "Vietnam.vn",
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMDN0N195SFR4VlBOUXpsRHlMRDVOVGl0OTFDcXRYTGdHZHRLTHNqNUZHSmFqNGllZEdneDd3ZU5odzBsQkczTUppY2YxTWRrcVlMMm81WkNCY1ZIODcyVXgzd1RzOXIwS2p6bUpFZUNKd0E0MWhIT3BiSDhCcnJfSlBxYVZmZ2E1WnhBUFlUVDhCSXJwWEF4cHBaS3VYaHJT?oc=5",
@@ -4341,13 +4348,6 @@
      "fuente": "Vietnam.vn",
      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNeE9USk9HZ3pEZ3RkM3pNcXl1YkdZNDdRZTVEVUk3ZTNVOW9kcmtQS1E2aW1NLU5vSXpsZElFQ3p0UXp5MWdBYmNhR0ZmY09SS2c5Q3NtYU1vV1Z3VERJRDNpaDBoQ1lBV0UySk4tVzVmQ1pIeHhaZTJsOE1sYVZVQjdqZzVlSlNKdUZSa01YREFPTURpTHJN?oc=5",
      "ms": 1797639032000,
-     "tono": 0
-    },
-    {
-     "titulo": "El precio de los combustibles podría reducirse en el 2027,pero es un pronóstico con alta incertidumbre",
-     "fuente": "Revista SUMMA",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPcGJVOUhpcHFSMVFzUlFJM0FUZ21EY3FDODdfQTZTTEtQN0J1cmlRZUZ3TS00THp6bHZlNDlBQlBHQW0zTlFHOU1aNDQzYVgwUjNpd0RYbjNPVFl4MUo1MTBISm1Md1J0TWVSaGZWOUZiUEFNdFIzcGN6SGlBSlA2OEpDc0FhS3RLcEgwVUxvR1dYLUZLT0liUE1uTHNnU204TkpqOGtpNEQwRGJXR3k0QVRZNUJOQkNWN2hQdE1YQ1FCcG4yX3c?oc=5",
-     "ms": 1797638997000,
      "tono": 0
     },
     {
@@ -4834,9 +4834,9 @@
      "direction": 0,
      "signal": false,
      "metrics": {
-      "ema50": 1015.681829,
+      "ema50": 1015.769782,
       "ema200": null,
-      "adx": 18.594062,
+      "adx": 19.241704,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -4866,7 +4866,7 @@
      "role": "Filtro · ATR actual vs habitual",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 556 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 571 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -4876,7 +4876,7 @@
       "atr_pct": 0.224399,
       "atr_pct_habitual": 0.179501,
       "ratio": 1.250127,
-      "antiguedad_min": 556.01505
+      "antiguedad_min": 571.013683
      },
      "extra": {}
     },
@@ -4886,7 +4886,7 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje +1): el dólar global (DXY) sube +0.37%, suele arrastrar al dólar en Chile.",
+     "why": "Sin sesgo fundamental claro (puntaje +1): el dólar global (DXY) sube +0.37%, suele arrastrar al dólar en Chile; titulares mixtos (-1).",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -4894,11 +4894,12 @@
      "signal": false,
      "metrics": {
       "puntaje": 1,
-      "tono_noticias": 0
+      "tono_noticias": -1
      },
      "extra": {
       "factores": [
-       "▲ el dólar global (DXY) sube +0.37%, suele arrastrar al dólar en Chile"
+       "▲ el dólar global (DXY) sube +0.37%, suele arrastrar al dólar en Chile",
+       "• titulares mixtos (-1)"
       ]
      }
     },
@@ -4923,7 +4924,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 556 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 571 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -4947,7 +4948,64 @@
     "calculado_ms": 1797608761054,
     "bloqueada_por_backtest_largo": true
    },
-   "noticias": [],
+   "noticias": [
+    {
+     "titulo": "El dólar cae en Chile y se mantiene bajo presión",
+     "fuente": "Identidad Correntina",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPQVpNazBLdVE4M3Z1Z1kyOXVycEwyazRJZGRTSDRvSnp2VUYzT0tyR0NBendraVQweUdJZ3lkaTBLNEh2Mk8telhyUWVvLVUxV3pjZjlRbm9DbzQ5T2I0VV8tOUVmQWIwZURVZEhiR2RMdzBVTnExMjdOckJocS1EMTA5Tl9DOXRMemNZNUZkZjBuZU9ncEJYcFZjUU5kU25yY0NwREFB?oc=5",
+     "ms": 1797638766000,
+     "tono": -1
+    },
+    {
+     "titulo": "Peso chileno hoy: a cuánto cotiza este viernes 18 de diciembre para viajar a Chile desde Neuquén",
+     "fuente": "Lmneuquen.com",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTUNFUFVZSlNpM3RLMUlWSTEzejgyY0dkcUI4RzFLWG5RbDFkRVQwYW9jbGVfdU90OEFDR2FSNUp6SFI4c0lwVFE0dXdjTlkzYnpoZnJESmYxNTRGdW14Yy03eUxsa3BySWlKOEFhZVBMT3A4RFZoYzRlc3FwSVdtUHNCdk16SUdaS29LZU1adDc3a1dGZEpvRmVFSElYX083cWFRYlhnY2h2TW9MQTBRakY1Wl83NlYxYnJ1ddIBwgFBVV95cUxObGpPWEhoZTY2VG9VYm9LVEFLSF9mOXhYYVdUdWhsRVl0SDNtajNyd2pQMm4zTDd4RGhsQXg1WHQ5VTMtNm8tUm5EcFJnc3ZYdWVIenJYM3JtQmJWRUd0WFB3STBRS084b2tUYXQ2N1dSbFRERU9lXzdDN0RWTU1OanZoMU1WZHBmZUMxNE9FRmFxaXBvT1BBNVlUUVA5QmZzMWRYTWtNdURmTUExYmMyWUgxT25keldwanFVMjNVallXZw?oc=5",
+     "ms": 1797629615000,
+     "tono": 0
+    },
+    {
+     "titulo": "Tours de compras a Chile: ¿todavía conviene viajar para traer televisores, notebooks",
+     "fuente": "diariodelsur.com.co",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOblBkSzhTMUpnVUNMbDJzUlhYVjlUakhoSGdqRVRsaU9lMlBMVjZNcWpPWW8xVU9zZmwxRUhUVmdRWkxZUXV5Zl82Y2MwbVV1Nk1NWWJ5aTNHYkdXNTNyel9OcVZ4N000R3d5RU9GQTVWSHZtY2stem1yOE1aMjlGbmFjeTdFQjhXNk1KNlI1Ml9teDhLU3pJbE9kM1BDTVhweGgzdnJzeGxnckhSU2NkaUNIYTdEcXY1?oc=5",
+     "ms": 1797628141000,
+     "tono": 0
+    },
+    {
+     "titulo": "Dólar registra 18 cierres consecutivos sobre $1.000 antes de caer tras decisión del Banco Central",
+     "fuente": "Prensa Digital",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNYlkwb1pLdmNkV1cybEV3WUNPNnlJeWVQRjlveFNfcVo4aU40M2R0Z2h6LUtsdC1XcWU1aVVKcFVpUHI2Q0hzR3pibFBjNVRqaHdubURsNDVlMnZ5VlZCRmNXazlqeVZXUWtHc0owYzJzNDRnUGdBRFF5aEh3UHlRRA?oc=5",
+     "ms": 1797627817000,
+     "tono": 0
+    },
+    {
+     "titulo": "Precio del dólar hoy: la divisa cierra en $1.011 en Chile y encadena cuatro días de baja",
+     "fuente": "Canal ViaX",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOUGFHMUE2cWFrSnRiTmNsQU5OTzlTR1RZcWxIc08zOUxjellOY210M250OHd5aERWd2JZNWtRWVhiRUFLazFrcGVLZ0ZuNXdzWXhsQXZmaEtBY05ZQkVWMFUzYW9OTGFGSUZDRVJ3Z1ZCdGxiT2dmbTl3RzhFQlRwbkZKa0Q1Z1VyQU5HU1RuZzZJQkZJMTlqYlNXRjlNTXk5M1JtSGxKRHFacHRwMExBQU1KcFhvRFVLc2c?oc=5",
+     "ms": 1797626989000,
+     "tono": 0
+    },
+    {
+     "titulo": "Dólar cierra plano y completa una baja de $ 10 a nivel semanal mientras el cobre estabiliza sus recientes ganancias",
+     "fuente": "Diario Financiero",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5JOEpRbmh5QXlyS3pacTBhdUoza3gxQm9wRExrZjNRcll1Ym1aLWR5VE1peUc0MDlwdTVZN0lPblM4Z0hvc1dVT2FhdnpaQ0sxazlJX3BwNkZ2emNNVm15ek5IT0xRRU0?oc=5",
+     "ms": 1797620760000,
+     "tono": 0
+    },
+    {
+     "titulo": "Precio del dólar hoy en Chile: cotización de cierre del 18 de diciembre",
+     "fuente": "Infobae",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPb3hhN3BNSEhiVkhDS3BpVkRma1FiTUtfRkFKRWZQclpXQi1kWUdjZWFteHEwd0RpWFVMZTFEZ3RtTE02YlNvTGJqazdrTm9nX0E0SU9JYm94U0lMME9FNWRac0JZb2lUeXRnV0llcnJlQlBMdm0wU0w0c01QT2Y4MVI1RVFiOEpCakVYX09KZ1VrdlNPLW9qSmNXaXBuY0h5T3hzUk9UODJocVF3MFgyd0xVdzZ6QdIB0AFBVV95cUxOTWNIZGt3bXRyUG1MaVM0Y295STg5SVZjYUxSNkVLZ1BIS3FWMWk0ZWFWVjM2QlZ2bWZxUTRpWmpmOXJzdGcyb2ZvVExEYjZuMG1rem1YSngwdGM0V09pRE41NGpOVHIzcVVsT1ZFNl9pQWE3RHRUXzl2X0xkX1hqYVE2VmltYU10SU1uMTFCSW1yZVJDQmZWRndabkRRazhQcTB5bHVlbTZrQlJiODN6U1ZEeXRtcFR2V3h0UEZHSk5JRFhaV2hGRTJPcUpnUEZh?oc=5",
+     "ms": 1797617760000,
+     "tono": 0
+    },
+    {
+     "titulo": "El dólar en Chile cierra un mes completo sobre la \"luca\" por primera vez en la historia",
+     "fuente": "BioBioChile",
+     "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNLU1tcHdKa3o1cUZMVzFlZ2hhY0g0Mi1tOWdScHlmbHJkejYwRC1HYzVzR0FtRHhFZGl3d2ZwTy1DcUx4alJoV0p5dnMyNTFQQlJ6cWtuY244ZHBzNEY0TThnby1fRGtwT183VTdYM1lFUFhwekVUMlhtckFQeXRnV1NkTVhKVGFqM0lTc0JoN3NKNmx1OXN3Rlp4TklkNUt4Q2w3RjdlWDMyR0hubmw2M3FvZC0tV2VSTFFyQTdEUHdFeHFRMnhISURLOHR2YU82d0NVbElBZ3NGTVpxdE8xR3pkYTBXZW9pZWVVSnhJMjZVeHFXeGd5LWhteEM?oc=5",
+     "ms": 1797616842000,
+     "tono": 0
+    }
+   ],
    "estrategias": [],
    "sesiones": "Todavía no hay una sesión con resultado positivo y operaciones suficientes. Evitar: Londres (04:00–09:00), Londres + Nueva York (09:00–13:00). Más movimiento: Londres + Nueva York (09:00–13:00)."
   },
@@ -4965,11 +5023,11 @@
    "lote_min": 0.01,
    "fuente": "Binance",
    "temporalidad": "15m",
-   "precio_fuente": 46973.42,
-   "vela_cerrada_ms": 1797658200000,
+   "precio_fuente": 46973.29,
+   "vela_cerrada_ms": 1797659100000,
    "consenso": {
     "decision": "NO OPERAR",
-    "why": "La estrategia principal no tiene señal. ADX 44.9 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal.",
+    "why": "La estrategia principal no tiene señal. ADX 44.6 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal.",
     "confianza": null
    },
    "agentes": [
@@ -4979,24 +5037,23 @@
      "role": "Estrategia principal · con backtest",
      "kind": "principal",
      "rec": "NADA",
-     "why": "ADX 44.9 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal.",
+     "why": "ADX 44.6 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "banda_sup": 47630.819239,
-      "media": 46841.0755,
-      "banda_inf": 46051.331761,
-      "adx": 44.93319,
-      "atr": 213.100452
+      "banda_sup": 47542.969555,
+      "media": 46879.1185,
+      "banda_inf": 46215.267445,
+      "adx": 44.559773,
+      "atr": 204.09542
      },
      "extra": {
-      "atr": 213.100452,
+      "atr": 204.09542,
       "bands": {
        "up": [
-        45747.994951,
         45672.48685,
         45611.143694,
         45489.032031,
@@ -5091,10 +5148,10 @@
         48030.590712,
         47935.894156,
         47821.427845,
-        47630.819239
+        47630.819239,
+        47542.969555
        ],
        "mid": [
-        44824.0275,
         44802.064,
         44787.2485,
         44764.2955,
@@ -5189,10 +5246,10 @@
         46670.3825,
         46728.7915,
         46781.9575,
-        46841.0755
+        46841.0755,
+        46879.1185
        ],
        "lo": [
-        43900.060049,
         43931.64115,
         43963.353306,
         44039.558969,
@@ -5287,10 +5344,10 @@
         45310.174288,
         45521.688844,
         45742.487155,
-        46051.331761
+        46051.331761,
+        46215.267445
        ],
        "close": [
-        44816.09,
         44836.44,
         44942.11,
         44917.92,
@@ -5385,7 +5442,8 @@
         46935.26,
         46909.81,
         46893.51,
-        46973.42
+        46973.42,
+        46973.29
        ]
       }
      }
@@ -5423,9 +5481,9 @@
      "direction": -1,
      "signal": false,
      "metrics": {
-      "rsi": 64.373538,
-      "macd_hist": -38.786144,
-      "macd_hist_prev": -37.871066
+      "rsi": 64.366896,
+      "macd_hist": -39.974499,
+      "macd_hist_prev": -38.786144
      },
      "extra": {}
     },
@@ -5435,17 +5493,17 @@
      "role": "Filtro · ATR actual vs habitual",
      "kind": "filtro",
      "rec": "OK",
-     "why": "Volatilidad normal (0.9 veces la habitual).",
+     "why": "Volatilidad normal (0.8 veces la habitual).",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "atr_pct": 0.453662,
-      "atr_pct_habitual": 0.531117,
-      "ratio": 0.854165,
-      "antiguedad_min": 1.01505
+      "atr_pct": 0.434492,
+      "atr_pct_habitual": 0.528298,
+      "ratio": 0.822438,
+      "antiguedad_min": 1.013683
      },
      "extra": {}
     },
@@ -5743,6 +5801,13 @@
      "tono": 1
     },
     {
+     "titulo": "Precio del Ethereum hoy: actualización en tiempo real al 19 de diciembre",
+     "fuente": "La Nación",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOazAzMk9ocDMyeFRwWExjX0w4QjNWcmZaRGRNVnZLT2FhREdIekNMUmNYMjRWUGpydTNRNjBkR2xVd2hwX0FERUJOWEVET1AyZjFVdUZ4X3JPNU1sWEVVbzAxYUNacEtraWR1dmN0X29KajZtUGt6YWl2RGh5UzVqZmF1Q0RqR3lCd2J4UFNqb3JzQWFuQUFwU1ZxVnFNZ0hreVRvLURWNWJZS3h1NGhrN2FEVnZiMUZUWll6ejdTa0FoZw?oc=5",
+     "ms": 1797656400000,
+     "tono": 0
+    },
+    {
      "titulo": "PEPE, en $4,2e-06, cruza un nivel aritmético de precio según datos de CMC",
      "fuente": "CoinMarketCap",
      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5DYzI0c0Y5MGpGYWNmSXhSdmZyNHl2MVFMdjZqOGxGZVctNjhQRjBNT2dCVWhTaG5JSnZuM0xpQVZEejJQSHNXQUxYbkxuY1B1YldKNl9FbV9GSTZ3VVo3RmQ0M3lvRnNxV0NQR0UtN2VfNFI5?oc=5",
@@ -5782,13 +5847,6 @@
      "fuente": "IDNFinancials",
      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQLWh0dFVQdTJSS2JwOHdJYVN4S1EwWTZ5UkUtN2E2N3pLOWxtc1VManVCQUViMGVOVGdmM3ZHNERoSHUzekdzR19VeXRETUhsSjB6VnA1VWpMNHd6THdEMFRXQ0U5azRtUTBfc0wxZDV0TWVMUUZXWWw2ZU51aEVxR3ZwRW9pQTd4UjZ3bC1RVERITTRZNnctaGphbk9RajhmbzRmaw?oc=5",
      "ms": 1797638400000,
-     "tono": 0
-    },
-    {
-     "titulo": "Bitcoin rebota 2,70% el 18 de diciembre, pero sigue bajo presión técnica",
-     "fuente": "DiarioBitcoin",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdjhsalEwRndNTDc2WF9TNTJCSjNESWVWQjVpVWRvdnNEMWZwbUxPTlRfVUlqN0owRjJoVWVaa1JqbmdmLWdMSDVNOWliUmcxTjBVbUNYOHdiZXZmMFFDdTAtTmtMeG10d2YtbmJBbnFGbTV6SVlVOXZNMXZ0WVlaUTBfb3A3ekdHS0xjbnVmN202dWhZaVRFanBHRG5iUVlPbUhQTXV6SW9HdWlZVnc?oc=5",
-     "ms": 1797635428000,
      "tono": 0
     }
    ],
@@ -6240,16 +6298,16 @@
      "role": "Contexto · EMA 50/200 + ADX en temporalidad mayor",
      "kind": "contexto",
      "rec": "COMPRAR",
-     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 60.9.",
+     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 58.9.",
      "entry": 7373.0,
-     "sl": 7333.036051,
-     "tp": 7452.927898,
+     "sl": 7336.892511,
+     "tp": 7445.214978,
      "direction": 1,
      "signal": false,
      "metrics": {
-      "ema50": 7234.864996,
-      "ema200": 7197.375435,
-      "adx": 60.932069,
+      "ema50": 7236.522016,
+      "ema200": 7198.662853,
+      "adx": 58.894384,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -6278,8 +6336,8 @@
      "name": "Volatilidad",
      "role": "Filtro · ATR actual vs habitual",
      "kind": "filtro",
-     "rec": "OK",
-     "why": "Volatilidad normal (0.8 veces la habitual).",
+     "rec": "VETO",
+     "why": "Los datos tienen 46 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -6289,7 +6347,7 @@
       "atr_pct": 0.113304,
       "atr_pct_habitual": 0.147193,
       "ratio": 0.769764,
-      "antiguedad_min": 31.01505
+      "antiguedad_min": 46.013683
      },
      "extra": {}
     },
@@ -6551,8 +6609,8 @@
      "name": "Riesgo",
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
-     "rec": "OK",
-     "why": "Reglas en orden. Esperando señal de la estrategia principal.",
+     "rec": "BLOQUEADO",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 46 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -7101,16 +7159,16 @@
      "role": "Contexto · EMA 50/200 + ADX en temporalidad mayor",
      "kind": "contexto",
      "rec": "COMPRAR",
-     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 58.7.",
+     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 49.7.",
      "entry": 28126.0,
-     "sl": 27930.701529,
-     "tp": 28516.596941,
+     "sl": 27940.736083,
+     "tp": 28496.527834,
      "direction": 1,
      "signal": false,
      "metrics": {
-      "ema50": 27451.826512,
-      "ema200": 26992.448425,
-      "adx": 58.721748,
+      "ema50": 27462.139875,
+      "ema200": 27000.178159,
+      "adx": 49.705068,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -7139,8 +7197,8 @@
      "name": "Volatilidad",
      "role": "Filtro · ATR actual vs habitual",
      "kind": "filtro",
-     "rec": "OK",
-     "why": "Volatilidad normal (0.7 veces la habitual).",
+     "rec": "VETO",
+     "why": "Los datos tienen 46 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -7150,7 +7208,7 @@
       "atr_pct": 0.140566,
       "atr_pct_habitual": 0.213229,
       "ratio": 0.659227,
-      "antiguedad_min": 31.01505
+      "antiguedad_min": 46.013683
      },
      "extra": {}
     },
@@ -7181,8 +7239,8 @@
      "name": "Riesgo",
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
-     "rec": "OK",
-     "why": "Reglas en orden. Esperando señal de la estrategia principal.",
+     "rec": "BLOQUEADO",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 46 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -7731,16 +7789,16 @@
      "role": "Contexto · EMA 50/200 + ADX en temporalidad mayor",
      "kind": "contexto",
      "rec": "COMPRAR",
-     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 24.4.",
+     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 21.3.",
      "entry": 161.78,
-     "sl": 161.453217,
-     "tp": 162.433566,
+     "sl": 161.467275,
+     "tp": 162.405451,
      "direction": 1,
      "signal": false,
      "metrics": {
-      "ema50": 161.609806,
-      "ema200": 161.45686,
-      "adx": 24.433821,
+      "ema50": 161.611327,
+      "ema200": 161.459174,
+      "adx": 21.257928,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -7770,7 +7828,7 @@
      "role": "Filtro · ATR actual vs habitual",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 451 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 466 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -7780,7 +7838,7 @@
       "atr_pct": 0.040492,
       "atr_pct_habitual": 0.052968,
       "ratio": 0.764458,
-      "antiguedad_min": 451.01505
+      "antiguedad_min": 466.013683
      },
      "extra": {}
     },
@@ -7790,7 +7848,7 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje +1): el dólar global (DXY) sube +0.37%, suele arrastrar al dólar en Chile; titulares mixtos (+0).",
+     "why": "Sin sesgo fundamental claro (puntaje +1): el dólar global (DXY) sube +0.37%, suele arrastrar al dólar en Chile.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -7802,8 +7860,7 @@
      },
      "extra": {
       "factores": [
-       "▲ el dólar global (DXY) sube +0.37%, suele arrastrar al dólar en Chile",
-       "• titulares mixtos (+0)"
+       "▲ el dólar global (DXY) sube +0.37%, suele arrastrar al dólar en Chile"
       ]
      }
     },
@@ -7813,7 +7870,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 451 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 466 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -7837,64 +7894,7 @@
     "calculado_ms": 1797592560531,
     "bloqueada_por_backtest_largo": true
    },
-   "noticias": [
-    {
-     "titulo": "Análisis USD/JPY: ¿El Banco de Japón no logra impulsar al yen?",
-     "fuente": "Forex.com",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNOGJBN3l2QlB0NEFXbXp2Z3NJLXdueUxjLU4zREhlbXQwdW13c25zLTFWUUttQks3ZHVTdlV3N3c2cDNqR252dG9jdkF4cDF5MndIeVZMNzMtXzlLSlJ6WGRJQWdhZXFxS2pmRlFKMzBuZHBPQWhWZ09vZTBzSjlYSHJOREs2bngza3FEdkpKNDVCMEVDV2ZrVEpjSXc2VHF4MWNJWNIBsAFBVV95cUxOcUZwNkl5d2tkZFZNVFBPUkNhamFJaXdCZjEzNHkteVotWWFieVBHYlpaSTRTSzBtWWphSWtkd3ZVdTR1dXNfYXNuRy1HelJ1VjdnOTZQNnc0UW5uYlR2cWx2WjU1My04ZXFlSWR2WjlLZlY1N0duN2xvZGcwSEpKQ243ZDFlV0RwUFBOeGhSUVhTbEFwMVNDME8yMUpxc2dUemh0dDVYcHNfOU1keVJrNA?oc=5",
-     "ms": 1797635489000,
-     "tono": 0
-    },
-    {
-     "titulo": "El Banco de Japón eleva los tipos de interés a máximos de 31 años y el yen cae",
-     "fuente": "www.tmgm.com",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUXJNZjVkcG5tOXhtRmhsRkJHT0ttQTI4UFcwYXp3Z3FSZ0V1SW5MRk16TXVVVjY5Tmw0cVZOSUlMMnFRbmZkVTVSVUVKeVFfS2k4TWtOeXNIQ21KUlJkRlFEd0FRbW5YUG9nRFZQRlJOSzBpN3Rja21iLXNRTlRRWkJkMFl6LVFMSWg4eFFlVE1XenFBal9PQmRSY1hkY0pCYWJyR0hrRFpzaDNtX1pmYllIOTNqNUwt?oc=5",
-     "ms": 1797634422000,
-     "tono": 0
-    },
-    {
-     "titulo": "El BoJ eleva los tipos a máximos de 31 años y el Yen cae",
-     "fuente": "FXStreet",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNazN6VGU2aU9ZX0Y3OHpjckExbHVRbjBfWDEtV1lsSVZzMjd6NU1QUmJWNi0zWEZKOVZDV2ROeVhVaDRYcXRDTmFndkRUTmhaVlZVUld4TXdaX05hc3h2LTdxcGJVX2tmN0IzdGZ2NlpNUTZtcTlIbzhRM2RsRXJaNVZvajJPcl9NRklPWFZHblFjSWNZSFgtcHIzVmdVNHc?oc=5",
-     "ms": 1797633920000,
-     "tono": 0
-    },
-    {
-     "titulo": "El Yen japonés se encamina a su cuarta pérdida semanal pese a la subida de tasas del BoJ",
-     "fuente": "FXStreet",
-     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOcFVreFl2REFTZENielhlMFlfU0YtY2NYYlYxWmV1XzZ2SlhpcEpuc0QzM1FfZVJocHhyeXZNRFpIVkN1cG12cHV2UzRkUVhIWVcxbzFrWFZoR1MtdXc0U1BOTmNPWHp4b3pCS05YNHdYM3VpRjF5RXpraHNaSFpNT214dVphU1ZBLWZ6QlBqOEZrMklta3UtZUlOa3l2MGxoRjJKNHpVZHJOYWNGQWhmbE1iMGcwR2pqTHN0dkNrUmNJdm9CSExJN09n?oc=5",
-     "ms": 1797615167000,
-     "tono": 0
-    },
-    {
-     "titulo": "Nvidia pierde fuerza tras subir 12%, Nasdaq 100 corrige y el yen responde al Banco de Japón",
-     "fuente": "XTB.com",
-     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNbS0zN2k3TjdzclV4Rms5NUNIQ3JtT0pQVVdSa3I4c3dWTFhoWkVHMURldFU3dDd1d3Q1dEJGT3hFTk1RdXI5WGoxVlY0SGZTYlhsTkdOV1A5M3pwRWFsTnFhSklneFFUdEo4RHlmN2xGS3ZaMEFtcC00REptY3NTSUJyWmx1Q0g5ZkdwNWp0R0g1TjJZWi1iWjBWMkprUWZaR1BsV0JZMHhzQVc2MzZTNDg5aWxsMjJWTnFqdWRUOFJscnBiYWs5SmR5em9jcWhIdURoTXNFMmQxUDh3UDVoY0IyVGMyTlBO?oc=5",
-     "ms": 1797614930000,
-     "tono": 0
-    },
-    {
-     "titulo": "El Banco de Japón sube los tipos tres veces en un año por primera vez desde 1989",
-     "fuente": "FXStreet",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOOE5JaHY2S3JCVEpsYVlwSTRuNU9tWVd4VUh4Q1BKS0FVT3VxUmFIQ0x1UVZOU3FidlV2LVJzLXMzLWZYUEYyNDBkSTFfY1pXY3ZCamUtYV9SZ0RPNmIwTUtvc08wdFdZbUptb0tsd2V3QmZlVmZPV21kQ3daZFgtM291OE9JUVNoMl9PT0VlOGh0OEw1cmJlcENRM0xtb003bGR4YzFybVVKOHFnNVdDdGdwRF9nZm1fSkw4UFJpeGRGX01Q?oc=5",
-     "ms": 1797611195000,
-     "tono": 0
-    },
-    {
-     "titulo": "Yen japonés: potencial alcista limitado frente al dólar estadounidense pese a la subida de tipos del Banco de Japón - ING",
-     "fuente": "www.tmgm.com",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNU014RjM4TUVHMnNGOHRQamRSNlJJeUlYZDFxdk1NQUV6Mk92LUIwb1ItMVlXRHFEVi1BQkhBYU1pTVhKVXNjbkZUNnBDemNDQjY0ZHhvYXFJS3BWd2xDWDAwVHo0azZqLWhsTXBnelJnUl95VUhYY0NWQkhTZldNMERuMllmN01nRW5KS1Q1M3d6RERBbjVManluM0U4MEFsWmUtNURoWVdJYV9QN2dNTk50eGlDUGxJS0hDV21aeUl6dHVBODUtU2FPT3o?oc=5",
-     "ms": 1797601887000,
-     "tono": 0
-    },
-    {
-     "titulo": "Yen japonés: Un potencial alcista limitado frente al Dólar estadounidense pese a la subida del BoJ - ING",
-     "fuente": "FXStreet",
-     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQcG5BQzc5Njg2MDVXQWs5NkpTR0J1VWo4ZEJVMmhFY3d1MXQ2VDJMb0hpeDVFZTlzOWljYlBVQ05HdEM5NGtSSjlKMVgzN3YtRVNya2hhZ0hPU0ZveEI5V3otbnZWYlVmVkF0LXVnLXZXTm01TFppOTVxUERmcG1OTFJjdlBTQTZYUmdnY005b3pvVmpxZ1FsVnV2RERzUWZIOTUzVGt5LUdwbkJpRjdNTFdRckZRaDFmYmNjTGJwR19vY1NBbkVTNDR0dnJVMVUxcDZOYUFZMA?oc=5",
-     "ms": 1797600697000,
-     "tono": 0
-    }
-   ],
+   "noticias": [],
    "estrategias": [
     {
      "estrategia": "tsmom",
