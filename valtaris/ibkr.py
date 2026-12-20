@@ -38,6 +38,7 @@ class Contrato:
     multiplicador: float = 1.0   # unidades del activo por 1 contrato (MES = 5 USD por punto, MCL = 100 barriles)
     minimo: float = 1.0          # tamaño mínimo y paso (1 contrato, 1 onza...)
     tick: float = 0.01           # paso de precio (MES 0,25; MBT 5)
+    primaria: str = ""           # bolsa principal de una acción o ETF (ARCA, NASDAQ…), para que IBKR no dude
 
 
 @dataclass
@@ -47,6 +48,7 @@ class Reglas:
     posiciones_max: int = 2
     perdida_diaria_max_pct: float = 3.0
     max_edad_min: float = 20.0         # una señal más vieja que esto (desde el cierre de la vela) no se ejecuta
+    max_edad_diaria_h: float = 20.0    # estrategias de velas diarias: la vela diaria llega pasada la medianoche UTC
     max_desvio_stop: float = 0.5       # si el precio ya se movió más de medio stop a favor, no se entra (llegó tarde)
 
 
@@ -88,11 +90,14 @@ def _senales(ultimo: dict) -> list[dict]:
     out = []
     for a in ultimo.get("activos") or []:
         c = a.get("consenso") or {}
+        fuente = a.get("precio_fuente")
         out.append({"activo": a["id"], "origen": "reversion", "decision": c.get("decision"), "entry": c.get("entry"),
-                    "sl": c.get("sl"), "tp": c.get("tp"), "vela_ms": a.get("vela_cerrada_ms"), "why": c.get("why", "")})
+                    "sl": c.get("sl"), "tp": c.get("tp"), "vela_ms": a.get("vela_cerrada_ms"), "why": c.get("why", ""),
+                    "diaria": False, "px_fuente": fuente})
         for e in a.get("estrategias") or []:
             out.append({"activo": a["id"], "origen": e.get("estrategia"), "decision": e.get("decision"), "entry": e.get("entry"),
-                        "sl": e.get("sl"), "tp": e.get("tp"), "vela_ms": e.get("vela_ms"), "why": e.get("why", "")})
+                        "sl": e.get("sl"), "tp": e.get("tp"), "vela_ms": e.get("vela_ms"), "why": e.get("why", ""),
+                        "diaria": e.get("horizonte") in ("mediano", "largo"), "px_fuente": fuente})
     return out
 
 
@@ -124,8 +129,9 @@ def planificar(ultimo: dict, contratos: dict[str, Contrato], posiciones: dict[st
         px = precios.get(act)
         if parar:
             plan.omitidas.append((act, f"{d}: interruptor de emergencia activado (PARAR)."))
-        elif edad > reglas.max_edad_min:
-            plan.omitidas.append((act, f"{d}: la señal tiene {edad:.0f} min; el máximo es {reglas.max_edad_min:.0f}."))
+        elif edad > (reglas.max_edad_diaria_h * 60 if s.get("diaria") else reglas.max_edad_min):
+            maximo = f"{reglas.max_edad_diaria_h:.0f} h" if s.get("diaria") else f"{reglas.max_edad_min:.0f} min"
+            plan.omitidas.append((act, f"{d}: la señal tiene {edad:.0f} min; el máximo es {maximo}."))
         elif pos:
             plan.omitidas.append((act, f"{d}: ya hay una posición abierta en {act}."))
         elif abiertas >= reglas.posiciones_max:
@@ -135,19 +141,24 @@ def planificar(ultimo: dict, contratos: dict[str, Contrato], posiciones: dict[st
         elif s["entry"] is None or s["sl"] is None or not px:
             plan.omitidas.append((act, f"{d}: falta el precio de IBKR, la entrada o el stop."))
         else:
-            dist = abs(s["entry"] - s["sl"])
-            avance = (px - s["entry"]) * lado
-            # Los precios de la mesa (CNBC/Binance) y los de IBKR difieren un poco: se usan las DISTANCIAS de la señal
-            # (stop y objetivo) aplicadas al precio de IBKR, no los niveles exactos.
-            if avance > reglas.max_desvio_stop * dist:
-                plan.omitidas.append((act, f"{d}: el precio ya se movió {avance / dist:.1f} stops a favor; se llegó tarde."))
+            # Los precios de la mesa (CNBC/Dukascopy/Binance) y los de IBKR no son iguales, y a veces ni siquiera están en
+            # la misma escala (el S&P 500 se opera con el ETF SPY, que vale una décima parte). Por eso el stop y el
+            # objetivo se pasan como PORCENTAJE de la entrada y se aplican al precio de IBKR.
+            dist_pct = abs(s["entry"] - s["sl"]) / s["entry"]
+            dist = px * dist_pct
+            # "¿Se llegó tarde?" se mide con el precio de la propia mesa (misma escala que la señal).
+            ref = s.get("px_fuente") or px
+            avance = (ref - s["entry"]) * lado / (abs(s["entry"] - s["sl"]) or 1e-12)
+            if avance > reglas.max_desvio_stop:
+                plan.omitidas.append((act, f"{d}: el precio ya se movió {avance:.1f} stops a favor; se llegó tarde."))
             else:
                 q = tamano(px, dist, patrimonio_usd, c, reglas)
                 if q < c.minimo:
                     plan.omitidas.append((act, f"{d}: con {reglas.riesgo_pct}% de riesgo el tamaño queda bajo el mínimo "
-                                               f"({c.minimo} {c.simbolo}). No se entra."))
+                                               f"({c.minimo} {c.simbolo}): 1 {c.simbolo} arriesga {dist * c.multiplicador:,.0f} USD y el "
+                                               f"máximo es {patrimonio_usd * reglas.riesgo_pct / 100:,.0f} USD. No se entra."))
                 else:
-                    tp = px + lado * abs(s["tp"] - s["entry"]) if s.get("tp") is not None else None
+                    tp = px * (1 + lado * abs(s["tp"] - s["entry"]) / s["entry"]) if s.get("tp") is not None else None
                     plan.ordenes.append(Orden("ABRIR", act, clave, origen=s["origen"], lado=lado, cantidad=q, stop=px - lado * dist, objetivo=tp,
                                               motivo=f"{d} {act} ({s['origen']}). {s['why'][:160]}"))
                     abiertas += 1
@@ -184,7 +195,8 @@ class IBKR:
                 self.ib.qualifyContracts(cf)
                 k = Future(conId=cf.conId, exchange=c.bolsa)
             else:
-                k = Contract(secType=c.tipo, symbol=c.simbolo, exchange=c.bolsa, currency=c.moneda)
+                k = Contract(secType=c.tipo, symbol=c.simbolo, exchange=c.bolsa, currency=c.moneda,
+                             primaryExchange=c.primaria)
             self.ib.qualifyContracts(k)
             self._contratos[c.activo] = k
         return self._contratos[c.activo]
@@ -263,7 +275,7 @@ def contratos_desde_config(cfg: dict) -> dict[str, Contrato]:
         if v.get("activo", True):
             out[act] = Contrato(activo=act, tipo=v["tipo"], simbolo=v["simbolo"], bolsa=v["bolsa"], moneda=v.get("moneda", "USD"),
                                 multiplicador=float(v.get("multiplicador", 1)), minimo=float(v.get("minimo", 1)),
-                                tick=float(v.get("tick", 0.01)))
+                                tick=float(v.get("tick", 0.01)), primaria=v.get("primaria", ""))
     return out
 
 

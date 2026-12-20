@@ -385,11 +385,12 @@ riesgo_pct = 0.5           # igual que la mesa: 0,5% del capital de referencia h
 tope_pct = 300
 posiciones_max = 2
 perdida_diaria_max_pct = 3
-max_edad_min = 20          # señal más vieja que esto no se ejecuta
+max_edad_min = 20          # señal de 15 min más vieja que esto no se ejecuta
+max_edad_diaria_h = 20     # estrategias diarias (RSI-2, Faber, Donchian…): su vela llega pasada la medianoche UTC
 max_desvio_stop = 0.5      # si el precio ya avanzó más de medio stop, se llegó tarde: no se entra
 
 # Cómo se llama cada activo de la mesa en IBKR. multiplicador = unidades por contrato; minimo = tamaño mínimo.
-# Los futuros usan el vencimiento más cercano. Con activo = false no se ejecuta.
+# Los futuros usan el vencimiento más cercano. STK = acción o ETF. Con activo = false no se ejecuta.
 [ibkr.contratos.ORO]
 tipo = "CMDTY"
 simbolo = "XAUUSD"         # oro al contado, en onzas
@@ -405,12 +406,15 @@ minimo = 1
 tick = 0.001
 
 [ibkr.contratos.SP500]
-tipo = "FUT"
-simbolo = "MES"            # Micro E-mini S&P 500: 5 USD por punto
-bolsa = "CME"
-multiplicador = 5
+# ETF SPY (≈ un décimo del S&P 500, se compra por acciones). Las estrategias que hoy operan el S&P (RSI-2 y Faber)
+# son de velas diarias con stops amplios: 1 micro futuro MES arriesga 900 a 2.000 USD por operación, muy por encima
+# del 0,5% de la cuenta (≈ 52 USD). Con SPY el riesgo calza: 1 o 2 acciones.
+tipo = "STK"
+simbolo = "SPY"
+bolsa = "SMART"
+primaria = "ARCA"
 minimo = 1
-tick = 0.25
+tick = 0.01
 
 [ibkr.contratos.WTI]
 tipo = "FUT"
@@ -430,19 +434,22 @@ tick = 5
 activo = false             # con 0,5% de riesgo casi nunca alcanza para 1 contrato: se deja apagado
 
 [ibkr.contratos.BRENT]
-tipo = "FUT"
-simbolo = "BZ"             # Brent NYMEX: 1.000 barriles, demasiado grande para la cuenta: apagado
-bolsa = "NYMEX"
-multiplicador = 1000
+# ETF BNO (sigue al futuro de Brent). El futuro BZ es de 1.000 barriles, demasiado grande para la cuenta.
+tipo = "STK"
+simbolo = "BNO"
+bolsa = "SMART"
+primaria = "ARCA"
 minimo = 1
-activo = false
+tick = 0.01
+
 [ibkr.contratos.NASDAQ]
-tipo = "FUT"
-simbolo = "MNQ"            # Micro E-mini Nasdaq 100: 2 USD por punto
-bolsa = "CME"
-multiplicador = 2
+# ETF QQQ (Nasdaq 100). El micro futuro MNQ arriesga 2.400 a 6.000 USD con los stops de las estrategias diarias.
+tipo = "STK"
+simbolo = "QQQ"
+bolsa = "SMART"
+primaria = "NASDAQ"
 minimo = 1
-tick = 0.25
+tick = 0.01
 
 # USDJPY: en IBKR es forex (mínimo práctico 25.000 USD), muy grande para el capital de referencia: no se ejecuta.
 # USDCLP: IBKR no ofrece dólar/peso chileno para operar. Se queda solo en XTB.
