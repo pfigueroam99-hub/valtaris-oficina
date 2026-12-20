@@ -30,6 +30,18 @@ def res(activo, decision="COMPRAR", conf="alta"):
 
 
 class Calendario(unittest.TestCase):
+    def test_exigencia_por_activo(self):
+        st = {"operaciones": 600, "profit_factor": 1.18, "resultado_r": 70.0}
+        r = {"total": st, "fuera_de_muestra": {"operaciones": 200, "profit_factor": 1.37, "resultado_r": 37.0},
+             "por_anio": [{"resultado_r": 1}] * 4 + [{"resultado_r": -1}] * 2, "anios_positivos": 4, "variantes_robustas": 27,
+             "variantes": [{}] * 27, "walk_forward": {"operaciones": 460, "profit_factor": 1.14, "resultado_r": 39.0}}
+        self.assertFalse(estrategias.reevaluar(r)["adoptada"])               # con 1,2 no pasa
+        r11 = estrategias.reevaluar(r, 1.1)
+        self.assertTrue(r11["adoptada"] and estrategias.operable(r11))
+        self.assertIn("rebajada", r11["veredicto"])
+        r["fuera_de_muestra"]["profit_factor"] = 1.05                       # fuera de muestra sigue exigiendo 1,1
+        self.assertFalse(estrategias.reevaluar(r, 1.1)["adoptada"])
+
     def test_reglas_nfp_fomc_ipc(self):
         ev = calendario.reglas(date(2027, 1, 1), 40)
         nombres = [(e["nombre"], datetime.fromtimestamp(e["ms"] / 1000, timezone.utc).date().isoformat()) for e in ev]

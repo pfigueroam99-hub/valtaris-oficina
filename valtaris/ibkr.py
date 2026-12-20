@@ -103,9 +103,10 @@ def _senales(ultimo: dict) -> list[dict]:
 
 def planificar(ultimo: dict, contratos: dict[str, Contrato], posiciones: dict[str, float], precios: dict[str, float],
                patrimonio_usd: float, resultado_dia_pct: float, hechas: set[str], reglas: Reglas, now_ms: int,
-               parar: bool = False, origenes: dict[str, str] | None = None) -> Plan:
+               parar: bool = False, origenes: dict[str, str] | None = None, sin_posicion: dict[str, int] | None = None) -> Plan:
     """Decide qué órdenes enviar. `posiciones`: activo → cantidad firmada en IBKR. `precios`: activo → último en IBKR.
-    `origenes`: activo → estrategia que abrió la posición (un CERRAR de otra estrategia no la toca)."""
+    `origenes`: activo → estrategia que abrió la posición (un CERRAR de otra estrategia no la toca).
+    `sin_posicion`: memoria entre pasadas para cerrar_salidas_perdidas (se guarda en el estado del ejecutor)."""
     origenes = origenes or {}
     plan = Plan()
     abiertas = sum(1 for q in posiciones.values() if q)
@@ -163,7 +164,42 @@ def planificar(ultimo: dict, contratos: dict[str, Contrato], posiciones: dict[st
                                               motivo=f"{d} {act} ({s['origen']}). {s['why'][:160]}"))
                     abiertas += 1
         hechas.add(clave)    # una señal omitida tampoco se reintenta en la pasada siguiente
+    if sin_posicion is not None:
+        cerrar_salidas_perdidas(plan, ultimo, posiciones, origenes, sin_posicion)
     return plan
+
+
+def cerrar_salidas_perdidas(plan: Plan, ultimo: dict, posiciones: dict[str, float], origenes: dict[str, str],
+                            sin_posicion: dict[str, int]) -> None:
+    """Cierra posiciones cuya estrategia ya salió mientras el ejecutor estaba apagado (por ejemplo, de noche).
+
+    La señal CERRAR dura una sola pasada de la mesa: si el PC estaba apagado, se pierde y la posición queda solo con el
+    stop. Si la estrategia que abrió la posición dice NADA (ya no tiene posición) en dos pasadas distintas de la mesa,
+    se cierra. Dos pasadas para no cerrar por un dato suelto."""
+    gen = int(ultimo.get("generado_ms") or 0)
+    ya = {o.activo for o in plan.ordenes if o.accion == "CERRAR"}
+    decisiones: dict[tuple[str, str], set] = {}
+    for s in _senales(ultimo):
+        if s["origen"] != "reversion":
+            decisiones.setdefault((s["activo"], s["origen"]), set()).add(s["decision"])
+    for act in list(sin_posicion):
+        if not posiciones.get(act):
+            sin_posicion.pop(act)
+    for act, q in posiciones.items():
+        org = origenes.get(act)
+        if not q or not org or act in ya:
+            continue
+        if decisiones.get((act, org)) != {"NADA"}:
+            sin_posicion.pop(act, None)
+            continue
+        visto = sin_posicion.get(act)
+        if visto is None or not gen:
+            sin_posicion[act] = gen
+        elif gen > visto:
+            plan.ordenes.append(Orden("CERRAR", act, f"{act}:{org}:CERRAR-perdido@{gen}", origen=org, lado=-1 if q > 0 else 1,
+                                      cantidad=abs(q), motivo=f"{org} ya no tiene posición en la mesa (la salida llegó con el "
+                                                              "ejecutor apagado). Se cierra para seguir la regla."))
+            sin_posicion.pop(act)
 
 
 # ---------------- conexión con IBKR (ib_async) ----------------

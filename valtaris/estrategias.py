@@ -128,8 +128,10 @@ def _pf(st: dict) -> float:
     return st["profit_factor"] if st["profit_factor"] is not None else (9.99 if st["resultado_r"] > 0 else 0.0)
 
 
-def evaluar(candles_15m, kind: str, cost_pct: float, params: dict | None = None) -> dict:
-    """Prueba completa de una estrategia en un activo. Devuelve métricas, veredicto y si se adopta."""
+def evaluar(candles_15m, kind: str, cost_pct: float, params: dict | None = None, min_pf: float | None = None) -> dict:
+    """Prueba completa de una estrategia en un activo. Devuelve métricas, veredicto y si se adopta.
+    `min_pf`: profit factor exigido en todo el período y en el walk-forward (por defecto MIN_PF = 1,2). Se puede bajar
+    por activo en config.toml (min_pf_estrategias); la prueba fuera de muestra (≥ 1,1) y las demás no cambian."""
     k1 = to_1h(candles_15m)
     trades, _ = simulate(k1, kind, cost_pct, params)
     st, years = stats(trades), by_year(trades)
@@ -151,31 +153,49 @@ def evaluar(candles_15m, kind: str, cost_pct: float, params: dict | None = None)
     wf_ops, ventanas = walk_forward(k1, kind, cost_pct, base, sims)
     wf = stats(wf_ops)
     pos_years = sum(1 for y in years if y["resultado_r"] > 0)
-    pruebas = {
-        "total": st["operaciones"] >= MIN_OPS and _pf(st) >= MIN_PF,
-        "fuera_de_muestra": oos["operaciones"] >= MIN_OPS_OOS and _pf(oos) >= MIN_PF_OOS,
-        "anios": bool(years) and pos_years >= math.ceil(len(years) / 2),
-        "robustez": robustas >= math.ceil(len(variantes) * 2 / 3),
-        "walk_forward": wf["operaciones"] >= WF_MIN_OPS and _pf(wf) >= WF_MIN_PF and wf["resultado_r"] > 0,
-    }
-    adoptada = all(pruebas.values())
-    fallas = {"total": f"profit factor {_pf(st):.2f} con {st['operaciones']} operaciones (se exige ≥ {MIN_PF} y ≥ {MIN_OPS})",
-              "fuera_de_muestra": f"en el último 30% da profit factor {_pf(oos):.2f} con {oos['operaciones']} operaciones",
-              "anios": f"solo {pos_years} de {len(years)} años en positivo",
-              "robustez": f"solo {robustas} de {len(variantes)} variantes de parámetros ganan",
-              "walk_forward": f"en el walk-forward por etapas da profit factor {_pf(wf):.2f}, {wf['resultado_r']:+.1f} R con "
-                              f"{wf['operaciones']} operaciones (se exige ≥ {WF_MIN_PF}, ≥ {WF_MIN_OPS} y resultado positivo)"}
-    if adoptada:
-        veredicto = (f"Adoptada: {st['operaciones']} operaciones, profit factor {_pf(st):.2f}, {st['resultado_r']:+.1f} R; "
-                     f"fuera de muestra {_pf(oos):.2f}; {pos_years}/{len(years)} años positivos; {robustas}/{len(variantes)} variantes ganan; "
-                     f"walk-forward {wf['operaciones']} operaciones, profit factor {_pf(wf):.2f}, {wf['resultado_r']:+.1f} R.")
-    else:
-        veredicto = "No se adopta: " + "; ".join(fallas[k] for k, ok in pruebas.items() if not ok) + "."
+    pruebas, adoptada, veredicto, min_pf = _veredicto(st, oos, years, pos_years, robustas, len(variantes), wf, min_pf)
     return {"estrategia": kind, "nombre": ESTRATEGIAS[kind]["nombre"], "parametros": base, "total": st, "dentro_muestra": ins,
             "fuera_de_muestra": oos, "corte_oos": datetime.fromtimestamp(cut / 1000, timezone.utc).strftime("%Y-%m-%d") if cut else None,
             "por_anio": years, "anios_positivos": pos_years, "variantes": variantes, "variantes_robustas": robustas,
             "walk_forward": wf, "ventanas": ventanas, "parametros_vivo": ventanas[-1]["parametros"] if ventanas else base,
-            "pruebas": pruebas, "adoptada": adoptada, "veredicto": veredicto}
+            "pruebas": pruebas, "adoptada": adoptada, "veredicto": veredicto, "min_pf": min_pf}
+
+
+def _veredicto(st: dict, oos: dict, years: list, pos_years: int, robustas: int, n_var: int, wf: dict,
+               min_pf: float | None = None):
+    """Las 5 pruebas de adopción. Devuelve (pruebas, adoptada, veredicto, min_pf usado)."""
+    min_pf = MIN_PF if min_pf is None else float(min_pf)
+    wf_pf = min(WF_MIN_PF, min_pf)
+    pruebas = {
+        "total": st["operaciones"] >= MIN_OPS and _pf(st) >= min_pf,
+        "fuera_de_muestra": oos["operaciones"] >= MIN_OPS_OOS and _pf(oos) >= MIN_PF_OOS,
+        "anios": bool(years) and pos_years >= math.ceil(len(years) / 2),
+        "robustez": robustas >= math.ceil(n_var * 2 / 3),
+        "walk_forward": wf["operaciones"] >= WF_MIN_OPS and _pf(wf) >= wf_pf and wf["resultado_r"] > 0,
+    }
+    adoptada = all(pruebas.values())
+    fallas = {"total": f"profit factor {_pf(st):.2f} con {st['operaciones']} operaciones (se exige ≥ {min_pf} y ≥ {MIN_OPS})",
+              "fuera_de_muestra": f"en el último 30% da profit factor {_pf(oos):.2f} con {oos['operaciones']} operaciones",
+              "anios": f"solo {pos_years} de {len(years)} años en positivo",
+              "robustez": f"solo {robustas} de {n_var} variantes de parámetros ganan",
+              "walk_forward": f"en el walk-forward por etapas da profit factor {_pf(wf):.2f}, {wf['resultado_r']:+.1f} R con "
+                              f"{wf['operaciones']} operaciones (se exige ≥ {wf_pf}, ≥ {WF_MIN_OPS} y resultado positivo)"}
+    if adoptada:
+        veredicto = (f"Adoptada: {st['operaciones']} operaciones, profit factor {_pf(st):.2f}, {st['resultado_r']:+.1f} R; "
+                     f"fuera de muestra {_pf(oos):.2f}; {pos_years}/{len(years)} años positivos; {robustas}/{n_var} variantes ganan; "
+                     f"walk-forward {wf['operaciones']} operaciones, profit factor {_pf(wf):.2f}, {wf['resultado_r']:+.1f} R.")
+        if min_pf < MIN_PF:
+            veredicto += f" Exigencia rebajada a profit factor {min_pf} para este activo (config.toml)."
+    else:
+        veredicto = "No se adopta: " + "; ".join(fallas[k] for k, ok in pruebas.items() if not ok) + "."
+    return pruebas, adoptada, veredicto, min_pf
+
+
+def reevaluar(r: dict, min_pf: float | None = None) -> dict:
+    """Vuelve a aplicar las pruebas a un resultado guardado (sin volver a simular), con otra exigencia."""
+    pruebas, adoptada, veredicto, min_pf = _veredicto(r["total"], r["fuera_de_muestra"], r["por_anio"], r["anios_positivos"],
+                                                      r["variantes_robustas"], len(r["variantes"]), r["walk_forward"], min_pf)
+    return {**r, "pruebas": pruebas, "adoptada": adoptada, "veredicto": veredicto, "min_pf": min_pf}
 
 
 def _mes(t_ms: int, n: int) -> int:

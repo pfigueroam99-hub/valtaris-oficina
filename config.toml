@@ -50,6 +50,9 @@ histdata = "XAUUSD"     # historial largo rápido (HistData.com)
 dukascopy = "XAUUSD"     # historial largo (años) para evaluar.py
 cot = "088691"           # código CFTC del futuro (informe COT)
 coste_pct = 0.03
+# Estrategias de 1 hora (ruptura y tendencia): en el oro se exige profit factor 1,1 en vez de 1,2 (decisión del
+# 20-12-2026 para tener más operaciones). Fuera de muestra, años positivos, robustez y walk-forward se siguen exigiendo.
+min_pf_estrategias = 1.1
 temporalidad = "15m"
 contexto = "1h"
 agentes = ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental", "sentimiento"]

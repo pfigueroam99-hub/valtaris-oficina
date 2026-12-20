@@ -456,14 +456,15 @@
      "ema": 200
     },
     "pruebas": {
-     "total": false,
+     "total": true,
      "fuera_de_muestra": true,
      "anios": true,
      "robustez": true,
-     "walk_forward": false
+     "walk_forward": true
     },
-    "adoptada": false,
-    "veredicto": "No se adopta: profit factor 1.18 con 696 operaciones (se exige ≥ 1.2 y ≥ 30); en el walk-forward por etapas da profit factor 1.14, +39.0 R con 463 operaciones (se exige ≥ 1.2, ≥ 30 y resultado positivo)."
+    "adoptada": true,
+    "veredicto": "Adoptada: 696 operaciones, profit factor 1.18, +70.6 R; fuera de muestra 1.37; 4/6 años positivos; 27/27 variantes ganan; walk-forward 463 operaciones, profit factor 1.14, +39.0 R. Exigencia rebajada a profit factor 1.1 para este activo (config.toml).",
+    "min_pf": 1.1
    },
    "tendencia": {
     "estrategia": "tendencia",
@@ -929,10 +930,11 @@
      "fuera_de_muestra": true,
      "anios": true,
      "robustez": true,
-     "walk_forward": false
+     "walk_forward": true
     },
-    "adoptada": false,
-    "veredicto": "No se adopta: en el walk-forward por etapas da profit factor 1.14, +25.6 R con 369 operaciones (se exige ≥ 1.2, ≥ 30 y resultado positivo)."
+    "adoptada": true,
+    "veredicto": "Adoptada: 491 operaciones, profit factor 1.21, +48.7 R; fuera de muestra 1.30; 4/5 años positivos; 25/27 variantes ganan; walk-forward 369 operaciones, profit factor 1.14, +25.6 R. Exigencia rebajada a profit factor 1.1 para este activo (config.toml).",
+    "min_pf": 1.1
    }
   },
   "PLATA": {

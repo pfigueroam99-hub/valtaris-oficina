@@ -69,7 +69,8 @@ def main() -> int:
                 raise RuntimeError(f"historial muy corto ({len(candles)} velas)")
             row = {"nombre": a.get("nombre", a["id"]), "fuente": src}
             for kind in estrategias.ESTRATEGIAS:
-                res = estrategias.evaluar(candles, kind, a.get("coste_pct", 0.1), ((a.get("parametros") or {}).get(kind)))
+                res = estrategias.evaluar(candles, kind, a.get("coste_pct", 0.1), ((a.get("parametros") or {}).get(kind)),
+                                          a.get("min_pf_estrategias"))
                 row[kind] = res
                 print(f"{a['id']} · {kind}: {res['veredicto']}")
             out["activos"][a["id"]] = row
