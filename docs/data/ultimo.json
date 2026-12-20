@@ -1,5 +1,5 @@
 {
- "generado_ms": 1797759960756,
+ "generado_ms": 1797760860550,
  "usdclp": 1013.2,
  "cuenta": {
   "moneda": "CLP",
@@ -12,12 +12,12 @@
   "titular": "Hoy, por ahora, la mesa no tiene entradas validadas: paciencia",
   "contexto": "Arrancamos con volatilidad normal (VIX 17,39). El dólar global (DXY) va +0,37% y el dólar en Chile cotiza 1.013,20 pesos (+0,00%). S&P 500 +1,46%, tasa 10 años EE. UU. 4,99%.",
   "foco": [
-   "Oro: 3.675,10 (-1,59% en el día), tendencia bajista, sesgo fundamental neutral. Niveles: resistencia 3.691,20, soporte 3.663,30. Decisión: no operar.",
+   "Oro: 3.675,10 (-1,59% en el día), tendencia bajista, sesgo fundamental neutral. Niveles: resistencia 3.680,20, soporte 3.673,40. Decisión: no operar.",
    "Plata: 43,10 (-1,41% en el día), tendencia lateral, sesgo fundamental neutral. Niveles: resistencia 43,30, soporte 42,99. Decisión: no operar.",
    "Petróleo Brent: 90,60 (+0,00% en el día), tendencia alcista, sesgo fundamental neutral. Niveles: resistencia 90,70, soporte 90,40. Decisión: no operar.",
    "Petróleo WTI: 81,60 (+0,11% en el día), tendencia alcista, sesgo fundamental neutral. Niveles: resistencia 81,87, soporte 81,53. Decisión: no operar.",
    "Dólar / peso chileno: 1.013,20 (+0,00% en el día), tendencia lateral, sesgo fundamental neutral. Decisión: no operar.",
-   "Bitcoin: 46.563,56 (s/d en el día), tendencia alcista, sesgo fundamental neutral. Niveles: resistencia 46.755,61, soporte 46.493,51. Decisión: no operar.",
+   "Bitcoin: 46.476,03 (s/d en el día), tendencia alcista, sesgo fundamental neutral. Niveles: resistencia 46.729,87, soporte 46.166,71. Decisión: no operar.",
    "S&P 500: 7.373,00 (+1,46% en el día), tendencia alcista, sesgo fundamental neutral. Niveles: resistencia 7.381,50, soporte 7.361,00. Decisión: no operar.",
    "Nasdaq 100: 28.126,00 (s/d en el día), tendencia alcista, sesgo fundamental neutral. Niveles: resistencia 28.153,25, soporte 27.724,25. Decisión: no operar.",
    "Dólar / yen: 161,78 (+0,17% en el día), tendencia alcista, sesgo fundamental neutral. Niveles: resistencia 161,86, soporte 161,72. Decisión: no operar."
@@ -27,7 +27,7 @@
     "activo": "ORO",
     "tipo": "MANTENER",
     "mesa": "Mesa de metales",
-    "texto": "Mesa de metales · Martín Fuentes: Ruptura (Donchian): posición vendedora abierta desde 3.686,50."
+    "texto": "Mesa de metales · Martín Fuentes: Ruptura (Donchian): posición vendedora abierta desde 3.686,70."
    },
    {
     "activo": "BRENT",
@@ -78,7 +78,7 @@
       }
      ],
      "decision": "MANTENER",
-     "texto": "Ruptura (Donchian): posición vendedora abierta desde 3.686,50."
+     "texto": "Ruptura (Donchian): posición vendedora abierta desde 3.686,70."
     },
     {
      "id": "PLATA",
@@ -294,7 +294,9 @@
   }
  ],
  "mercado": {
-  "errores": [],
+  "errores": [
+   "mindicador: TimeoutError"
+  ],
   "divisas": [
    {
     "id": "usdclp",
@@ -696,62 +698,7 @@
     "estado": "REG_MKT"
    }
   ],
-  "chile": {
-   "dolar": {
-    "nombre": "Dólar observado",
-    "valor": 1012.7,
-    "unidad": "Pesos",
-    "fecha": "2026-12-18T03:00:00.000Z"
-   },
-   "euro": {
-    "nombre": "Euro",
-    "valor": 1084.96,
-    "unidad": "Pesos",
-    "fecha": "2026-12-18T03:00:00.000Z"
-   },
-   "uf": {
-    "nombre": "UF",
-    "valor": 41590.13,
-    "unidad": "Pesos",
-    "fecha": "2026-12-20T03:00:00.000Z"
-   },
-   "utm": {
-    "nombre": "UTM",
-    "valor": 72802,
-    "unidad": "Pesos",
-    "fecha": "2026-12-01T03:00:00.000Z"
-   },
-   "tpm": {
-    "nombre": "Tasa de política monetaria",
-    "valor": 4.75,
-    "unidad": "Porcentaje",
-    "fecha": "2026-12-18T03:00:00.000Z"
-   },
-   "ipc": {
-    "nombre": "IPC mensual",
-    "valor": -0.2,
-    "unidad": "Porcentaje",
-    "fecha": "2025-12-01T03:00:00.000Z"
-   },
-   "imacec": {
-    "nombre": "Imacec",
-    "valor": -1.7,
-    "unidad": "Porcentaje",
-    "fecha": "2026-10-01T03:00:00.000Z"
-   },
-   "libra_cobre": {
-    "nombre": "Cobre (USD/lb)",
-    "valor": 5.25,
-    "unidad": "Dólar",
-    "fecha": "2026-12-18T03:00:00.000Z"
-   },
-   "tasa_desempleo": {
-    "nombre": "Desempleo",
-    "valor": 9.98,
-    "unidad": "Porcentaje",
-    "fecha": "2026-10-01T03:00:00.000Z"
-   }
-  },
+  "chile": {},
   "macro": {
    "usdclp": {
     "nombre": "US Dollar/Chilean Peso FX Spot Rate",
@@ -1454,8 +1401,8 @@
        "lectura": [
         "ADX 13: mercado en rango (la reversión tiene ventaja).",
         "Precio en 3.675,10: a 1.3 ATR de la banda superior (3.680,62) y a 2.3 ATR de la inferior (3.665,73).",
-        "La banda inferior coincide con soporte en 3.663,30 (giro mínimo): confluencia para una compra.",
-        "La banda superior coincide con resistencia en 3.675,95 (giro mínimo, apertura del día, máximo de ayer, mínimo de ayer, pivote diario, giro máximo): confluencia para una venta."
+        "La banda inferior coincide con soporte en 3.662,30 (giro mínimo): confluencia para una compra.",
+        "La banda superior coincide con resistencia en 3.680,20 (giro mínimo, giro máximo): confluencia para una venta."
        ],
        "niveles": [
         {
@@ -1485,57 +1432,57 @@
      "role": "Contexto · tendencia multi-temporalidad, estructura y niveles",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sesgo bajista pero débil (ADX 14.8 < 20). Estructura de 1h en compresión (triángulo: máximos más bajos y mínimos más altos). Alineación: 4 h bajista, 1h bajista, 15m neutral.",
+     "why": "Sesgo bajista pero débil (ADX 17.1 < 20). Estructura de 1h bajista (máximos y mínimos decrecientes). Alineación: 4 h bajista, 1h bajista, 15m neutral.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": -1,
      "signal": false,
      "metrics": {
-      "ema50": 3685.03762,
-      "ema200": 3707.085142,
-      "adx": 14.771498,
+      "ema50": 3685.251974,
+      "ema200": 3707.406046,
+      "adx": 17.050648,
       "temporalidad": "1h",
       "alineacion_4h": -1,
       "alineacion_15m": 0,
-      "pendiente_ema50_atr": -0.565719,
-      "distancia_ema50_atr": -0.966006,
-      "di_mas": 18.766107,
-      "di_menos": 22.692736
+      "pendiente_ema50_atr": -0.629664,
+      "distancia_ema50_atr": -0.96115,
+      "di_mas": 19.363498,
+      "di_menos": 23.768228
      },
      "extra": {
       "tesis": {
        "sesgo": "Bajista débil",
        "lectura": [
-        "Estructura de 1h en compresión (triángulo: máximos más bajos y mínimos más altos).",
+        "Estructura de 1h bajista (máximos y mínimos decrecientes).",
         "Alineación: 4 h bajista, 1h bajista, 15m neutral.",
-        "EMA 50 con pendiente -0.6 ATR en 10 velas; dominan los vendedores (+DI 19 / −DI 23), ADX 15.",
+        "EMA 50 con pendiente -0.6 ATR en 10 velas; dominan los vendedores (+DI 19 / −DI 24), ADX 17.",
         "Precio a -1.0 ATR de la EMA 50: en zona de valor.",
-        "Resistencia 3.691,20 (giro mínimo); soporte 3.663,30 (giro mínimo)."
+        "Resistencia 3.680,20 (giro mínimo, giro máximo); soporte 3.673,40 (giro mínimo, apertura del día, máximo de ayer, mínimo de ayer, pivote diario)."
        ],
        "niveles": [
         {
          "nombre": "Resistencia",
-         "precio": 3691.2
+         "precio": 3680.2
         },
         {
          "nombre": "Soporte",
-         "precio": 3663.3
+         "precio": 3673.4
         },
         {
          "nombre": "EMA 50 1h",
-         "precio": 3685.03762
+         "precio": 3685.251974
         },
         {
          "nombre": "EMA 200 1h",
-         "precio": 3707.085142
+         "precio": 3707.406046
         }
        ],
        "escenarios": [
-        "A favor: vender rebotes hacia 3.691,20 o la EMA 50 (3.685,04) con vela de rechazo; objetivo 3.663,30.",
-        "Alerta: un cierre de 1h sobre 3.677,30 (último máximo de giro) rompe la estructura bajista."
+        "A favor: vender rebotes hacia 3.680,20 o la EMA 50 (3.685,25) con vela de rechazo; objetivo 3.673,40.",
+        "Alerta: un cierre de 1h sobre 3.680,90 (último máximo de giro) rompe la estructura bajista."
        ],
-       "invalidacion": "Cierre de 1h sobre la EMA 200 (3.707,09)."
+       "invalidacion": "Cierre de 1h sobre la EMA 200 (3.707,41)."
       }
      }
     },
@@ -1580,7 +1527,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 271 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 286 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -1590,8 +1537,8 @@
       "atr_pct": 0.11173,
       "atr_pct_habitual": 0.19654,
       "ratio": 0.568485,
-      "antiguedad_min": 271.012617,
-      "rango_diario_medio": 70.54,
+      "antiguedad_min": 286.009183,
+      "rango_diario_medio": 70.49,
       "rango_consumido_pct": 0.0,
       "atr_percentil": 0.5,
       "ancho_bb_percentil": 4.5
@@ -1602,8 +1549,8 @@
        "lectura": [
         "ATR en el percentil 0 de las últimas 200 velas de 15m.",
         "Bollinger comprimido (ancho en percentil 4): squeeze. Tras una compresión suele venir una expansión fuerte; la reversión a la media pierde ventaja si el precio rompe con fuerza.",
-        "El día ya recorrió 0% de su rango diario medio de 10 días (70,54). Hay espacio para moverse.",
-        "Movimiento esperado en la próxima vela de 1h: ±10,29 (0.28%)."
+        "El día ya recorrió 0% de su rango diario medio de 10 días (70,49). Hay espacio para moverse.",
+        "Movimiento esperado en la próxima vela de 1h: ±10,56 (0.29%)."
        ],
        "niveles": [],
        "escenarios": [
@@ -1619,7 +1566,7 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje -1): el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas.",
+     "why": "Sin sesgo fundamental claro (puntaje -1): el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas; titulares mixtos (-1).",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -1627,11 +1574,12 @@
      "signal": false,
      "metrics": {
       "puntaje": -1,
-      "tono_noticias": 0
+      "tono_noticias": -1
      },
      "extra": {
       "factores": [
-       "▼ el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas"
+       "▼ el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas",
+       "• titulares mixtos (-1)"
       ],
       "tesis": {
        "sesgo": "Macro neutral (puntaje -1)",
@@ -1896,7 +1844,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 271 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 286 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -1920,24 +1868,81 @@
     "calculado_ms": 1797753660924,
     "bloqueada_por_backtest_largo": true
    },
-   "noticias": [],
+   "noticias": [
+    {
+     "titulo": "Precios del oro hoy (tarde del 20 de diciembre): Sin cambios",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB3RTYwNlFhQlU3bDYtQ2FnWUlpQ2dacmlnR0tVSHpHWmhLWDVRZlNJX2VkaW1xQnRhSGVtOGRHUThDNU8xZ0Nfd1Q4T2hrQnpsRk5GNE8yelhCNFY0dDhSRUxQdlU3bTRKTkVWaE4tWlQ?oc=5",
+     "ms": 1797749634000,
+     "tono": 0
+    },
+    {
+     "titulo": "Los precios mundiales del oro cerraron la semana a la baja; ¿cuáles son las perspectivas para la próxima semana?",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQbWxEVEROOGFuMGlXMnNjTXNzZ3VaZkdHdk92SFpZWW1XUHJnWGIxNTdGaERtT0ZEeG0wSFBfYjBJbmNaT3EyU2duV2FkVjdTQ2R6aXlPRDRVQmV4S3EtRms4OGY1SnNLQVJZejNqM2FMSHV6VG03VGpQdTlQU0gtZUpzcUt6MEM5Rnpycmh3?oc=5",
+     "ms": 1797742056000,
+     "tono": 0
+    },
+    {
+     "titulo": "Precios del oro la próxima semana: Presión del dólar estadounidense y una serie de datos económicos de EE. UU.",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPMzdNRmJpN3A1ZUZzS0gtN0dRbkJiU0w2NS0yYmF6dWJfTnZCbTBfWlUxa2VwNkVPVGkwMlVSbl9CN01PSnlrZG8yR3dRR0RjRjBjazB2Q2FSX0xST0hDZFVFajU4cUVIMVNyNl9xaUVZY2RCZV9Gbk5EMU9mZlJJcDFlUUpPcEpTNFRKRzcyQ1Zudzg?oc=5",
+     "ms": 1797739934000,
+     "tono": 0
+    },
+    {
+     "titulo": "El dinero \"enterrado\" en oro está disminuyendo a medida que los precios caen por segunda semana consecutiva.",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQSWhxeVI1S3U0WnY4QzBISldrXzI5RWVhREhQcVBocGhWU05rSVNNb29DQ0JaSkEwbzI0SnBtS29FQ0ZFREdVLWdDbmNpcFhRVExfdWpWX0M3YjEwQUNPeHVXbm5Oa2tBTkl5cjlXN0ViV2tFMEM3REJsMm1kRWJsVks0dmZZSUVDVHllU19la0ljMHcyZ29v?oc=5",
+     "ms": 1797738635000,
+     "tono": -1
+    },
+    {
+     "titulo": "Precios del oro hoy, 20 de diciembre: Los precios mundiales del oro cambian de dirección, mientras que los precios nacionales se mantienen relativamente estables.",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPVUVtWVpsUFNkXzQ2ZDhEWmRuS2JYSDk4Yjh0TzNyUlQ1YVI0RVVHOHE0V1ZrUjllcHlqdjQ4eHJadnE1b0Zrb0hRQm1RdGRLS19QUnRtNnQ3SGVXek1LZnBUMDNacjlwbTd5azBnLU1VSTlERHNwM1Q5RkZqNXVHLWw4WDVuZDVIQjJzcG93UlJqRFhzZmloVk9EZ3k?oc=5",
+     "ms": 1797738436000,
+     "tono": 0
+    },
+    {
+     "titulo": "Actualizado a las 09:23 del 20 de diciembre de 2026: Los precios del oro se mantienen sin cambios; el precio de venta del oro en SJC sigue siendo de 135,5 millones de VND.",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOd1NuQm9ERU5QTU1wVVdQeFRIWERwOWs0X185dkxrRTNyZTFoM3IweUVJdjdvSEctamJJX1UwUUZLbnRDYjZYcjBGZWQ3bVZ4SFF1M2huZGhtWnhHS29PMFRTbEs1b3premFGdjJrc3k1R2hmQ0dSUDNuOFRXdzZ0Z0xRNEdsZFJwTC15S1pGblFwcE4tWmJFZG92bXdoX2xSMENUX3BxeWlFRUFITXVxQ3FVM0lTdHc?oc=5",
+     "ms": 1797736919000,
+     "tono": 0
+    },
+    {
+     "titulo": "Actualizado a las 09:22 del 20 de diciembre de 2026: Los precios del oro se mantienen sin cambios, precio de compra en SJC: 131,5 millones, precio de venta: 135,5 millones.",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQdEdxUUtqaEpHNFFIbkl4UjNWNXl1WmRnVzFwZV9QQlJPZmlnQ0dmNEQyWEkwVkRkejJ2dVNCb1kyeHJZYjRpZkVLdnM4aWlmSGlNN0hjTGtGQ01SaEVXZVZjMGsyXzNZQUppaU1oa0c4OV9ORkluMUI1V1VoUExJWVdLV1hNSllOa1JCOW5WcU5Uak00dTRKQWR5R05tQ1FZSUJmeVZFMzl0NGR4TFdvZGZmWlNERDYwSVFUcQ?oc=5",
+     "ms": 1797736898000,
+     "tono": 0
+    },
+    {
+     "titulo": "Nghia Tam: La superficie plantada con bosques de producción supera lo previsto en un 51,6%.",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNcUl2RS11OXZMcTZTaS13NnBSRXQzRkJOdG1FcWxOWGpzbU1JUDR4cmNzNmtQa0RHVDB2TDRodU1hTUpkaTJPR3AzUmVfc3hPV3R3TTJHR3QySGtGNDE0U29ock9lTk90S3cyUjFJUW9HZW1PZjd2czFMSFFjTjQ4UnRUckVnTkNuLURvaw?oc=5",
+     "ms": 1797736755000,
+     "tono": 0
+    }
+   ],
    "estrategias": [
     {
      "estrategia": "ruptura",
      "nombre": "Ruptura (Donchian)",
      "evento": "mantener",
-     "vela_ms": 1797745560000,
+     "vela_ms": 1797746460000,
      "decision": "MANTENER",
-     "entry": 3686.5,
-     "sl": 3707.747292,
+     "entry": 3686.7,
+     "sl": 3707.163096,
      "direction": -1,
-     "why": "Ruptura (Donchian): posición vendedora abierta desde 3.686,50."
+     "why": "Ruptura (Donchian): posición vendedora abierta desde 3.686,70."
     },
     {
      "estrategia": "tendencia",
      "nombre": "Seguidora de tendencia (retroceso a la EMA)",
      "evento": "nada",
-     "vela_ms": 1797745560000,
+     "vela_ms": 1797746460000,
      "decision": "NADA",
      "why": "Seguidora de tendencia (retroceso a la EMA): sin señal."
     }
@@ -2386,7 +2391,7 @@
        "lectura": [
         "ADX 16: mercado en rango (la reversión tiene ventaja).",
         "Precio en 43,10: a 1.8 ATR de la banda superior (43,26) y a 2.8 ATR de la inferior (42,86).",
-        "La banda inferior coincide con soporte en 42,85 (giro mínimo): confluencia para una compra.",
+        "La banda inferior coincide con soporte en 42,81 (giro mínimo): confluencia para una compra.",
         "La banda superior coincide con resistencia en 43,30 (giro máximo): confluencia para una venta."
        ],
        "niveles": [
@@ -2417,31 +2422,31 @@
      "role": "Contexto · tendencia multi-temporalidad, estructura y niveles",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Medias cruzadas o precio entre ellas: sin tendencia clara. Estructura de 1h en compresión (triángulo: máximos más bajos y mínimos más altos). Alineación: 4 h neutral, 1h neutral, 15m alcista.",
+     "why": "Medias cruzadas o precio entre ellas: sin tendencia clara. Estructura de 1h alcista (máximos y mínimos crecientes). Alineación: 4 h neutral, 1h neutral, 15m alcista.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "ema50": 43.018153,
-      "ema200": 43.432575,
-      "adx": 17.471119,
+      "ema50": 43.013678,
+      "ema200": 43.43045,
+      "adx": 15.058931,
       "temporalidad": "1h",
       "alineacion_4h": 0,
       "alineacion_15m": 1,
-      "pendiente_ema50_atr": 0.111384,
-      "distancia_ema50_atr": 0.406892,
-      "di_mas": 17.486201,
-      "di_menos": 20.729474
+      "pendiente_ema50_atr": 0.048509,
+      "distancia_ema50_atr": 0.408532,
+      "di_mas": 20.299663,
+      "di_menos": 20.028429
      },
      "extra": {
       "tesis": {
        "sesgo": "Lateral",
        "lectura": [
-        "Estructura de 1h en compresión (triángulo: máximos más bajos y mínimos más altos).",
+        "Estructura de 1h alcista (máximos y mínimos crecientes).",
         "Alineación: 4 h neutral, 1h neutral, 15m alcista.",
-        "EMA 50 con pendiente +0.1 ATR en 10 velas; dominan los vendedores (+DI 17 / −DI 21), ADX 17.",
+        "EMA 50 con pendiente +0.0 ATR en 10 velas; dominan los compradores (+DI 20 / −DI 20), ADX 15.",
         "Precio a +0.4 ATR de la EMA 50: en zona de valor.",
         "Resistencia 43,30 (giro máximo); soporte 42,99 (giro máximo)."
        ],
@@ -2456,11 +2461,11 @@
         },
         {
          "nombre": "EMA 50 1h",
-         "precio": 43.018153
+         "precio": 43.013678
         },
         {
          "nombre": "EMA 200 1h",
-         "precio": 43.432575
+         "precio": 43.43045
         }
        ],
        "escenarios": [
@@ -2512,7 +2517,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 271 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 286 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -2522,8 +2527,8 @@
       "atr_pct": 0.202936,
       "atr_pct_habitual": 0.361695,
       "ratio": 0.561069,
-      "antiguedad_min": 271.012617,
-      "rango_diario_medio": 1.511,
+      "antiguedad_min": 286.009183,
+      "rango_diario_medio": 1.5085,
       "rango_consumido_pct": 0.0,
       "atr_percentil": 0.5,
       "ancho_bb_percentil": 5.5
@@ -2535,7 +2540,7 @@
         "ATR en el percentil 0 de las últimas 200 velas de 15m.",
         "Bollinger comprimido (ancho en percentil 6): squeeze. Tras una compresión suele venir una expansión fuerte; la reversión a la media pierde ventaja si el precio rompe con fuerza.",
         "El día ya recorrió 0% de su rango diario medio de 10 días (1,51). Hay espacio para moverse.",
-        "Movimiento esperado en la próxima vela de 1h: ±0,21 (0.50%)."
+        "Movimiento esperado en la próxima vela de 1h: ±0,22 (0.52%)."
        ],
        "niveles": [],
        "escenarios": [
@@ -2829,7 +2834,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 271 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 286 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -2876,13 +2881,6 @@
      "tono": 0
     },
     {
-     "titulo": "La Sra. Dang Tuyet Dung ocupa el cargo de Directora General de MobiFone Digital Payment Joint Stock Company (MDP).",
-     "fuente": "Vietnam.vn",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPa2pTMEZjZXM0LW1OeE5xbDFsZEtkQVFjQkNfY2YwSWNtQjZySnlnSzVNRElLSDZpTVVNRktBVkpVdm4ydWs0aS1PMGFlbGdXSHl0ZFA0eGVFZGg1QjBMRnNOUUc4MjFZT19WQy1vcUdwZWdEU0swYlpBT21NS0VKb2J3SDh6b3d1UkdKZjJTWTlTYUFCdWtpckxWZTh1VGxUV0ZrYjJJT0kyUGE0eTJyUl9EZ2RIOFpwOFE?oc=5",
-     "ms": 1797734223000,
-     "tono": 0
-    },
-    {
      "titulo": "Precios del oro hoy, 20 de diciembre de 2026: Los compradores sufren fuertes pérdidas tras una semana.",
      "fuente": "Vietnam.vn",
      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNUVlhcHVZSGZiWUQyS0hxVnBrcW5hcDNPc3BYb29XSDBxREpYMGRKdnoyMnI0TGhXWlI3cHQyaW1EZjZEUWU1MUpkaG5hdjBoemhBVE5Ocm1sQzA1X0xDbi01OXNYdDMyNnN3cWdZWGd6MzJhOEpWaFFMMXpobk4ybnBZeGJOeHRwNVBlOA?oc=5",
@@ -2908,6 +2906,13 @@
      "fuente": "games.gg",
      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNclY4anEwRmxtYWFJZ1BSdEtEMXRkOWdtcjlBdFViNExLZURqdjhKOU5MZ0tfNy0tdENlN1VtOGVkMEZOQmFrZEhNY0RUVF83cWZhQUlHUlIzSVRLRlhDbjB4UFZRZFJBTGxTZXRpX01FZjdvR0pIZkM3bnJ3MnlSYzdINXNOS3BhRUdLSUhXaVRJWXp4dHhjZEVqWQ?oc=5",
      "ms": 1797731235000,
+     "tono": 0
+    },
+    {
+     "titulo": "War Thunder Snowman 2026: precio, premios y cómo obtenerlo",
+     "fuente": "games.gg",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSGNNX0dqbGoxNTd1SlctUmlUSWM3TldHT3p1bks2RzdJNUllQUFwSWtpc2ttTGRSRzN4amVMZzRUOTUyQ1VabFF6ZlViYjA3cjJKa3dJX19leTRHVEgwWFZSSXZfenZFMzNTV3F6OFF2cWt1eFNDajlUaTVCUXBKQWF5c2h6YWUxbnpVaTZXdlIzTmZCN3RRWXdXQ0NYN09IbjFNMlFzaWNnMVE?oc=5",
+     "ms": 1797727641000,
      "tono": 0
     }
    ],
@@ -3356,8 +3361,8 @@
        "lectura": [
         "ADX 22: mercado en rango (la reversión tiene ventaja).",
         "Precio en 90,60: a 1.7 ATR de la banda superior (90,89) y a 4.7 ATR de la inferior (89,82).",
-        "La banda inferior coincide con soporte en 89,70 (giro máximo, giro mínimo, máximo de 5 días, máximo de ayer): confluencia para una compra.",
-        "La banda superior coincide con resistencia en 90,94 (giro máximo): confluencia para una venta."
+        "La banda inferior coincide con soporte en 89,70 (giro máximo, máximo de 5 días, máximo de ayer): confluencia para una compra.",
+        "La banda superior coincide con resistencia en 90,91 (giro máximo): confluencia para una venta."
        ],
        "niveles": [
         {
@@ -3387,33 +3392,33 @@
      "role": "Contexto · tendencia multi-temporalidad, estructura y niveles",
      "kind": "contexto",
      "rec": "COMPRAR",
-     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 42.3. Estructura de 1h alcista (máximos y mínimos crecientes). Todas las temporalidades (4 h, 1h, 15m) están alineadas alcistas.",
+     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 36.9. Estructura de 1h en expansión o transición (sin secuencia limpia). Todas las temporalidades (4 h, 1h, 15m) están alineadas alcistas.",
      "entry": 90.6,
-     "sl": 89.738309,
-     "tp": 92.323382,
+     "sl": 89.705593,
+     "tp": 92.388814,
      "direction": 1,
      "signal": false,
      "metrics": {
-      "ema50": 88.782575,
-      "ema200": 88.25604,
-      "adx": 42.292659,
+      "ema50": 88.724735,
+      "ema200": 88.245476,
+      "adx": 36.934902,
       "temporalidad": "1h",
       "alineacion_4h": 1,
       "alineacion_15m": 1,
-      "pendiente_ema50_atr": 1.77158,
-      "distancia_ema50_atr": 4.218274,
-      "di_mas": 28.279037,
-      "di_menos": 9.022241
+      "pendiente_ema50_atr": 1.683245,
+      "distancia_ema50_atr": 4.193316,
+      "di_mas": 29.021139,
+      "di_menos": 13.944361
      },
      "extra": {
       "tesis": {
        "sesgo": "Alcista firme",
        "lectura": [
-        "Estructura de 1h alcista (máximos y mínimos crecientes).",
+        "Estructura de 1h en expansión o transición (sin secuencia limpia).",
         "Todas las temporalidades (4 h, 1h, 15m) están alineadas alcistas.",
-        "EMA 50 con pendiente +1.8 ATR en 10 velas; dominan los compradores (+DI 28 / −DI 9), ADX 42.",
+        "EMA 50 con pendiente +1.7 ATR en 10 velas; dominan los compradores (+DI 29 / −DI 14), ADX 37.",
         "Precio a +4.2 ATR de la EMA 50: estirado, no se persigue; mejor esperar retroceso.",
-        "Resistencia 90,70 (giro máximo, giro mínimo); soporte 90,40 (giro máximo)."
+        "Resistencia 90,70 (giro máximo, giro mínimo); soporte 90,40 (giro máximo, giro mínimo)."
        ],
        "niveles": [
         {
@@ -3426,18 +3431,18 @@
         },
         {
          "nombre": "EMA 50 1h",
-         "precio": 88.782575
+         "precio": 88.724735
         },
         {
          "nombre": "EMA 200 1h",
-         "precio": 88.25604
+         "precio": 88.245476
         }
        ],
        "escenarios": [
-        "A favor: comprar retrocesos hacia 90,40 o la EMA 50 (88,78) con vela de rechazo; objetivo 90,70.",
-        "Alerta: un cierre de 1h bajo 89,70 (último mínimo de giro) rompe la estructura alcista."
+        "A favor: comprar retrocesos hacia 90,40 o la EMA 50 (88,72) con vela de rechazo; objetivo 90,70.",
+        "Alerta: un cierre de 1h bajo 88,46 (último mínimo de giro) rompe la estructura alcista."
        ],
-       "invalidacion": "Cierre de 1h bajo la EMA 200 (88,26)."
+       "invalidacion": "Cierre de 1h bajo la EMA 200 (88,25)."
       }
      }
     },
@@ -3484,7 +3489,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 2086 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 2101 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -3494,9 +3499,9 @@
       "atr_pct": 0.1832,
       "atr_pct_habitual": 0.261612,
       "ratio": 0.700274,
-      "antiguedad_min": 2086.012617,
-      "rango_diario_medio": 2.796,
-      "rango_consumido_pct": 79.399142,
+      "antiguedad_min": 2101.009183,
+      "rango_diario_medio": 2.769,
+      "rango_consumido_pct": 80.173348,
       "atr_percentil": 2.5,
       "ancho_bb_percentil": 32.5
      },
@@ -3505,8 +3510,8 @@
        "sesgo": "Volatilidad baja",
        "lectura": [
         "ATR en el percentil 2 de las últimas 200 velas de 15m.",
-        "El día ya recorrió 79% de su rango diario medio de 10 días (2,80).",
-        "Movimiento esperado en la próxima vela de 1h: ±0,43 (0.48%)."
+        "El día ya recorrió 80% de su rango diario medio de 10 días (2,77).",
+        "Movimiento esperado en la próxima vela de 1h: ±0,45 (0.49%)."
        ],
        "niveles": [],
        "escenarios": [],
@@ -3800,7 +3805,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 2086 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 2101 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -4320,7 +4325,7 @@
         "ADX 10: mercado en rango (la reversión tiene ventaja).",
         "Precio en 81,60: a 3.3 ATR de la banda superior (82,02) y a 3.9 ATR de la inferior (81,10).",
         "La banda inferior coincide con soporte en 81,22 (giro mínimo): confluencia para una compra.",
-        "La banda superior coincide con resistencia en 82,05 (giro máximo): confluencia para una venta."
+        "La banda superior coincide con resistencia en 82,10 (giro máximo, máximo de 5 días): confluencia para una venta."
        ],
        "niveles": [
         {
@@ -4350,23 +4355,23 @@
      "role": "Contexto · tendencia multi-temporalidad, estructura y niveles",
      "kind": "contexto",
      "rec": "COMPRAR",
-     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 27.6. Estructura de 1h alcista (máximos y mínimos crecientes). Todas las temporalidades (4 h, 1h, 15m) están alineadas alcistas.",
+     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 25.3. Estructura de 1h alcista (máximos y mínimos crecientes). Todas las temporalidades (4 h, 1h, 15m) están alineadas alcistas.",
      "entry": 81.6,
-     "sl": 80.95534,
-     "tp": 82.889321,
+     "sl": 80.93317,
+     "tp": 82.933659,
      "direction": 1,
      "signal": false,
      "metrics": {
-      "ema50": 80.695624,
-      "ema200": 80.249823,
-      "adx": 27.568889,
+      "ema50": 80.663985,
+      "ema200": 80.226019,
+      "adx": 25.259073,
       "temporalidad": "1h",
       "alineacion_4h": 1,
       "alineacion_15m": 1,
-      "pendiente_ema50_atr": 1.373693,
-      "distancia_ema50_atr": 2.805745,
-      "di_mas": 24.828497,
-      "di_menos": 16.217134
+      "pendiente_ema50_atr": 1.360762,
+      "distancia_ema50_atr": 2.807358,
+      "di_mas": 24.465986,
+      "di_menos": 17.967633
      },
      "extra": {
       "tesis": {
@@ -4374,7 +4379,7 @@
        "lectura": [
         "Estructura de 1h alcista (máximos y mínimos crecientes).",
         "Todas las temporalidades (4 h, 1h, 15m) están alineadas alcistas.",
-        "EMA 50 con pendiente +1.4 ATR en 10 velas; dominan los compradores (+DI 25 / −DI 16), ADX 28.",
+        "EMA 50 con pendiente +1.4 ATR en 10 velas; dominan los compradores (+DI 24 / −DI 18), ADX 25.",
         "Precio a +2.8 ATR de la EMA 50: estirado, no se persigue; mejor esperar retroceso.",
         "Resistencia 81,87 (giro mínimo); soporte 81,53 (giro mínimo, giro máximo, apertura del día, máximo de ayer, mínimo de ayer, pivote diario)."
        ],
@@ -4389,18 +4394,18 @@
         },
         {
          "nombre": "EMA 50 1h",
-         "precio": 80.695624
+         "precio": 80.663985
         },
         {
          "nombre": "EMA 200 1h",
-         "precio": 80.249823
+         "precio": 80.226019
         }
        ],
        "escenarios": [
-        "A favor: comprar retrocesos hacia 81,53 o la EMA 50 (80,70) con vela de rechazo; objetivo 81,87.",
+        "A favor: comprar retrocesos hacia 81,53 o la EMA 50 (80,66) con vela de rechazo; objetivo 81,87.",
         "Alerta: un cierre de 1h bajo 81,20 (último mínimo de giro) rompe la estructura alcista."
        ],
-       "invalidacion": "Cierre de 1h bajo la EMA 200 (80,25)."
+       "invalidacion": "Cierre de 1h bajo la EMA 200 (80,23)."
       }
      }
     },
@@ -4445,7 +4450,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 271 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 286 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -4455,8 +4460,8 @@
       "atr_pct": 0.157102,
       "atr_pct_habitual": 0.241964,
       "ratio": 0.649279,
-      "antiguedad_min": 271.012617,
-      "rango_diario_medio": 2.064,
+      "antiguedad_min": 286.009183,
+      "rango_diario_medio": 2.013,
       "rango_consumido_pct": 0.0,
       "atr_percentil": 0.5,
       "ancho_bb_percentil": 33.5
@@ -4466,8 +4471,8 @@
        "sesgo": "Volatilidad baja",
        "lectura": [
         "ATR en el percentil 0 de las últimas 200 velas de 15m.",
-        "El día ya recorrió 0% de su rango diario medio de 10 días (2,06). Hay espacio para moverse.",
-        "Movimiento esperado en la próxima vela de 1h: ±0,32 (0.40%)."
+        "El día ya recorrió 0% de su rango diario medio de 10 días (2,01). Hay espacio para moverse.",
+        "Movimiento esperado en la próxima vela de 1h: ±0,33 (0.41%)."
        ],
        "niveles": [],
        "escenarios": [],
@@ -4481,7 +4486,7 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje +0): el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas; apetito por riesgo: S&P 500 +1.46%; titulares mixtos (+1).",
+     "why": "Sin sesgo fundamental claro (puntaje +0): el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas; apetito por riesgo: S&P 500 +1.46%; titulares mixtos (+0).",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -4489,13 +4494,13 @@
      "signal": false,
      "metrics": {
       "puntaje": 0,
-      "tono_noticias": 1
+      "tono_noticias": 0
      },
      "extra": {
       "factores": [
        "▼ el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas",
        "▲ apetito por riesgo: S&P 500 +1.46%",
-       "• titulares mixtos (+1)"
+       "• titulares mixtos (+0)"
       ],
       "tesis": {
        "sesgo": "Macro neutral (puntaje +0)",
@@ -4761,7 +4766,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 271 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 286 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -4801,13 +4806,6 @@
      "tono": 0
     },
     {
-     "titulo": "Actualización del mercado, 20 de diciembre: El oro continúa cayendo, el USD sube por octava semana consecutiva y los precios del petróleo mejoran | NewZMoney",
-     "fuente": "Vietnam.vn",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNX0s2Wi1KNW9VN2xHVVBxQTVCUXNZd04wVDJ0d3Z3NzBFNGp3c1RvN2J0bWFJZnRnVUNwY3N5WmRVOXBWaTd4SHA1Vk1Nc3RhdEI3NEdXRlhiMVF4UmVwN21YaTM1ZGlFZFctWFNBRW9ycHYxTEJOdWNrT1pKLVR1VVIyS3NaMTJqVGZSSjJmX0dMX3NTT0N0MGNoV0tZSFJ1MUY4NWI2VlBIS1NZZzR0cG1nLVV1QQ?oc=5",
-     "ms": 1797733058000,
-     "tono": 1
-    },
-    {
      "titulo": "Precios de los combustibles el 20 de diciembre: Los precios de la gasolina y el diésel a nivel nacional disminuyen simultáneamente, mientras que el crudo Brent se encamina hacia un aumento superior al 6% esta semana.",
      "fuente": "Vietnam.vn",
      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPVGNXTVZNNkpzM1poUVBSeEJJRmJiUXFJUnNNMjFfaVJwOEc3VzdPT1pZMEhFWGJPWEZzWFVVN3BDLWpnNFhMVkplb2V2Z0ZXVVk0VmtqaUdfQ0NXd2ZjTy1JT1NjZGI4bzhnTTZ1TlZ4X0pkQnhpS2dheG5yOTNwZ2NhM1ZsNENySktKZXhTbXh6UlVUM0VmNnBpVzNkM2ZSWmJFUWFKSGxlYTh1ZUNKeVVzcmFuRmxFd2wtRllTbWxzVloyczYwVUpB?oc=5",
@@ -4819,6 +4817,13 @@
      "fuente": "Vietnam.vn",
      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOLWJxYWFMMXJ4MEJQUUkzYmI4R0NxVDAycUI0ck5xMmF2VWJjUGROTjluVGZQLUR2TVl0bTgxT0tGNkVmdWx3ZEMxb1pLVTNZbHMzdjBacDA2d1R1eFlmRFh4UTIzRzRDMFYzWmVtcEdxdXNJVC1HaWUzUm05dHpkZkdNS0ROWDFhQmZzOUUxVmJsZw?oc=5",
      "ms": 1797724811000,
+     "tono": 0
+    },
+    {
+     "titulo": "Precio de la luz mañana (0,1067 €/kWh) · Horas baratas PVPC (2026-12-20)",
+     "fuente": "Euribor.com.es",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1od05jYTgtMW9vOWpCMHNrRzdqYVI4QkJCRG43VnlwTV95N1ZtTk5uWURvVVphUHFPQ3NiZzdGN2RCM3BKOXltZ2xpU3BZR1VZQjJQNFJQZDQ?oc=5",
+     "ms": 1797718035000,
      "tono": 0
     },
     {
@@ -5326,9 +5331,9 @@
      "direction": 0,
      "signal": false,
      "metrics": {
-      "ema50": 1015.76346,
+      "ema50": 1015.409926,
       "ema200": null,
-      "adx": 19.241956,
+      "adx": 18.675054,
       "temporalidad": "1h"
      },
      "extra": {}
@@ -5376,7 +5381,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 2251 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 2266 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -5386,7 +5391,7 @@
       "atr_pct": 0.224399,
       "atr_pct_habitual": 0.177481,
       "ratio": 1.264355,
-      "antiguedad_min": 2251.012617,
+      "antiguedad_min": 2266.009183,
       "rango_diario_medio": 12.736,
       "rango_consumido_pct": 58.024497,
       "atr_percentil": 79.487179,
@@ -5398,7 +5403,7 @@
        "lectura": [
         "ATR en el percentil 79 de las últimas 200 velas de 15m.",
         "El día ya recorrió 58% de su rango diario medio de 10 días (12,74).",
-        "Movimiento esperado en la próxima vela de 1h: ±3,09 (0.30%)."
+        "Movimiento esperado en la próxima vela de 1h: ±3,01 (0.30%)."
        ],
        "niveles": [],
        "escenarios": [],
@@ -5461,7 +5466,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 2251 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 2266 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -5503,11 +5508,11 @@
    "lote_min": 0.01,
    "fuente": "Binance",
    "temporalidad": "15m",
-   "precio_fuente": 46563.56,
-   "vela_cerrada_ms": 1797759900000,
+   "precio_fuente": 46476.03,
+   "vela_cerrada_ms": 1797760800000,
    "consenso": {
     "decision": "NO OPERAR",
-    "why": "La estrategia principal no tiene señal. El precio está dentro de las bandas: a 1.6 ATR de la superior y 2.2 ATR de la inferior. Sin señal. (Tendencia dice comprar: solo contexto, sin backtest, no abre operaciones.)",
+    "why": "La estrategia principal no tiene señal. El precio está dentro de las bandas: a 2.2 ATR de la superior y 1.5 ATR de la inferior. Sin señal. (Tendencia dice comprar: solo contexto, sin backtest, no abre operaciones.)",
     "confianza": null
    },
    "agentes": [
@@ -5517,24 +5522,23 @@
      "role": "Estrategia principal · con backtest",
      "kind": "principal",
      "rec": "NADA",
-     "why": "El precio está dentro de las bandas: a 1.6 ATR de la superior y 2.2 ATR de la inferior. Sin señal.",
+     "why": "El precio está dentro de las bandas: a 2.2 ATR de la superior y 1.5 ATR de la inferior. Sin señal.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "banda_sup": 46798.834144,
-      "media": 46522.4535,
-      "banda_inf": 46246.072856,
-      "adx": 24.234722,
-      "atr": 143.77537
+      "banda_sup": 46791.565894,
+      "media": 46526.3055,
+      "banda_inf": 46261.045106,
+      "adx": 23.816208,
+      "atr": 140.42713
      },
      "extra": {
-      "atr": 143.77537,
+      "atr": 140.42713,
       "bands": {
        "up": [
-        47385.529198,
         47372.174731,
         47379.881101,
         47377.014916,
@@ -5629,10 +5633,10 @@
         46799.979112,
         46801.357216,
         46799.550824,
-        46798.834144
+        46798.834144,
+        46791.565894
        ],
        "mid": [
-        47066.374,
         47071.4975,
         47068.629,
         47071.948,
@@ -5727,10 +5731,10 @@
         46511.318,
         46510.3035,
         46514.546,
-        46522.4535
+        46522.4535,
+        46526.3055
        ],
        "lo": [
-        46747.218802,
         46770.820269,
         46757.376899,
         46766.881084,
@@ -5825,10 +5829,10 @@
         46222.656888,
         46219.249784,
         46229.541176,
-        46246.072856
+        46246.072856,
+        46261.045106
        ],
        "close": [
-        47073.59,
         46995.98,
         46916.05,
         47039.67,
@@ -5923,34 +5927,35 @@
         46589.47,
         46424.71,
         46509.22,
-        46563.56
+        46563.56,
+        46476.03
        ]
       },
       "tesis": {
        "sesgo": "En espera de gatillo",
        "lectura": [
         "ADX 24: mercado en rango (la reversión tiene ventaja).",
-        "Precio en 46.563,56: a 1.6 ATR de la banda superior (46.798,83) y a 2.2 ATR de la inferior (46.246,07).",
-        "La banda inferior coincide con soporte en 46.179,76 (giro mínimo, giro máximo): confluencia para una compra.",
-        "La banda superior coincide con resistencia en 46.755,61 (pivote diario): confluencia para una venta."
+        "Precio en 46.476,03: a 2.2 ATR de la banda superior (46.791,57) y a 1.5 ATR de la inferior (46.261,05).",
+        "La banda inferior coincide con soporte en 46.166,71 (giro mínimo, giro máximo): confluencia para una compra.",
+        "La banda superior coincide con resistencia en 46.729,87 (giro máximo, pivote diario): confluencia para una venta."
        ],
        "niveles": [
         {
          "nombre": "Banda superior",
-         "precio": 46798.834144
+         "precio": 46791.565894
         },
         {
          "nombre": "Media",
-         "precio": 46522.4535
+         "precio": 46526.3055
         },
         {
          "nombre": "Banda inferior",
-         "precio": 46246.072856
+         "precio": 46261.045106
         }
        ],
        "escenarios": [
-        "Compra si una vela de 15m cierra bajo 46.246,07 con ADX bajo 25; stop 1.5 ATR (≈215,66) y salida en la media.",
-        "Venta si cierra sobre 46.798,83 con ADX bajo 25, mismo stop."
+        "Compra si una vela de 15m cierra bajo 46.261,05 con ADX bajo 25; stop 1.5 ATR (≈210,64) y salida en la media.",
+        "Venta si cierra sobre 46.791,57 con ADX bajo 25, mismo stop."
        ],
        "invalidacion": "Si el ADX supera 25, la estrategia se aparta: no se pelea una tendencia."
       }
@@ -5962,57 +5967,57 @@
      "role": "Contexto · tendencia multi-temporalidad, estructura y niveles",
      "kind": "contexto",
      "rec": "COMPRAR",
-     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 23.9. Estructura de 1h bajista (máximos y mínimos decrecientes). Alineación: 4 h alcista, 1h alcista, 15m neutral.",
-     "entry": 46563.56,
-     "sl": 45960.612381,
-     "tp": 47769.455238,
+     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 23.9. Estructura de 1h bajista (máximos y mínimos decrecientes). Alineación: 4 h alcista, 1h alcista, 15m bajista.",
+     "entry": 46476.03,
+     "sl": 45871.565782,
+     "tp": 47684.958435,
      "direction": 1,
      "signal": false,
      "metrics": {
-      "ema50": 46426.753683,
-      "ema200": 46186.081781,
-      "adx": 23.860914,
+      "ema50": 46428.686102,
+      "ema200": 46185.933256,
+      "adx": 23.855054,
       "temporalidad": "1h",
       "alineacion_4h": 1,
-      "alineacion_15m": 0,
-      "pendiente_ema50_atr": 0.377304,
-      "distancia_ema50_atr": 0.453792,
-      "di_mas": 19.124029,
-      "di_menos": 27.26881
+      "alineacion_15m": -1,
+      "pendiente_ema50_atr": 0.283664,
+      "distancia_ema50_atr": 0.156647,
+      "di_mas": 17.713472,
+      "di_menos": 28.765691
      },
      "extra": {
       "tesis": {
        "sesgo": "Alcista firme",
        "lectura": [
         "Estructura de 1h bajista (máximos y mínimos decrecientes).",
-        "Alineación: 4 h alcista, 1h alcista, 15m neutral.",
-        "EMA 50 con pendiente +0.4 ATR en 10 velas; dominan los vendedores (+DI 19 / −DI 27), ADX 24.",
-        "Precio a +0.5 ATR de la EMA 50: en zona de valor.",
-        "Resistencia 46.755,61 (pivote diario); soporte 46.493,51 (giro mínimo, giro máximo)."
+        "Alineación: 4 h alcista, 1h alcista, 15m bajista.",
+        "EMA 50 con pendiente +0.3 ATR en 10 velas; dominan los vendedores (+DI 18 / −DI 29), ADX 24.",
+        "Precio a +0.2 ATR de la EMA 50: en zona de valor.",
+        "Resistencia 46.729,87 (giro máximo, pivote diario); soporte 46.166,71 (giro mínimo, giro máximo)."
        ],
        "niveles": [
         {
          "nombre": "Resistencia",
-         "precio": 46755.606667
+         "precio": 46729.873333
         },
         {
          "nombre": "Soporte",
-         "precio": 46493.505
+         "precio": 46166.715
         },
         {
          "nombre": "EMA 50 1h",
-         "precio": 46426.753683
+         "precio": 46428.686102
         },
         {
          "nombre": "EMA 200 1h",
-         "precio": 46186.081781
+         "precio": 46185.933256
         }
        ],
        "escenarios": [
-        "A favor: comprar retrocesos hacia 46.493,51 o la EMA 50 (46.426,75) con vela de rechazo; objetivo 46.755,61.",
+        "A favor: comprar retrocesos hacia 46.166,71 o la EMA 50 (46.428,69) con vela de rechazo; objetivo 46.729,87.",
         "Alerta: un cierre de 1h bajo 46.147,98 (último mínimo de giro) rompe la estructura alcista."
        ],
-       "invalidacion": "Cierre de 1h bajo la EMA 200 (46.186,08)."
+       "invalidacion": "Cierre de 1h bajo la EMA 200 (46.185,93)."
       }
      }
     },
@@ -6022,27 +6027,27 @@
      "role": "Contexto · RSI 14, MACD, divergencias y régimen",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "RSI 49.0 sin extremo confirmado por el MACD; régimen bajista: en 50 velas el RSI no superó 59 (los rebotes se venden).",
+     "why": "RSI 44.6 sin extremo confirmado por el MACD; régimen bajista: en 50 velas el RSI no superó 59 (los rebotes se venden).",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "rsi": 48.992541,
-      "macd_hist": 14.848109,
-      "macd_hist_prev": 13.224719,
+      "rsi": 44.63341,
+      "macd_hist": 9.975124,
+      "macd_hist_prev": 14.848109,
       "rsi_min_regimen": 24.08122,
       "rsi_max_regimen": 59.238165,
-      "racha_histograma": 1
+      "racha_histograma": -1
      },
      "extra": {
       "tesis": {
        "sesgo": "Impulso bajista",
        "lectura": [
-        "RSI 49.0: régimen bajista: en 50 velas el RSI no superó 59 (los rebotes se venden).",
+        "RSI 44.6: régimen bajista: en 50 velas el RSI no superó 59 (los rebotes se venden).",
         "Sin divergencias en los últimos giros.",
-        "MACD bajo cero (impulso de fondo de los vendedores); el histograma lleva 1 vela acelerando."
+        "MACD bajo cero (impulso de fondo de los vendedores); el histograma lleva 1 vela frenando."
        ],
        "niveles": [],
        "escenarios": [
@@ -6059,30 +6064,30 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "OK",
-     "why": "Volatilidad normal (0.8 veces la habitual). ATR en el percentil 20 de las últimas 200 velas de 15m.",
+     "why": "Volatilidad normal (0.8 veces la habitual). ATR en el percentil 16 de las últimas 200 velas de 15m.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "atr_pct": 0.308772,
-      "atr_pct_habitual": 0.385824,
-      "ratio": 0.800294,
-      "antiguedad_min": 1.012617,
+      "atr_pct": 0.30215,
+      "atr_pct_habitual": 0.38539,
+      "ratio": 0.784011,
+      "antiguedad_min": 1.009183,
       "rango_diario_medio": 2319.931,
       "rango_consumido_pct": 40.139987,
-      "atr_percentil": 19.5,
-      "ancho_bb_percentil": 6.0
+      "atr_percentil": 16.0,
+      "ancho_bb_percentil": 5.0
      },
      "extra": {
       "tesis": {
        "sesgo": "Volatilidad baja",
        "lectura": [
-        "ATR en el percentil 20 de las últimas 200 velas de 15m.",
-        "Bollinger comprimido (ancho en percentil 6): squeeze. Tras una compresión suele venir una expansión fuerte; la reversión a la media pierde ventaja si el precio rompe con fuerza.",
+        "ATR en el percentil 16 de las últimas 200 velas de 15m.",
+        "Bollinger comprimido (ancho en percentil 5): squeeze. Tras una compresión suele venir una expansión fuerte; la reversión a la media pierde ventaja si el precio rompe con fuerza.",
         "El día ya recorrió 40% de su rango diario medio de 10 días (2.319,93). Hay espacio para moverse.",
-        "Movimiento esperado en la próxima vela de 1h: ±301,47 (0.65%)."
+        "Movimiento esperado en la próxima vela de 1h: ±302,23 (0.65%)."
        ],
        "niveles": [],
        "escenarios": [
@@ -6098,7 +6103,7 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje +0): el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas; apetito por riesgo: Nasdaq +1.92%.",
+     "why": "Sin sesgo fundamental claro (puntaje +0): el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas; apetito por riesgo: Nasdaq +1.92%; titulares mixtos (+1).",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -6106,12 +6111,13 @@
      "signal": false,
      "metrics": {
       "puntaje": 0,
-      "tono_noticias": 0
+      "tono_noticias": 1
      },
      "extra": {
       "factores": [
        "▼ el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas",
-       "▲ apetito por riesgo: Nasdaq +1.92%"
+       "▲ apetito por riesgo: Nasdaq +1.92%",
+       "• titulares mixtos (+1)"
       ],
       "tesis": {
        "sesgo": "Macro neutral (puntaje +0)",
@@ -6401,7 +6407,64 @@
     "calculado_ms": 1797753660924,
     "bloqueada_por_backtest_largo": true
    },
-   "noticias": [],
+   "noticias": [
+    {
+     "titulo": "SUI: una jornada del -4,29% y una semana del +1,03% apuntan en direcciones opuestas en los datos de CMC",
+     "fuente": "CoinMarketCap",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9aZVQ2YlQxSDNlMktSNjNGb3AzeHRkZWFoaUwzamx3ZnpFa090c3QwUGktbkRuSTZoaHEwMXFqQ0ZwVWZlb3lzTXVVbHdVLTBPZFVRTThlWHVEb0FPcGNRbkFYLXRndWtIRFZBUUViOGg5cGNG?oc=5",
+     "ms": 1797757380000,
+     "tono": 0
+    },
+    {
+     "titulo": "Bitcoin (BTC) baja 1,05 % y pierde su media de 20 sesiones",
+     "fuente": "Criptotendencias",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQT2s2aEk0SWFZbkt6UVZlSDkxZ3lKcVk0aS1seFhDSGFHWnFjYW1ENGZPVF9fcGEzQ2N5bkpweTNwVzd1Vm9TbE1Lb3pmYk9xOUVpenlYZjFfd2ExcEwyVUZhYUpEd3BqNVFaYkVta0stNmRBUkxZVF8yLVNNUTVfVHdya0g0dXZZVlowelBSS0w?oc=5",
+     "ms": 1797756368000,
+     "tono": 0
+    },
+    {
+     "titulo": "Precio de Bitcoin $46,600: Necesita $47,601 para una Semana en Verde",
+     "fuente": "FinanceFeeds",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQclFVVHFDMmdrckJHWHExM1pHVGxNOGlJZjltWXZ5VjdLYnBpMThpdENtYk5wb1RNelUySVpUXzNlbGVfY1dKRTItazNWV1haMk13QUtrOXhlX1lwSXF6LVF1eWptWGlEYTZpZ055LUZYOExOMjdLejFlZ3VndlRQeVFfcw?oc=5",
+     "ms": 1797755991000,
+     "tono": 0
+    },
+    {
+     "titulo": "1 BTC a LINK - de Bitcoin a Link Tipo de cambio en vivo",
+     "fuente": "Bleap",
+     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5qMnI0bnhpaWtuNmdwSEhGc1J0X3B0MVdXY0pFREtzeV84RUI0Zy12MWJXRFVWUDBVeGdiQ3ZHME83YjNrTHIwbXBhcW5qc1BXTG1lNU05d3NqTm4yLU5zcVRVTmluYllmZnVVUkhXeFBtQQ?oc=5",
+     "ms": 1797754287000,
+     "tono": 0
+    },
+    {
+     "titulo": "Datos clave: MSTR recompró $307.2 millones en acciones STRC y adquirió 500 Bitcoin a un precio promedio de $47,590 por moneda",
+     "fuente": "TradingView",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1zaDE2UDViWTBUX3ZXY2YxNW81bmVnaGU2aWZtaEE2X3NZYkZvSWcyMzNOaklHSkwyS0dOWVVjODBIT0FNRGRRM3hQTVVPb0Vxak0tWm1SdnVyQ3pkODlxeUFsZkxsUFlnbTV0Rg?oc=5",
+     "ms": 1797753600000,
+     "tono": 0
+    },
+    {
+     "titulo": "ENA, en $0,13, cruza un nivel aritmético de precio en la última instantánea",
+     "fuente": "CoinMarketCap",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5uX2tya01icXZ2NE5lTGVVOXRHbW5sMHJaMjl4YzdxZkg1U2FQZmdkbHJtX1dVZFBvc1V4cmI5RmstQ0dLaUM2NF9ISDlvcE1JVUtmS0ROMlA0Q0g3OEZnQ3lFRV9UaURKbDIzRVlpa29YT090?oc=5",
+     "ms": 1797751980000,
+     "tono": 0
+    },
+    {
+     "titulo": "1 BTC a XQC - de Bitcoin a Generational Prompter Tipo de cambio en vivo",
+     "fuente": "Bleap",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1wV29qZDg3MWFFMkJOd1FOZTRTWTNvMEVndmlrUWFHaVdxb2VhWGtqb3VZbFUyQjBFbm9BMEcxTnFVUklEWUhSQW9tUkFYcmM3TXdJV0loMGV6MGZaQXBMOFVVT3VsMUttd0d1Q0dUenBlcmtRNFE?oc=5",
+     "ms": 1797748995000,
+     "tono": 0
+    },
+    {
+     "titulo": "Bitcoin está mostrando una señal poco común que antecedió a un rally navideño del 26%",
+     "fuente": "Yahoo",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUW9xS1Y1UC1vbnJocWhVRlVxWkhURDJOYmVMMjdaTEM3c05ZWHdKNEJZbHgtTUJRNmt1bHhGQzdJR3ViS0oxRzJUQTZzcVNxOHdXYnZjbGY3REJzbXl0ejFheElxeHdkamJTRzdmY0kxVFk2c0dPUGtlUzdtNkhmeFRyci1zTDVGOERHQ0hoQjQwTW9TX1BjVlloSGh1RDhBNGFQbE9LOTIwUk0?oc=5",
+     "ms": 1797748200000,
+     "tono": 1
+    }
+   ],
    "estrategias": [],
    "sesiones": "Todavía no hay una sesión con resultado positivo y operaciones suficientes. Evitar: Asia (21:00–04:00), Londres (04:00–09:00), Londres + Nueva York (09:00–13:00), Cierre / pausa (18:00–21:00). Más movimiento: Londres + Nueva York (09:00–13:00)."
   },
@@ -6444,10 +6507,10 @@
       "media": 7368.3375,
       "banda_inf": 7350.653914,
       "adx": 33.064117,
-      "atr": 7.757187
+      "atr": 7.757186
      },
      "extra": {
-      "atr": 7.757187,
+      "atr": 7.757186,
       "bands": {
        "up": [
         7275.756481,
@@ -6847,7 +6910,7 @@
        "lectura": [
         "ADX 33: mercado en tendencia (la reversión pierde ventaja).",
         "Precio en 7.373,00: a 1.7 ATR de la banda superior (7.386,02) y a 2.9 ATR de la inferior (7.350,65).",
-        "La banda inferior coincide con soporte en 7.345,25 (giro máximo): confluencia para una compra.",
+        "La banda inferior coincide con soporte en 7.341,38 (giro máximo): confluencia para una compra.",
         "La banda superior coincide con resistencia en 7.381,50 (giro máximo, máximo de 5 días): confluencia para una venta."
        ],
        "niveles": [
@@ -6878,23 +6941,23 @@
      "role": "Contexto · tendencia multi-temporalidad, estructura y niveles",
      "kind": "contexto",
      "rec": "COMPRAR",
-     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 59.8. Estructura de 1h en compresión (triángulo: máximos más bajos y mínimos más altos). Todas las temporalidades (4 h, 1h, 15m) están alineadas alcistas.",
+     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 62.8. Estructura de 1h en compresión (triángulo: máximos más bajos y mínimos más altos). Todas las temporalidades (4 h, 1h, 15m) están alineadas alcistas.",
      "entry": 7373.0,
-     "sl": 7339.471617,
-     "tp": 7440.056765,
+     "sl": 7335.529422,
+     "tp": 7447.941156,
      "direction": 1,
      "signal": false,
      "metrics": {
-      "ema50": 7241.874101,
-      "ema200": 7202.173284,
-      "adx": 59.776784,
+      "ema50": 7238.004492,
+      "ema200": 7200.864123,
+      "adx": 62.766061,
       "temporalidad": "1h",
       "alineacion_4h": 1,
       "alineacion_15m": 1,
-      "pendiente_ema50_atr": 3.761714,
-      "distancia_ema50_atr": 7.821785,
-      "di_mas": 43.839317,
-      "di_menos": 7.360487
+      "pendiente_ema50_atr": 3.441225,
+      "distancia_ema50_atr": 7.205414,
+      "di_mas": 40.684013,
+      "di_menos": 4.819331
      },
      "extra": {
       "tesis": {
@@ -6902,8 +6965,8 @@
        "lectura": [
         "Estructura de 1h en compresión (triángulo: máximos más bajos y mínimos más altos).",
         "Todas las temporalidades (4 h, 1h, 15m) están alineadas alcistas.",
-        "EMA 50 con pendiente +3.8 ATR en 10 velas; dominan los compradores (+DI 44 / −DI 7), ADX 60.",
-        "Precio a +7.8 ATR de la EMA 50: estirado, no se persigue; mejor esperar retroceso.",
+        "EMA 50 con pendiente +3.4 ATR en 10 velas; dominan los compradores (+DI 41 / −DI 5), ADX 63.",
+        "Precio a +7.2 ATR de la EMA 50: estirado, no se persigue; mejor esperar retroceso.",
         "Resistencia 7.381,50 (giro máximo, máximo de 5 días); soporte 7.361,00 (giro máximo)."
        ],
        "niveles": [
@@ -6917,18 +6980,18 @@
         },
         {
          "nombre": "EMA 50 1h",
-         "precio": 7241.874101
+         "precio": 7238.004492
         },
         {
          "nombre": "EMA 200 1h",
-         "precio": 7202.173284
+         "precio": 7200.864123
         }
        ],
        "escenarios": [
-        "A favor: comprar retrocesos hacia 7.361,00 o la EMA 50 (7.241,87) con vela de rechazo; objetivo 7.381,50.",
+        "A favor: comprar retrocesos hacia 7.361,00 o la EMA 50 (7.238,00) con vela de rechazo; objetivo 7.381,50.",
         "Alerta: un cierre de 1h bajo 7.236,00 (último mínimo de giro) rompe la estructura alcista."
        ],
-       "invalidacion": "Cierre de 1h bajo la EMA 200 (7.202,17)."
+       "invalidacion": "Cierre de 1h bajo la EMA 200 (7.200,86)."
       }
      }
     },
@@ -6945,11 +7008,11 @@
      "direction": 0,
      "signal": false,
      "metrics": {
-      "rsi": 67.588242,
+      "rsi": 67.588253,
       "macd_hist": -3.307,
-      "macd_hist_prev": -3.337373,
-      "rsi_min_regimen": 48.203814,
-      "rsi_max_regimen": 91.886029,
+      "macd_hist_prev": -3.337374,
+      "rsi_min_regimen": 48.203815,
+      "rsi_max_regimen": 91.886097,
       "racha_histograma": 2
      },
      "extra": {
@@ -6970,8 +7033,8 @@
       "divergencia": {
        "tipo": "bajista",
        "i": 464,
-       "osc_prev": 73.824088,
-       "osc": 69.675805,
+       "osc_prev": 73.82411,
+       "osc": 69.675818,
        "velas_atras": 7
       }
      }
@@ -6982,7 +7045,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 271 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 286 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -6990,10 +7053,10 @@
      "signal": false,
      "metrics": {
       "atr_pct": 0.105211,
-      "atr_pct_habitual": 0.147007,
-      "ratio": 0.715687,
-      "antiguedad_min": 271.012617,
-      "rango_diario_medio": 132.425,
+      "atr_pct_habitual": 0.147006,
+      "ratio": 0.715688,
+      "antiguedad_min": 286.009183,
+      "rango_diario_medio": 132.225,
       "rango_consumido_pct": 0.0,
       "atr_percentil": 19.5,
       "ancho_bb_percentil": 17.5
@@ -7003,8 +7066,8 @@
        "sesgo": "Volatilidad baja",
        "lectura": [
         "ATR en el percentil 20 de las últimas 200 velas de 15m.",
-        "El día ya recorrió 0% de su rango diario medio de 10 días (132,43). Hay espacio para moverse.",
-        "Movimiento esperado en la próxima vela de 1h: ±16,76 (0.23%)."
+        "El día ya recorrió 0% de su rango diario medio de 10 días (132,22). Hay espacio para moverse.",
+        "Movimiento esperado en la próxima vela de 1h: ±18,74 (0.25%)."
        ],
        "niveles": [],
        "escenarios": [],
@@ -7295,7 +7358,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 271 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 286 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -7878,23 +7941,23 @@
      "role": "Contexto · tendencia multi-temporalidad, estructura y niveles",
      "kind": "contexto",
      "rec": "COMPRAR",
-     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 50.7. Estructura de 1h alcista (máximos y mínimos crecientes). Todas las temporalidades (4 h, 1h, 15m) están alineadas alcistas.",
+     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 53.9. Estructura de 1h alcista (máximos y mínimos crecientes). Todas las temporalidades (4 h, 1h, 15m) están alineadas alcistas.",
      "entry": 28126.0,
-     "sl": 27953.96922,
-     "tp": 28470.06156,
+     "sl": 27949.849416,
+     "tp": 28478.301169,
      "direction": 1,
      "signal": false,
      "metrics": {
-      "ema50": 27488.173738,
-      "ema200": 27018.926351,
-      "adx": 50.697092,
+      "ema50": 27494.308608,
+      "ema200": 27018.866388,
+      "adx": 53.925503,
       "temporalidad": "1h",
       "alineacion_4h": 1,
       "alineacion_15m": 1,
-      "pendiente_ema50_atr": 3.447133,
-      "distancia_ema50_atr": 7.415257,
-      "di_mas": 38.942234,
-      "di_menos": 8.66633
+      "pendiente_ema50_atr": 3.390562,
+      "distancia_ema50_atr": 7.172175,
+      "di_mas": 36.880877,
+      "di_menos": 6.660881
      },
      "extra": {
       "tesis": {
@@ -7902,8 +7965,8 @@
        "lectura": [
         "Estructura de 1h alcista (máximos y mínimos crecientes).",
         "Todas las temporalidades (4 h, 1h, 15m) están alineadas alcistas.",
-        "EMA 50 con pendiente +3.4 ATR en 10 velas; dominan los compradores (+DI 39 / −DI 9), ADX 51.",
-        "Precio a +7.4 ATR de la EMA 50: estirado, no se persigue; mejor esperar retroceso.",
+        "EMA 50 con pendiente +3.4 ATR en 10 velas; dominan los compradores (+DI 37 / −DI 7), ADX 54.",
+        "Precio a +7.2 ATR de la EMA 50: estirado, no se persigue; mejor esperar retroceso.",
         "Resistencia 28.153,25 (giro máximo, máximo de 5 días); soporte 27.724,25 (giro máximo)."
        ],
        "niveles": [
@@ -7917,18 +7980,18 @@
         },
         {
          "nombre": "EMA 50 1h",
-         "precio": 27488.173738
+         "precio": 27494.308608
         },
         {
          "nombre": "EMA 200 1h",
-         "precio": 27018.926351
+         "precio": 27018.866388
         }
        ],
        "escenarios": [
-        "A favor: comprar retrocesos hacia 27.724,25 o la EMA 50 (27.488,17) con vela de rechazo; objetivo 28.153,25.",
+        "A favor: comprar retrocesos hacia 27.724,25 o la EMA 50 (27.494,31) con vela de rechazo; objetivo 28.153,25.",
         "Alerta: un cierre de 1h bajo 27.477,00 (último mínimo de giro) rompe la estructura alcista."
        ],
-       "invalidacion": "Cierre de 1h bajo la EMA 200 (27.018,93)."
+       "invalidacion": "Cierre de 1h bajo la EMA 200 (27.018,87)."
       }
      }
     },
@@ -7945,11 +8008,11 @@
      "direction": -1,
      "signal": false,
      "metrics": {
-      "rsi": 71.019269,
-      "macd_hist": -13.248461,
-      "macd_hist_prev": -12.936059,
-      "rsi_min_regimen": 46.233072,
-      "rsi_max_regimen": 87.475082,
+      "rsi": 71.019251,
+      "macd_hist": -13.248465,
+      "macd_hist_prev": -12.936063,
+      "rsi_min_regimen": 46.233169,
+      "rsi_max_regimen": 87.474989,
       "racha_histograma": -5
      },
      "extra": {
@@ -7970,8 +8033,8 @@
       "divergencia": {
        "tipo": "bajista",
        "i": 464,
-       "osc_prev": 76.752528,
-       "osc": 74.332662,
+       "osc_prev": 76.752492,
+       "osc": 74.332638,
        "velas_atras": 8
       }
      }
@@ -7982,7 +8045,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 271 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 286 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -7992,8 +8055,8 @@
       "atr_pct": 0.130526,
       "atr_pct_habitual": 0.211986,
       "ratio": 0.615728,
-      "antiguedad_min": 271.012617,
-      "rango_diario_medio": 666.775,
+      "antiguedad_min": 286.009183,
+      "rango_diario_medio": 655.2,
       "rango_consumido_pct": 0.0,
       "atr_percentil": 0.5,
       "ancho_bb_percentil": 14.0
@@ -8004,8 +8067,8 @@
        "lectura": [
         "ATR en el percentil 0 de las últimas 200 velas de 15m.",
         "Bollinger comprimido (ancho en percentil 14): squeeze. Tras una compresión suele venir una expansión fuerte; la reversión a la media pierde ventaja si el precio rompe con fuerza.",
-        "El día ya recorrió 0% de su rango diario medio de 10 días (666,77). Hay espacio para moverse.",
-        "Movimiento esperado en la próxima vela de 1h: ±86,02 (0.31%)."
+        "El día ya recorrió 0% de su rango diario medio de 10 días (655,20). Hay espacio para moverse.",
+        "Movimiento esperado en la próxima vela de 1h: ±88,08 (0.31%)."
        ],
        "niveles": [],
        "escenarios": [
@@ -8021,24 +8084,22 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje +1): titulares mayormente alcistas (+3).",
+     "why": "Sin datos macro disponibles.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "puntaje": 1,
-      "tono_noticias": 3
+      "puntaje": 0,
+      "tono_noticias": 0
      },
      "extra": {
-      "factores": [
-       "▲ titulares mayormente alcistas (+3)"
-      ],
+      "factores": [],
       "tesis": {
-       "sesgo": "Macro neutral (puntaje +1)",
+       "sesgo": "Macro neutral (puntaje +0)",
        "lectura": [
-        "Empujan al alza: titulares mayormente alcistas (+3)."
+        "Los motores macro del día no se mueven lo suficiente para inclinar la balanza."
        ],
        "niveles": [],
        "escenarios": [
@@ -8055,7 +8116,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 271 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 286 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -8079,64 +8140,7 @@
     "calculado_ms": 1797736561046,
     "bloqueada_por_backtest_largo": true
    },
-   "noticias": [
-    {
-     "titulo": "Anthropic llega al Nasdaq 100 con un alza de casi el 90% y Técnicas Reunidas vuelve al Ibex",
-     "fuente": "Cinco Días",
-     "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOclNwdUMzUFE0eGNrbGFNeFk3NmdJMDBFVzNxV0w2VTZKdTJpcXZ1bkU2ZDZ1bHFhZndRUFVvUEk3YUhSaS1hV1ZncUFmNkgzdVluMzQyQ0xKNE1NWkdNOWFURXRjR3BDUjk5YVRDSElGZzRIVHFNMkJKODJvN05pTF9GVV9GaVg1UWR0MHppRE5nUkg4MDMyd0xRdmlCeENJejAwN21GYnBIOG1mUnVGRWtVSHZ4QWswRkZiVGYwRGVGTEx1bThmMGJablVJM2V0NnROZ0wzUXltR0JUUWJSTzNNVTBnYVBpVFZPQ9IBgAJBVV95cUxOSW9CdjdSa1JZS05BUmdSTkYtUG5VcEJLbVo3UXJSSVRIOERQWjl1WTZpbndEVVJBSVUyNzVMTWxGc1VlUEd1V1NGUkpVTUNheFRiSDNKZ3NCSHJpV3ctREwxNnZsZ1JoQXZXTnlxQ1RDRVlUVk4xcGFhN2ROalNQQUJYNjJaZnFyaWpTZnNRY1ExMWxpamR6dHpUWjBRMk5BUzJ0bVRzaFhDQmEwUkJpbEFBd3JHNFZFTGxxTHJ2Qi1sYUlMa0ZzWGNqSUtONi1kNl9FMXhNX3pBYk5kcUxjQnlFZnlCX2RicDRXbHl3dFZyZW41VDVfRzlvbldyRWRS?oc=5",
-     "ms": 1797741001000,
-     "tono": 1
-    },
-    {
-     "titulo": "CNBC: Las acciones de Anthropic suben un 12,8%, su capitalización de mercado supera los 2,07 billones de dólares antes de entrar en el Nasdaq-100.",
-     "fuente": "Vietnam.vn",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZVA3UkFnamZwbFcxeG1mOVFNYXRJOVNQSVY5dTQ1aXpqelNpZFBMWVNuUVRGVTQyLVhaODJGZmRoaFFPV2lYdXlHSDlDaG9yRTVEOGNQekp6RzdfdUxsT2NIRWZPY2FZNFQ2SlphcDVoVzF5ZVA0YTBENVltZ1FKTmdCbXpReVBOVXF3eTdpT1NiQlo2WFR0a2c2NWRYSWVFZERucVNKSlVmODQ4aWFR?oc=5",
-     "ms": 1797697071000,
-     "tono": 1
-    },
-    {
-     "titulo": "Anthropic sube 12% y supera por primera vez los 2 billones en bolsa",
-     "fuente": "BitFinanzas",
-     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9XXzVrMkVlTURNaktFalFtc0xHT2VVVlZTcWYyLWl0b2FPZUJjaTF5TElHNXFDUThBYk5tSDlSYkQ1TjZ4OG1SbmNVcWIySVBsMTN6YnRzWTU4THpBM3Fmd2xaSGVNU0k?oc=5",
-     "ms": 1797696511000,
-     "tono": 1
-    },
-    {
-     "titulo": "WALL STREET CIERRA CON GANANCIAS; NASDAQ LIDERA CON AVANCE DE 1.92%",
-     "fuente": "El Heraldo de San Luis Potosí.",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOMmp1M0RvOHFqOG10VE1MVTQ1RWlhZWJ6ZURUVjJHTDRCVEZkUlQxYjVEZGNBR2Nmam1HQk9FcmxDeGtIcFRyQzZyNVV4RTFGaFltRzY2ODZWdnAySl9lM3d1TEVSd0RsRC1pSmk3WVA5QTBnbml4anh3ZTlXLWlGTWhTLXJoOGpVNlpYM0RWOVZEbUFYYlRPSXU1NC1CN1VkcmVUZDhJWk5rbWp1N0E?oc=5",
-     "ms": 1797693958000,
-     "tono": 0
-    },
-    {
-     "titulo": "Anthropic alcanza una capitalización estimada de $2,07 billones tras subir 12,78%",
-     "fuente": "CriptoTendencia",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQaFNxeks0U2Zpel9BaS1ZM21CX0hBZXlBMGV6TVJsQ1Mzb1BQMU9mSEZmUzFJcWFQSUF5T1hTMXpOSHlwT2VVOWRwcmE5X2RLbU5CM3huTEw4cGdSWVlDaXEwdF9ZNGFpeVVWakpiZGEzREpVTVhHZ3RRalMtUEtZdGgxYld1Tk1oc2dmZzY4MEZGd0RId2MzTmhXWQ?oc=5",
-     "ms": 1797690274000,
-     "tono": 0
-    },
-    {
-     "titulo": "Nasdaq renueva su índice: suma a Anthropic y otras cuatro empresas",
-     "fuente": "iProUP",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPOVl3V2NpTURWVE94dk4wcnBTdFRmdEtPRDVzY3lMV2Y3Z3BtSHY0ZnJyNUV4RVFvbkF4el9HWmkxUGxOWnpxYTFwUGpVdTVGVF9ucjFQVGwyNGZuMmlBcG9kMTlkLWlNdDhWZW5Vel83MDBwWWRwbV9EdGpBV0pSaEo4OGVKN1F3a3VMQnR5bmVEa05RTmZnS092WnYyaXBXNENtd3Nn0gGrAUFVX3lxTFBacHpFVkNzS2VVdkhSSWNTUk9INTdQZ0s4aDZwRjVaZFBhTW1pMWdqU1Y2TXVBaFA5RTRXSXNWNkc1ZkNSajNDdXFXR3RXSjJTRW81bkhBdjJMa21UYmNFMXFDZm5YMVBpeG9XRU5kX2pXeEZYMHoyYnQ4NEltNlI3ZmxUVzZHY0gwc3hZRU9nbFFYLXlDLXd5QXloRU5VelR1UXFKVVFwT3RQNA?oc=5",
-     "ms": 1797681900000,
-     "tono": 0
-    },
-    {
-     "titulo": "Wall Street sube por tercer día consecutivo: el Nasdaq repunta un 2% y Anthropic se dispara",
-     "fuente": "재경일보",
-     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1vZkFlU09TTmFTXzQ0WmJkNlNIcEdFemR1eEVhWjU0eFNGS3ZEbVZaQVhqZ2VueGxxZTJSdVpOTjh6UjRMRG9sUnhlYWxUb1g3OXRIUDFFaVNYQ1dicFdOUGpn?oc=5",
-     "ms": 1797678912000,
-     "tono": 1
-    },
-    {
-     "titulo": "Wall Street cae arrastrado por los fabricantes de chips tras el fuerte rebote del jueves",
-     "fuente": "El Conquistador FM",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPU0MwSGFwOXdKXzF1OHplSlQ4SzY3MFBRVXhabFNONDZrVE5tT1hmeDhWUXhIRmFHMlRiSC1zSmFseHZ0UXlycXVuWEpGRlhDOC1VNHYyWUMzYVN5OWlNWWNab29PRGl4OHRRSk5HczdEUDRGTkxYb3BXZ0ZNbW9abWNaRDJJaVNiMnF6b3V6c0NGbHBFM1ZoSk8wVGF2cWZsRTRXZ3pUOUZUN2Rnak1ReGVsS3E?oc=5",
-     "ms": 1797667457000,
-     "tono": -1
-    }
-   ],
+   "noticias": [],
    "estrategias": [
     {
      "estrategia": "rsi2",
@@ -8607,7 +8611,7 @@
        "lectura": [
         "ADX 34: mercado en tendencia (la reversión pierde ventaja).",
         "Precio en 161,78: a 2.3 ATR de la banda superior (161,93) y a 5.5 ATR de la inferior (161,42).",
-        "La banda inferior coincide con soporte en 161,37 (giro máximo, giro mínimo): confluencia para una compra.",
+        "La banda inferior coincide con soporte en 161,38 (giro máximo, giro mínimo, apertura del día): confluencia para una compra.",
         "La banda superior coincide con resistencia en 161,97 (giro máximo, giro mínimo): confluencia para una venta."
        ],
        "niveles": [
@@ -8638,23 +8642,23 @@
      "role": "Contexto · tendencia multi-temporalidad, estructura y niveles",
      "kind": "contexto",
      "rec": "COMPRAR",
-     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 21.3. Estructura de 1h alcista (máximos y mínimos crecientes); última vela con ruptura alcista de estructura. Todas las temporalidades (4 h, 1h, 15m) están alineadas alcistas.",
+     "why": "Tendencia alcista en 1h: precio sobre EMA50 y EMA50 sobre EMA200, ADX 22.5. Estructura de 1h alcista (máximos y mínimos crecientes); última vela con ruptura alcista de estructura. Todas las temporalidades (4 h, 1h, 15m) están alineadas alcistas.",
      "entry": 161.78,
-     "sl": 161.467275,
-     "tp": 162.405451,
+     "sl": 161.424975,
+     "tp": 162.49005,
      "direction": 1,
      "signal": false,
      "metrics": {
-      "ema50": 161.611326,
-      "ema200": 161.467557,
-      "adx": 21.257928,
+      "ema50": 161.612801,
+      "ema200": 161.466953,
+      "adx": 22.490141,
       "temporalidad": "1h",
       "alineacion_4h": 1,
       "alineacion_15m": 1,
-      "pendiente_ema50_atr": 0.254827,
-      "distancia_ema50_atr": 1.078734,
-      "di_mas": 28.544788,
-      "di_menos": 17.071319
+      "pendiente_ema50_atr": 0.152711,
+      "distancia_ema50_atr": 0.941898,
+      "di_mas": 23.385772,
+      "di_menos": 14.088474
      },
      "extra": {
       "tesis": {
@@ -8662,8 +8666,8 @@
        "lectura": [
         "Estructura de 1h alcista (máximos y mínimos crecientes); última vela con ruptura alcista de estructura.",
         "Todas las temporalidades (4 h, 1h, 15m) están alineadas alcistas.",
-        "EMA 50 con pendiente +0.3 ATR en 10 velas; dominan los compradores (+DI 29 / −DI 17), ADX 21.",
-        "Precio a +1.1 ATR de la EMA 50.",
+        "EMA 50 con pendiente +0.2 ATR en 10 velas; dominan los compradores (+DI 23 / −DI 14), ADX 22.",
+        "Precio a +0.9 ATR de la EMA 50: en zona de valor.",
         "Resistencia 161,86 (giro máximo); soporte 161,72 (giro máximo, giro mínimo)."
        ],
        "niveles": [
@@ -8677,11 +8681,11 @@
         },
         {
          "nombre": "EMA 50 1h",
-         "precio": 161.611326
+         "precio": 161.612801
         },
         {
          "nombre": "EMA 200 1h",
-         "precio": 161.467557
+         "precio": 161.466953
         }
        ],
        "escenarios": [
@@ -8735,7 +8739,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 2146 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 2161 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -8745,9 +8749,9 @@
       "atr_pct": 0.040492,
       "atr_pct_habitual": 0.052968,
       "ratio": 0.764458,
-      "antiguedad_min": 2146.012617,
-      "rango_diario_medio": 0.721,
-      "rango_consumido_pct": 153.952843,
+      "antiguedad_min": 2161.009183,
+      "rango_diario_medio": 0.719,
+      "rango_consumido_pct": 154.381085,
       "atr_percentil": 17.0,
       "ancho_bb_percentil": 57.0
      },
@@ -8757,7 +8761,7 @@
        "lectura": [
         "ATR en el percentil 17 de las últimas 200 velas de 15m.",
         "El día ya recorrió 154% de su rango diario medio de 10 días (0,72). Queda poco recorrido: objetivos lejanos son poco probables hoy.",
-        "Movimiento esperado en la próxima vela de 1h: ±0,16 (0.10%)."
+        "Movimiento esperado en la próxima vela de 1h: ±0,18 (0.11%)."
        ],
        "niveles": [],
        "escenarios": [],
@@ -8771,7 +8775,7 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje +1): el dólar global (DXY) sube +0.37%, suele arrastrar al dólar en Chile.",
+     "why": "Sin sesgo fundamental claro (puntaje +1): el dólar global (DXY) sube +0.37%, suele arrastrar al dólar en Chile; titulares mixtos (+0).",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -8783,7 +8787,8 @@
      },
      "extra": {
       "factores": [
-       "▲ el dólar global (DXY) sube +0.37%, suele arrastrar al dólar en Chile"
+       "▲ el dólar global (DXY) sube +0.37%, suele arrastrar al dólar en Chile",
+       "• titulares mixtos (+0)"
       ],
       "tesis": {
        "sesgo": "Macro neutral (puntaje +1)",
@@ -8805,7 +8810,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 2146 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 2161 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -8829,7 +8834,64 @@
     "calculado_ms": 1797736561046,
     "bloqueada_por_backtest_largo": true
    },
-   "noticias": [],
+   "noticias": [
+    {
+     "titulo": "El BoJ sube el tipo al 1,50 % | 19 dic 2026",
+     "fuente": "www.tmgm.com",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8ySWFYeWNmVnNGcnl3a1k4eEY4elgtM3k5UzkzR194a3l0Qk5RUjlzam54VFZndWppMFpwS0FCdjdaVWJxUkRuc2tUTUhzNEx4TE9PVE1rSDVHcnRLWlpDRnd3X05UYmcxd2tHWnpuek03V0VRemVrSk9EaFg?oc=5",
+     "ms": 1797755932000,
+     "tono": 0
+    },
+    {
+     "titulo": "El dólar estadounidense sube por octava semana consecutiva, mientras que el yen se mantiene débil a pesar del alza de los tipos de interés del Banco de Japón.",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPY2pYMlpUV2c4TjVpQXNQSnl1Y2hRT05QVzBFWTBsNHAxTzJGN19pYTBETklhY19RMTBHdW56bWhJNjlUQi12endVSDNHa2hPYU50NGx6VnIyREllT2NoekNNUVBkWERfbkc0RVYzaklPMTJyQ3ByeFgxR01NSmdBNkFxQTdiNHVnQUdZSlpkNnZLYi1QWlE?oc=5",
+     "ms": 1797670381000,
+     "tono": 0
+    },
+    {
+     "titulo": "Tipo de cambio del USD hoy (19 de diciembre): El dólar estadounidense se encamina hacia su racha alcista más larga desde 2023.",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObVlwSUg3M3RzV1VlSjlERXpWRVdXZV9pT29pZm9XZ2gyS0diVDhscUEybTdZMWJOeGlEdEhIdDdtWW0xdTM3M0w1YTRrLTU0VW5hMXJPWkx1alVWeUdVWmZyZ2E4eldfY0NUbGllNGZ5dk1EN0R6VzFtWjA0ZTRQcU43Z0Z1QTBNRlFiYktTREtwRTRfMkdwMk5LSUc1d0xfU2s5dDZucm90YVFN?oc=5",
+     "ms": 1797641218000,
+     "tono": 0
+    },
+    {
+     "titulo": "Análisis USD/JPY: ¿El Banco de Japón no logra impulsar al yen?",
+     "fuente": "Forex.com",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNOGJBN3l2QlB0NEFXbXp2Z3NJLXdueUxjLU4zREhlbXQwdW13c25zLTFWUUttQks3ZHVTdlV3N3c2cDNqR252dG9jdkF4cDF5MndIeVZMNzMtXzlLSlJ6WGRJQWdhZXFxS2pmRlFKMzBuZHBPQWhWZ09vZTBzSjlYSHJOREs2bngza3FEdkpKNDVCMEVDV2ZrVEpjSXc2VHF4MWNJWNIBsAFBVV95cUxOcUZwNkl5d2tkZFZNVFBPUkNhamFJaXdCZjEzNHkteVotWWFieVBHYlpaSTRTSzBtWWphSWtkd3ZVdTR1dXNfYXNuRy1HelJ1VjdnOTZQNnc0UW5uYlR2cWx2WjU1My04ZXFlSWR2WjlLZlY1N0duN2xvZGcwSEpKQ243ZDFlV0RwUFBOeGhSUVhTbEFwMVNDME8yMUpxc2dUemh0dDVYcHNfOU1keVJrNA?oc=5",
+     "ms": 1797635489000,
+     "tono": 0
+    },
+    {
+     "titulo": "El Banco de Japón eleva los tipos de interés a máximos de 31 años y el yen cae",
+     "fuente": "www.tmgm.com",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUXJNZjVkcG5tOXhtRmhsRkJHT0ttQTI4UFcwYXp3Z3FSZ0V1SW5MRk16TXVVVjY5Tmw0cVZOSUlMMnFRbmZkVTVSVUVKeVFfS2k4TWtOeXNIQ21KUlJkRlFEd0FRbW5YUG9nRFZQRlJOSzBpN3Rja21iLXNRTlRRWkJkMFl6LVFMSWg4eFFlVE1XenFBal9PQmRSY1hkY0pCYWJyR0hrRFpzaDNtX1pmYllIOTNqNUwt?oc=5",
+     "ms": 1797634422000,
+     "tono": 0
+    },
+    {
+     "titulo": "El BoJ eleva los tipos a máximos de 31 años y el Yen cae",
+     "fuente": "FXStreet",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNazN6VGU2aU9ZX0Y3OHpjckExbHVRbjBfWDEtV1lsSVZzMjd6NU1QUmJWNi0zWEZKOVZDV2ROeVhVaDRYcXRDTmFndkRUTmhaVlZVUld4TXdaX05hc3h2LTdxcGJVX2tmN0IzdGZ2NlpNUTZtcTlIbzhRM2RsRXJaNVZvajJPcl9NRklPWFZHblFjSWNZSFgtcHIzVmdVNHc?oc=5",
+     "ms": 1797633920000,
+     "tono": 0
+    },
+    {
+     "titulo": "El Yen japonés se encamina a su cuarta pérdida semanal pese a la subida de tasas del BoJ",
+     "fuente": "FXStreet",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOcFVreFl2REFTZENielhlMFlfU0YtY2NYYlYxWmV1XzZ2SlhpcEpuc0QzM1FfZVJocHhyeXZNRFpIVkN1cG12cHV2UzRkUVhIWVcxbzFrWFZoR1MtdXc0U1BOTmNPWHp4b3pCS05YNHdYM3VpRjF5RXpraHNaSFpNT214dVphU1ZBLWZ6QlBqOEZrMklta3UtZUlOa3l2MGxoRjJKNHpVZHJOYWNGQWhmbE1iMGcwR2pqTHN0dkNrUmNJdm9CSExJN09n?oc=5",
+     "ms": 1797615167000,
+     "tono": 0
+    },
+    {
+     "titulo": "El Banco de Japón sube los tipos tres veces en un año por primera vez desde 1989",
+     "fuente": "FXStreet",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOOE5JaHY2S3JCVEpsYVlwSTRuNU9tWVd4VUh4Q1BKS0FVT3VxUmFIQ0x1UVZOU3FidlV2LVJzLXMzLWZYUEYyNDBkSTFfY1pXY3ZCamUtYV9SZ0RPNmIwTUtvc08wdFdZbUptb0tsd2V3QmZlVmZPV21kQ3daZFgtM291OE9JUVNoMl9PT0VlOGh0OEw1cmJlcENRM0xtb003bGR4YzFybVVKOHFnNVdDdGdwRF9nZm1fSkw4UFJpeGRGX01Q?oc=5",
+     "ms": 1797611195000,
+     "tono": 0
+    }
+   ],
    "estrategias": [
     {
      "estrategia": "tsmom",
