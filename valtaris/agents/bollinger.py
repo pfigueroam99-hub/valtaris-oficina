@@ -8,7 +8,8 @@ from __future__ import annotations
 import math
 
 from .. import indicators as ta
-from .base import n, Agent, Market, COMPRAR, VENDER, NADA, MANTENER, CERRAR
+from .. import estructura as es
+from .base import n, tesis, Agent, Market, COMPRAR, VENDER, NADA, MANTENER, CERRAR
 
 
 class Bollinger(Agent):
@@ -50,6 +51,7 @@ class Bollinger(Agent):
         C, M, A, X = c[-1], mid[-1], a[-1], adx[-1]
         metrics = {"banda_sup": up[-1], "media": M, "banda_inf": lo[-1], "adx": X, "atr": A}
         extra = {"atr": A, "bands": {"up": up[-96:], "mid": mid[-96:], "lo": lo[-96:], "close": c[-96:]}}
+        extra["tesis"] = self._tesis(m, up[-1], M, lo[-1], A, X, side, entry, stop)
         kw = dict(metrics=metrics, extra=extra)
 
         if event == "entrada":
@@ -75,3 +77,35 @@ class Bollinger(Agent):
             why = (f"El precio está dentro de las bandas: a {(up[-1] - C) / A:.1f} ATR de la superior y "
                    f"{(C - lo[-1]) / A:.1f} ATR de la inferior. Sin señal.")
         return self.opinion(NADA, why, **kw)
+
+    def _tesis(self, m: Market, U: float, M: float, L: float, A: float, X: float, side: int, entry: float, stop: float) -> dict:
+        """Plan de la reversión: dónde se activaría, si la banda coincide con un nivel de la temporalidad mayor
+        (confluencia: la reversión tiene más sentido contra un soporte o resistencia real) y qué la invalida."""
+        p, C = self.params, m.price
+        ctx = m.candles.get(m.ctx_tf) or m.main
+        a_ctx = ta.atr([x.h for x in ctx], [x.l for x in ctx], [x.c for x in ctx])[-1]
+        zones = es.levels(ctx, a_ctx)
+
+        def near(px: float):
+            z = [x for x in zones if abs(x["precio"] - px) <= 0.5 * a_ctx] if a_ctx == a_ctx else []
+            return min(z, key=lambda x: abs(x["precio"] - px)) if z else None
+
+        zu, zl = near(U), near(L)
+        regime = "rango (la reversión tiene ventaja)" if X < p["adx_max"] else "tendencia (la reversión pierde ventaja)"
+        lectura = [f"ADX {X:.0f}: mercado en {regime}.",
+                   f"Precio en {n(C)}: a {(U - C) / A:.1f} ATR de la banda superior ({n(U)}) y a {(C - L) / A:.1f} ATR de la inferior ({n(L)}).",
+                   (f"La banda inferior coincide con soporte en {es.describe(zl)}: confluencia para una compra." if zl else
+                    "La banda inferior no coincide con ningún soporte de " + m.ctx_tf + ": una compra ahí iría contra el vacío."),
+                   (f"La banda superior coincide con resistencia en {es.describe(zu)}: confluencia para una venta." if zu else
+                    "La banda superior no coincide con ninguna resistencia de " + m.ctx_tf + ".")]
+        if side:
+            esc = [f"Posición teórica {'comprada' if side == 1 else 'vendida'} desde {n(entry)}: salida al cierre en la media ({n(M)})."]
+            inval = f"Stop en {n(stop)}."
+            sesgo = "Posición abierta"
+        else:
+            esc = [f"Compra si una vela de {m.tf} cierra bajo {n(L)} con ADX bajo {p['adx_max']:.0f}; stop {p['atr_mult']:g} ATR (≈{n(p['atr_mult'] * A)}) "
+                   f"y salida en la media.",
+                   f"Venta si cierra sobre {n(U)} con ADX bajo {p['adx_max']:.0f}, mismo stop."]
+            inval = f"Si el ADX supera {p['adx_max']:.0f}, la estrategia se aparta: no se pelea una tendencia."
+            sesgo = "En espera de gatillo"
+        return tesis(sesgo, lectura, [("Banda superior", U), ("Media", M), ("Banda inferior", L)], esc, inval)

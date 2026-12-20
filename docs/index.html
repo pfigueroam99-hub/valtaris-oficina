@@ -112,6 +112,11 @@ section{margin-top:18px}
 .bt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .bt div{background:var(--soft);border-radius:8px;padding:8px;font-size:13px;color:var(--mute)}.bt b{display:block;font:700 18px "Inter Tight",sans-serif;color:var(--ink)}
 .factors{margin:8px 0 0;padding:0;list-style:none}.factors li{font-size:15px;margin:4px 0}
+.tesis{margin-top:10px;border-top:1px solid rgba(127,127,127,.25);padding-top:8px;font-size:14px}
+.tesis summary{cursor:pointer;font-weight:600}.tesis .sg{display:inline-block;font-weight:600;margin:6px 0 2px}
+.tesis ul{margin:4px 0 6px;padding-left:18px}.tesis li{margin:3px 0}.tesis h4{margin:8px 0 2px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;opacity:.75}
+.tesis .lvls{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.tesis .lvls span{border:1px solid rgba(127,127,127,.35);border-radius:999px;padding:1px 8px;font-size:12px}
+.tesis .inv{margin:6px 0 0;font-size:13px;opacity:.9}
 .news{list-style:none;margin:0;padding:0}.news li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line)}
 .dot{width:10px;height:10px;border-radius:50%;margin-top:7px;background:#8a96a1}.dot.up{background:var(--buy)}.dot.dn{background:var(--sell)}
 .news a{text-decoration:none;font-weight:500}.news a:hover{text-decoration:underline}.news small{display:block;color:var(--mute)}
@@ -428,11 +433,19 @@ function renderBoss(){const j=data.jefe||{},macro=data.mercado?.macro||{};
   $('bActs').innerHTML=h}
 
 /* ---------- Escritorio ---------- */
+/* Nota de mesa de cada analista: sesgo, lectura, niveles, plan e invalidación (viene en extra.tesis). */
+function tesisHtml(t,opt={}){if(!t)return '';const L=opt.lectura===false?[]:(t.lectura||[]);
+  return `<details class="tesis"${opt.open?' open':''}><summary>Nota de mesa</summary><div class="sg">Sesgo: ${esc(t.sesgo||'–')}</div>`+
+    (L.length?`<h4>Lectura</h4><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+
+    ((t.niveles||[]).length?`<h4>Niveles clave</h4><div class="lvls">${t.niveles.map(z=>`<span>${esc(z.nombre)} <b>${esc(f(z.precio))}</b></span>`).join('')}</div>`:'')+
+    ((t.escenarios||[]).length?`<h4>Plan</h4><ul>${t.escenarios.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+
+    (t.invalidacion?`<p class="inv"><b>Invalidación:</b> ${esc(t.invalidacion)}</p>`:'')+`</details>`}
+function tesisTxt(o){const t=o?.extra?.tesis;if(!t)return '';return ` Sesgo: ${t.sesgo}. `+(t.lectura||[]).join(' ')+((t.escenarios||[]).length?' Plan: '+t.escenarios.join(' '):'')+(t.invalidacion?' Invalidación: '+t.invalidacion:'')}
 function agentCard(o,adj,extra=''){
-  const m=Object.entries(o.metrics||{}).filter(([k,v])=>typeof v==='number').map(([k,v])=>`${k.replace(/_/g,' ')} ${f(v)}`).join(' · ');
+  const m=Object.entries(o.metrics||{}).filter(([k,v])=>typeof v==='number').slice(0,o.extra?.tesis?4:99).map(([k,v])=>`${k.replace(/_/g,' ')} ${f(v)}`).join(' · ');
   const nums=o.entry!=null&&o.rec!=='NADA'?`<div class="nums"><div>Entrada<b>${esc(f(adj(o.entry)))}</b></div><div>Stop<b>${esc(f(adj(o.sl)))}</b></div><div>Objetivo<b>${esc(f(adj(o.tp)))}</b></div></div>`:'';
   const p=PEOPLE[o.agent]||['AN',o.name,'#68737d'];
-  return `<article class="card agent" id="ag-${esc(o.agent)}"><div class="head"><div style="display:flex;gap:10px;align-items:center"><div class="av" style="background:${p[2]}">${p[0]}</div><div><h3>${esc(o.name)}</h3><div class="role">${esc(o.role)}</div></div></div><span class="tag ${esc(o.rec)}">${esc(LABEL[o.rec]||o.rec)}</span></div><p>${esc(o.why)}</p>${nums}${extra}${m&&o.agent!=='riesgo'?`<div class="metrics">${esc(m)}</div>`:''}</article>`}
+  return `<article class="card agent" id="ag-${esc(o.agent)}"><div class="head"><div style="display:flex;gap:10px;align-items:center"><div class="av" style="background:${p[2]}">${p[0]}</div><div><h3>${esc(o.name)}</h3><div class="role">${esc(o.role)}</div></div></div><span class="tag ${esc(o.rec)}">${esc(LABEL[o.rec]||o.rec)}</span></div><p>${esc(o.why)}</p>${nums}${extra}${tesisHtml(o.extra?.tesis,{lectura:o.agent!=='fundamental',open:mode==='detalle'})}${m&&o.agent!=='riesgo'?`<div class="metrics">${esc(m)}</div>`:''}</article>`}
 
 function render(){
   if(!data)return;const a=data.activos.find(x=>x.id===sel);
@@ -571,7 +584,7 @@ function renderOffice(){
   const {svg,pos}=scene(a);$('olayer').innerHTML=svg;
   const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o]));
   const at=([X,Y],w)=>`left:${(X/VW*100).toFixed(2)}%;top:${(Y/VH*100).toFixed(2)}%;width:${w}%`;
-  const det=mode==='detalle';speechQueue=[{k:'jefe',text:`Jefe de mesa. ${a.nombre}: ${cs.decision.toLowerCase()}. ${det?detailMsg('jefe',a,c,sz):bossLine(cs)}`},...Object.keys(pos).filter(k=>k!=='jefe'&&ag[k]).map(k=>({k,text:`${PEOPLE[k][1]}. ${det?detailMsg(k,a,c,sz):shortMsg(ag[k],k==='riesgo'?sz:null,a)}`}))];renderDetail(a,c,sz);
+  const det=mode==='detalle';speechQueue=[{k:'jefe',text:`Jefe de mesa. ${a.nombre}: ${cs.decision.toLowerCase()}. ${det?detailMsg('jefe',a,c,sz):bossLine(cs)}`},...Object.keys(pos).filter(k=>k!=='jefe'&&ag[k]).map(k=>({k,text:`${PEOPLE[k][1]}. ${det?detailFull(k,a,c,sz):shortMsg(ag[k],k==='riesgo'?sz:null,a)}`}))];renderDetail(a,c,sz);
   $('bubbles').innerHTML=`<div class="ob boss-b" data-ag="jefe" style="${at(pos.jefe,19)};transform:translate(-50%,-100%)"><div class="t"><b>Jefe de mesa</b><span class="tag ${esc(cs.decision)}">${esc(cs.decision)}</span><button type="button" class="say" data-say="jefe" aria-label="Escuchar al jefe de mesa">▶</button></div><div class="m">${esc(bossLine(cs))}</div></div>`+
     Object.keys(pos).filter(k=>k!=='jefe'&&ag[k]).map(k=>{const o=ag[k];return `<button type="button" class="chip" data-ag="${k}" style="left:${(pos[k][0]/VW*100).toFixed(2)}%;top:${(pos[k][1]/VH*100).toFixed(2)}%;transform:translate(-50%,-100%)" title="${esc(shortMsg(o,k==='riesgo'?sz:null,a))}"><b>${esc(SHORTN[k])}</b><span class="tag ${esc(o.rec)}">${esc(LABEL[o.rec]||o.rec)}</span></button>`}).join('');
   markSpeaking()}
@@ -618,14 +631,16 @@ function detailMsg(k,a,c,sz){
     case 'fundamental':return `${o.why} Esto mide el contexto macro y el tono de las noticias de las últimas 48 horas. No abre operaciones: solo me dice si el viento sopla a favor o en contra.`;
     case 'riesgo':return riskText(a,c,sz)+` Reglas de la casa: stop puesto siempre antes de confirmar, máximo ${f(c.riesgo,1)}% de riesgo por operación, máximo ${data.cuenta?.posiciones_max||1} posiciones abiertas (nunca dos que se muevan juntos) y se deja de operar si el día va −3%.`;
   }return o.why||''}
+function detailFull(k,a,c,sz){const o=a.agentes.find(x=>x.agent===k);return detailMsg(k,a,c,sz)+(k==='jefe'||k==='riesgo'?'':tesisTxt(o))}
 function renderDetail(a,c,sz){
   const box=$('odetail');box.hidden=false;const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o]));
   box.innerHTML=['jefe','bollinger','tendencia','momentum','fundamental','volatilidad','riesgo'].filter(k=>k==='jefe'||a.agentes.some(o=>o.agent===k)).map(k=>{
     const p=k==='jefe'?['JM','Jefe de mesa','#C99A4B']:PEOPLE[k];const rec=k==='jefe'?a.consenso.decision:a.agentes.find(o=>o.agent===k).rec;
     const head=k==='jefe'?(gatillo(a).txt):shortMsg(ag[k],k==='riesgo'?sz:null,a);
-    return `<article class="dcard" data-ag="${k}" id="dc-${k}"><div class="h"><span class="avi" style="background-image:url(personajes/${k}_cara.webp?v=5)" aria-hidden="true"></span><b>${esc(p[1])}</b><span class="tag ${esc(rec)}" style="margin-left:auto">${esc(LABEL[rec]||rec)}</span><button type="button" class="say" data-say="${k}" aria-label="Escuchar a ${esc(p[1])}">▶</button></div><p class="head">${esc(head)}</p><div style="font-size:12px;color:var(--mute);margin-top:2px">Actualizado ${tm(data.generado_ms)} · se revisa cada 15 min</div><div class="chips">${keyChips(k,a,c,sz).map(([l,v])=>`<span class="chip2">${esc(l)} <b>${esc(v)}</b></span>`).join('')}</div><details${mode==='detalle'?' open':''}><summary>Por qué</summary><p>${esc(detailMsg(k,a,c,sz))}</p></details></article>`}).join('')}
+    return `<article class="dcard" data-ag="${k}" id="dc-${k}"><div class="h"><span class="avi" style="background-image:url(personajes/${k}_cara.webp?v=5)" aria-hidden="true"></span><b>${esc(p[1])}</b><span class="tag ${esc(rec)}" style="margin-left:auto">${esc(LABEL[rec]||rec)}</span><button type="button" class="say" data-say="${k}" aria-label="Escuchar a ${esc(p[1])}">▶</button></div><p class="head">${esc(head)}</p><div style="font-size:12px;color:var(--mute);margin-top:2px">Actualizado ${tm(data.generado_ms)} · se revisa cada 15 min</div><div class="chips">${keyChips(k,a,c,sz).map(([l,v])=>`<span class="chip2">${esc(l)} <b>${esc(v)}</b></span>`).join('')}</div><details${mode==='detalle'?' open':''}><summary>Por qué</summary><p>${esc(detailMsg(k,a,c,sz))}</p>${k==='jefe'||k==='riesgo'?'':tesisHtml(ag[k]?.extra?.tesis,{open:true})}</details></article>`}).join('')}
 /* El dato clave de cada analista, en pocas palabras. */
-function keyChips(k,a,c,sz){const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o])),o=ag[k]||{},m=o.metrics||{},bt=a.backtest||{},p=live[a.id]??a.precio_fuente;
+function keyChips(k,a,c,sz){const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o])),o=ag[k]||{},sg=o.extra?.tesis?.sesgo;return (sg&&k!=='bollinger'?[['Sesgo',sg]]:[]).concat(keyChips0(k,a,c,sz))}
+function keyChips0(k,a,c,sz){const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o])),o=ag[k]||{},m=o.metrics||{},bt=a.backtest||{},p=live[a.id]??a.precio_fuente;
   switch(k){
     case 'jefe':return [['Backtest 90 d',bt.validada?'validado':'sin validar'],['Profit factor',bt.profit_factor!=null?f(bt.profit_factor):'–'],...(a.consenso.confianza?[['Confianza',a.consenso.confianza]]:[])];
     case 'bollinger':return [['ADX',`${f(m.adx,0)} / 25`],['A la banda inferior',`${f((p-m.banda_inf)/(m.atr||1),1)} ATR`],['A la superior',`${f((m.banda_sup-p)/(m.atr||1),1)} ATR`]];

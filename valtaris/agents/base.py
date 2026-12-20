@@ -79,3 +79,12 @@ class Agent:
 
     def opinion(self, rec: str, why: str, **kw) -> Opinion:
         return Opinion(agent=self.key, name=self.name, role=self.role, kind=self.kind, rec=rec, why=why, **kw)
+
+
+def tesis(sesgo: str, lectura: list[str], niveles: list[tuple[str, float | None]] | None = None,
+          escenarios: list[str] | None = None, invalidacion: str | None = None) -> dict:
+    """Nota de mesa estándar de cada analista: sesgo, qué ve, niveles clave, escenarios y qué lo invalida.
+    Va en Opinion.extra["tesis"] y la muestra el panel. No cambia ninguna decisión."""
+    return {"sesgo": sesgo, "lectura": [x for x in lectura if x],
+            "niveles": [{"nombre": a, "precio": b} for a, b in (niveles or []) if b is not None and b == b],
+            "escenarios": [x for x in (escenarios or []) if x], "invalidacion": invalidacion}

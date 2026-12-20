@@ -10,6 +10,13 @@ def _pct(q: dict | None) -> str:
     return "s/d" if v is None else f"{v:+.2f}%".replace(".", ",")
 
 
+def _niveles(tec: dict | None) -> str:
+    """Resistencia y soporte que marca el analista de tendencia (su nota de mesa), para el plan del jefe."""
+    lv = {z["nombre"]: z["precio"] for z in (((tec or {}).get("extra") or {}).get("tesis") or {}).get("niveles", [])}
+    parts = [f"{k.lower()} {n(lv[k])}" for k in ("Resistencia", "Soporte") if lv.get(k) is not None]
+    return (" Niveles: " + ", ".join(parts) + ".") if parts else ""
+
+
 def resumen(activos: list[dict], mercado: dict, mesas: list[dict] | None = None) -> dict:
     macro = mercado.get("macro", {})
     acciones, foco = [], []
@@ -31,7 +38,7 @@ def resumen(activos: list[dict], mercado: dict, mesas: list[dict] | None = None)
         bias = {1: "alcista", -1: "bajista"}.get((fund or {}).get("direction"), "neutral")
         tend = {1: "alcista", -1: "bajista"}.get((tec or {}).get("direction"), "lateral")
         foco.append(f"{a['nombre']}: {n(a['precio_fuente'])} ({_pct(macro.get(a.get('macro_id') or ''))} en el día), "
-                    f"tendencia {tend}, sesgo fundamental {bias}. Decisión: {d.lower()}.")
+                    f"tendencia {tend}, sesgo fundamental {bias}.{_niveles(tec)} Decisión: {d.lower()}.")
     # Señales de las estrategias aprobadas de cada mesa (las de la reversión ya están arriba).
     ya = {x["activo"] for x in acciones if x["tipo"] != "OBS"}
     for m in mesas or []:
