@@ -40,13 +40,20 @@ docs/data/                último análisis, historial de señales y estado
 | Agente | Tipo | Qué hace |
 |---|---|---|
 | Bollinger 3σ | principal | Señal cuando la vela de 15 m cierra fuera de Bollinger 20/3σ con ADX < 25. Stop 1,5×ATR, salida en la media. Es la única con backtest y la única que abre operaciones. |
-| Tendencia | contexto | EMA 50/200 y ADX en 1 h. Si va en contra, baja la confianza. |
-| Momentum | contexto | RSI 14 y giro del MACD. Si va en contra, baja la confianza. |
+| Tendencia | contexto | EMA 50/200 y ADX en 1 h (si va en contra, baja la confianza). Nota de mesa: alineación 4 h · 1 h · 15 m, estructura de giros, soportes y resistencias, si el precio está estirado y el plan con su invalidación. |
+| Momentum | contexto | RSI 14 y giro del MACD (si va en contra, baja la confianza). Nota de mesa: régimen del RSI, divergencias y control del impulso. |
 | Volatilidad | filtro | Veta si el ATR supera 2,2 veces lo habitual o si los datos están desfasados. |
 | Fundamental | contexto | Dólar (DXY), tasas de EE. UU., VIX, bolsas y tono de los titulares de 48 h. Da un sesgo, nunca abre operaciones. |
 | Sentimiento (COT) | contexto | Posición neta de fondos y especuladores en futuros (CFTC, semanal). Solo da sesgo en los extremos, al revés de la masa. |
 | Riesgo | reglas | 0,5% de riesgo por operación, tope del 20% del capital y lote mínimo de XTB. En el panel también aplica el −3% diario y el máximo de posiciones. |
 | Comité de riesgo | cartera | Mira todas las mesas juntas: máximo 2 posiciones y 1% de riesgo abierto, nunca dos del mismo grupo (oro-plata, Brent-WTI o pares con correlación ≥ 0,7), topes −3% diario y −6% semanal, y sin entradas 30 min antes y después de datos fuertes. |
+
+### Nota de mesa de cada analista
+Cada analista escribe además una nota como la de un trader profesional (`extra.tesis`, módulo `valtaris/estructura.py`):
+sesgo, lectura, niveles clave, plan y qué invalida la lectura. Reversión: si la banda coincide con un soporte o
+resistencia de 1 h (confluencia). Volatilidad: percentil del ATR, compresión de Bollinger y cuánto del rango diario
+medio ya se recorrió. Fundamental: qué empuja al alza, qué a la baja y qué vigilar. La nota **solo informa**:
+no cambia ninguna recomendación, dirección, nivel ni confianza (lo comprueba `tests/test_estructura.py`).
 
 ## Mesas por tipo de activo
 

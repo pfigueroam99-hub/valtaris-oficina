@@ -5,7 +5,7 @@ pero nunca abre operaciones. Reglas fijas por perfil de activo.
 """
 from __future__ import annotations
 
-from .base import Agent, Market, COMPRAR, VENDER, NADA
+from .base import tesis, Agent, Market, COMPRAR, VENDER, NADA
 from ..news import score
 
 KEYWORDS = {
@@ -125,4 +125,26 @@ class Fundamental(Agent):
         head = {1: "Sesgo fundamental alcista", -1: "Sesgo fundamental bajista", 0: "Sin sesgo fundamental claro"}[d]
         why = f"{head} (puntaje {pts:+d}): " + "; ".join(n[2:] for n in notes) + "." if notes else "Sin datos macro disponibles."
         return self.opinion(COMPRAR if d == 1 else VENDER if d == -1 else NADA, why, direction=d,
-                            metrics={"puntaje": pts, "tono_noticias": tone}, extra={"factores": notes})
+                            metrics={"puntaje": pts, "tono_noticias": tone},
+                            extra={"factores": notes, "tesis": self._tesis(perfil, d, pts, notes)})
+
+    @staticmethod
+    def _tesis(perfil: str, d: int, pts: int, notes: list[str]) -> dict:
+        a_favor = [x[2:] for x in notes if x.startswith("▲")]
+        en_contra = [x[2:] for x in notes if x.startswith("▼")]
+        lectura = ([f"Empujan al alza: {'; '.join(a_favor)}."] if a_favor else []) + \
+                  ([f"Empujan a la baja: {'; '.join(en_contra)}."] if en_contra else [])
+        if not lectura:
+            lectura = ["Los motores macro del día no se mueven lo suficiente para inclinar la balanza."]
+        vigilar = {"oro": "dólar (DXY), tasa real a 10 años de EE. UU. y datos de la Fed",
+                   "metal": "dólar (DXY), tasas de EE. UU. y demanda industrial (China)",
+                   "petroleo": "inventarios EIA del miércoles, OPEP+ y apetito por riesgo",
+                   "indice": "tasa a 10 años, VIX y resultados de empresas grandes",
+                   "usdclp": "cobre, DXY y el diferencial de tasas Chile–EE. UU.",
+                   "cripto": "Nasdaq, flujos de ETF y regulación"}.get(perfil, "dólar, tasas y apetito por riesgo")
+        esc = [("Viento a favor de compras: las caídas técnicas tienen respaldo macro." if d == 1 else
+                "Viento a favor de ventas: los rebotes técnicos van contra el macro." if d == -1 else
+                "Sin viento macro: manda la técnica."),
+               f"Qué vigilar: {vigilar}."]
+        return tesis({1: "Macro alcista", -1: "Macro bajista", 0: "Macro neutral"}[d] + f" (puntaje {pts:+d})", lectura, None, esc,
+                     "El sesgo se recalcula cada 15 minutos: un giro del dólar o de las tasas lo cambia.")
