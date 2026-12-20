@@ -128,7 +128,8 @@ def pasada(broker, cfg: dict, contratos: dict, reglas: ibkr.Reglas, est: dict, u
     hechas = set(est.get("hechas", []))
     parar = (ROOT / "PARAR").exists() or os.environ.get("IBKR_PARAR") == "1"
     origenes = est.setdefault("origenes", {})
-    plan = ibkr.planificar(ultimo, contratos, posiciones, precios, capital, res_dia, hechas, reglas, now_ms, parar, origenes)
+    plan = ibkr.planificar(ultimo, contratos, posiciones, precios, capital, res_dia, hechas, reglas, now_ms, parar, origenes,
+                           est.setdefault("sin_posicion", {}))
     est["hechas"] = est.get("hechas", []) + sorted(hechas - set(est.get("hechas", [])))
     for act, why in plan.omitidas:
         log.info(f"no se ejecuta {act}: {why}")

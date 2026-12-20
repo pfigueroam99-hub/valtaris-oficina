@@ -18,9 +18,9 @@ def ultimo(decision="COMPRAR", activo="ORO", entry=3000.0, sl=2990.0, tp=3020.0,
                          "consenso": {"decision": decision, "entry": entry, "sl": sl, "tp": tp, "why": "prueba"}}]}
 
 
-def plan(u, pos=None, precios=None, dia=0.0, hechas=None, parar=False, origenes=None, reglas=None):
+def plan(u, pos=None, precios=None, dia=0.0, hechas=None, parar=False, origenes=None, reglas=None, sin_posicion=None):
     return ibkr.planificar(u, C, pos or {}, precios or {"ORO": 3001.0, "SP500": 6000.0}, 10_000, dia,
-                           set() if hechas is None else hechas, reglas or ibkr.Reglas(), NOW, parar, origenes)
+                           set() if hechas is None else hechas, reglas or ibkr.Reglas(), NOW, parar, origenes, sin_posicion)
 
 
 class Ejecutor(unittest.TestCase):
@@ -53,6 +53,26 @@ class Ejecutor(unittest.TestCase):
         self.assertIn("máximo", plan(ultimo(), pos={"PLATA": 1, "SP500": 1}).omitidas[0][1])
         self.assertIn("tarde", plan(ultimo(), precios={"ORO": 3006.0}).omitidas[0][1])
         self.assertIn("mínimo", plan(ultimo()).omitidas[0][1])    # 10.000 USD no alcanza para 1 onza con el tope
+
+    def test_cierra_salida_perdida_con_el_ejecutor_apagado(self):
+        def u(gen, decision="NADA"):
+            x = ultimo("NADA", estrategias=[{"estrategia": "ruptura", "decision": decision, "vela_ms": NOW}])
+            x["generado_ms"] = gen
+            return x
+        memo, org = {}, {"ORO": "ruptura"}
+        self.assertFalse(plan(u(1), pos={"ORO": 3}, origenes=org, sin_posicion=memo).ordenes)   # 1.ª vez: solo anota
+        self.assertFalse(plan(u(1), pos={"ORO": 3}, origenes=org, sin_posicion=memo).ordenes)   # misma pasada de la mesa
+        o = plan(u(2), pos={"ORO": 3}, origenes=org, sin_posicion=memo).ordenes[0]            # 2.ª pasada distinta: cierra
+        self.assertEqual((o.accion, o.lado, o.cantidad), ("CERRAR", -1, 3))
+        # Si la estrategia sigue con posición (MANTENER), no se toca; y la memoria se borra.
+        memo = {}
+        plan(u(3), pos={"ORO": 3}, origenes=org, sin_posicion=memo)
+        self.assertFalse(plan(u(4, "MANTENER"), pos={"ORO": 3}, origenes=org, sin_posicion=memo).ordenes)
+        self.assertEqual(memo, {})
+        # Una posición abierta por otra estrategia no se cierra por el NADA de ruptura.
+        memo = {}
+        for g in (5, 6):
+            self.assertFalse(plan(u(g), pos={"ORO": 3}, origenes={"ORO": "tendencia"}, sin_posicion=memo).ordenes)
 
     def test_cerrar_solo_la_estrategia_que_abrio(self):
         u = ultimo("CERRAR")
