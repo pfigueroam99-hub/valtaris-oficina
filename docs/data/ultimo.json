@@ -1,5 +1,5 @@
 {
- "generado_ms": 1797741960476,
+ "generado_ms": 1797741965813,
  "usdclp": 1013.2,
  "cuenta": {
   "moneda": "CLP",
@@ -12,7 +12,7 @@
   "titular": "Hoy, por ahora, la mesa no tiene entradas validadas: paciencia",
   "contexto": "Arrancamos con volatilidad normal (VIX 17,39). El dólar global (DXY) va +0,37% y el dólar en Chile cotiza 1.013,20 pesos (+0,00%). S&P 500 +1,46%, tasa 10 años EE. UU. 4,99%.",
   "foco": [
-   "Oro: 3.675,10 (-1,59% en el día), tendencia bajista, sesgo fundamental neutral. Niveles: resistencia 3.681,60, soporte 3.673,40. Decisión: no operar.",
+   "Oro: 3.675,10 (-1,59% en el día), tendencia bajista, sesgo fundamental bajista. Niveles: resistencia 3.681,60, soporte 3.673,40. Decisión: no operar.",
    "Plata: 43,10 (-1,41% en el día), tendencia lateral, sesgo fundamental neutral. Niveles: resistencia 43,30, soporte 42,81. Decisión: no operar.",
    "Petróleo Brent: 90,60 (+0,00% en el día), tendencia alcista, sesgo fundamental neutral. Niveles: resistencia 90,70, soporte 90,40. Decisión: no operar.",
    "Petróleo WTI: 81,60 (+0,11% en el día), tendencia alcista, sesgo fundamental neutral. Niveles: resistencia 81,87, soporte 81,48. Decisión: no operar.",
@@ -1590,7 +1590,7 @@
       "atr_pct": 0.120325,
       "atr_pct_habitual": 0.197568,
       "ratio": 0.609029,
-      "antiguedad_min": 1426.00795,
+      "antiguedad_min": 1426.0969,
       "rango_diario_medio": 84.66,
       "rango_consumido_pct": 0.0,
       "atr_percentil": 0.5,
@@ -1631,16 +1631,17 @@
      },
      "extra": {
       "factores": [
-       "▼ el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas"
+       "▼ el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas",
+       "▼ titulares mayormente bajistas (-2)"
       ],
       "tesis": {
-       "sesgo": "Macro neutral (puntaje -1)",
+       "sesgo": "Macro bajista (puntaje -2)",
        "lectura": [
-        "Empujan a la baja: el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas."
+        "Empujan a la baja: el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas; titulares mayormente bajistas (-2)."
        ],
        "niveles": [],
        "escenarios": [
-        "Sin viento macro: manda la técnica.",
+        "Viento a favor de ventas: los rebotes técnicos van contra el macro.",
         "Qué vigilar: dólar (DXY), tasas de EE. UU. y demanda industrial (China)."
        ],
        "invalidacion": "El sesgo se recalcula cada 15 minutos: un giro del dólar o de las tasas lo cambia."
@@ -1920,7 +1921,64 @@
     "calculado_ms": 1797680761125,
     "bloqueada_por_backtest_largo": true
    },
-   "noticias": [],
+   "noticias": [
+    {
+     "titulo": "Actualizado a las 09:22 del 20 de diciembre de 2026: Los precios del oro se mantienen sin cambios, precio de compra en SJC: 131,5 millones, precio de venta: 135,5 millones.",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQdEdxUUtqaEpHNFFIbkl4UjNWNXl1WmRnVzFwZV9QQlJPZmlnQ0dmNEQyWEkwVkRkejJ2dVNCb1kyeHJZYjRpZkVLdnM4aWlmSGlNN0hjTGtGQ01SaEVXZVZjMGsyXzNZQUppaU1oa0c4OV9ORkluMUI1V1VoUExJWVdLV1hNSllOa1JCOW5WcU5Uak00dTRKQWR5R05tQ1FZSUJmeVZFMzl0NGR4TFdvZGZmWlNERDYwSVFUcQ?oc=5",
+     "ms": 1797736898000,
+     "tono": 0
+    },
+    {
+     "titulo": "Nghia Tam: La superficie plantada con bosques de producción supera lo previsto en un 51,6%.",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNcUl2RS11OXZMcTZTaS13NnBSRXQzRkJOdG1FcWxOWGpzbU1JUDR4cmNzNmtQa0RHVDB2TDRodU1hTUpkaTJPR3AzUmVfc3hPV3R3TTJHR3QySGtGNDE0U29ock9lTk90S3cyUjFJUW9HZW1PZjd2czFMSFFjTjQ4UnRUckVnTkNuLURvaw?oc=5",
+     "ms": 1797736755000,
+     "tono": 0
+    },
+    {
+     "titulo": "Precios del oro hoy, 20 de diciembre de 2026: Los compradores sufren fuertes pérdidas tras una semana.",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNUVlhcHVZSGZiWUQyS0hxVnBrcW5hcDNPc3BYb29XSDBxREpYMGRKdnoyMnI0TGhXWlI3cHQyaW1EZjZEUWU1MUpkaG5hdjBoemhBVE5Ocm1sQzA1X0xDbi01OXNYdDMyNnN3cWdZWGd6MzJhOEpWaFFMMXpobk4ybnBZeGJOeHRwNVBlOA?oc=5",
+     "ms": 1797731561000,
+     "tono": 0
+    },
+    {
+     "titulo": "Tipo de cambio del dólar estadounidense hoy, 20 de diciembre de 2026: Se mantiene alto mientras que el euro y la libra esterlina caen.",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxObWJrMWtENHJMU1prTVFnZlBtVjFLam1DWEZrdHFsc0k5aGJWeVFmQ2NWOXIzRDkwLVhRSm1xSWhtUEMwOVlyYjRqam5md051QUhOVy1SMzFBSWxRQ05fYTQyLU9QQnF5dlhRejdsZ19FaDN2Nko3Q2R6V2Z6Nk9YN215aXoySTRQdEJvSy1JcW8?oc=5",
+     "ms": 1797731559000,
+     "tono": -1
+    },
+    {
+     "titulo": "Precios del oro hoy, 20 de diciembre: Los lingotes de oro SJC se mantienen sin cambios, el precio del oro DOJI disminuye en 500.000 VND/onza.",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOWTR1NnlnOXlITEZ2VkRXNEpHYWZTRmNhV2ZYVXNPenF6QUktVTh0TnJSNlYzdExIUDRzU0V0TTFNSmVFbzNBLTNxQl9yNjEzTWU3WjFWaW4wZTdtOWU1ajUxVmlYcEFSWjZzZmpoSjlWTXdWeWkzcVJOSFFYSk1fUTQxYWdCWmtZNzM4eE1IS0Npc3AwTDJvX1JGMjB5V19lUmlUSkhn?oc=5",
+     "ms": 1797729791000,
+     "tono": 0
+    },
+    {
+     "titulo": "Precio del rodio hoy | Precio del rodio por onza | Gráfico de rodio",
+     "fuente": "Kitco",
+     "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBBOEtJaWxZUGw4Z3VDb0xNZGJyRG5ISV9qNGxhbjg5M0tXS0M3Z0VHUHJKYXNYS0NKN0lnZlc0U0FFNXRPRUJQX3FjeXNtamEw?oc=5",
+     "ms": 1797724800000,
+     "tono": 0
+    },
+    {
+     "titulo": "Precios del oro hoy, 20 de diciembre de 2026: Precios del oro SJC, BTMC, BTMH, PNJ, DOJI, anillos de oro de 9999 y oro internacional.",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOelhzNWpQcFBRdExtSXdOdEdzZWdRZlhZUVlYc0Eyb1B5WW5hel9YM08wM3BnZ0xGVThNSUo1ZFdQYm9yR2pSQjV3Q0M4NnhMUVEwam5BQjZpVWhkdFFmTGhrZlpZQ1N1UzdKbVJ5b2Y2YVJVT2dRRHh2WGV4Ql9QUkp2MGtQOFgyOWlBaVYtbldubTR2YWxlWjM1QllMUHBEMzdJNmRxc1pvb3JIUzJRYkVFVDdkUQ?oc=5",
+     "ms": 1797721884000,
+     "tono": 0
+    },
+    {
+     "titulo": "Precio del oro hoy (20 de diciembre): El oro cae por segunda semana consecutiva.",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQUjVoVDVFc243ZTV3V0dPVWxTaENKdFllTEEyU19QTzRwb3ctejhGSnY3OEhIcU5IS0JQTWdHdWNvdktHZWVYU0ZMbjl4MWZSLUl2a1o2VGxHc05ST1FQaG81UGpVakZrX2QwTTRpT0k5ZE1NLXk5ZThQaGRCZmVKR2R5dw?oc=5",
+     "ms": 1797719886000,
+     "tono": -1
+    }
+   ],
    "estrategias": [
     {
      "estrategia": "ruptura",
@@ -2522,7 +2580,7 @@
       "atr_pct": 0.218546,
       "atr_pct_habitual": 0.362676,
       "ratio": 0.602593,
-      "antiguedad_min": 1426.00795,
+      "antiguedad_min": 1426.0969,
       "rango_diario_medio": 1.8155,
       "rango_consumido_pct": 0.0,
       "atr_percentil": 0.5,
@@ -2563,7 +2621,8 @@
      },
      "extra": {
       "factores": [
-       "▼ el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas"
+       "▼ el dólar (DXY) sube +0.37%, lo que suele pesar sobre las materias primas",
+       "• titulares mixtos (-1)"
       ],
       "tesis": {
        "sesgo": "Macro neutral (puntaje -1)",
@@ -3436,7 +3495,7 @@
       "atr_pct": 0.1832,
       "atr_pct_habitual": 0.261612,
       "ratio": 0.700274,
-      "antiguedad_min": 1786.00795,
+      "antiguedad_min": 1786.0969,
       "rango_diario_medio": 2.796,
       "rango_consumido_pct": 79.399142,
       "atr_percentil": 2.5,
@@ -4418,7 +4477,7 @@
       "atr_pct": 0.169187,
       "atr_pct_habitual": 0.242081,
       "ratio": 0.698884,
-      "antiguedad_min": 1426.00795,
+      "antiguedad_min": 1426.0969,
       "rango_diario_medio": 2.242,
       "rango_consumido_pct": 0.0,
       "atr_percentil": 4.0,
@@ -5349,7 +5408,7 @@
       "atr_pct": 0.224399,
       "atr_pct_habitual": 0.177481,
       "ratio": 1.264355,
-      "antiguedad_min": 1951.00795,
+      "antiguedad_min": 1951.0969,
       "rango_diario_medio": 12.736,
       "rango_consumido_pct": 58.024497,
       "atr_percentil": 79.487179,
@@ -6090,7 +6149,7 @@
       "atr_pct": 0.320409,
       "atr_pct_habitual": 0.421335,
       "ratio": 0.760462,
-      "antiguedad_min": 1.00795,
+      "antiguedad_min": 1.0969,
       "rango_diario_medio": 2319.931,
       "rango_consumido_pct": 40.139987,
       "atr_percentil": 18.5,
@@ -6450,13 +6509,6 @@
      "tono": 0
     },
     {
-     "titulo": "1 BTC a SANTALON - de Bitcoin a santalon Tipo de cambio en vivo",
-     "fuente": "Bleap",
-     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9YYnhSQVFVTVYxdndnQU1nTzc4QU45ckI3TkV1RVlEX0tkQ1c3LTZqN2xlTG92V3pvMldCSmN3REdxeFFaWGlCVlp4cDFmRzJwQnF6ajRsQTlZd0VUS2lNR1pHVnI?oc=5",
-     "ms": 1797734042000,
-     "tono": 0
-    },
-    {
      "titulo": "1 PODE a BTC - de pode the toad a Bitcoin Tipo de cambio en vivo",
      "fuente": "Bleap",
      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9MT3E4MHNOQmlKcW9NWW1vR3lDMldXdktXSkF4Xy11Ml9HdVFhU0xpQXJQYTJrVWJSM2JQT1lPcUhvaHAzeHFDWGxkSXM4REJTWWtXLXRGcmZvdW1wLXQxWHpNRUk3dkMyaE84?oc=5",
@@ -6471,10 +6523,24 @@
      "tono": 0
     },
     {
+     "titulo": "1 BTC a HEHE - de Bitcoin a hehe Tipo de cambio en vivo",
+     "fuente": "Bleap",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBYQmJ1UWZzQTBpMlBmczhXYkpYMkpOcUtoa1pvYXZZVjBMRWM2cXVvaGxNLUx3SE1QM2FtYmh1cE1ITmotMU1INzlNX1ZCQVJ1UGJ0MjVWRnBDaEtSLU44?oc=5",
+     "ms": 1797724606000,
+     "tono": 0
+    },
+    {
      "titulo": "Bitcoin BTC repunta con cautela mientras persiste la presión bajista: 19 de diciembre de 2026",
      "fuente": "DiarioBitcoin",
      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPRFNRNm9QNUlpajkyZnVRZ1YwRWlkQndEdjdhVy1sREZvbEdzaWZ6TlZLUWNnM3VKSDU4aVZ3RG0wV1B6c1hyZkdEUmphdktDVzA5SE1ycmFyTHV0TUFUOXhsNWlFOHhGYU1tSUVBOVBpell6YnNzTDlMZjJoeHBPYXFrblZ0NFY4akNaU1owQW5lRXVjQVdQejB2eWpYYlRhRTBEOHpZQVRBSFZEdVM1VDUyWEc4RFdkU1RYSXBzYzZreVV0REp1UHdPeW4?oc=5",
      "ms": 1797721544000,
+     "tono": 0
+    },
+    {
+     "titulo": "1 DYOR a BTC - de Do Your Own Research a Bitcoin Tipo de cambio en vivo",
+     "fuente": "Bleap",
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAzLVRGWnNOTzRHZ0s5dWlqTzhGajYtSXpBcGFOalpfdlVFeXd5M3RrNXYwc0JCNFNMblY2VVFfdC1uaFlJR3pEa01wM010QmthMVpUR0R0VnRKZEFEbkV0SXFybGhFalRDNWZyeHJWR0ZEOFR1Vk9EaVBhdw?oc=5",
+     "ms": 1797719467000,
      "tono": 0
     }
    ],
@@ -6961,14 +7027,14 @@
      "direction": 1,
      "signal": false,
      "metrics": {
-      "ema50": 7236.52169,
-      "ema200": 7199.473899,
+      "ema50": 7236.522017,
+      "ema200": 7199.474962,
       "adx": 58.894384,
       "temporalidad": "1h",
       "alineacion_4h": 1,
       "alineacion_15m": 1,
-      "pendiente_ema50_atr": 3.531038,
-      "distancia_ema50_atr": 7.559557,
+      "pendiente_ema50_atr": 3.531029,
+      "distancia_ema50_atr": 7.559539,
       "di_mas": 43.839317,
       "di_menos": 7.360487
      },
@@ -6993,11 +7059,11 @@
         },
         {
          "nombre": "EMA 50 1h",
-         "precio": 7236.52169
+         "precio": 7236.522017
         },
         {
          "nombre": "EMA 200 1h",
-         "precio": 7199.473899
+         "precio": 7199.474962
         }
        ],
        "escenarios": [
@@ -7068,7 +7134,7 @@
       "atr_pct": 0.113304,
       "atr_pct_habitual": 0.147193,
       "ratio": 0.769764,
-      "antiguedad_min": 1426.00795,
+      "antiguedad_min": 1426.0969,
       "rango_diario_medio": 149.025,
       "rango_consumido_pct": 0.0,
       "atr_percentil": 21.0,
@@ -8064,7 +8130,7 @@
       "atr_pct": 0.140566,
       "atr_pct_habitual": 0.213229,
       "ratio": 0.659227,
-      "antiguedad_min": 1426.00795,
+      "antiguedad_min": 1426.0969,
       "rango_diario_medio": 734.875,
       "rango_consumido_pct": 0.0,
       "atr_percentil": 5.0,
@@ -8814,7 +8880,7 @@
       "atr_pct": 0.040492,
       "atr_pct_habitual": 0.052968,
       "ratio": 0.764458,
-      "antiguedad_min": 1846.00795,
+      "antiguedad_min": 1846.0969,
       "rango_diario_medio": 0.721,
       "rango_consumido_pct": 153.952843,
       "atr_percentil": 17.0,
