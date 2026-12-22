@@ -1,5 +1,5 @@
 {
- "generado_ms": 1797946261357,
+ "generado_ms": 1797947160997,
  "reglas": {
   "posiciones_max": 2,
   "riesgo_abierto_max_pct": 1.0,
@@ -10,85 +10,253 @@
  },
  "grupos": [
   [
-   "ORO",
-   "PLATA"
-  ],
-  [
    "BRENT",
    "WTI"
   ],
   [
    "NASDAQ",
    "SP500"
+  ],
+  [
+   "ORO",
+   "PLATA"
   ]
  ],
  "correlaciones": [
   {
+   "a": "BRENT",
+   "b": "WTI",
+   "rho": 0.954176,
+   "horas": 319
+  },
+  {
    "a": "NASDAQ",
    "b": "SP500",
-   "rho": 0.931883,
+   "rho": 0.939376,
+   "horas": 332
+  },
+  {
+   "a": "ORO",
+   "b": "PLATA",
+   "rho": 0.894267,
    "horas": 332
   },
   {
    "a": "NASDAQ",
+   "b": "PLATA",
+   "rho": 0.416408,
+   "horas": 331
+  },
+  {
+   "a": "PLATA",
+   "b": "SP500",
+   "rho": 0.393768,
+   "horas": 331
+  },
+  {
+   "a": "NASDAQ",
    "b": "USDJPY",
-   "rho": 0.26086,
+   "rho": 0.331852,
    "horas": 327
+  },
+  {
+   "a": "SP500",
+   "b": "USDJPY",
+   "rho": 0.31117,
+   "horas": 327
+  },
+  {
+   "a": "NASDAQ",
+   "b": "ORO",
+   "rho": 0.26742,
+   "horas": 331
+  },
+  {
+   "a": "ORO",
+   "b": "SP500",
+   "rho": 0.252201,
+   "horas": 331
+  },
+  {
+   "a": "NASDAQ",
+   "b": "WTI",
+   "rho": 0.240741,
+   "horas": 331
+  },
+  {
+   "a": "SP500",
+   "b": "WTI",
+   "rho": 0.232612,
+   "horas": 331
+  },
+  {
+   "a": "PLATA",
+   "b": "USDCLP",
+   "rho": -0.21849,
+   "horas": 145
+  },
+  {
+   "a": "BRENT",
+   "b": "SP500",
+   "rho": 0.217802,
+   "horas": 319
+  },
+  {
+   "a": "BRENT",
+   "b": "NASDAQ",
+   "rho": 0.215448,
+   "horas": 319
+  },
+  {
+   "a": "ORO",
+   "b": "USDCLP",
+   "rho": -0.209591,
+   "horas": 145
+  },
+  {
+   "a": "NASDAQ",
+   "b": "USDCLP",
+   "rho": -0.198925,
+   "horas": 145
+  },
+  {
+   "a": "ORO",
+   "b": "USDJPY",
+   "rho": -0.192459,
+   "horas": 327
+  },
+  {
+   "a": "SP500",
+   "b": "USDCLP",
+   "rho": -0.16092,
+   "horas": 145
+  },
+  {
+   "a": "USDJPY",
+   "b": "WTI",
+   "rho": 0.130109,
+   "horas": 327
+  },
+  {
+   "a": "BTC",
+   "b": "SP500",
+   "rho": 0.122,
+   "horas": 279
+  },
+  {
+   "a": "BRENT",
+   "b": "USDJPY",
+   "rho": 0.120296,
+   "horas": 316
   },
   {
    "a": "BTC",
    "b": "NASDAQ",
-   "rho": 0.258966,
+   "rho": 0.117368,
    "horas": 279
   },
   {
-   "a": "BTC",
-   "b": "SP500",
-   "rho": 0.242162,
-   "horas": 279
-  },
-  {
-   "a": "SP500",
-   "b": "USDJPY",
-   "rho": 0.229504,
-   "horas": 327
+   "a": "PLATA",
+   "b": "WTI",
+   "rho": 0.112451,
+   "horas": 331
   },
   {
    "a": "BTC",
    "b": "USDCLP",
-   "rho": -0.211456,
+   "rho": -0.110339,
    "horas": 124
   },
   {
-   "a": "NASDAQ",
-   "b": "USDCLP",
-   "rho": -0.186596,
-   "horas": 146
+   "a": "BRENT",
+   "b": "PLATA",
+   "rho": 0.097231,
+   "horas": 319
   },
   {
-   "a": "SP500",
+   "a": "PLATA",
+   "b": "USDJPY",
+   "rho": -0.094411,
+   "horas": 327
+  },
+  {
+   "a": "BRENT",
    "b": "USDCLP",
-   "rho": -0.180859,
-   "horas": 146
+   "rho": -0.093488,
+   "horas": 142
   },
   {
    "a": "USDCLP",
    "b": "USDJPY",
-   "rho": 0.175269,
-   "horas": 146
+   "rho": 0.087936,
+   "horas": 145
+  },
+  {
+   "a": "USDCLP",
+   "b": "WTI",
+   "rho": -0.075956,
+   "horas": 145
+  },
+  {
+   "a": "BTC",
+   "b": "WTI",
+   "rho": -0.03857,
+   "horas": 278
   },
   {
    "a": "BTC",
    "b": "USDJPY",
-   "rho": 0.003307,
-   "horas": 284
+   "rho": -0.038092,
+   "horas": 285
+  },
+  {
+   "a": "BTC",
+   "b": "PLATA",
+   "rho": 0.033607,
+   "horas": 279
+  },
+  {
+   "a": "BRENT",
+   "b": "BTC",
+   "rho": -0.032587,
+   "horas": 269
+  },
+  {
+   "a": "BTC",
+   "b": "ORO",
+   "rho": 0.031677,
+   "horas": 279
+  },
+  {
+   "a": "ORO",
+   "b": "WTI",
+   "rho": 0.02863,
+   "horas": 331
+  },
+  {
+   "a": "BRENT",
+   "b": "ORO",
+   "rho": 0.025931,
+   "horas": 319
   }
  ],
  "correlaciones_altas": [
   {
+   "a": "BRENT",
+   "b": "WTI",
+   "rho": 0.954176,
+   "horas": 319
+  },
+  {
    "a": "NASDAQ",
    "b": "SP500",
-   "rho": 0.931883,
+   "rho": 0.939376,
+   "horas": 332
+  },
+  {
+   "a": "ORO",
+   "b": "PLATA",
+   "rho": 0.894267,
    "horas": 332
   }
  ],
