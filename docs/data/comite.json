@@ -1,5 +1,5 @@
 {
- "generado_ms": 1797912060823,
+ "generado_ms": 1797912960565,
  "reglas": {
   "posiciones_max": 2,
   "riesgo_abierto_max_pct": 1.0,
@@ -10,12 +10,12 @@
  },
  "grupos": [
   [
-   "NASDAQ",
-   "SP500"
-  ],
-  [
    "BRENT",
    "WTI"
+  ],
+  [
+   "NASDAQ",
+   "SP500"
   ],
   [
    "ORO",
@@ -24,186 +24,240 @@
  ],
  "correlaciones": [
   {
+   "a": "NASDAQ",
+   "b": "SP500",
+   "rho": 0.934101,
+   "horas": 331
+  },
+  {
    "a": "BRENT",
    "b": "WTI",
-   "rho": 0.941221,
-   "horas": 311
+   "rho": 0.928919,
+   "horas": 312
   },
   {
    "a": "ORO",
    "b": "PLATA",
-   "rho": 0.902539,
-   "horas": 334
+   "rho": 0.895104,
+   "horas": 333
+  },
+  {
+   "a": "PLATA",
+   "b": "SP500",
+   "rho": 0.463586,
+   "horas": 330
   },
   {
    "a": "NASDAQ",
    "b": "PLATA",
-   "rho": 0.426371,
-   "horas": 329
+   "rho": 0.46126,
+   "horas": 330
   },
   {
    "a": "BTC",
    "b": "NASDAQ",
-   "rho": 0.394999,
-   "horas": 271
+   "rho": 0.373506,
+   "horas": 270
   },
   {
-   "a": "NASDAQ",
-   "b": "ORO",
-   "rho": 0.304963,
-   "horas": 329
+   "a": "BTC",
+   "b": "SP500",
+   "rho": 0.355331,
+   "horas": 270
+  },
+  {
+   "a": "ORO",
+   "b": "USDJPY",
+   "rho": -0.347233,
+   "horas": 327
   },
   {
    "a": "PLATA",
    "b": "USDCLP",
-   "rho": -0.302866,
-   "horas": 153
+   "rho": -0.336556,
+   "horas": 151
+  },
+  {
+   "a": "ORO",
+   "b": "SP500",
+   "rho": 0.329603,
+   "horas": 330
+  },
+  {
+   "a": "NASDAQ",
+   "b": "ORO",
+   "rho": 0.317027,
+   "horas": 330
   },
   {
    "a": "ORO",
    "b": "USDCLP",
-   "rho": -0.280767,
-   "horas": 153
+   "rho": -0.266662,
+   "horas": 151
   },
   {
    "a": "NASDAQ",
+   "b": "USDCLP",
+   "rho": -0.265175,
+   "horas": 151
+  },
+  {
+   "a": "SP500",
+   "b": "USDCLP",
+   "rho": -0.261954,
+   "horas": 151
+  },
+  {
+   "a": "PLATA",
    "b": "USDJPY",
-   "rho": 0.278801,
-   "horas": 326
-  },
-  {
-   "a": "BTC",
-   "b": "PLATA",
-   "rho": 0.266774,
-   "horas": 271
-  },
-  {
-   "a": "NASDAQ",
-   "b": "WTI",
-   "rho": 0.249507,
-   "horas": 320
-  },
-  {
-   "a": "ORO",
-   "b": "USDJPY",
-   "rho": -0.244271,
+   "rho": -0.239557,
    "horas": 327
   },
   {
    "a": "BRENT",
    "b": "BTC",
-   "rho": 0.241185,
+   "rho": 0.229375,
    "horas": 260
   },
   {
-   "a": "BTC",
+   "a": "NASDAQ",
    "b": "WTI",
-   "rho": 0.24056,
-   "horas": 261
+   "rho": 0.22273,
+   "horas": 322
+  },
+  {
+   "a": "SP500",
+   "b": "WTI",
+   "rho": 0.217334,
+   "horas": 322
+  },
+  {
+   "a": "BRENT",
+   "b": "SP500",
+   "rho": 0.216559,
+   "horas": 319
   },
   {
    "a": "BRENT",
    "b": "NASDAQ",
-   "rho": 0.223967,
-   "horas": 318
-  },
-  {
-   "a": "BTC",
-   "b": "ORO",
-   "rho": 0.215247,
-   "horas": 271
-  },
-  {
-   "a": "PLATA",
-   "b": "USDJPY",
-   "rho": -0.179097,
-   "horas": 327
-  },
-  {
-   "a": "NASDAQ",
-   "b": "USDCLP",
-   "rho": -0.178002,
-   "horas": 153
-  },
-  {
-   "a": "USDCLP",
-   "b": "USDJPY",
-   "rho": 0.147175,
-   "horas": 152
-  },
-  {
-   "a": "BTC",
-   "b": "USDCLP",
-   "rho": -0.114077,
-   "horas": 122
-  },
-  {
-   "a": "USDJPY",
-   "b": "WTI",
-   "rho": 0.104649,
-   "horas": 318
-  },
-  {
-   "a": "PLATA",
-   "b": "WTI",
-   "rho": 0.096451,
-   "horas": 324
-  },
-  {
-   "a": "BRENT",
-   "b": "USDJPY",
-   "rho": 0.079657,
-   "horas": 316
-  },
-  {
-   "a": "USDCLP",
-   "b": "WTI",
-   "rho": -0.070205,
-   "horas": 150
-  },
-  {
-   "a": "BRENT",
-   "b": "PLATA",
-   "rho": 0.0652,
+   "rho": 0.212177,
    "horas": 319
   },
   {
-   "a": "BRENT",
-   "b": "USDCLP",
-   "rho": -0.0541,
+   "a": "BTC",
+   "b": "PLATA",
+   "rho": 0.210299,
+   "horas": 270
+  },
+  {
+   "a": "BTC",
+   "b": "WTI",
+   "rho": 0.208293,
+   "horas": 261
+  },
+  {
+   "a": "NASDAQ",
+   "b": "USDJPY",
+   "rho": 0.204594,
+   "horas": 327
+  },
+  {
+   "a": "USDCLP",
+   "b": "USDJPY",
+   "rho": 0.193534,
    "horas": 151
   },
   {
    "a": "BTC",
-   "b": "USDJPY",
-   "rho": 0.041371,
-   "horas": 274
+   "b": "USDCLP",
+   "rho": -0.181245,
+   "horas": 120
   },
   {
-   "a": "ORO",
+   "a": "BTC",
+   "b": "ORO",
+   "rho": 0.159235,
+   "horas": 270
+  },
+  {
+   "a": "USDJPY",
    "b": "WTI",
-   "rho": 0.032009,
+   "rho": 0.155663,
+   "horas": 319
+  },
+  {
+   "a": "SP500",
+   "b": "USDJPY",
+   "rho": 0.150474,
+   "horas": 327
+  },
+  {
+   "a": "BRENT",
+   "b": "USDJPY",
+   "rho": 0.134726,
+   "horas": 316
+  },
+  {
+   "a": "BRENT",
+   "b": "USDCLP",
+   "rho": -0.072227,
+   "horas": 148
+  },
+  {
+   "a": "USDCLP",
+   "b": "WTI",
+   "rho": -0.071558,
+   "horas": 148
+  },
+  {
+   "a": "PLATA",
+   "b": "WTI",
+   "rho": 0.066871,
    "horas": 324
   },
   {
    "a": "BRENT",
-   "b": "ORO",
-   "rho": 0.009422,
+   "b": "PLATA",
+   "rho": 0.056131,
    "horas": 319
+  },
+  {
+   "a": "BRENT",
+   "b": "ORO",
+   "rho": -0.049801,
+   "horas": 319
+  },
+  {
+   "a": "ORO",
+   "b": "WTI",
+   "rho": -0.04151,
+   "horas": 324
+  },
+  {
+   "a": "BTC",
+   "b": "USDJPY",
+   "rho": -0.003247,
+   "horas": 274
   }
  ],
  "correlaciones_altas": [
   {
+   "a": "NASDAQ",
+   "b": "SP500",
+   "rho": 0.934101,
+   "horas": 331
+  },
+  {
    "a": "BRENT",
    "b": "WTI",
-   "rho": 0.941221,
-   "horas": 311
+   "rho": 0.928919,
+   "horas": 312
   },
   {
    "a": "ORO",
    "b": "PLATA",
-   "rho": 0.902539,
-   "horas": 334
+   "rho": 0.895104,
+   "horas": 333
   }
  ],
  "posiciones": [],
