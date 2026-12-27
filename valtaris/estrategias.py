@@ -261,11 +261,22 @@ def en_vivo(candles_1h, kind: str, cost_pct: float, params: dict | None = None) 
 
 def registrar(log: list[dict], activo: str, kind: str, ev: dict, validada: bool, cost_pct: float) -> bool:
     key = f"{activo}:{kind}@{ev['t_in']}"
-    if ev["evento"] != "entrada" or any(s["id"] == key for s in log):
+    if ev["evento"] != "entrada":
+        return False
+    previa = next((s for s in log if s["id"] == key), None)
+    if previa:
+        # Rechazada en una pasada (noticia, veto) y aprobada en otra de la misma vela: pasa a ser operada.
+        if validada and previa["estado"] == "abierta":
+            previa["validada"] = True
         return False
     log.append({"id": key, "activo": activo, "estrategia": kind, "lado": ev["lado"], "fecha_ms": ev["t_in"],
                 "entrada": ev["entrada"], "stop": ev["stop"], "coste_pct": cost_pct, "validada": validada, "estado": "abierta"})
     return True
+
+
+def operada(log: list[dict], activo: str, kind: str, t_in: int | None) -> bool:
+    """¿La mesa aprobó esa entrada? Si no, la posición es solo simulada y no hay nada que cerrar."""
+    return any(s["id"] == f"{activo}:{kind}@{t_in}" and s.get("validada") for s in log)
 
 
 def seguir(log: list[dict], activo: str, kind: str, candles_1h, cost_pct: float, params: dict | None = None) -> None:

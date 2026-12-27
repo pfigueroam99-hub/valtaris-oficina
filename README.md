@@ -1,7 +1,7 @@
 # Valtaris Group SpA · mesa de trading
 
 Agentes que analizan el mercado con **reglas fijas** cada 15 minutos, te avisan por **Telegram** y
-publican un **panel web** para el móvil. Tú ejecutas a mano en XTB (XTB no tiene API).
+publican un **panel web** para el móvil. Las entradas aprobadas las ejecuta `ejecutor_ibkr.py` en Interactive Brokers (cuenta de práctica).
 No hay IA decidiendo en tiempo real ni órdenes automáticas.
 
 ```
@@ -45,7 +45,7 @@ docs/data/                último análisis, historial de señales y estado
 | Volatilidad | filtro | Veta si el ATR supera 2,2 veces lo habitual o si los datos están desfasados. |
 | Fundamental | contexto | Dólar (DXY), tasas de EE. UU., VIX, bolsas y tono de los titulares de 48 h. Da un sesgo, nunca abre operaciones. |
 | Sentimiento (COT) | contexto | Posición neta de fondos y especuladores en futuros (CFTC, semanal). Solo da sesgo en los extremos, al revés de la masa. |
-| Riesgo | reglas | 0,5% de riesgo por operación, tope del 20% del capital y lote mínimo de XTB. En el panel también aplica el −3% diario y el máximo de posiciones. |
+| Riesgo | reglas | 0,5% de riesgo por operación, tamaño y mínimos del bróker conectado (IBKR, sección `[ibkr]` de config.toml). Si no cabe ni el mínimo, la mesa dice NO OPERAR y explica por qué. |
 | Comité de riesgo | cartera | Mira todas las mesas juntas: máximo 2 posiciones y 1% de riesgo abierto, nunca dos del mismo grupo (oro-plata, Brent-WTI o pares con correlación ≥ 0,7), topes −3% diario y −6% semanal, y sin entradas 30 min antes y después de datos fuertes. |
 
 ### Nota de mesa de cada analista
@@ -141,16 +141,15 @@ solo en esa máquina; la mesa en GitHub sigue sin librerías.
    "hola" a tu bot. Para saber tu chat id, habla con **@userinfobot**: te responde con tu número "Id".
 3. **Secretos:** en GitHub, entra en *Settings → Secrets and variables → Actions*.
    - En *Secrets → New repository secret* crea `TELEGRAM_TOKEN` (el token) y `TELEGRAM_CHAT_ID` (tu Id).
-   - Opcional: en *Variables* crea `VALTARIS_CAPITAL` con tu capital, así no queda escrito en config.toml.
 4. **Panel:** en *Settings → Pages*, en Source elige *Deploy from a branch*, luego la rama `main` y la carpeta `/docs`.
    El panel queda en `https://TU_USUARIO.github.io/NOMBRE_REPO/`.
 5. **Primera ejecución:** en *Actions → Analizar mercados → Run workflow*. Después se ejecuta solo cada 15 minutos.
 
 ## Uso diario
-- Llega un aviso por Telegram (COMPRAR, VENDER o CERRAR). Abre el panel, pon tu resultado del día,
-  tus posiciones abiertas y el precio de XTB, y ejecuta en xStation con el stop puesto antes de confirmar.
-- GitHub puede retrasar la ejecución unos minutos. Si un aviso llega tarde y el precio ya se movió más
-  de medio stop, no entres.
+- Llega un aviso por Telegram (COMPRAR, VENDER o CERRAR). Si el ejecutor está
+  encendido, la orden va sola a IBKR paper con su stop y recibes la confirmación. Un activo que IBKR no ofrece sale como NO OPERAR.
+- GitHub puede retrasar la ejecución unos minutos. Si la señal llega tarde o el precio ya se movió más
+  de medio stop, el ejecutor no entra.
 - GitHub pausa las tareas programadas de un repositorio tras 60 días sin actividad. Si te llega un correo
   de GitHub avisando de eso, entra y pulsa *Enable workflow*.
 

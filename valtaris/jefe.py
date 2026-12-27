@@ -24,14 +24,14 @@ def resumen(activos: list[dict], mercado: dict, mesas: list[dict] | None = None)
         c = a["consenso"]
         d = c["decision"]
         if d in ("COMPRAR", "VENDER"):
-            acciones.append({"activo": a["id"], "texto": f"{d} {a['activo_xtb']} en {n(c['entry'])}, stop {n(c['sl'])}, "
+            acciones.append({"activo": a["id"], "texto": f"{d} {a['nombre']} en {n(c['entry'])}, stop {n(c['sl'])}, "
                                                          f"take profit {n(c['tp'])} (confianza {c['confianza']}).", "tipo": d})
         elif d == "CERRAR":
-            acciones.append({"activo": a["id"], "texto": f"CERRAR la posición de {a['activo_xtb']}.", "tipo": d})
+            acciones.append({"activo": a["id"], "texto": f"CERRAR la posición de {a['nombre']}.", "tipo": d})
         elif d == "MANTENER":
-            acciones.append({"activo": a["id"], "texto": f"MANTENER {a['activo_xtb']}: stop {n(c['sl'])}, salida en la media {n(c['tp'])}.", "tipo": d})
+            acciones.append({"activo": a["id"], "texto": f"MANTENER {a['nombre']}: stop {n(c['sl'])}, salida en la media {n(c['tp'])}.", "tipo": d})
         elif c.get("observacion"):
-            acciones.append({"activo": a["id"], "texto": f"Observación en {a['activo_xtb']}: señal técnica de {c['observacion'].lower()} "
+            acciones.append({"activo": a["id"], "texto": f"Observación en {a['nombre']}: señal técnica de {c['observacion'].lower()} "
                                                          f"en {n(c['entry'])} (stop {n(c['sl'])}, TP {n(c['tp'])}), sin validar. No operar.", "tipo": "OBS"})
         fund = next((o for o in a["agentes"] if o["agent"] == "fundamental"), None)
         tec = next((o for o in a["agentes"] if o["agent"] == "tendencia"), None)
@@ -53,9 +53,9 @@ def resumen(activos: list[dict], mercado: dict, mesas: list[dict] | None = None)
                 f"cotiza {n((clp or {}).get('precio') or 0)} pesos ({_pct(clp)}). S&P 500 {_pct(macro.get('spx'))}, "
                 f"tasa 10 años EE. UU. {n((macro.get('us10y') or {}).get('precio') or 0)}%.")
     hay = [x for x in acciones if x["tipo"] in ("COMPRAR", "VENDER")]
-    titular = (f"Hay {len(hay)} operación{'es' if len(hay) != 1 else ''} lista{'s' if len(hay) != 1 else ''} para ejecutar"
+    titular = (f"Hay {len(hay)} operación{'es' if len(hay) != 1 else ''} lista{'s' if len(hay) != 1 else ''} para operar"
                if hay else "Hoy, por ahora, la mesa no tiene entradas validadas: paciencia")
-    cierre = ("Regla de la casa: stop puesto antes de confirmar, máximo 2 posiciones (nunca dos que se muevan juntos), fuera del mercado si el día va −3% y anota todo en la bitácora."
+    cierre = ("Regla de la casa: stop en la misma orden, máximo 2 posiciones (nunca dos que se muevan juntos), fuera del mercado si el día va −3%. El ejecutor la envía a IBKR paper."
               if hay else "Seguimos vigilando cada 15 minutos. Si aparece una señal validada, llega por Telegram.")
     out = {"titular": titular, "contexto": contexto, "foco": foco, "acciones": acciones, "cierre": cierre}
     if mesas:

@@ -37,4 +37,4 @@ def decide(principal: Opinion, others: list[Opinion], risk: Opinion, validation:
     why += f" ({' y '.join(against)} en contra)." if against else "."
     if caution:
         why += " Ojo con la volatilidad."
-    return {"decision": principal.rec, "why": why, "confianza": conf, **lv, "direction": d, "size": risk.metrics}
+    return {"decision": principal.rec, "why": why, "confianza": conf, **lv, "direction": d, "size": risk.metrics or None}

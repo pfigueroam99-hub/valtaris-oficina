@@ -69,6 +69,6 @@ class Volatilidad(Agent):
             return self.opinion(VETO, f"Volatilidad {ratio:.1f} veces la habitual (posible noticia). El spread se abre y el stop salta fácil.",
                                 metrics=metrics, extra=t(f"Volver bajo {p['veto']:.1f} veces lo habitual."))
         if ratio > p["caution"]:
-            return self.opinion(PRECAUCION, f"Volatilidad {ratio:.1f} veces la habitual. Revisa el spread en xStation antes de entrar.",
+            return self.opinion(PRECAUCION, f"Volatilidad {ratio:.1f} veces la habitual. El spread puede ser más ancho.",
                                 metrics=metrics, extra=t())
         return self.opinion(OK, f"Volatilidad normal ({ratio:.1f} veces la habitual). " + lectura[0], metrics=metrics, extra=t())

@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import run  # noqa: E402
-from valtaris import estructura as es  # noqa: E402
+from valtaris import ibkr, estructura as es  # noqa: E402
 from valtaris.data import Candle  # noqa: E402
 from valtaris.agents import Market, build  # noqa: E402
 
@@ -57,9 +57,10 @@ class NotaDeMesa(unittest.TestCase):
     def test_todos_los_analistas_traen_tesis_y_la_decision_es_la_de_siempre(self):
         asset = {"id": "ORO", "perfil": "oro", "temporalidad": "15m", "contexto": "1h",
                  "agentes": ["bollinger", "tendencia", "momentum", "volatilidad", "fundamental"]}
-        acc = {"capital_usd": 5000, "capital": 5000, "moneda": "USD", "riesgo_pct": 0.5, "tope_pct": 20,
-               "perdida_diaria_max_pct": 3, "posiciones_max": 2}
-        res = run.analyze_asset(asset, acc, int(time.time() * 1000), demo=True)
+        acc = {"riesgo_pct": 0.5, "perdida_diaria_max_pct": 3, "posiciones_max": 2}
+        broker = {"contratos": {"ORO": ibkr.Contrato("ORO", "CMDTY", "XAUUSD", "SMART")}, "reglas": ibkr.Reglas(tope_pct=300),
+                  "capital": 10500, "precios": {}}
+        res = run.analyze_asset(asset, acc, int(time.time() * 1000), demo=True, broker=broker)
         for o in res["agentes"]:
             if o["agent"] != "riesgo":
                 t = o["extra"]["tesis"]
@@ -67,7 +68,7 @@ class NotaDeMesa(unittest.TestCase):
                 self.assertTrue(t["lectura"] or o["agent"] == "fundamental")
         # La lectura de mesa no toca la decisión: la señal demo sigue siendo la compra de Bollinger.
         self.assertEqual(res["consenso"]["decision"], "COMPRAR")
-        self.assertLessEqual(res["consenso"]["size"]["riesgo_usd"], 5000 * 0.005 + 1e-9)
+        self.assertLessEqual(res["consenso"]["size"]["riesgo_usd"], 10500 * 0.005 + 1e-9)
 
     def test_tendencia_lee_estructura_en_serie_alcista(self):
         k1 = zigzag(True, 400)

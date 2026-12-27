@@ -34,7 +34,6 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          VALTARIS_CAPITAL: ${{ vars.VALTARIS_CAPITAL }}
         run: |
           if [ "${{ inputs.prueba_telegram }}" = "true" ]; then python run.py --prueba-telegram; else python run.py; fi
       - name: Guardar resultados para el panel

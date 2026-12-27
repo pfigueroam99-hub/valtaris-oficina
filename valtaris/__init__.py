@@ -1,1 +1,1 @@
-"""Valtaris · oficina de análisis por reglas para operar a mano en XTB."""
+"""Valtaris · oficina de análisis por reglas que se ejecuta en IBKR (cuenta de práctica)."""

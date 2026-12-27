@@ -41,38 +41,33 @@ def _dist(a, b) -> str:
     return fmt(abs(a - b))
 
 
-def orden(name: str, nombre: str, d: str, entry: float, sl: float, tp: float | None, size: dict | None, usdclp: float | None,
+def orden(nombre: str, d: str, entry: float, sl: float, tp: float | None, size: dict | None, usdclp: float | None,
           tp_txt: str) -> list[str]:
-    """Bloque de la orden para XTB: activo, dirección, entrada, stop, take profit, tamaño y riesgo."""
+    """Bloque de la orden: activo, dirección, entrada, stop, take profit, tamaño y riesgo en el bróker conectado."""
     compra = d == "COMPRAR"
     lado, bajo, sobre = ("COMPRA" if compra else "VENTA"), ("bajo" if compra else "sobre"), ("sobre" if compra else "bajo")
-    lines = [f"{'🟢' if compra else '🔴'} {lado} {nombre} · en XTB: {name}",
+    lines = [f"{'🟢' if compra else '🔴'} OPERAR: {lado} {nombre}",
              f"Entrada: {fmt(entry)}",
              f"Stop loss: {fmt(sl)} ({_dist(entry, sl)} {bajo} la entrada)"]
     lines.append(f"Take profit: {fmt(tp)} ({_dist(entry, tp)} {sobre} la entrada) · {tp_txt}" if tp is not None else f"Take profit: {tp_txt}")
     s = size or {}
-    if s.get("lotes") is not None:
+    if s.get("cantidad") is not None:
         clp = f" ≈ {fmt(s['riesgo_usd'] * usdclp).split(',')[0]} CLP" if usdclp else ""
-        lines.append(f"Tamaño: {fmt(s['lotes'])} lotes · si salta el stop pierdes {fmt(s['riesgo_usd'])} USD{clp} "
+        lines.append(f"Tamaño en IBKR: {s['cantidad']:g} {s['simbolo']} · si salta el stop se pierden {fmt(s['riesgo_usd'])} USD{clp} "
                      f"({fmt(s['riesgo_pct_real'])}% de la cuenta)")
     else:
-        lines.append("Tamaño: calcúlalo en el panel con tu capital (o crea la variable VALTARIS_CAPITAL en GitHub).")
-    lines += ["En xStation: abre el ticket, elige " + ("Comprar" if compra else "Vender") + ", pon los lotes y escribe el stop"
-              + (" y el take profit" if tp is not None else "") + " ANTES de confirmar.",
-              f"Si el precio de XTB es distinto al de entrada, usa las distancias: stop a {_dist(entry, sl)} {bajo} tu precio"
-              + (f" y take profit a {_dist(entry, tp)} {sobre}." if tp is not None else ".")]
+        lines.append("Tamaño: lo calcula el ejecutor con el precio de IBKR.")
+    lines.append("La envía el ejecutor a IBKR paper con el stop incluido y te confirma por aquí. No tienes que hacer nada.")
     return lines
 
 
 def message(asset: dict, res: dict, panel_url: str | None, usdclp: float | None = None) -> str:
-    c, name = res["consenso"], asset["activo_xtb"]
+    c, name = res["consenso"], asset.get("nombre", asset["id"])
     d = c["decision"]
     if d in ("COMPRAR", "VENDER"):
-        lines = orden(name, asset.get("nombre", name), d, c["entry"], c["sl"], c.get("tp"), c.get("size"), usdclp,
+        lines = orden(name, d, c["entry"], c["sl"], c.get("tp"), c.get("size"), usdclp,
                       "es la media de Bollinger y se mueve: si llega antes, te aviso CERRAR")
-        lines += [f"Confianza: {c['confianza']} · precio de referencia {n(res['precio_fuente'])} ({res['fuente']})",
-                  "No entres si hoy ya pierdes 3%, si ya tienes 2 posiciones o una en un activo que se mueve junto (oro-plata, Brent-WTI).",
-                  "Anótala en la bitácora del panel (Mesa)."]
+        lines += [f"Confianza: {c['confianza']} · precio de referencia {n(res['precio_fuente'])} ({res['fuente']})"]
     else:
         lines = [f"{d} {name} ({n(res['precio_fuente'])} en {res['fuente']})"]
     lines.append(c["why"])
