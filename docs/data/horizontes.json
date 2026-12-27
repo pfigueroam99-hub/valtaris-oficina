@@ -3391,33 +3391,33 @@
      },
      "anios": 5.0,
      "clasica": {
-      "operaciones": 1231,
-      "aciertos_pct": 39.2,
-      "profit_factor": 0.889,
-      "resultado_r": -74.21,
-      "media_r": -0.06,
+      "operaciones": 1230,
+      "aciertos_pct": 39.3,
+      "profit_factor": 0.891,
+      "resultado_r": -73.08,
+      "media_r": -0.059,
       "max_caida_r": -88.85
      },
      "despues_de_publicada": {
       "desde": 2024,
-      "operaciones": 752,
+      "operaciones": 755,
       "aciertos_pct": 35.9,
-      "profit_factor": 0.823,
-      "resultado_r": -81.6,
-      "media_r": -0.109,
+      "profit_factor": 0.822,
+      "resultado_r": -81.82,
+      "media_r": -0.108,
       "max_caida_r": -85.25
      },
      "fuera_de_muestra": {
-      "operaciones": 707,
-      "aciertos_pct": 29.4,
-      "profit_factor": 0.774,
-      "resultado_r": -128.2,
-      "media_r": -0.181,
+      "operaciones": 711,
+      "aciertos_pct": 29.5,
+      "profit_factor": 0.773,
+      "resultado_r": -129.12,
+      "media_r": -0.182,
       "max_caida_r": -134.76
      },
      "clasica_sin_swap": null,
      "anios_fuera_de_muestra": 3.0,
-     "anual_pct_oos": -21.62,
+     "anual_pct_oos": -21.66,
      "parametros_vivo": {
       "rango_min": 15,
       "stop": "medio"
@@ -3443,11 +3443,11 @@
       },
       {
        "anio": 2026,
-       "operaciones": 229,
-       "aciertos_pct": 21.8,
-       "profit_factor": 0.667,
-       "resultado_r": -69.43,
-       "media_r": -0.303,
+       "operaciones": 233,
+       "aciertos_pct": 22.3,
+       "profit_factor": 0.666,
+       "resultado_r": -70.36,
+       "media_r": -0.302,
        "max_caida_r": -85.77
       }
      ],
@@ -3523,11 +3523,11 @@
         "rango_min": 15,
         "stop": "medio"
        },
-       "operaciones": 110,
-       "aciertos_pct": 26.4,
-       "profit_factor": 0.619,
-       "resultado_r": -36.76,
-       "media_r": -0.334,
+       "operaciones": 114,
+       "aciertos_pct": 27.2,
+       "profit_factor": 0.618,
+       "resultado_r": -37.69,
+       "media_r": -0.331,
        "max_caida_r": -42.22
       }
      ],
@@ -3537,7 +3537,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 707 operaciones, profit factor 0.77, -128.2 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.89 en 1231 operaciones; solo 0 de 3 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 711 operaciones, profit factor 0.77, -129.1 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.89 en 1230 operaciones; solo 0 de 3 años en positivo.",
      "oos": [
       [
        1704209400000,
@@ -7073,42 +7073,29 @@
        1797605100000,
        1797611400000,
        -1.107
+      ],
+      [
+       1797861600000,
+       1797877800000,
+       0.774
+      ],
+      [
+       1797948000000,
+       1797964200000,
+       0.536
+      ],
+      [
+       1798034400000,
+       1798046100000,
+       -1.067
+      ],
+      [
+       1798121700000,
+       1798125300000,
+       -1.169
       ]
      ],
      "ultimos": [
-      {
-       "t_in": 1796998500000,
-       "t_out": 1797013800000,
-       "lado": -1,
-       "entrada": 3718.26,
-       "stop": 3733.55,
-       "salida": 3720.74,
-       "r": -0.2534,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797258600000,
-       "t_out": 1797273000000,
-       "lado": -1,
-       "entrada": 3696.39,
-       "stop": 3712.36,
-       "salida": 3667.51,
-       "r": 1.7216,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797436800000,
-       "t_out": 1797445800000,
-       "lado": -1,
-       "entrada": 3618.36,
-       "stop": 3646.86,
-       "salida": 3619.39,
-       "r": -0.0838,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
       {
        "t_in": 1797516900000,
        "t_out": 1797527700000,
@@ -7124,11 +7111,44 @@
        "t_in": 1797605100000,
        "t_out": 1797611400000,
        "lado": -1,
-       "entrada": 3629.975,
-       "stop": 3651.375,
-       "salida": 3651.375,
+       "entrada": 3629.97,
+       "stop": 3651.38,
+       "salida": 3651.38,
        "r": -1.0636,
        "motivo": "stop",
+       "noches": 0
+      },
+      {
+       "t_in": 1797862500000,
+       "t_out": 1797877800000,
+       "lado": -1,
+       "entrada": 3623.16,
+       "stop": 3641.95,
+       "salida": 3618.47,
+       "r": 0.1773,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1797948900000,
+       "t_out": 1797964200000,
+       "lado": 1,
+       "entrada": 3591.64,
+       "stop": 3575.07,
+       "salida": 3589.99,
+       "r": -0.1809,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798121700000,
+       "t_out": 1798137000000,
+       "lado": -1,
+       "entrada": 3637.075,
+       "stop": 3648.98,
+       "salida": 3638.365,
+       "r": -0.2229,
+       "motivo": "cierre de sesión",
        "noches": 0
       }
      ]
@@ -7147,31 +7167,31 @@
      "clasica": {
       "operaciones": 1264,
       "aciertos_pct": 34.5,
-      "profit_factor": 0.391,
-      "resultado_r": -160.98,
+      "profit_factor": 0.392,
+      "resultado_r": -160.66,
       "media_r": -0.127,
-      "max_caida_r": -161.85
+      "max_caida_r": -161.67
      },
      "despues_de_publicada": {
       "desde": 2019,
       "operaciones": 1264,
       "aciertos_pct": 34.5,
-      "profit_factor": 0.391,
-      "resultado_r": -160.98,
+      "profit_factor": 0.392,
+      "resultado_r": -160.66,
       "media_r": -0.127,
-      "max_caida_r": -161.85
+      "max_caida_r": -161.67
      },
      "fuera_de_muestra": {
-      "operaciones": 760,
-      "aciertos_pct": 40.5,
-      "profit_factor": 0.583,
-      "resultado_r": -76.78,
-      "media_r": -0.101,
+      "operaciones": 764,
+      "aciertos_pct": 40.6,
+      "profit_factor": 0.585,
+      "resultado_r": -76.62,
+      "media_r": -0.1,
       "max_caida_r": -78.2
      },
      "clasica_sin_swap": null,
      "anios_fuera_de_muestra": 3.0,
-     "anual_pct_oos": -12.95,
+     "anual_pct_oos": -12.85,
      "parametros_vivo": {
       "primera_min": 60,
       "ultima_min": 60
@@ -7197,11 +7217,11 @@
       },
       {
        "anio": 2026,
-       "operaciones": 247,
-       "aciertos_pct": 40.5,
-       "profit_factor": 0.543,
-       "resultado_r": -29.94,
-       "media_r": -0.121,
+       "operaciones": 251,
+       "aciertos_pct": 40.6,
+       "profit_factor": 0.548,
+       "resultado_r": -29.78,
+       "media_r": -0.119,
        "max_caida_r": -31.53
       }
      ],
@@ -7277,11 +7297,11 @@
         "primera_min": 60,
         "ultima_min": 60
        },
-       "operaciones": 121,
-       "aciertos_pct": 44.6,
-       "profit_factor": 0.647,
-       "resultado_r": -10.64,
-       "media_r": -0.088,
+       "operaciones": 125,
+       "aciertos_pct": 44.8,
+       "profit_factor": 0.657,
+       "resultado_r": -10.47,
+       "media_r": -0.084,
        "max_caida_r": -12.34
       }
      ],
@@ -7291,7 +7311,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 760 operaciones, profit factor 0.58, -76.8 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.39 en 1264 operaciones; solo 0 de 3 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 764 operaciones, profit factor 0.58, -76.6 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.39 en 1264 operaciones; solo 0 de 3 años en positivo.",
      "oos": [
       [
        1704303000000,
@@ -11092,61 +11112,81 @@
        1797615000000,
        1797617700000,
        -1.094
+      ],
+      [
+       1797874200000,
+       1797877800000,
+       0.009
+      ],
+      [
+       1797960600000,
+       1797964200000,
+       -0.304
+      ],
+      [
+       1798047000000,
+       1798050600000,
+       -0.048
+      ],
+      [
+       1798133400000,
+       1798137000000,
+       0.505
       ]
      ],
      "ultimos": [
       {
-       "t_in": 1797271200000,
-       "t_out": 1797273000000,
-       "lado": -1,
-       "entrada": 3663.14,
-       "stop": 3681.1197,
-       "salida": 3667.51,
-       "r": -0.3195,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797357600000,
-       "t_out": 1797359400000,
-       "lado": 1,
-       "entrada": 3719.53,
-       "stop": 3701.454,
-       "salida": 3716.09,
-       "r": -0.2675,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797444000000,
-       "t_out": 1797445800000,
-       "lado": -1,
-       "entrada": 3622.2,
-       "stop": 3641.2397,
-       "salida": 3619.39,
-       "r": 0.0762,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797530400000,
-       "t_out": 1797532200000,
-       "lado": 1,
-       "entrada": 3708.34,
-       "stop": 3691.0537,
-       "salida": 3712.76,
-       "r": 0.1752,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
        "t_in": 1797616800000,
        "t_out": 1797618600000,
        "lado": -1,
-       "entrada": 3655.255,
-       "stop": 3670.2289,
-       "salida": 3660.138,
-       "r": -0.4176,
+       "entrada": 3655.26,
+       "stop": 3670.2364,
+       "salida": 3660.14,
+       "r": -0.4174,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1797876000000,
+       "t_out": 1797877800000,
+       "lado": -1,
+       "entrada": 3621.82,
+       "stop": 3634.3054,
+       "salida": 3618.47,
+       "r": 0.1595,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1797962400000,
+       "t_out": 1797964200000,
+       "lado": -1,
+       "entrada": 3587.61,
+       "stop": 3602.8515,
+       "salida": 3589.99,
+       "r": -0.2444,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798048800000,
+       "t_out": 1798050600000,
+       "lado": -1,
+       "entrada": 3610.2,
+       "stop": 3625.6936,
+       "salida": 3602.91,
+       "r": 0.3831,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798135200000,
+       "t_out": 1798137000000,
+       "lado": 1,
+       "entrada": 3629.785,
+       "stop": 3618.3395,
+       "salida": 3638.365,
+       "r": 0.6307,
        "motivo": "cierre de sesión",
        "noches": 0
       }
@@ -11157,19 +11197,19 @@
    "diario": {
     "fuente": "caché + nuevo",
     "velas": 6123,
-    "desde": "2006-12-21",
-    "hasta": "2026-12-18"
+    "desde": "2006-12-28",
+    "hasta": "2026-12-24"
    },
    "comprar_y_mantener": {
-    "anual_pct": 9.3,
+    "anual_pct": 9.13,
     "max_caida_pct": -44.9,
-    "desde": "2006-12-21"
+    "desde": "2006-12-28"
    },
    "intradia": {
     "fuente": "HistData",
-    "velas": 117741,
-    "desde": "2021-12-20",
-    "hasta": "2026-12-18"
+    "velas": 117723,
+    "desde": "2021-12-27",
+    "hasta": "2026-12-24"
    }
   },
   "PLATA": {
@@ -11189,20 +11229,20 @@
      },
      "anios": 20.0,
      "clasica": {
-      "operaciones": 93,
-      "aciertos_pct": 22.6,
-      "profit_factor": 1.122,
-      "resultado_r": 8.25,
-      "media_r": 0.089,
+      "operaciones": 92,
+      "aciertos_pct": 22.8,
+      "profit_factor": 1.14,
+      "resultado_r": 9.28,
+      "media_r": 0.101,
       "max_caida_r": -30.88
      },
      "despues_de_publicada": {
       "desde": 1984,
-      "operaciones": 93,
-      "aciertos_pct": 22.6,
-      "profit_factor": 1.122,
-      "resultado_r": 8.25,
-      "media_r": 0.089,
+      "operaciones": 92,
+      "aciertos_pct": 22.8,
+      "profit_factor": 1.14,
+      "resultado_r": 9.28,
+      "media_r": 0.101,
       "max_caida_r": -30.88
      },
      "fuera_de_muestra": {
@@ -11214,11 +11254,11 @@
       "max_caida_r": -26.7
      },
      "clasica_sin_swap": {
-      "operaciones": 93,
-      "aciertos_pct": 23.7,
-      "profit_factor": 1.27,
-      "resultado_r": 17.34,
-      "media_r": 0.186,
+      "operaciones": 92,
+      "aciertos_pct": 23.9,
+      "profit_factor": 1.291,
+      "resultado_r": 18.35,
+      "media_r": 0.199,
       "max_caida_r": -26.19
      },
      "anios_fuera_de_muestra": 15.0,
@@ -14615,32 +14655,32 @@
      "anios": 5.0,
      "clasica": {
       "operaciones": 1248,
-      "aciertos_pct": 37.0,
+      "aciertos_pct": 36.9,
       "profit_factor": 0.771,
-      "resultado_r": -160.5,
-      "media_r": -0.129,
+      "resultado_r": -159.87,
+      "media_r": -0.128,
       "max_caida_r": -170.27
      },
      "despues_de_publicada": {
       "desde": 2024,
-      "operaciones": 756,
+      "operaciones": 760,
       "aciertos_pct": 32.8,
-      "profit_factor": 0.729,
-      "resultado_r": -134.21,
-      "media_r": -0.178,
+      "profit_factor": 0.728,
+      "resultado_r": -134.85,
+      "media_r": -0.177,
       "max_caida_r": -136.55
      },
      "fuera_de_muestra": {
-      "operaciones": 660,
+      "operaciones": 663,
       "aciertos_pct": 27.1,
       "profit_factor": 0.663,
-      "resultado_r": -176.38,
+      "resultado_r": -176.91,
       "media_r": -0.267,
-      "max_caida_r": -179.94
+      "max_caida_r": -180.0
      },
      "clasica_sin_swap": null,
      "anios_fuera_de_muestra": 3.0,
-     "anual_pct_oos": -29.75,
+     "anual_pct_oos": -29.67,
      "parametros_vivo": {
       "rango_min": 60,
       "stop": "opuesto"
@@ -14666,12 +14706,12 @@
       },
       {
        "anio": 2026,
-       "operaciones": 243,
-       "aciertos_pct": 28.8,
-       "profit_factor": 0.478,
-       "resultado_r": -86.46,
-       "media_r": -0.356,
-       "max_caida_r": -95.15
+       "operaciones": 246,
+       "aciertos_pct": 28.9,
+       "profit_factor": 0.476,
+       "resultado_r": -86.99,
+       "media_r": -0.354,
+       "max_caida_r": -95.21
       }
      ],
      "ventanas": [
@@ -14746,12 +14786,12 @@
         "rango_min": 60,
         "stop": "opuesto"
        },
-       "operaciones": 116,
-       "aciertos_pct": 36.2,
-       "profit_factor": 0.409,
-       "resultado_r": -36.26,
-       "media_r": -0.313,
-       "max_caida_r": -36.73
+       "operaciones": 119,
+       "aciertos_pct": 36.1,
+       "profit_factor": 0.406,
+       "resultado_r": -36.79,
+       "media_r": -0.309,
+       "max_caida_r": -36.79
       }
      ],
      "pruebas": {
@@ -14760,7 +14800,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 660 operaciones, profit factor 0.66, -176.4 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.77 en 1248 operaciones; solo 0 de 3 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 663 operaciones, profit factor 0.66, -176.9 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.77 en 1248 operaciones; solo 0 de 3 años en positivo.",
      "oos": [
       [
        1704204000000,
@@ -18061,53 +18101,24 @@
        1797611400000,
        1797618600000,
        0.471
+      ],
+      [
+       1797864300000,
+       1797877800000,
+       0.032
+      ],
+      [
+       1797950700000,
+       1797964200000,
+       -0.514
+      ],
+      [
+       1798046100000,
+       1798050600000,
+       -0.055
       ]
      ],
      "ultimos": [
-      {
-       "t_in": 1797257700000,
-       "t_out": 1797273000000,
-       "lado": -1,
-       "entrada": 43.02,
-       "stop": 43.284,
-       "salida": 41.998,
-       "r": 3.749,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797344100000,
-       "t_out": 1797346800000,
-       "lado": -1,
-       "entrada": 42.386,
-       "stop": 43.142,
-       "salida": 43.142,
-       "r": -1.042,
-       "motivo": "stop",
-       "noches": 0
-      },
-      {
-       "t_in": 1797435900000,
-       "t_out": 1797445800000,
-       "lado": -1,
-       "entrada": 41.668,
-       "stop": 42.271,
-       "salida": 41.611,
-       "r": 0.0427,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797516900000,
-       "t_out": 1797532200000,
-       "lado": -1,
-       "entrada": 43.257,
-       "stop": 43.681,
-       "salida": 43.513,
-       "r": -0.6803,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
       {
        "t_in": 1797603300000,
        "t_out": 1797607800000,
@@ -18116,6 +18127,50 @@
        "stop": 42.508,
        "salida": 42.508,
        "r": -1.0925,
+       "motivo": "stop",
+       "noches": 0
+      },
+      {
+       "t_in": 1797862500000,
+       "t_out": 1797877800000,
+       "lado": -1,
+       "entrada": 42.327,
+       "stop": 42.705,
+       "salida": 42.042,
+       "r": 0.67,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1797949800000,
+       "t_out": 1797964200000,
+       "lado": 1,
+       "entrada": 41.157,
+       "stop": 40.772,
+       "salida": 41.132,
+       "r": -0.1451,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798046100000,
+       "t_out": 1798050600000,
+       "lado": 1,
+       "entrada": 41.62,
+       "stop": 40.692,
+       "salida": 41.6,
+       "r": -0.0552,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798121700000,
+       "t_out": 1798125300000,
+       "lado": -1,
+       "entrada": 42.511,
+       "stop": 42.8,
+       "salida": 42.8,
+       "r": -1.1103,
        "motivo": "stop",
        "noches": 0
       }
@@ -18134,32 +18189,32 @@
      "anios": 5.0,
      "clasica": {
       "operaciones": 1260,
-      "aciertos_pct": 34.2,
-      "profit_factor": 0.367,
-      "resultado_r": -153.29,
+      "aciertos_pct": 34.3,
+      "profit_factor": 0.368,
+      "resultado_r": -153.15,
       "media_r": -0.122,
-      "max_caida_r": -153.91
+      "max_caida_r": -153.87
      },
      "despues_de_publicada": {
       "desde": 2019,
       "operaciones": 1260,
-      "aciertos_pct": 34.2,
-      "profit_factor": 0.367,
-      "resultado_r": -153.29,
+      "aciertos_pct": 34.3,
+      "profit_factor": 0.368,
+      "resultado_r": -153.15,
       "media_r": -0.122,
-      "max_caida_r": -153.91
+      "max_caida_r": -153.87
      },
      "fuera_de_muestra": {
-      "operaciones": 762,
-      "aciertos_pct": 39.1,
-      "profit_factor": 0.563,
-      "resultado_r": -76.95,
+      "operaciones": 766,
+      "aciertos_pct": 39.2,
+      "profit_factor": 0.562,
+      "resultado_r": -77.45,
       "media_r": -0.101,
-      "max_caida_r": -77.61
+      "max_caida_r": -78.2
      },
      "clasica_sin_swap": null,
      "anios_fuera_de_muestra": 3.0,
-     "anual_pct_oos": -12.98,
+     "anual_pct_oos": -12.99,
      "parametros_vivo": {
       "primera_min": 30,
       "ultima_min": 60
@@ -18185,12 +18240,12 @@
       },
       {
        "anio": 2026,
-       "operaciones": 249,
-       "aciertos_pct": 35.7,
-       "profit_factor": 0.468,
-       "resultado_r": -34.37,
+       "operaciones": 253,
+       "aciertos_pct": 36.0,
+       "profit_factor": 0.465,
+       "resultado_r": -34.87,
        "media_r": -0.138,
-       "max_caida_r": -34.83
+       "max_caida_r": -35.42
       }
      ],
      "ventanas": [
@@ -18265,12 +18320,12 @@
         "primera_min": 30,
         "ultima_min": 60
        },
-       "operaciones": 123,
-       "aciertos_pct": 33.3,
-       "profit_factor": 0.483,
-       "resultado_r": -15.62,
+       "operaciones": 127,
+       "aciertos_pct": 33.9,
+       "profit_factor": 0.477,
+       "resultado_r": -16.11,
        "media_r": -0.127,
-       "max_caida_r": -16.96
+       "max_caida_r": -17.55
       }
      ],
      "pruebas": {
@@ -18279,7 +18334,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 762 operaciones, profit factor 0.56, -77.0 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.37 en 1260 operaciones; solo 0 de 3 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 766 operaciones, profit factor 0.56, -77.5 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.37 en 1260 operaciones; solo 0 de 3 años en positivo.",
      "oos": [
       [
        1704303000000,
@@ -22090,53 +22145,29 @@
        1797615000000,
        1797617700000,
        -1.099
+      ],
+      [
+       1797874200000,
+       1797877800000,
+       -0.232
+      ],
+      [
+       1797960600000,
+       1797964200000,
+       -0.36
+      ],
+      [
+       1798047000000,
+       1798050600000,
+       0.039
+      ],
+      [
+       1798133400000,
+       1798137000000,
+       0.058
       ]
      ],
      "ultimos": [
-      {
-       "t_in": 1797271200000,
-       "t_out": 1797273000000,
-       "lado": -1,
-       "entrada": 41.961,
-       "stop": 42.4103,
-       "salida": 41.998,
-       "r": -0.1524,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797357600000,
-       "t_out": 1797359400000,
-       "lado": 1,
-       "entrada": 43.217,
-       "stop": 42.8044,
-       "salida": 43.113,
-       "r": -0.3306,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797444000000,
-       "t_out": 1797445800000,
-       "lado": -1,
-       "entrada": 41.657,
-       "stop": 42.0769,
-       "salida": 41.611,
-       "r": 0.0351,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797530400000,
-       "t_out": 1797532200000,
-       "lado": 1,
-       "entrada": 43.489,
-       "stop": 43.1132,
-       "salida": 43.513,
-       "r": -0.0229,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
       {
        "t_in": 1797616800000,
        "t_out": 1797618600000,
@@ -22147,6 +22178,50 @@
        "r": -0.2457,
        "motivo": "cierre de sesión",
        "noches": 0
+      },
+      {
+       "t_in": 1797876000000,
+       "t_out": 1797877800000,
+       "lado": -1,
+       "entrada": 42.059,
+       "stop": 42.32,
+       "salida": 42.042,
+       "r": -0.0557,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1797962400000,
+       "t_out": 1797964200000,
+       "lado": -1,
+       "entrada": 41.036,
+       "stop": 41.3787,
+       "salida": 41.132,
+       "r": -0.3699,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798048800000,
+       "t_out": 1798050600000,
+       "lado": -1,
+       "entrada": 41.748,
+       "stop": 42.1179,
+       "salida": 41.6,
+       "r": 0.3155,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798135200000,
+       "t_out": 1798137000000,
+       "lado": 1,
+       "entrada": 42.432,
+       "stop": 42.1637,
+       "salida": 42.572,
+       "r": 0.4032,
+       "motivo": "cierre de sesión",
+       "noches": 0
       }
      ]
     }
@@ -22154,20 +22229,20 @@
    "canasta": false,
    "diario": {
     "fuente": "caché + nuevo",
-    "velas": 6150,
-    "desde": "2006-12-21",
-    "hasta": "2026-12-18"
+    "velas": 6149,
+    "desde": "2006-12-28",
+    "hasta": "2026-12-24"
    },
    "comprar_y_mantener": {
-    "anual_pct": 6.46,
+    "anual_pct": 6.24,
     "max_caida_pct": -74.9,
-    "desde": "2006-12-21"
+    "desde": "2006-12-28"
    },
    "intradia": {
     "fuente": "HistData",
-    "velas": 117435,
-    "desde": "2021-12-20",
-    "hasta": "2026-12-18"
+    "velas": 117417,
+    "desde": "2021-12-27",
+    "hasta": "2026-12-24"
    }
   },
   "BRENT": {
@@ -22185,42 +22260,42 @@
       "canal": 55,
       "atr_mult": 2.0
      },
-     "anios": 19.9,
+     "anios": 20.0,
      "clasica": {
-      "operaciones": 62,
-      "aciertos_pct": 30.6,
-      "profit_factor": 1.577,
-      "resultado_r": 23.14,
-      "media_r": 0.373,
+      "operaciones": 63,
+      "aciertos_pct": 30.2,
+      "profit_factor": 1.538,
+      "resultado_r": 22.13,
+      "media_r": 0.351,
       "max_caida_r": -11.44
      },
      "despues_de_publicada": {
       "desde": 1984,
-      "operaciones": 62,
-      "aciertos_pct": 30.6,
-      "profit_factor": 1.577,
-      "resultado_r": 23.14,
-      "media_r": 0.373,
+      "operaciones": 63,
+      "aciertos_pct": 30.2,
+      "profit_factor": 1.538,
+      "resultado_r": 22.13,
+      "media_r": 0.351,
       "max_caida_r": -11.44
      },
      "fuera_de_muestra": {
-      "operaciones": 95,
-      "aciertos_pct": 33.7,
-      "profit_factor": 1.278,
-      "resultado_r": 14.2,
-      "media_r": 0.149,
+      "operaciones": 96,
+      "aciertos_pct": 33.3,
+      "profit_factor": 1.258,
+      "resultado_r": 13.4,
+      "media_r": 0.14,
       "max_caida_r": -13.91
      },
      "clasica_sin_swap": {
-      "operaciones": 62,
-      "aciertos_pct": 32.3,
-      "profit_factor": 1.811,
-      "resultado_r": 30.4,
-      "media_r": 0.49,
+      "operaciones": 63,
+      "aciertos_pct": 31.7,
+      "profit_factor": 1.764,
+      "resultado_r": 29.39,
+      "media_r": 0.467,
       "max_caida_r": -10.28
      },
      "anios_fuera_de_muestra": 14.9,
-     "anual_pct_oos": 0.48,
+     "anual_pct_oos": 0.45,
      "parametros_vivo": {
       "canal": 20,
       "atr_mult": 3.0
@@ -22354,12 +22429,12 @@
       },
       {
        "anio": 2026,
-       "operaciones": 6,
-       "aciertos_pct": 50.0,
-       "profit_factor": 8.409,
-       "resultado_r": 6.38,
-       "media_r": 1.064,
-       "max_caida_r": -0.55
+       "operaciones": 7,
+       "aciertos_pct": 42.9,
+       "profit_factor": 4.349,
+       "resultado_r": 5.58,
+       "media_r": 0.797,
+       "max_caida_r": -1.36
       }
      ],
      "ventanas": [
@@ -22551,12 +22626,12 @@
         "canal": 20,
         "atr_mult": 3.0
        },
-       "operaciones": 6,
-       "aciertos_pct": 50.0,
-       "profit_factor": 8.409,
-       "resultado_r": 6.38,
-       "media_r": 1.064,
-       "max_caida_r": -0.55
+       "operaciones": 7,
+       "aciertos_pct": 42.9,
+       "profit_factor": 4.349,
+       "resultado_r": 5.58,
+       "media_r": 0.797,
+       "max_caida_r": -1.36
       }
      ],
      "pruebas": {
@@ -22565,7 +22640,7 @@
       "anios": true
      },
      "adoptada": true,
-     "veredicto": "Sirve: fuera de muestra 95 operaciones, profit factor 1.28, +14.2 R (≈ +0.5% al año con 0,5% de riesgo); 8/15 años positivos.",
+     "veredicto": "Sirve: fuera de muestra 96 operaciones, profit factor 1.26, +13.4 R (≈ +0.5% al año con 0,5% de riesgo); 8/15 años positivos.",
      "oos": [
       [
        1328572800000,
@@ -23041,20 +23116,14 @@
        1793836800000,
        1796256000000,
        -0.1
+      ],
+      [
+       1797033600000,
+       1797984000000,
+       -0.804
       ]
      ],
      "ultimos": [
-      {
-       "t_in": 1759449600000,
-       "t_out": 1770033600000,
-       "lado": -1,
-       "entrada": 64.257,
-       "stop": 67.3613,
-       "salida": 67.787,
-       "r": -1.3602,
-       "motivo": "stop",
-       "noches": 122
-      },
       {
        "t_in": 1770163200000,
        "t_out": 1779926400000,
@@ -23098,6 +23167,17 @@
        "r": -1.0279,
        "motivo": "stop",
        "noches": 10
+      },
+      {
+       "t_in": 1797033600000,
+       "t_out": 1797940800000,
+       "lado": -1,
+       "entrada": 84.467,
+       "stop": 92.4016,
+       "salida": 92.4016,
+       "r": -1.0167,
+       "motivo": "stop",
+       "noches": 10
       }
      ]
     },
@@ -23111,42 +23191,42 @@
       "umbral": 10,
       "lados": "ambos"
      },
-     "anios": 19.9,
+     "anios": 20.0,
      "clasica": {
-      "operaciones": 164,
-      "aciertos_pct": 65.9,
-      "profit_factor": 1.229,
-      "resultado_r": 5.34,
-      "media_r": 0.033,
+      "operaciones": 165,
+      "aciertos_pct": 66.1,
+      "profit_factor": 1.237,
+      "resultado_r": 5.54,
+      "media_r": 0.034,
       "max_caida_r": -5.2
      },
      "despues_de_publicada": {
       "desde": 2009,
-      "operaciones": 164,
-      "aciertos_pct": 65.9,
-      "profit_factor": 1.229,
-      "resultado_r": 5.34,
-      "media_r": 0.033,
+      "operaciones": 165,
+      "aciertos_pct": 66.1,
+      "profit_factor": 1.237,
+      "resultado_r": 5.54,
+      "media_r": 0.034,
       "max_caida_r": -5.2
      },
      "fuera_de_muestra": {
-      "operaciones": 197,
-      "aciertos_pct": 63.5,
-      "profit_factor": 1.144,
-      "resultado_r": 4.14,
-      "media_r": 0.021,
+      "operaciones": 198,
+      "aciertos_pct": 63.6,
+      "profit_factor": 1.151,
+      "resultado_r": 4.33,
+      "media_r": 0.022,
       "max_caida_r": -4.31
      },
      "clasica_sin_swap": {
-      "operaciones": 164,
-      "aciertos_pct": 67.1,
-      "profit_factor": 1.284,
-      "resultado_r": 6.47,
-      "media_r": 0.039,
+      "operaciones": 165,
+      "aciertos_pct": 67.3,
+      "profit_factor": 1.292,
+      "resultado_r": 6.66,
+      "media_r": 0.04,
       "max_caida_r": -4.88
      },
      "anios_fuera_de_muestra": 14.9,
-     "anual_pct_oos": 0.14,
+     "anual_pct_oos": 0.15,
      "parametros_vivo": {
       "umbral": 10,
       "lados": "ambos"
@@ -23280,11 +23360,11 @@
       },
       {
        "anio": 2026,
-       "operaciones": 6,
-       "aciertos_pct": 50.0,
-       "profit_factor": 0.903,
-       "resultado_r": -0.12,
-       "media_r": -0.021,
+       "operaciones": 7,
+       "aciertos_pct": 57.1,
+       "profit_factor": 1.051,
+       "resultado_r": 0.07,
+       "media_r": 0.009,
        "max_caida_r": -1.01
       }
      ],
@@ -23477,21 +23557,21 @@
         "umbral": 10,
         "lados": "ambos"
        },
-       "operaciones": 6,
-       "aciertos_pct": 50.0,
-       "profit_factor": 0.903,
-       "resultado_r": -0.12,
-       "media_r": -0.021,
+       "operaciones": 7,
+       "aciertos_pct": 57.1,
+       "profit_factor": 1.051,
+       "resultado_r": 0.07,
+       "media_r": 0.009,
        "max_caida_r": -1.01
       }
      ],
      "pruebas": {
       "fuera_de_muestra": false,
       "clasica": true,
-      "anios": false
+      "anios": true
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 197 operaciones, profit factor 1.14, +4.1 R (se exige ≥ 30 y ≥ 1.2); solo 7 de 15 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 198 operaciones, profit factor 1.15, +4.3 R (se exige ≥ 30 y ≥ 1.2).",
      "oos": [
       [
        1330473600000,
@@ -24477,20 +24557,14 @@
        1793664000000,
        1794225600000,
        -1.012
+      ],
+      [
+       1797638400000,
+       1798070400000,
+       0.191
       ]
      ],
      "ultimos": [
-      {
-       "t_in": 1781568000000,
-       "t_out": 1781913600000,
-       "lado": 1,
-       "entrada": 83.457,
-       "stop": 68.1319,
-       "salida": 80.34,
-       "r": -0.2105,
-       "motivo": "volvió a la media de 5 días",
-       "noches": 4
-      },
       {
        "t_in": 1785283200000,
        "t_out": 1785542400000,
@@ -24534,6 +24608,17 @@
        "r": -1.0125,
        "motivo": "stop",
        "noches": 6
+      },
+      {
+       "t_in": 1797638400000,
+       "t_out": 1798070400000,
+       "lado": -1,
+       "entrada": 90.457,
+       "stop": 101.5106,
+       "salida": 88.244,
+       "r": 0.1907,
+       "motivo": "volvió a la media de 5 días",
+       "noches": 5
       }
      ]
     },
@@ -24548,7 +24633,7 @@
       "atr_mult": 5.0,
       "lados": "ambos"
      },
-     "anios": 19.9,
+     "anios": 20.0,
      "clasica": {
       "operaciones": 47,
       "aciertos_pct": 36.2,
@@ -25129,7 +25214,7 @@
       "media": 210,
       "atr_mult": 5.0
      },
-     "anios": 19.9,
+     "anios": 20.0,
      "clasica": {
       "operaciones": 24,
       "aciertos_pct": 33.3,
@@ -25622,32 +25707,32 @@
      "anios": 5.0,
      "clasica": {
       "operaciones": 1263,
-      "aciertos_pct": 39.0,
-      "profit_factor": 0.87,
-      "resultado_r": -94.76,
-      "media_r": -0.075,
-      "max_caida_r": -116.49
+      "aciertos_pct": 38.8,
+      "profit_factor": 0.864,
+      "resultado_r": -98.6,
+      "media_r": -0.078,
+      "max_caida_r": -116.62
      },
      "despues_de_publicada": {
       "desde": 2024,
-      "operaciones": 759,
+      "operaciones": 763,
       "aciertos_pct": 36.6,
-      "profit_factor": 0.818,
-      "resultado_r": -85.9,
-      "media_r": -0.113,
-      "max_caida_r": -95.6
+      "profit_factor": 0.816,
+      "resultado_r": -87.55,
+      "media_r": -0.115,
+      "max_caida_r": -95.73
      },
      "fuera_de_muestra": {
-      "operaciones": 740,
-      "aciertos_pct": 41.8,
-      "profit_factor": 0.757,
-      "resultado_r": -86.82,
-      "media_r": -0.117,
+      "operaciones": 743,
+      "aciertos_pct": 41.7,
+      "profit_factor": 0.756,
+      "resultado_r": -87.53,
+      "media_r": -0.118,
       "max_caida_r": -91.6
      },
      "clasica_sin_swap": null,
      "anios_fuera_de_muestra": 3.0,
-     "anual_pct_oos": -14.64,
+     "anual_pct_oos": -14.68,
      "parametros_vivo": {
       "rango_min": 60,
       "stop": "opuesto"
@@ -25673,11 +25758,11 @@
       },
       {
        "anio": 2026,
-       "operaciones": 234,
-       "aciertos_pct": 43.6,
-       "profit_factor": 0.875,
-       "resultado_r": -12.11,
-       "media_r": -0.052,
+       "operaciones": 237,
+       "aciertos_pct": 43.5,
+       "profit_factor": 0.869,
+       "resultado_r": -12.82,
+       "media_r": -0.054,
        "max_caida_r": -17.97
       }
      ],
@@ -25753,11 +25838,11 @@
         "rango_min": 60,
         "stop": "opuesto"
        },
-       "operaciones": 118,
-       "aciertos_pct": 44.9,
-       "profit_factor": 0.81,
-       "resultado_r": -9.68,
-       "media_r": -0.082,
+       "operaciones": 121,
+       "aciertos_pct": 44.6,
+       "profit_factor": 0.8,
+       "resultado_r": -10.39,
+       "media_r": -0.086,
        "max_caida_r": -17.97
       }
      ],
@@ -25767,7 +25852,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 740 operaciones, profit factor 0.76, -86.8 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.87 en 1263 operaciones; solo 0 de 3 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 743 operaciones, profit factor 0.76, -87.5 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.86 en 1263 operaciones; solo 0 de 3 años en positivo.",
      "oos": [
       [
        1704212100000,
@@ -29468,53 +29553,24 @@
        1797607800000,
        1797612300000,
        -1.09
+      ],
+      [
+       1797867900000,
+       1797881400000,
+       -0.523
+      ],
+      [
+       1798038900000,
+       1798054200000,
+       -0.498
+      ],
+      [
+       1798126200000,
+       1798137000000,
+       0.312
       ]
      ],
      "ultimos": [
-      {
-       "t_in": 1797267600000,
-       "t_out": 1797276600000,
-       "lado": -1,
-       "entrada": 84.9,
-       "stop": 85.695,
-       "salida": 84.725,
-       "r": 0.14,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797349500000,
-       "t_out": 1797363000000,
-       "lado": -1,
-       "entrada": 83.175,
-       "stop": 83.965,
-       "salida": 83.2,
-       "r": -0.1106,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797437700000,
-       "t_out": 1797439500000,
-       "lado": -1,
-       "entrada": 85.225,
-       "stop": 85.665,
-       "salida": 85.665,
-       "r": -1.1453,
-       "motivo": "stop",
-       "noches": 0
-      },
-      {
-       "t_in": 1797519600000,
-       "t_out": 1797525900000,
-       "lado": -1,
-       "entrada": 88.57,
-       "stop": 89.125,
-       "salida": 89.125,
-       "r": -1.1197,
-       "motivo": "stop",
-       "noches": 0
-      },
       {
        "t_in": 1797607800000,
        "t_out": 1797611400000,
@@ -29524,6 +29580,50 @@
        "salida": 89.825,
        "r": -1.095,
        "motivo": "stop",
+       "noches": 0
+      },
+      {
+       "t_in": 1797867900000,
+       "t_out": 1797881400000,
+       "lado": -1,
+       "entrada": 90.345,
+       "stop": 90.955,
+       "salida": 90.596,
+       "r": -0.5226,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1797950700000,
+       "t_out": 1797967800000,
+       "lado": -1,
+       "entrada": 92.716,
+       "stop": 93.87,
+       "salida": 93.87,
+       "r": -1.0603,
+       "motivo": "stop",
+       "noches": 0
+      },
+      {
+       "t_in": 1798038000000,
+       "t_out": 1798054200000,
+       "lado": -1,
+       "entrada": 88.216,
+       "stop": 88.94,
+       "salida": 88.425,
+       "r": -0.3801,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798126200000,
+       "t_out": 1798137000000,
+       "lado": 1,
+       "entrada": 87.976,
+       "stop": 87.514,
+       "salida": 88.186,
+       "r": 0.3117,
+       "motivo": "cierre de sesión",
        "noches": 0
       }
      ]
@@ -29540,33 +29640,33 @@
      },
      "anios": 5.0,
      "clasica": {
-      "operaciones": 1257,
-      "aciertos_pct": 40.7,
-      "profit_factor": 0.529,
-      "resultado_r": -140.17,
-      "media_r": -0.112,
-      "max_caida_r": -141.45
+      "operaciones": 1258,
+      "aciertos_pct": 40.6,
+      "profit_factor": 0.524,
+      "resultado_r": -142.64,
+      "media_r": -0.113,
+      "max_caida_r": -142.64
      },
      "despues_de_publicada": {
       "desde": 2019,
-      "operaciones": 1257,
-      "aciertos_pct": 40.7,
-      "profit_factor": 0.529,
-      "resultado_r": -140.17,
-      "media_r": -0.112,
-      "max_caida_r": -141.45
+      "operaciones": 1258,
+      "aciertos_pct": 40.6,
+      "profit_factor": 0.524,
+      "resultado_r": -142.64,
+      "media_r": -0.113,
+      "max_caida_r": -142.64
      },
      "fuera_de_muestra": {
-      "operaciones": 760,
-      "aciertos_pct": 38.8,
-      "profit_factor": 0.514,
-      "resultado_r": -95.54,
-      "media_r": -0.126,
+      "operaciones": 764,
+      "aciertos_pct": 39.1,
+      "profit_factor": 0.519,
+      "resultado_r": -94.62,
+      "media_r": -0.124,
       "max_caida_r": -95.67
      },
      "clasica_sin_swap": null,
      "anios_fuera_de_muestra": 3.0,
-     "anual_pct_oos": -16.11,
+     "anual_pct_oos": -15.87,
      "parametros_vivo": {
       "primera_min": 30,
       "ultima_min": 60
@@ -29592,11 +29692,11 @@
       },
       {
        "anio": 2026,
-       "operaciones": 248,
-       "aciertos_pct": 39.5,
-       "profit_factor": 0.67,
-       "resultado_r": -24.37,
-       "media_r": -0.098,
+       "operaciones": 252,
+       "aciertos_pct": 40.5,
+       "profit_factor": 0.682,
+       "resultado_r": -23.45,
+       "media_r": -0.093,
        "max_caida_r": -24.5
       }
      ],
@@ -29672,11 +29772,11 @@
         "primera_min": 30,
         "ultima_min": 60
        },
-       "operaciones": 122,
-       "aciertos_pct": 41.0,
-       "profit_factor": 0.703,
-       "resultado_r": -9.84,
-       "media_r": -0.081,
+       "operaciones": 126,
+       "aciertos_pct": 42.9,
+       "profit_factor": 0.731,
+       "resultado_r": -8.92,
+       "media_r": -0.071,
        "max_caida_r": -10.87
       }
      ],
@@ -29686,7 +29786,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 760 operaciones, profit factor 0.51, -95.5 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.53 en 1257 operaciones; solo 0 de 3 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 764 operaciones, profit factor 0.52, -94.6 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.52 en 1258 operaciones; solo 0 de 3 años en positivo.",
      "oos": [
       [
        1704306600000,
@@ -33487,53 +33587,29 @@
        1797618600000,
        1797622200000,
        -0.802
+      ],
+      [
+       1797877800000,
+       1797881400000,
+       0.502
+      ],
+      [
+       1797964200000,
+       1797967800000,
+       0.137
+      ],
+      [
+       1798050600000,
+       1798054200000,
+       0.046
+      ],
+      [
+       1798133400000,
+       1798137000000,
+       0.24
       ]
      ],
      "ultimos": [
-      {
-       "t_in": 1797274800000,
-       "t_out": 1797276600000,
-       "lado": 1,
-       "entrada": 85.185,
-       "stop": 84.548,
-       "salida": 84.725,
-       "r": -0.8224,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797361200000,
-       "t_out": 1797363000000,
-       "lado": -1,
-       "entrada": 82.95,
-       "stop": 83.5334,
-       "salida": 83.2,
-       "r": -0.5351,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797447600000,
-       "t_out": 1797449400000,
-       "lado": 1,
-       "entrada": 86.405,
-       "stop": 85.8464,
-       "salida": 86.19,
-       "r": -0.5009,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797534000000,
-       "t_out": 1797535800000,
-       "lado": 1,
-       "entrada": 89.14,
-       "stop": 88.6001,
-       "salida": 89.62,
-       "r": 0.7652,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
       {
        "t_in": 1797620400000,
        "t_out": 1797622200000,
@@ -33544,6 +33620,50 @@
        "r": -0.6711,
        "motivo": "cierre de sesión",
        "noches": 0
+      },
+      {
+       "t_in": 1797879600000,
+       "t_out": 1797881400000,
+       "lado": 1,
+       "entrada": 90.416,
+       "stop": 89.8823,
+       "salida": 90.596,
+       "r": 0.2102,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1797966000000,
+       "t_out": 1797967800000,
+       "lado": 1,
+       "entrada": 93.525,
+       "stop": 92.8592,
+       "salida": 93.845,
+       "r": 0.3753,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798052400000,
+       "t_out": 1798054200000,
+       "lado": -1,
+       "entrada": 88.11,
+       "stop": 88.6351,
+       "salida": 88.425,
+       "r": -0.7258,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798135200000,
+       "t_out": 1798137000000,
+       "lado": -1,
+       "entrada": 87.694,
+       "stop": 88.1639,
+       "salida": 88.1639,
+       "r": -1.14,
+       "motivo": "stop",
+       "noches": 0
       }
      ]
     }
@@ -33551,20 +33671,20 @@
    "canasta": false,
    "diario": {
     "fuente": "caché + nuevo",
-    "velas": 4156,
+    "velas": 4160,
     "desde": "2007-01-08",
-    "hasta": "2026-12-18"
+    "hasta": "2026-12-24"
    },
    "comprar_y_mantener": {
-    "anual_pct": 2.01,
+    "anual_pct": 1.88,
     "max_caida_pct": -84.5,
     "desde": "2007-01-08"
    },
    "intradia": {
     "fuente": "HistData",
-    "velas": 106874,
-    "desde": "2021-12-20",
-    "hasta": "2026-12-18"
+    "velas": 106806,
+    "desde": "2021-12-27",
+    "hasta": "2026-12-24"
    }
   },
   "WTI": {
@@ -33587,7 +33707,7 @@
       "operaciones": 82,
       "aciertos_pct": 32.9,
       "profit_factor": 1.687,
-      "resultado_r": 34.27,
+      "resultado_r": 34.25,
       "media_r": 0.418,
       "max_caida_r": -15.19
      },
@@ -33596,28 +33716,28 @@
       "operaciones": 82,
       "aciertos_pct": 32.9,
       "profit_factor": 1.687,
-      "resultado_r": 34.27,
+      "resultado_r": 34.25,
       "media_r": 0.418,
       "max_caida_r": -15.19
      },
      "fuera_de_muestra": {
-      "operaciones": 87,
-      "aciertos_pct": 35.6,
-      "profit_factor": 1.479,
-      "resultado_r": 21.37,
-      "media_r": 0.246,
+      "operaciones": 88,
+      "aciertos_pct": 35.2,
+      "profit_factor": 1.446,
+      "resultado_r": 20.35,
+      "media_r": 0.231,
       "max_caida_r": -12.77
      },
      "clasica_sin_swap": {
       "operaciones": 82,
       "aciertos_pct": 34.1,
       "profit_factor": 1.914,
-      "resultado_r": 42.95,
+      "resultado_r": 42.94,
       "media_r": 0.524,
       "max_caida_r": -13.98
      },
      "anios_fuera_de_muestra": 15.0,
-     "anual_pct_oos": 0.71,
+     "anual_pct_oos": 0.68,
      "parametros_vivo": {
       "canal": 20,
       "atr_mult": 2.0
@@ -33751,12 +33871,12 @@
       },
       {
        "anio": 2026,
-       "operaciones": 8,
-       "aciertos_pct": 50.0,
-       "profit_factor": 3.876,
-       "resultado_r": 8.05,
-       "media_r": 1.006,
-       "max_caida_r": -1.83
+       "operaciones": 9,
+       "aciertos_pct": 44.4,
+       "profit_factor": 2.841,
+       "resultado_r": 7.03,
+       "media_r": 0.781,
+       "max_caida_r": -1.87
       }
      ],
      "ventanas": [
@@ -33948,12 +34068,12 @@
         "canal": 20,
         "atr_mult": 2.0
        },
-       "operaciones": 8,
-       "aciertos_pct": 50.0,
-       "profit_factor": 3.876,
-       "resultado_r": 8.05,
-       "media_r": 1.006,
-       "max_caida_r": -1.83
+       "operaciones": 9,
+       "aciertos_pct": 44.4,
+       "profit_factor": 2.841,
+       "resultado_r": 7.03,
+       "media_r": 0.781,
+       "max_caida_r": -1.87
       }
      ],
      "pruebas": {
@@ -34398,6 +34518,11 @@
        1793836800000,
        1795737600000,
        0.399
+      ],
+      [
+       1797033600000,
+       1797940800000,
+       -1.02
       ]
      ],
      "ultimos": [
@@ -34470,40 +34595,40 @@
      },
      "anios": 20.0,
      "clasica": {
-      "operaciones": 250,
-      "aciertos_pct": 64.8,
+      "operaciones": 251,
+      "aciertos_pct": 64.5,
       "profit_factor": 1.042,
-      "resultado_r": 1.79,
+      "resultado_r": 1.77,
       "media_r": 0.007,
       "max_caida_r": -3.88
      },
      "despues_de_publicada": {
       "desde": 2009,
-      "operaciones": 239,
-      "aciertos_pct": 64.9,
-      "profit_factor": 1.01,
-      "resultado_r": 0.41,
+      "operaciones": 240,
+      "aciertos_pct": 64.6,
+      "profit_factor": 1.009,
+      "resultado_r": 0.39,
       "media_r": 0.002,
       "max_caida_r": -3.88
      },
      "fuera_de_muestra": {
-      "operaciones": 170,
-      "aciertos_pct": 62.4,
-      "profit_factor": 0.911,
-      "resultado_r": -2.91,
+      "operaciones": 171,
+      "aciertos_pct": 62.6,
+      "profit_factor": 0.913,
+      "resultado_r": -2.84,
       "media_r": -0.017,
       "max_caida_r": -6.81
      },
      "clasica_sin_swap": {
-      "operaciones": 250,
-      "aciertos_pct": 65.6,
-      "profit_factor": 1.083,
-      "resultado_r": 3.44,
+      "operaciones": 251,
+      "aciertos_pct": 65.3,
+      "profit_factor": 1.082,
+      "resultado_r": 3.43,
       "media_r": 0.014,
       "max_caida_r": -3.48
      },
      "anios_fuera_de_muestra": 15.0,
-     "anual_pct_oos": -0.1,
+     "anual_pct_oos": -0.09,
      "parametros_vivo": {
       "umbral": 5,
       "lados": "ambos"
@@ -34637,11 +34762,11 @@
       },
       {
        "anio": 2026,
-       "operaciones": 4,
-       "aciertos_pct": 50.0,
-       "profit_factor": 0.217,
-       "resultado_r": -0.81,
-       "media_r": -0.203,
+       "operaciones": 5,
+       "aciertos_pct": 60.0,
+       "profit_factor": 0.281,
+       "resultado_r": -0.74,
+       "media_r": -0.149,
        "max_caida_r": -1.01
       }
      ],
@@ -34834,11 +34959,11 @@
         "umbral": 5,
         "lados": "ambos"
        },
-       "operaciones": 4,
-       "aciertos_pct": 50.0,
-       "profit_factor": 0.217,
-       "resultado_r": -0.81,
-       "media_r": -0.203,
+       "operaciones": 5,
+       "aciertos_pct": 60.0,
+       "profit_factor": 0.281,
+       "resultado_r": -0.74,
+       "media_r": -0.149,
        "max_caida_r": -1.01
       }
      ],
@@ -34848,7 +34973,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 170 operaciones, profit factor 0.91, -2.9 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 1.04 en 250 operaciones; solo 6 de 15 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 171 operaciones, profit factor 0.91, -2.8 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 1.04 en 251 operaciones; solo 6 de 15 años en positivo.",
      "oos": [
       [
        1326412800000,
@@ -35699,20 +35824,14 @@
        1793664000000,
        1794225600000,
        -1.014
+      ],
+      [
+       1797897600000,
+       1798070400000,
+       0.066
       ]
      ],
      "ultimos": [
-      {
-       "t_in": 1781481600000,
-       "t_out": 1782086400000,
-       "lado": 1,
-       "entrada": 80.99,
-       "stop": 65.6243,
-       "salida": 77.665,
-       "r": -0.2254,
-       "motivo": "volvió a la media de 5 días",
-       "noches": 7
-      },
       {
        "t_in": 1783468800000,
        "t_out": 1783728000000,
@@ -35756,6 +35875,17 @@
        "r": -1.0144,
        "motivo": "stop",
        "noches": 6
+      },
+      {
+       "t_in": 1797811200000,
+       "t_out": 1798070400000,
+       "lado": -1,
+       "entrada": 81.11,
+       "stop": 89.1722,
+       "salida": 81.176,
+       "r": -0.0182,
+       "motivo": "volvió a la media de 5 días",
+       "noches": 3
       }
      ]
     },
@@ -39248,14 +39378,14 @@
    "canasta": false,
    "diario": {
     "fuente": "caché + nuevo",
-    "velas": 5822,
-    "desde": "2006-12-21",
-    "hasta": "2026-12-18"
+    "velas": 5824,
+    "desde": "2006-12-28",
+    "hasta": "2026-12-24"
    },
    "comprar_y_mantener": {
-    "anual_pct": 1.3,
+    "anual_pct": 1.45,
     "max_caida_pct": -91.6,
-    "desde": "2006-12-21"
+    "desde": "2006-12-28"
    },
    "intradia": {
     "fuente": "caché (sin actualizar)",
@@ -39271,10 +39401,10 @@
    "estrategias": {},
    "canasta": false,
    "diario": {
-    "error": "sin historial diario: Dukascopy: 0 velas | Yahoo: HTTP Error 429: Too Many Requests"
+    "error": "sin historial diario: Yahoo: HTTP Error 429: Too Many Requests"
    },
    "intradia": {
-    "error": "descarga a medias (llegó a 2022-02-18): se acabó el tiempo de esta corrida, la próxima sigue desde aquí"
+    "error": "no hay precio de referencia para escalar los datos de Dukascopy"
    }
   },
   "BTC": {
@@ -39292,7 +39422,7 @@
       "canal": 55,
       "atr_mult": 2.0
      },
-     "anios": 9.3,
+     "anios": 9.4,
      "clasica": {
       "operaciones": 46,
       "aciertos_pct": 37.0,
@@ -39311,11 +39441,11 @@
       "max_caida_r": -6.32
      },
      "fuera_de_muestra": {
-      "operaciones": 25,
-      "aciertos_pct": 36.0,
-      "profit_factor": 0.956,
-      "resultado_r": -0.72,
-      "media_r": -0.029,
+      "operaciones": 26,
+      "aciertos_pct": 38.5,
+      "profit_factor": 1.353,
+      "resultado_r": 5.75,
+      "media_r": 0.221,
       "max_caida_r": -6.32
      },
      "clasica_sin_swap": {
@@ -39327,7 +39457,7 @@
       "max_caida_r": -5.3
      },
      "anios_fuera_de_muestra": 4.3,
-     "anual_pct_oos": -0.08,
+     "anual_pct_oos": 0.67,
      "parametros_vivo": {
       "canal": 20,
       "atr_mult": 2.0
@@ -39371,11 +39501,11 @@
       },
       {
        "anio": 2026,
-       "operaciones": 7,
-       "aciertos_pct": 42.9,
-       "profit_factor": 0.609,
-       "resultado_r": -1.54,
-       "media_r": -0.22,
+       "operaciones": 8,
+       "aciertos_pct": 50.0,
+       "profit_factor": 2.255,
+       "resultado_r": 4.93,
+       "media_r": 0.617,
        "max_caida_r": -2.24
       }
      ],
@@ -39438,11 +39568,11 @@
         "canal": 20,
         "atr_mult": 2.0
        },
-       "operaciones": 2,
-       "aciertos_pct": 0.0,
-       "profit_factor": 0.0,
-       "resultado_r": -2.24,
-       "media_r": -1.121,
+       "operaciones": 3,
+       "aciertos_pct": 33.3,
+       "profit_factor": 2.885,
+       "resultado_r": 4.23,
+       "media_r": 1.409,
        "max_caida_r": -2.24
       }
      ],
@@ -39452,7 +39582,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 25 operaciones, profit factor 0.96, -0.7 R (se exige ≥ 30 y ≥ 1.2); solo 1 de 5 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 26 operaciones, profit factor 1.35, +5.8 R (se exige ≥ 30 y ≥ 1.2); solo 2 de 5 años en positivo.",
      "oos": [
       [
        1662508800000,
@@ -39578,6 +39708,11 @@
        1790035200000,
        1791460800000,
        -1.192
+      ],
+      [
+       1793318400000,
+       1797984000000,
+       6.471
       ]
      ],
      "ultimos": [
@@ -39648,22 +39783,22 @@
       "umbral": 10,
       "lados": "ambos"
      },
-     "anios": 9.3,
+     "anios": 9.4,
      "clasica": {
-      "operaciones": 146,
-      "aciertos_pct": 66.4,
-      "profit_factor": 0.927,
-      "resultado_r": -1.66,
-      "media_r": -0.011,
+      "operaciones": 147,
+      "aciertos_pct": 66.7,
+      "profit_factor": 0.936,
+      "resultado_r": -1.45,
+      "media_r": -0.01,
       "max_caida_r": -3.89
      },
      "despues_de_publicada": {
       "desde": 2009,
-      "operaciones": 146,
-      "aciertos_pct": 66.4,
-      "profit_factor": 0.927,
-      "resultado_r": -1.66,
-      "media_r": -0.011,
+      "operaciones": 147,
+      "aciertos_pct": 66.7,
+      "profit_factor": 0.936,
+      "resultado_r": -1.45,
+      "media_r": -0.01,
       "max_caida_r": -3.89
      },
      "fuera_de_muestra": {
@@ -39675,11 +39810,11 @@
       "max_caida_r": -3.53
      },
      "clasica_sin_swap": {
-      "operaciones": 146,
-      "aciertos_pct": 67.1,
-      "profit_factor": 1.031,
-      "resultado_r": 0.67,
-      "media_r": 0.005,
+      "operaciones": 147,
+      "aciertos_pct": 67.3,
+      "profit_factor": 1.041,
+      "resultado_r": 0.88,
+      "media_r": 0.006,
       "max_caida_r": -3.41
      },
      "anios_fuera_de_muestra": 4.3,
@@ -39799,7 +39934,7 @@
       "anios": true
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 55 operaciones, profit factor 1.04, +0.3 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.93 en 146 operaciones.",
+     "veredicto": "No sirve: fuera de muestra 55 operaciones, profit factor 1.04, +0.3 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.94 en 147 operaciones.",
      "oos": [
       [
        1675641600000,
@@ -40079,17 +40214,6 @@
      ],
      "ultimos": [
       {
-       "t_in": 1787011200000,
-       "t_out": 1787140800000,
-       "lado": -1,
-       "entrada": 64532.1,
-       "stop": 68697.4717,
-       "salida": 68697.4717,
-       "r": -1.046,
-       "motivo": "stop",
-       "noches": 2
-      },
-      {
        "t_in": 1789084800000,
        "t_out": 1789430400000,
        "lado": 1,
@@ -40132,6 +40256,17 @@
        "r": 0.4322,
        "motivo": "volvió a la media de 5 días",
        "noches": 5
+      },
+      {
+       "t_in": 1797724800000,
+       "t_out": 1797897600000,
+       "lado": -1,
+       "entrada": 47076.66,
+       "stop": 56150.5729,
+       "salida": 45047.52,
+       "r": 0.2082,
+       "motivo": "volvió a la media de 5 días",
+       "noches": 2
       }
      ]
     },
@@ -40146,7 +40281,7 @@
       "atr_mult": 5.0,
       "lados": "ambos"
      },
-     "anios": 9.3,
+     "anios": 9.4,
      "clasica": {
       "operaciones": 24,
       "aciertos_pct": 54.2,
@@ -40181,7 +40316,7 @@
       "max_caida_r": -1.81
      },
      "anios_fuera_de_muestra": 4.3,
-     "anual_pct_oos": 0.68,
+     "anual_pct_oos": 0.67,
      "parametros_vivo": {
       "meses": 12,
       "atr_mult": 5.0,
@@ -40396,7 +40531,7 @@
       "media": 210,
       "atr_mult": 5.0
      },
-     "anios": 9.3,
+     "anios": 9.4,
      "clasica": {
       "operaciones": 12,
       "aciertos_pct": 41.7,
@@ -40627,33 +40762,33 @@
      },
      "anios": 5.0,
      "clasica": {
-      "operaciones": 1386,
-      "aciertos_pct": 39.9,
-      "profit_factor": 0.92,
-      "resultado_r": -55.91,
-      "media_r": -0.04,
-      "max_caida_r": -120.74
+      "operaciones": 1387,
+      "aciertos_pct": 39.7,
+      "profit_factor": 0.903,
+      "resultado_r": -68.02,
+      "media_r": -0.049,
+      "max_caida_r": -124.43
      },
      "despues_de_publicada": {
       "desde": 2024,
-      "operaciones": 851,
-      "aciertos_pct": 41.0,
-      "profit_factor": 0.752,
-      "resultado_r": -104.67,
-      "media_r": -0.123,
-      "max_caida_r": -120.74
+      "operaciones": 858,
+      "aciertos_pct": 40.8,
+      "profit_factor": 0.745,
+      "resultado_r": -108.9,
+      "media_r": -0.127,
+      "max_caida_r": -124.43
      },
      "fuera_de_muestra": {
-      "operaciones": 774,
-      "aciertos_pct": 40.4,
-      "profit_factor": 0.768,
-      "resultado_r": -99.72,
-      "media_r": -0.129,
-      "max_caida_r": -116.17
+      "operaciones": 779,
+      "aciertos_pct": 40.3,
+      "profit_factor": 0.761,
+      "resultado_r": -103.94,
+      "media_r": -0.133,
+      "max_caida_r": -119.47
      },
      "clasica_sin_swap": null,
      "anios_fuera_de_muestra": 3.0,
-     "anual_pct_oos": -16.79,
+     "anual_pct_oos": -17.39,
      "parametros_vivo": {
       "rango_min": 15,
       "stop": "medio"
@@ -40679,12 +40814,12 @@
       },
       {
        "anio": 2026,
-       "operaciones": 187,
-       "aciertos_pct": 34.2,
-       "profit_factor": 0.616,
-       "resultado_r": -54.06,
-       "media_r": -0.289,
-       "max_caida_r": -56.33
+       "operaciones": 192,
+       "aciertos_pct": 33.9,
+       "profit_factor": 0.6,
+       "resultado_r": -58.28,
+       "media_r": -0.304,
+       "max_caida_r": -59.63
       }
      ],
      "ventanas": [
@@ -40759,12 +40894,12 @@
         "rango_min": 15,
         "stop": "medio"
        },
-       "operaciones": 80,
-       "aciertos_pct": 37.5,
-       "profit_factor": 0.84,
-       "resultado_r": -9.29,
-       "media_r": -0.116,
-       "max_caida_r": -20.57
+       "operaciones": 85,
+       "aciertos_pct": 36.5,
+       "profit_factor": 0.786,
+       "resultado_r": -13.51,
+       "media_r": -0.159,
+       "max_caida_r": -23.87
       }
      ],
      "pruebas": {
@@ -40773,7 +40908,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 774 operaciones, profit factor 0.77, -99.7 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.92 en 1386 operaciones; solo 0 de 3 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 779 operaciones, profit factor 0.76, -103.9 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.90 en 1387 operaciones; solo 0 de 3 años en positivo.",
      "oos": [
       [
        1704218400000,
@@ -44644,61 +44779,86 @@
        1797607800000,
        1797627600000,
        0.92
+      ],
+      [
+       1797866100000,
+       1797876000000,
+       -1.245
+      ],
+      [
+       1797954300000,
+       1797956100000,
+       -1.399
+      ],
+      [
+       1798043400000,
+       1798059600000,
+       0.842
+      ],
+      [
+       1798124400000,
+       1798139700000,
+       -1.131
+      ],
+      [
+       1798211700000,
+       1798218000000,
+       -1.281
       ]
      ],
      "ultimos": [
       {
-       "t_in": 1797347700000,
-       "t_out": 1797358500000,
-       "lado": -1,
-       "entrada": 44697.0,
-       "stop": 45400.0,
-       "salida": 45400.0,
-       "r": -1.1192,
+       "t_in": 1797954300000,
+       "t_out": 1797959700000,
+       "lado": 1,
+       "entrada": 45593.2,
+       "stop": 45248.2,
+       "salida": 45248.2,
+       "r": -1.2478,
        "motivo": "stop",
        "noches": 0
       },
       {
-       "t_in": 1797435000000,
-       "t_out": 1797451200000,
-       "lado": -1,
-       "entrada": 43080.0,
-       "stop": 43685.1,
-       "salida": 43685.1,
-       "r": -1.1335,
-       "motivo": "stop",
-       "noches": 0
-      },
-      {
-       "t_in": 1797530400000,
-       "t_out": 1797541200000,
+       "t_in": 1798043400000,
+       "t_out": 1798059600000,
        "lado": 1,
-       "entrada": 46287.8,
-       "stop": 45148.5,
-       "salida": 46113.7,
-       "r": -0.229,
+       "entrada": 46843.9,
+       "stop": 46259.0,
+       "salida": 47199.5,
+       "r": 0.4578,
        "motivo": "cierre de sesión",
        "noches": 0
       },
       {
-       "t_in": 1797611400000,
-       "t_out": 1797627600000,
+       "t_in": 1798125300000,
+       "t_out": 1798146000000,
        "lado": 1,
-       "entrada": 45661.2,
-       "stop": 44166.3,
-       "salida": 45680.0,
-       "r": -0.0447,
+       "entrada": 49880.9,
+       "stop": 48155.2,
+       "salida": 48593.3,
+       "r": -0.8003,
        "motivo": "cierre de sesión",
        "noches": 0
       },
       {
-       "t_in": 1797696900000,
-       "t_out": 1797714000000,
+       "t_in": 1798211700000,
+       "t_out": 1798232400000,
        "lado": -1,
-       "entrada": 47192.47,
-       "stop": 47407.92,
-       "salida": 46987.91,
-       "r": 0.5388,
+       "entrada": 49203.5,
+       "stop": 49705.0,
+       "salida": 49400.1,
+       "r": -0.576,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798308900000,
+       "t_out": 1798318800000,
+       "lado": 1,
+       "entrada": 49570.67,
+       "stop": 49302.8,
+       "salida": 49445.82,
+       "r": -0.8131,
        "motivo": "cierre de sesión",
        "noches": 0
       }
@@ -44716,33 +44876,33 @@
      },
      "anios": 5.0,
      "clasica": {
-      "operaciones": 1825,
-      "aciertos_pct": 22.4,
-      "profit_factor": 0.169,
-      "resultado_r": -604.79,
+      "operaciones": 1826,
+      "aciertos_pct": 22.6,
+      "profit_factor": 0.17,
+      "resultado_r": -604.01,
       "media_r": -0.331,
-      "max_caida_r": -604.79
+      "max_caida_r": -604.23
      },
      "despues_de_publicada": {
       "desde": 2019,
-      "operaciones": 1825,
-      "aciertos_pct": 22.4,
-      "profit_factor": 0.169,
-      "resultado_r": -604.79,
+      "operaciones": 1826,
+      "aciertos_pct": 22.6,
+      "profit_factor": 0.17,
+      "resultado_r": -604.01,
       "media_r": -0.331,
-      "max_caida_r": -604.79
+      "max_caida_r": -604.23
      },
      "fuera_de_muestra": {
-      "operaciones": 1084,
-      "aciertos_pct": 24.8,
-      "profit_factor": 0.204,
-      "resultado_r": -391.26,
-      "media_r": -0.361,
+      "operaciones": 1092,
+      "aciertos_pct": 25.0,
+      "profit_factor": 0.214,
+      "resultado_r": -387.91,
+      "media_r": -0.355,
       "max_caida_r": -392.05
      },
      "clasica_sin_swap": null,
      "anios_fuera_de_muestra": 3.0,
-     "anual_pct_oos": -65.88,
+     "anual_pct_oos": -64.89,
      "parametros_vivo": {
       "primera_min": 30,
       "ultima_min": 60
@@ -44768,11 +44928,11 @@
       },
       {
        "anio": 2026,
-       "operaciones": 353,
-       "aciertos_pct": 21.8,
-       "profit_factor": 0.139,
-       "resultado_r": -138.92,
-       "media_r": -0.394,
+       "operaciones": 361,
+       "aciertos_pct": 22.4,
+       "profit_factor": 0.169,
+       "resultado_r": -135.58,
+       "media_r": -0.376,
        "max_caida_r": -139.35
       }
      ],
@@ -44848,11 +45008,11 @@
         "primera_min": 30,
         "ultima_min": 60
        },
-       "operaciones": 172,
-       "aciertos_pct": 19.8,
-       "profit_factor": 0.105,
-       "resultado_r": -70.21,
-       "media_r": -0.408,
+       "operaciones": 180,
+       "aciertos_pct": 21.1,
+       "profit_factor": 0.166,
+       "resultado_r": -66.87,
+       "media_r": -0.372,
        "max_caida_r": -70.64
       }
      ],
@@ -44862,7 +45022,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 1084 operaciones, profit factor 0.20, -391.3 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.17 en 1825 operaciones; solo 0 de 3 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 1092 operaciones, profit factor 0.21, -387.9 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.17 en 1826 operaciones; solo 0 de 3 años en positivo.",
      "oos": [
       [
        1704139200000,
@@ -50283,61 +50443,101 @@
        1797710400000,
        1797714000000,
        -0.082
+      ],
+      [
+       1797796800000,
+       1797800400000,
+       0.592
+      ],
+      [
+       1797883200000,
+       1797886800000,
+       0.039
+      ],
+      [
+       1797969600000,
+       1797973200000,
+       4.204
+      ],
+      [
+       1798056000000,
+       1798059600000,
+       -0.552
+      ],
+      [
+       1798142400000,
+       1798146000000,
+       0.227
+      ],
+      [
+       1798228800000,
+       1798232400000,
+       -0.493
+      ],
+      [
+       1798315200000,
+       1798318800000,
+       -0.147
+      ],
+      [
+       1798385400000,
+       1798389000000,
+       -0.528
       ]
      ],
      "ultimos": [
       {
-       "t_in": 1797366600000,
-       "t_out": 1797368400000,
+       "t_in": 1798057800000,
+       "t_out": 1798059600000,
        "lado": -1,
-       "entrada": 45428.2,
-       "stop": 45985.2548,
-       "salida": 45430.6,
-       "r": -0.1572,
+       "entrada": 47177.7,
+       "stop": 47533.0653,
+       "salida": 47199.5,
+       "r": -0.3103,
        "motivo": "cierre de sesión",
        "noches": 0
       },
       {
-       "t_in": 1797453000000,
-       "t_out": 1797454800000,
-       "lado": -1,
-       "entrada": 43842.7,
-       "stop": 44399.2545,
-       "salida": 43833.0,
-       "r": -0.1303,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797539400000,
-       "t_out": 1797541200000,
+       "t_in": 1798144200000,
+       "t_out": 1798146000000,
        "lado": 1,
-       "entrada": 46067.1,
-       "stop": 45577.6819,
-       "salida": 46113.7,
-       "r": -0.0813,
+       "entrada": 48351.0,
+       "stop": 47747.9381,
+       "salida": 48593.3,
+       "r": 0.2515,
        "motivo": "cierre de sesión",
        "noches": 0
       },
       {
-       "t_in": 1797625800000,
-       "t_out": 1797627600000,
-       "lado": -1,
-       "entrada": 45683.9,
-       "stop": 46215.6702,
-       "salida": 45680.0,
-       "r": -0.1537,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797712200000,
-       "t_out": 1797714000000,
+       "t_in": 1798230600000,
+       "t_out": 1798232400000,
        "lado": 1,
-       "entrada": 46991.25,
-       "stop": 46682.1897,
-       "salida": 46987.91,
-       "r": -0.2959,
+       "entrada": 49371.6,
+       "stop": 49059.6176,
+       "salida": 49400.1,
+       "r": -0.2054,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798317000000,
+       "t_out": 1798318800000,
+       "lado": -1,
+       "entrada": 49420.87,
+       "stop": 49656.3549,
+       "salida": 49445.82,
+       "r": -0.4995,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798387200000,
+       "t_out": 1798389000000,
+       "lado": 1,
+       "entrada": 49939.69,
+       "stop": 49586.8791,
+       "salida": 49850.01,
+       "r": -0.5196,
        "motivo": "cierre de sesión",
        "noches": 0
       }
@@ -50347,20 +50547,20 @@
    "canasta": false,
    "diario": {
     "fuente": "Binance",
-    "velas": 3412,
+    "velas": 3419,
     "desde": "2017-08-17",
-    "hasta": "2026-12-19"
+    "hasta": "2026-12-26"
    },
    "comprar_y_mantener": {
-    "anual_pct": 29.26,
+    "anual_pct": 29.84,
     "max_caida_pct": -83.2,
     "desde": "2017-08-17"
    },
    "intradia": {
     "fuente": "Binance",
     "velas": 175314,
-    "desde": "2021-12-20",
-    "hasta": "2026-12-20"
+    "desde": "2021-12-27",
+    "hasta": "2026-12-27"
    }
   },
   "SP500": {
@@ -53767,31 +53967,31 @@
      "clasica": {
       "operaciones": 1247,
       "aciertos_pct": 41.4,
-      "profit_factor": 0.987,
-      "resultado_r": -8.38,
-      "media_r": -0.007,
+      "profit_factor": 0.985,
+      "resultado_r": -9.78,
+      "media_r": -0.008,
       "max_caida_r": -89.83
      },
      "despues_de_publicada": {
       "desde": 2024,
-      "operaciones": 750,
+      "operaciones": 754,
       "aciertos_pct": 36.1,
-      "profit_factor": 0.854,
-      "resultado_r": -66.76,
-      "media_r": -0.089,
+      "profit_factor": 0.851,
+      "resultado_r": -68.11,
+      "media_r": -0.09,
       "max_caida_r": -86.77
      },
      "fuera_de_muestra": {
-      "operaciones": 709,
+      "operaciones": 713,
       "aciertos_pct": 32.4,
-      "profit_factor": 0.775,
-      "resultado_r": -111.84,
-      "media_r": -0.158,
+      "profit_factor": 0.773,
+      "resultado_r": -113.4,
+      "media_r": -0.159,
       "max_caida_r": -131.1
      },
      "clasica_sin_swap": null,
      "anios_fuera_de_muestra": 3.0,
-     "anual_pct_oos": -18.86,
+     "anual_pct_oos": -19.02,
      "parametros_vivo": {
       "rango_min": 15,
       "stop": "medio"
@@ -53817,11 +54017,11 @@
       },
       {
        "anio": 2026,
-       "operaciones": 225,
-       "aciertos_pct": 30.7,
-       "profit_factor": 0.711,
-       "resultado_r": -42.37,
-       "media_r": -0.188,
+       "operaciones": 229,
+       "aciertos_pct": 30.6,
+       "profit_factor": 0.706,
+       "resultado_r": -43.93,
+       "media_r": -0.192,
        "max_caida_r": -60.04
       }
      ],
@@ -53897,11 +54097,11 @@
         "rango_min": 15,
         "stop": "medio"
        },
-       "operaciones": 105,
-       "aciertos_pct": 20.0,
-       "profit_factor": 0.672,
-       "resultado_r": -31.0,
-       "media_r": -0.295,
+       "operaciones": 109,
+       "aciertos_pct": 20.2,
+       "profit_factor": 0.664,
+       "resultado_r": -32.56,
+       "media_r": -0.299,
        "max_caida_r": -45.94
       }
      ],
@@ -53911,7 +54111,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 709 operaciones, profit factor 0.78, -111.8 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.99 en 1247 operaciones; solo 0 de 3 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 713 operaciones, profit factor 0.77, -113.4 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.98 en 1247 operaciones; solo 0 de 3 años en positivo.",
      "oos": [
       [
        1704213900000,
@@ -57456,62 +57656,82 @@
       [
        1797606000000,
        1797627600000,
-       4.487
+       4.485
+      ],
+      [
+       1797865200000,
+       1797867900000,
+       -1.09
+      ],
+      [
+       1797952500000,
+       1797953400000,
+       -1.174
+      ],
+      [
+       1798047900000,
+       1798059600000,
+       0.991
+      ],
+      [
+       1798125300000,
+       1798136100000,
+       -0.283
       ]
      ],
      "ultimos": [
       {
-       "t_in": 1797266700000,
-       "t_out": 1797282000000,
-       "lado": -1,
-       "entrada": 7065.4,
-       "stop": 7125.97,
-       "salida": 6982.57,
-       "r": 1.3383,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797347700000,
-       "t_out": 1797368400000,
-       "lado": -1,
-       "entrada": 6954.07,
-       "stop": 7026.58,
-       "salida": 6895.1,
-       "r": 0.7893,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797441300000,
-       "t_out": 1797454800000,
-       "lado": 1,
-       "entrada": 6939.13,
-       "stop": 6891.18,
-       "salida": 6967.92,
-       "r": 0.5642,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797520500000,
-       "t_out": 1797541200000,
-       "lado": 1,
-       "entrada": 7135.52,
-       "stop": 7057.86,
-       "salida": 7200.12,
-       "r": 0.8089,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
        "t_in": 1797607800000,
        "t_out": 1797627600000,
        "lado": 1,
-       "entrada": 7248.272,
-       "stop": 7176.603,
-       "salida": 7305.923,
+       "entrada": 7248.27,
+       "stop": 7176.6,
+       "salida": 7305.92,
        "r": 0.7791,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1797873300000,
+       "t_out": 1797886800000,
+       "lado": -1,
+       "entrada": 7317.91,
+       "stop": 7366.32,
+       "salida": 7346.31,
+       "r": -0.6244,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1797957000000,
+       "t_out": 1797973200000,
+       "lado": -1,
+       "entrada": 7295.22,
+       "stop": 7320.99,
+       "salida": 7320.99,
+       "r": -1.0708,
+       "motivo": "stop",
+       "noches": 0
+      },
+      {
+       "t_in": 1798047900000,
+       "t_out": 1798059600000,
+       "lado": 1,
+       "entrada": 7348.77,
+       "stop": 7299.66,
+       "salida": 7375.98,
+       "r": 0.5167,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798125300000,
+       "t_out": 1798136100000,
+       "lado": 1,
+       "entrada": 7429.881,
+       "stop": 7394.862,
+       "salida": 7425.606,
+       "r": -0.1751,
        "motivo": "cierre de sesión",
        "noches": 0
       }
@@ -57531,31 +57751,31 @@
      "clasica": {
       "operaciones": 1260,
       "aciertos_pct": 41.3,
-      "profit_factor": 0.652,
-      "resultado_r": -112.92,
-      "media_r": -0.09,
-      "max_caida_r": -115.22
+      "profit_factor": 0.648,
+      "resultado_r": -114.08,
+      "media_r": -0.091,
+      "max_caida_r": -115.32
      },
      "despues_de_publicada": {
       "desde": 2019,
       "operaciones": 1260,
       "aciertos_pct": 41.3,
-      "profit_factor": 0.652,
-      "resultado_r": -112.92,
-      "media_r": -0.09,
-      "max_caida_r": -115.22
+      "profit_factor": 0.648,
+      "resultado_r": -114.08,
+      "media_r": -0.091,
+      "max_caida_r": -115.32
      },
      "fuera_de_muestra": {
-      "operaciones": 760,
-      "aciertos_pct": 45.1,
-      "profit_factor": 0.696,
-      "resultado_r": -71.64,
+      "operaciones": 764,
+      "aciertos_pct": 45.2,
+      "profit_factor": 0.698,
+      "resultado_r": -71.68,
       "media_r": -0.094,
       "max_caida_r": -77.22
      },
      "clasica_sin_swap": null,
      "anios_fuera_de_muestra": 3.0,
-     "anual_pct_oos": -12.08,
+     "anual_pct_oos": -12.02,
      "parametros_vivo": {
       "primera_min": 60,
       "ultima_min": 60
@@ -57581,11 +57801,11 @@
       },
       {
        "anio": 2026,
-       "operaciones": 249,
-       "aciertos_pct": 43.0,
-       "profit_factor": 0.623,
-       "resultado_r": -28.34,
-       "media_r": -0.114,
+       "operaciones": 253,
+       "aciertos_pct": 43.1,
+       "profit_factor": 0.629,
+       "resultado_r": -28.37,
+       "media_r": -0.112,
        "max_caida_r": -30.97
       }
      ],
@@ -57661,11 +57881,11 @@
         "primera_min": 60,
         "ultima_min": 60
        },
-       "operaciones": 123,
-       "aciertos_pct": 41.5,
-       "profit_factor": 0.505,
-       "resultado_r": -18.56,
-       "media_r": -0.151,
+       "operaciones": 127,
+       "aciertos_pct": 41.7,
+       "profit_factor": 0.52,
+       "resultado_r": -18.59,
+       "media_r": -0.146,
        "max_caida_r": -22.04
       }
      ],
@@ -57675,7 +57895,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 760 operaciones, profit factor 0.70, -71.6 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.65 en 1260 operaciones; solo 0 de 3 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 764 operaciones, profit factor 0.70, -71.7 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.65 en 1260 operaciones; solo 0 de 3 años en positivo.",
      "oos": [
       [
        1704312000000,
@@ -61475,62 +61695,82 @@
       [
        1797624000000,
        1797627600000,
-       -0.082
+       -0.083
+      ],
+      [
+       1797883200000,
+       1797886800000,
+       0.393
+      ],
+      [
+       1797969600000,
+       1797973200000,
+       -0.886
+      ],
+      [
+       1798056000000,
+       1798059600000,
+       0.868
+      ],
+      [
+       1798132500000,
+       1798136100000,
+       -0.408
       ]
      ],
      "ultimos": [
       {
-       "t_in": 1797280200000,
-       "t_out": 1797282000000,
-       "lado": 1,
-       "entrada": 7017.16,
-       "stop": 6985.5939,
-       "salida": 6985.5939,
-       "r": -1.0556,
-       "motivo": "stop",
-       "noches": 0
-      },
-      {
-       "t_in": 1797366600000,
-       "t_out": 1797368400000,
-       "lado": 1,
-       "entrada": 6930.82,
-       "stop": 6897.2781,
-       "salida": 6897.2781,
-       "r": -1.0517,
-       "motivo": "stop",
-       "noches": 0
-      },
-      {
-       "t_in": 1797453000000,
-       "t_out": 1797454800000,
-       "lado": 1,
-       "entrada": 6988.96,
-       "stop": 6955.6875,
-       "salida": 6967.92,
-       "r": -0.6849,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797539400000,
-       "t_out": 1797541200000,
-       "lado": 1,
-       "entrada": 7193.85,
-       "stop": 7172.7849,
-       "salida": 7200.12,
-       "r": 0.2123,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
        "t_in": 1797625800000,
        "t_out": 1797627600000,
        "lado": 1,
-       "entrada": 7298.168,
-       "stop": 7274.9759,
-       "salida": 7305.923,
-       "r": 0.2557,
+       "entrada": 7298.17,
+       "stop": 7274.9769,
+       "salida": 7305.92,
+       "r": 0.2555,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1797885000000,
+       "t_out": 1797886800000,
+       "lado": 1,
+       "entrada": 7342.21,
+       "stop": 7324.4185,
+       "salida": 7346.31,
+       "r": 0.1273,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1797971400000,
+       "t_out": 1797973200000,
+       "lado": -1,
+       "entrada": 7307.26,
+       "stop": 7325.3049,
+       "salida": 7318.05,
+       "r": -0.6992,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798057800000,
+       "t_out": 1798059600000,
+       "lado": 1,
+       "entrada": 7362.89,
+       "stop": 7348.4216,
+       "salida": 7375.98,
+       "r": 0.7775,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798134300000,
+       "t_out": 1798136100000,
+       "lado": 1,
+       "entrada": 7423.613,
+       "stop": 7407.5612,
+       "salida": 7425.606,
+       "r": 0.0085,
        "motivo": "cierre de sesión",
        "noches": 0
       }
@@ -61540,20 +61780,20 @@
    "canasta": false,
    "diario": {
     "fuente": "caché + nuevo",
-    "velas": 5652,
-    "desde": "2006-12-21",
-    "hasta": "2026-12-18"
+    "velas": 5653,
+    "desde": "2006-12-28",
+    "hasta": "2026-12-24"
    },
    "comprar_y_mantener": {
-    "anual_pct": 8.54,
+    "anual_pct": 8.61,
     "max_caida_pct": -56.8,
-    "desde": "2006-12-21"
+    "desde": "2006-12-28"
    },
    "intradia": {
     "fuente": "HistData",
-    "velas": 113460,
-    "desde": "2021-12-20",
-    "hasta": "2026-12-18"
+    "velas": 113443,
+    "desde": "2021-12-27",
+    "hasta": "2026-12-24"
    }
   },
   "NASDAQ": {
@@ -61575,7 +61815,7 @@
      "clasica": {
       "operaciones": 86,
       "aciertos_pct": 32.6,
-      "profit_factor": 1.075,
+      "profit_factor": 1.074,
       "resultado_r": 3.94,
       "media_r": 0.046,
       "max_caida_r": -15.9
@@ -61584,7 +61824,7 @@
       "desde": 1984,
       "operaciones": 86,
       "aciertos_pct": 32.6,
-      "profit_factor": 1.075,
+      "profit_factor": 1.074,
       "resultado_r": 3.94,
       "media_r": 0.046,
       "max_caida_r": -15.9
@@ -61600,7 +61840,7 @@
      "clasica_sin_swap": {
       "operaciones": 86,
       "aciertos_pct": 37.2,
-      "profit_factor": 1.634,
+      "profit_factor": 1.633,
       "resultado_r": 29.12,
       "media_r": 0.339,
       "max_caida_r": -7.38
@@ -65026,7 +65266,7 @@
       "max_caida_r": -2.84
      },
      "anios_fuera_de_muestra": 15.0,
-     "anual_pct_oos": 0.2,
+     "anual_pct_oos": 0.19,
      "parametros_vivo": {
       "media": 210,
       "atr_mult": 5.0
@@ -65528,33 +65768,33 @@
      },
      "anios": 5.0,
      "clasica": {
-      "operaciones": 1224,
-      "aciertos_pct": 49.7,
-      "profit_factor": 1.059,
-      "resultado_r": 26.83,
+      "operaciones": 1223,
+      "aciertos_pct": 49.6,
+      "profit_factor": 1.058,
+      "resultado_r": 26.44,
       "media_r": 0.022,
       "max_caida_r": -28.49
      },
      "despues_de_publicada": {
       "desde": 2024,
-      "operaciones": 723,
-      "aciertos_pct": 48.0,
-      "profit_factor": 1.011,
-      "resultado_r": 2.92,
-      "media_r": 0.004,
+      "operaciones": 726,
+      "aciertos_pct": 47.9,
+      "profit_factor": 1.007,
+      "resultado_r": 1.93,
+      "media_r": 0.003,
       "max_caida_r": -28.49
      },
      "fuera_de_muestra": {
-      "operaciones": 744,
-      "aciertos_pct": 43.8,
-      "profit_factor": 0.91,
-      "resultado_r": -32.11,
-      "media_r": -0.043,
+      "operaciones": 748,
+      "aciertos_pct": 43.7,
+      "profit_factor": 0.906,
+      "resultado_r": -33.6,
+      "media_r": -0.045,
       "max_caida_r": -39.84
      },
      "clasica_sin_swap": null,
      "anios_fuera_de_muestra": 3.0,
-     "anual_pct_oos": -5.42,
+     "anual_pct_oos": -5.64,
      "parametros_vivo": {
       "rango_min": 15,
       "stop": "opuesto"
@@ -65580,11 +65820,11 @@
       },
       {
        "anio": 2026,
-       "operaciones": 242,
-       "aciertos_pct": 45.0,
-       "profit_factor": 0.893,
-       "resultado_r": -11.04,
-       "media_r": -0.046,
+       "operaciones": 246,
+       "aciertos_pct": 44.7,
+       "profit_factor": 0.881,
+       "resultado_r": -12.52,
+       "media_r": -0.051,
        "max_caida_r": -28.09
       }
      ],
@@ -65660,11 +65900,11 @@
         "rango_min": 15,
         "stop": "opuesto"
        },
-       "operaciones": 117,
-       "aciertos_pct": 41.9,
-       "profit_factor": 0.801,
-       "resultado_r": -10.35,
-       "media_r": -0.088,
+       "operaciones": 121,
+       "aciertos_pct": 41.3,
+       "profit_factor": 0.781,
+       "resultado_r": -11.84,
+       "media_r": -0.098,
        "max_caida_r": -17.13
       }
      ],
@@ -65674,7 +65914,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 744 operaciones, profit factor 0.91, -32.1 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 1.06 en 1224 operaciones; solo 0 de 3 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 748 operaciones, profit factor 0.91, -33.6 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 1.06 en 1223 operaciones; solo 0 de 3 años en positivo.",
      "oos": [
       [
        1704208500000,
@@ -69395,42 +69635,29 @@
        1797607800000,
        1797627600000,
        1.19
+      ],
+      [
+       1797865200000,
+       1797886800000,
+       -0.528
+      ],
+      [
+       1797952500000,
+       1797973200000,
+       -0.82
+      ],
+      [
+       1798038900000,
+       1798059600000,
+       0.588
+      ],
+      [
+       1798125300000,
+       1798136100000,
+       -0.727
       ]
      ],
      "ultimos": [
-      {
-       "t_in": 1797267600000,
-       "t_out": 1797282000000,
-       "lado": -1,
-       "entrada": 26271.643,
-       "stop": 26700.253,
-       "salida": 25961.42,
-       "r": 0.7085,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797347700000,
-       "t_out": 1797368400000,
-       "lado": -1,
-       "entrada": 25930.697,
-       "stop": 26256.643,
-       "salida": 25724.743,
-       "r": 0.612,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797437700000,
-       "t_out": 1797447600000,
-       "lado": -1,
-       "entrada": 25859.42,
-       "stop": 26135.853,
-       "salida": 26135.853,
-       "r": -1.0234,
-       "motivo": "stop",
-       "noches": 0
-      },
       {
        "t_in": 1797520500000,
        "t_out": 1797541200000,
@@ -69452,6 +69679,39 @@
        "r": 1.1905,
        "motivo": "cierre de sesión",
        "noches": 0
+      },
+      {
+       "t_in": 1797956100000,
+       "t_out": 1797973200000,
+       "lado": -1,
+       "entrada": 27387.398,
+       "stop": 27558.976,
+       "salida": 27526.398,
+       "r": -0.85,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798038900000,
+       "t_out": 1798059600000,
+       "lado": 1,
+       "entrada": 27689.331,
+       "stop": 27411.72,
+       "salida": 27859.353,
+       "r": 0.5875,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798125300000,
+       "t_out": 1798136100000,
+       "lado": 1,
+       "entrada": 28102.386,
+       "stop": 27913.21,
+       "salida": 27971.82,
+       "r": -0.7273,
+       "motivo": "cierre de sesión",
+       "noches": 0
       }
      ]
     },
@@ -69468,32 +69728,32 @@
      "anios": 5.0,
      "clasica": {
       "operaciones": 1251,
-      "aciertos_pct": 44.3,
-      "profit_factor": 0.728,
-      "resultado_r": -81.87,
-      "media_r": -0.065,
-      "max_caida_r": -83.55
+      "aciertos_pct": 44.1,
+      "profit_factor": 0.723,
+      "resultado_r": -83.5,
+      "media_r": -0.067,
+      "max_caida_r": -84.73
      },
      "despues_de_publicada": {
       "desde": 2019,
       "operaciones": 1251,
-      "aciertos_pct": 44.3,
-      "profit_factor": 0.728,
-      "resultado_r": -81.87,
-      "media_r": -0.065,
-      "max_caida_r": -83.55
+      "aciertos_pct": 44.1,
+      "profit_factor": 0.723,
+      "resultado_r": -83.5,
+      "media_r": -0.067,
+      "max_caida_r": -84.73
      },
      "fuera_de_muestra": {
-      "operaciones": 744,
-      "aciertos_pct": 45.7,
-      "profit_factor": 0.783,
-      "resultado_r": -46.03,
-      "media_r": -0.062,
+      "operaciones": 748,
+      "aciertos_pct": 45.6,
+      "profit_factor": 0.777,
+      "resultado_r": -48.01,
+      "media_r": -0.064,
       "max_caida_r": -53.34
      },
      "clasica_sin_swap": null,
      "anios_fuera_de_muestra": 3.0,
-     "anual_pct_oos": -7.76,
+     "anual_pct_oos": -8.05,
      "parametros_vivo": {
       "primera_min": 30,
       "ultima_min": 60
@@ -69519,12 +69779,12 @@
       },
       {
        "anio": 2026,
-       "operaciones": 243,
-       "aciertos_pct": 47.7,
-       "profit_factor": 0.878,
-       "resultado_r": -7.76,
-       "media_r": -0.032,
-       "max_caida_r": -10.99
+       "operaciones": 247,
+       "aciertos_pct": 47.4,
+       "profit_factor": 0.854,
+       "resultado_r": -9.74,
+       "media_r": -0.039,
+       "max_caida_r": -12.89
       }
      ],
      "ventanas": [
@@ -69599,12 +69859,12 @@
         "primera_min": 30,
         "ultima_min": 60
        },
-       "operaciones": 120,
-       "aciertos_pct": 40.0,
-       "profit_factor": 0.756,
-       "resultado_r": -7.54,
-       "media_r": -0.063,
-       "max_caida_r": -10.99
+       "operaciones": 124,
+       "aciertos_pct": 39.5,
+       "profit_factor": 0.718,
+       "resultado_r": -9.52,
+       "media_r": -0.077,
+       "max_caida_r": -12.89
       }
      ],
      "pruebas": {
@@ -69613,7 +69873,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 744 operaciones, profit factor 0.78, -46.0 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.73 en 1251 operaciones; solo 0 de 3 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 748 operaciones, profit factor 0.78, -48.0 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.72 en 1251 operaciones; solo 0 de 3 años en positivo.",
      "oos": [
       [
        1704312000000,
@@ -73323,7 +73583,7 @@
       [
        1797451200000,
        1797454800000,
-       -0.286
+       -0.287
       ],
       [
        1797537600000,
@@ -73334,53 +73594,29 @@
        1797624000000,
        1797627600000,
        -0.095
+      ],
+      [
+       1797883200000,
+       1797886800000,
+       -1.069
+      ],
+      [
+       1797969600000,
+       1797973200000,
+       -0.785
+      ],
+      [
+       1798056000000,
+       1798059600000,
+       0.956
+      ],
+      [
+       1798132500000,
+       1798135200000,
+       -1.081
       ]
      ],
      "ultimos": [
-      {
-       "t_in": 1797280200000,
-       "t_out": 1797282000000,
-       "lado": 1,
-       "entrada": 26136.332,
-       "stop": 25970.6474,
-       "salida": 25970.6474,
-       "r": -1.0394,
-       "motivo": "stop",
-       "noches": 0
-      },
-      {
-       "t_in": 1797366600000,
-       "t_out": 1797368400000,
-       "lado": 1,
-       "entrada": 25903.154,
-       "stop": 25727.0711,
-       "salida": 25727.0711,
-       "r": -1.0368,
-       "motivo": "stop",
-       "noches": 0
-      },
-      {
-       "t_in": 1797453000000,
-       "t_out": 1797454800000,
-       "lado": 1,
-       "entrada": 26350.098,
-       "stop": 26168.5468,
-       "salida": 26250.498,
-       "r": -0.5849,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797539400000,
-       "t_out": 1797541200000,
-       "lado": 1,
-       "entrada": 27366.642,
-       "stop": 27258.0352,
-       "salida": 27380.32,
-       "r": 0.0629,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
       {
        "t_in": 1797625800000,
        "t_out": 1797627600000,
@@ -73391,6 +73627,50 @@
        "r": -0.396,
        "motivo": "cierre de sesión",
        "noches": 0
+      },
+      {
+       "t_in": 1797885000000,
+       "t_out": 1797886800000,
+       "lado": -1,
+       "entrada": 27837.475,
+       "stop": 27938.4404,
+       "salida": 27886.998,
+       "r": -0.5594,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1797971400000,
+       "t_out": 1797973200000,
+       "lado": -1,
+       "entrada": 27461.186,
+       "stop": 27576.4961,
+       "salida": 27526.398,
+       "r": -0.6251,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798057800000,
+       "t_out": 1798059600000,
+       "lado": 1,
+       "entrada": 27786.953,
+       "stop": 27704.7557,
+       "salida": 27859.353,
+       "r": 0.7963,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798134300000,
+       "t_out": 1798136100000,
+       "lado": 1,
+       "entrada": 27989.497,
+       "stop": 27899.7514,
+       "salida": 27971.82,
+       "r": -0.2749,
+       "motivo": "cierre de sesión",
+       "noches": 0
       }
      ]
     }
@@ -73399,19 +73679,19 @@
    "diario": {
     "fuente": "caché + nuevo",
     "velas": 5503,
-    "desde": "2006-12-21",
-    "hasta": "2026-12-18"
+    "desde": "2006-12-28",
+    "hasta": "2026-12-24"
    },
    "comprar_y_mantener": {
-    "anual_pct": 14.79,
+    "anual_pct": 14.84,
     "max_caida_pct": -53.7,
-    "desde": "2006-12-21"
+    "desde": "2006-12-28"
    },
    "intradia": {
     "fuente": "Dukascopy",
-    "velas": 112812,
-    "desde": "2021-12-20",
-    "hasta": "2026-12-18"
+    "velas": 112795,
+    "desde": "2021-12-27",
+    "hasta": "2026-12-24"
    }
   },
   "USDJPY": {
@@ -76341,33 +76621,33 @@
      },
      "anios": 5.0,
      "clasica": {
-      "operaciones": 1241,
-      "aciertos_pct": 39.6,
-      "profit_factor": 0.967,
-      "resultado_r": -23.37,
-      "media_r": -0.019,
+      "operaciones": 1240,
+      "aciertos_pct": 39.5,
+      "profit_factor": 0.962,
+      "resultado_r": -27.06,
+      "media_r": -0.022,
       "max_caida_r": -126.27
      },
      "despues_de_publicada": {
       "desde": 2024,
-      "operaciones": 729,
+      "operaciones": 732,
       "aciertos_pct": 36.5,
-      "profit_factor": 0.799,
-      "resultado_r": -89.13,
-      "media_r": -0.122,
+      "profit_factor": 0.796,
+      "resultado_r": -90.93,
+      "media_r": -0.124,
       "max_caida_r": -118.12
      },
      "fuera_de_muestra": {
-      "operaciones": 695,
-      "aciertos_pct": 38.6,
-      "profit_factor": 0.785,
-      "resultado_r": -79.39,
-      "media_r": -0.114,
-      "max_caida_r": -108.01
+      "operaciones": 699,
+      "aciertos_pct": 38.5,
+      "profit_factor": 0.78,
+      "resultado_r": -81.87,
+      "media_r": -0.117,
+      "max_caida_r": -108.26
      },
      "clasica_sin_swap": null,
      "anios_fuera_de_muestra": 3.0,
-     "anual_pct_oos": -13.39,
+     "anual_pct_oos": -13.73,
      "parametros_vivo": {
       "rango_min": 60,
       "stop": "opuesto"
@@ -76393,12 +76673,12 @@
       },
       {
        "anio": 2026,
-       "operaciones": 220,
-       "aciertos_pct": 40.0,
-       "profit_factor": 0.595,
-       "resultado_r": -39.6,
-       "media_r": -0.18,
-       "max_caida_r": -43.24
+       "operaciones": 224,
+       "aciertos_pct": 39.7,
+       "profit_factor": 0.582,
+       "resultado_r": -42.08,
+       "media_r": -0.188,
+       "max_caida_r": -43.49
       }
      ],
      "ventanas": [
@@ -76473,12 +76753,12 @@
         "rango_min": 60,
         "stop": "opuesto"
        },
-       "operaciones": 108,
-       "aciertos_pct": 32.4,
-       "profit_factor": 0.553,
-       "resultado_r": -21.17,
-       "media_r": -0.196,
-       "max_caida_r": -25.65
+       "operaciones": 112,
+       "aciertos_pct": 32.1,
+       "profit_factor": 0.528,
+       "resultado_r": -23.65,
+       "media_r": -0.211,
+       "max_caida_r": -25.91
       }
      ],
      "pruebas": {
@@ -76487,7 +76767,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 695 operaciones, profit factor 0.79, -79.4 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.97 en 1241 operaciones; solo 0 de 3 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 699 operaciones, profit factor 0.78, -81.9 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.96 en 1240 operaciones; solo 0 de 3 años en positivo.",
      "oos": [
       [
        1704199500000,
@@ -79963,42 +80243,29 @@
        1797601500000,
        1797611400000,
        -0.009
+      ],
+      [
+       1797859800000,
+       1797870600000,
+       -0.194
+      ],
+      [
+       1797946200000,
+       1797948900000,
+       -1.235
+      ],
+      [
+       1798033500000,
+       1798043400000,
+       0.348
+      ],
+      [
+       1798121700000,
+       1798127100000,
+       -1.398
       ]
      ],
      "ultimos": [
-      {
-       "t_in": 1797255000000,
-       "t_out": 1797264900000,
-       "lado": -1,
-       "entrada": 161.841,
-       "stop": 161.95,
-       "salida": 161.95,
-       "r": -1.2227,
-       "motivo": "stop",
-       "noches": 0
-      },
-      {
-       "t_in": 1797346800000,
-       "t_out": 1797352200000,
-       "lado": -1,
-       "entrada": 161.931,
-       "stop": 162.092,
-       "salida": 161.941,
-       "r": -0.213,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797431400000,
-       "t_out": 1797436800000,
-       "lado": -1,
-       "entrada": 161.924,
-       "stop": 162.077,
-       "salida": 162.077,
-       "r": -1.1587,
-       "motivo": "stop",
-       "noches": 0
-      },
       {
        "t_in": 1797511500000,
        "t_out": 1797525000000,
@@ -80020,6 +80287,39 @@
        "r": -0.009,
        "motivo": "cierre de sesión",
        "noches": 0
+      },
+      {
+       "t_in": 1797857100000,
+       "t_out": 1797870600000,
+       "lado": 1,
+       "entrada": 161.575,
+       "stop": 161.506,
+       "salida": 161.667,
+       "r": 0.9821,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1797943500000,
+       "t_out": 1797946200000,
+       "lado": 1,
+       "entrada": 161.666,
+       "stop": 161.602,
+       "salida": 161.602,
+       "r": -1.3789,
+       "motivo": "stop",
+       "noches": 0
+      },
+      {
+       "t_in": 1798121700000,
+       "t_out": 1798127100000,
+       "lado": -1,
+       "entrada": 161.905,
+       "stop": 161.966,
+       "salida": 161.966,
+       "r": -1.3981,
+       "motivo": "stop",
+       "noches": 0
       }
      ]
     },
@@ -80035,33 +80335,33 @@
      },
      "anios": 5.0,
      "clasica": {
-      "operaciones": 1272,
+      "operaciones": 1271,
       "aciertos_pct": 36.6,
-      "profit_factor": 0.438,
-      "resultado_r": -155.34,
-      "media_r": -0.122,
-      "max_caida_r": -155.46
+      "profit_factor": 0.441,
+      "resultado_r": -153.24,
+      "media_r": -0.121,
+      "max_caida_r": -153.24
      },
      "despues_de_publicada": {
       "desde": 2019,
-      "operaciones": 1272,
+      "operaciones": 1271,
       "aciertos_pct": 36.6,
-      "profit_factor": 0.438,
-      "resultado_r": -155.34,
-      "media_r": -0.122,
-      "max_caida_r": -155.46
+      "profit_factor": 0.441,
+      "resultado_r": -153.24,
+      "media_r": -0.121,
+      "max_caida_r": -153.24
      },
      "fuera_de_muestra": {
-      "operaciones": 752,
-      "aciertos_pct": 43.5,
-      "profit_factor": 0.672,
-      "resultado_r": -68.77,
-      "media_r": -0.091,
+      "operaciones": 756,
+      "aciertos_pct": 43.7,
+      "profit_factor": 0.675,
+      "resultado_r": -68.25,
+      "media_r": -0.09,
       "max_caida_r": -71.2
      },
      "clasica_sin_swap": null,
      "anios_fuera_de_muestra": 3.0,
-     "anual_pct_oos": -11.6,
+     "anual_pct_oos": -11.44,
      "parametros_vivo": {
       "primera_min": 60,
       "ultima_min": 60
@@ -80087,11 +80387,11 @@
       },
       {
        "anio": 2026,
-       "operaciones": 249,
-       "aciertos_pct": 39.8,
-       "profit_factor": 0.52,
-       "resultado_r": -38.53,
-       "media_r": -0.155,
+       "operaciones": 253,
+       "aciertos_pct": 40.3,
+       "profit_factor": 0.53,
+       "resultado_r": -38.0,
+       "media_r": -0.15,
        "max_caida_r": -39.35
       }
      ],
@@ -80167,11 +80467,11 @@
         "primera_min": 60,
         "ultima_min": 60
        },
-       "operaciones": 122,
-       "aciertos_pct": 36.9,
-       "profit_factor": 0.436,
-       "resultado_r": -23.18,
-       "media_r": -0.19,
+       "operaciones": 126,
+       "aciertos_pct": 38.1,
+       "profit_factor": 0.458,
+       "resultado_r": -22.66,
+       "media_r": -0.18,
        "max_caida_r": -24.01
       }
      ],
@@ -80181,7 +80481,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 752 operaciones, profit factor 0.67, -68.8 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.44 en 1272 operaciones; solo 0 de 3 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 756 operaciones, profit factor 0.68, -68.2 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.44 en 1271 operaciones; solo 0 de 3 años en positivo.",
      "oos": [
       [
        1704295800000,
@@ -83942,53 +84242,29 @@
        1797607800000,
        1797611400000,
        0.509
+      ],
+      [
+       1797867000000,
+       1797870600000,
+       0.338
+      ],
+      [
+       1797953400000,
+       1797957000000,
+       -0.722
+      ],
+      [
+       1798039800000,
+       1798043400000,
+       0.282
+      ],
+      [
+       1798126200000,
+       1798129800000,
+       0.627
       ]
      ],
      "ultimos": [
-      {
-       "t_in": 1797264000000,
-       "t_out": 1797265800000,
-       "lado": 1,
-       "entrada": 161.946,
-       "stop": 161.8098,
-       "salida": 161.8098,
-       "r": -1.1783,
-       "motivo": "stop",
-       "noches": 0
-      },
-      {
-       "t_in": 1797350400000,
-       "t_out": 1797352200000,
-       "lado": 1,
-       "entrada": 161.975,
-       "stop": 161.8315,
-       "salida": 161.941,
-       "r": -0.4062,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797436800000,
-       "t_out": 1797438600000,
-       "lado": 1,
-       "entrada": 162.123,
-       "stop": 161.9538,
-       "salida": 162.169,
-       "r": 0.1281,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
-      {
-       "t_in": 1797523200000,
-       "t_out": 1797525000000,
-       "lado": -1,
-       "entrada": 161.57,
-       "stop": 161.8006,
-       "salida": 161.53,
-       "r": 0.0684,
-       "motivo": "cierre de sesión",
-       "noches": 0
-      },
       {
        "t_in": 1797609600000,
        "t_out": 1797611400000,
@@ -83999,6 +84275,50 @@
        "r": -0.4497,
        "motivo": "cierre de sesión",
        "noches": 0
+      },
+      {
+       "t_in": 1797868800000,
+       "t_out": 1797870600000,
+       "lado": -1,
+       "entrada": 161.703,
+       "stop": 161.8409,
+       "salida": 161.667,
+       "r": 0.0852,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1797955200000,
+       "t_out": 1797957000000,
+       "lado": -1,
+       "entrada": 161.607,
+       "stop": 161.7334,
+       "salida": 161.633,
+       "r": -0.3974,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798041600000,
+       "t_out": 1798043400000,
+       "lado": 1,
+       "entrada": 161.917,
+       "stop": 161.8189,
+       "salida": 161.9,
+       "r": -0.4209,
+       "motivo": "cierre de sesión",
+       "noches": 0
+      },
+      {
+       "t_in": 1798128000000,
+       "t_out": 1798129800000,
+       "lado": 1,
+       "entrada": 161.98,
+       "stop": 161.9041,
+       "salida": 162.004,
+       "r": -0.0039,
+       "motivo": "cierre de sesión",
+       "noches": 0
       }
      ]
     }
@@ -84007,19 +84327,19 @@
    "diario": {
     "fuente": "caché + nuevo",
     "velas": 6022,
-    "desde": "2006-12-21",
-    "hasta": "2026-12-18"
+    "desde": "2006-12-28",
+    "hasta": "2026-12-25"
    },
    "comprar_y_mantener": {
-    "anual_pct": 1.58,
+    "anual_pct": 1.55,
     "max_caida_pct": -38.8,
-    "desde": "2006-12-21"
+    "desde": "2006-12-28"
    },
    "intradia": {
     "fuente": "Dukascopy",
-    "velas": 123609,
-    "desde": "2021-12-20",
-    "hasta": "2026-12-18"
+    "velas": 123547,
+    "desde": "2021-12-27",
+    "hasta": "2026-12-25"
    }
   },
   "EURUSD": {
@@ -84042,7 +84362,7 @@
       "operaciones": 106,
       "aciertos_pct": 25.5,
       "profit_factor": 0.765,
-      "resultado_r": -18.83,
+      "resultado_r": -18.84,
       "media_r": -0.178,
       "max_caida_r": -33.39
      },
@@ -84051,7 +84371,7 @@
       "operaciones": 106,
       "aciertos_pct": 25.5,
       "profit_factor": 0.765,
-      "resultado_r": -18.83,
+      "resultado_r": -18.84,
       "media_r": -0.178,
       "max_caida_r": -33.39
      },
@@ -84066,7 +84386,7 @@
      "clasica_sin_swap": {
       "operaciones": 106,
       "aciertos_pct": 26.4,
-      "profit_factor": 1.096,
+      "profit_factor": 1.095,
       "resultado_r": 6.69,
       "media_r": 0.063,
       "max_caida_r": -23.01
@@ -84915,11 +85235,11 @@
      },
      "anios": 20.0,
      "clasica": {
-      "operaciones": 278,
-      "aciertos_pct": 62.2,
-      "profit_factor": 0.86,
-      "resultado_r": -7.08,
-      "media_r": -0.025,
+      "operaciones": 277,
+      "aciertos_pct": 62.5,
+      "profit_factor": 0.878,
+      "resultado_r": -6.06,
+      "media_r": -0.022,
       "max_caida_r": -10.26
      },
      "despues_de_publicada": {
@@ -84940,11 +85260,11 @@
       "max_caida_r": -11.27
      },
      "clasica_sin_swap": {
-      "operaciones": 278,
-      "aciertos_pct": 64.0,
-      "profit_factor": 0.968,
-      "resultado_r": -1.52,
-      "media_r": -0.005,
+      "operaciones": 277,
+      "aciertos_pct": 64.3,
+      "profit_factor": 0.989,
+      "resultado_r": -0.52,
+      "media_r": -0.002,
       "max_caida_r": -7.79
      },
      "anios_fuera_de_muestra": 15.0,
@@ -85293,7 +85613,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 271 operaciones, profit factor 0.87, -6.2 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.86 en 278 operaciones; solo 4 de 15 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 271 operaciones, profit factor 0.87, -6.2 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.88 en 277 operaciones; solo 4 de 15 años en positivo.",
      "oos": [
       [
        1348185600000,
@@ -87786,13 +88106,13 @@
    "diario": {
     "fuente": "caché + nuevo",
     "velas": 6202,
-    "desde": "2006-12-21",
-    "hasta": "2026-12-18"
+    "desde": "2006-12-28",
+    "hasta": "2026-12-25"
    },
    "comprar_y_mantener": {
-    "anual_pct": -1.05,
+    "anual_pct": -1.02,
     "max_caida_pct": -39.9,
-    "desde": "2006-12-21"
+    "desde": "2006-12-28"
    }
   },
   "DAX": {
@@ -87831,21 +88151,21 @@
      "fuera_de_muestra": {
       "operaciones": 39,
       "aciertos_pct": 23.1,
-      "profit_factor": 0.368,
-      "resultado_r": -19.81,
-      "media_r": -0.508,
-      "max_caida_r": -20.42
+      "profit_factor": 0.369,
+      "resultado_r": -19.72,
+      "media_r": -0.506,
+      "max_caida_r": -20.32
      },
      "clasica_sin_swap": {
       "operaciones": 65,
       "aciertos_pct": 24.6,
       "profit_factor": 0.749,
-      "resultado_r": -10.8,
+      "resultado_r": -10.79,
       "media_r": -0.166,
-      "max_caida_r": -13.71
+      "max_caida_r": -13.69
      },
      "anios_fuera_de_muestra": 8.2,
-     "anual_pct_oos": -1.21,
+     "anual_pct_oos": -1.2,
      "parametros_vivo": {
       "canal": 100,
       "atr_mult": 3.0
@@ -87928,9 +88248,9 @@
        "operaciones": 5,
        "aciertos_pct": 0.0,
        "profit_factor": 0.0,
-       "resultado_r": -5.81,
-       "media_r": -1.163,
-       "max_caida_r": -5.81
+       "resultado_r": -5.72,
+       "media_r": -1.144,
+       "max_caida_r": -5.72
       }
      ],
      "ventanas": [
@@ -88034,9 +88354,9 @@
        "operaciones": 4,
        "aciertos_pct": 0.0,
        "profit_factor": 0.0,
-       "resultado_r": -4.75,
-       "media_r": -1.187,
-       "max_caida_r": -4.75
+       "resultado_r": -4.66,
+       "media_r": -1.164,
+       "max_caida_r": -4.66
       },
       {
        "desde": "2026-10",
@@ -88058,7 +88378,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 39 operaciones, profit factor 0.37, -19.8 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.48 en 65 operaciones; solo 2 de 9 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 39 operaciones, profit factor 0.37, -19.7 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.48 en 65 operaciones; solo 2 de 9 años en positivo.",
      "oos": [
       [
        1539216000000,
@@ -88243,7 +88563,7 @@
       [
        1783036800000,
        1790899200000,
-       -0.989
+       -0.897
       ],
       [
        1793836800000,
@@ -88259,23 +88579,23 @@
      "ultimos": [
       {
        "t_in": 1783036800000,
-       "t_out": 1783512000000,
+       "t_out": 1783944000000,
        "lado": 1,
        "entrada": 25642.599,
-       "stop": 24900.7501,
-       "salida": 24900.7501,
-       "r": -1.0484,
+       "stop": 24824.1882,
+       "salida": 24824.1882,
+       "r": -1.0679,
        "motivo": "stop",
-       "noches": 6
+       "noches": 10
       },
       {
        "t_in": 1785801600000,
        "t_out": 1788307200000,
        "lado": 1,
        "entrada": 26106.099,
-       "stop": 25430.7265,
+       "stop": 25411.5597,
        "salida": 25830.077,
-       "r": -0.6333,
+       "r": -0.6159,
        "motivo": "cierre bajo el mínimo de 20 días",
        "noches": 29
       },
@@ -88284,9 +88604,9 @@
        "t_out": 1792152000000,
        "lado": -1,
        "entrada": 24995.599,
-       "stop": 25556.8448,
-       "salida": 25556.8448,
-       "r": -1.0453,
+       "stop": 25558.2458,
+       "salida": 25558.2458,
+       "r": -1.0452,
        "motivo": "stop",
        "noches": 14
       },
@@ -88295,8 +88615,8 @@
        "t_out": 1793966400000,
        "lado": 1,
        "entrada": 26640.177,
-       "stop": 25953.6921,
-       "salida": 25953.6921,
+       "stop": 25953.3755,
+       "salida": 25953.3755,
        "r": -1.0246,
        "motivo": "stop",
        "noches": 2
@@ -88306,8 +88626,8 @@
        "t_out": 1795435200000,
        "lado": -1,
        "entrada": 24565.199,
-       "stop": 25371.647,
-       "salida": 25371.647,
+       "stop": 25371.8013,
+       "salida": 25371.8013,
        "r": -1.011,
        "motivo": "stop",
        "noches": 2
@@ -88329,8 +88649,8 @@
       "operaciones": 165,
       "aciertos_pct": 64.8,
       "profit_factor": 1.025,
-      "resultado_r": 0.75,
-      "media_r": 0.005,
+      "resultado_r": 0.73,
+      "media_r": 0.004,
       "max_caida_r": -4.69
      },
      "despues_de_publicada": {
@@ -88338,15 +88658,15 @@
       "operaciones": 165,
       "aciertos_pct": 64.8,
       "profit_factor": 1.025,
-      "resultado_r": 0.75,
-      "media_r": 0.005,
+      "resultado_r": 0.73,
+      "media_r": 0.004,
       "max_caida_r": -4.69
      },
      "fuera_de_muestra": {
       "operaciones": 97,
       "aciertos_pct": 66.0,
-      "profit_factor": 1.021,
-      "resultado_r": 0.39,
+      "profit_factor": 1.02,
+      "resultado_r": 0.37,
       "media_r": 0.004,
       "max_caida_r": -3.97
      },
@@ -88354,8 +88674,8 @@
       "operaciones": 165,
       "aciertos_pct": 66.7,
       "profit_factor": 1.127,
-      "resultado_r": 3.57,
-      "media_r": 0.022,
+      "resultado_r": 3.54,
+      "media_r": 0.021,
       "max_caida_r": -4.44
      },
      "anios_fuera_de_muestra": 8.2,
@@ -88441,10 +88761,10 @@
        "anio": 2026,
        "operaciones": 11,
        "aciertos_pct": 54.5,
-       "profit_factor": 0.435,
-       "resultado_r": -2.05,
-       "media_r": -0.186,
-       "max_caida_r": -2.05
+       "profit_factor": 0.429,
+       "resultado_r": -2.07,
+       "media_r": -0.188,
+       "max_caida_r": -2.07
       }
      ],
      "ventanas": [
@@ -88547,9 +88867,9 @@
        },
        "operaciones": 10,
        "aciertos_pct": 60.0,
-       "profit_factor": 0.666,
-       "resultado_r": -0.87,
-       "media_r": -0.087,
+       "profit_factor": 0.658,
+       "resultado_r": -0.89,
+       "media_r": -0.089,
        "max_caida_r": -1.48
       },
       {
@@ -88560,7 +88880,7 @@
        },
        "operaciones": 3,
        "aciertos_pct": 66.7,
-       "profit_factor": 0.356,
+       "profit_factor": 0.355,
        "resultado_r": -0.65,
        "media_r": -0.218,
        "max_caida_r": -1.02
@@ -89022,12 +89342,12 @@
       [
        1783555200000,
        1784073600000,
-       0.033
+       0.031
       ],
       [
        1784592000000,
        1784678400000,
-       0.348
+       0.33
       ],
       [
        1787097600000,
@@ -89037,12 +89357,12 @@
       [
        1788307200000,
        1788566400000,
-       0.276
+       0.273
       ],
       [
        1788912000000,
        1789430400000,
-       -0.558
+       -0.554
       ],
       [
        1790812800000,
@@ -89066,9 +89386,9 @@
        "t_out": 1788566400000,
        "lado": 1,
        "entrada": 25830.077,
-       "stop": 25071.5275,
+       "stop": 25063.5525,
        "salida": 26060.688,
-       "r": 0.2759,
+       "r": 0.273,
        "motivo": "volvió a la media de 5 días",
        "noches": 3
       },
@@ -89077,9 +89397,9 @@
        "t_out": 1789430400000,
        "lado": 1,
        "entrada": 25855.999,
-       "stop": 25156.8071,
+       "stop": 25150.9447,
        "salida": 25501.777,
-       "r": -0.5584,
+       "r": -0.5538,
        "motivo": "volvió a la media de 5 días",
        "noches": 6
       },
@@ -89088,9 +89408,9 @@
        "t_out": 1791158400000,
        "lado": 1,
        "entrada": 25174.555,
-       "stop": 24352.4862,
+       "stop": 24350.274,
        "salida": 25305.299,
-       "r": 0.1279,
+       "r": 0.1276,
        "motivo": "volvió a la media de 5 días",
        "noches": 4
       },
@@ -89099,9 +89419,9 @@
        "t_out": 1791763200000,
        "lado": 1,
        "entrada": 25004.255,
-       "stop": 24177.6499,
+       "stop": 24176.1051,
        "salida": 25217.788,
-       "r": 0.2334,
+       "r": 0.2329,
        "motivo": "volvió a la media de 5 días",
        "noches": 3
       },
@@ -89110,8 +89430,8 @@
        "t_out": 1795176000000,
        "lado": 1,
        "entrada": 26181.188,
-       "stop": 25102.4605,
-       "salida": 25102.4605,
+       "stop": 25102.1905,
+       "salida": 25102.1905,
        "r": -1.0154,
        "motivo": "stop",
        "noches": 2
@@ -89134,7 +89454,7 @@
       "operaciones": 42,
       "aciertos_pct": 33.3,
       "profit_factor": 0.557,
-      "resultado_r": -8.55,
+      "resultado_r": -8.56,
       "media_r": -0.204,
       "max_caida_r": -11.61
      },
@@ -89143,14 +89463,14 @@
       "operaciones": 42,
       "aciertos_pct": 33.3,
       "profit_factor": 0.557,
-      "resultado_r": -8.55,
+      "resultado_r": -8.56,
       "media_r": -0.204,
       "max_caida_r": -11.61
      },
      "fuera_de_muestra": {
       "operaciones": 17,
       "aciertos_pct": 47.1,
-      "profit_factor": 1.368,
+      "profit_factor": 1.366,
       "resultado_r": 1.61,
       "media_r": 0.095,
       "max_caida_r": -2.82
@@ -89193,10 +89513,10 @@
        "anio": 2025,
        "operaciones": 4,
        "aciertos_pct": 25.0,
-       "profit_factor": 0.398,
-       "resultado_r": -0.51,
-       "media_r": -0.128,
-       "max_caida_r": -0.85
+       "profit_factor": 0.395,
+       "resultado_r": -0.52,
+       "media_r": -0.13,
+       "max_caida_r": -0.86
       }
      ],
      "ventanas": [
@@ -89308,9 +89628,9 @@
        "operaciones": 2,
        "aciertos_pct": 0.0,
        "profit_factor": 0.0,
-       "resultado_r": -0.64,
-       "media_r": -0.321,
-       "max_caida_r": -0.64
+       "resultado_r": -0.65,
+       "media_r": -0.324,
+       "max_caida_r": -0.65
       },
       {
        "desde": "2026-10",
@@ -89418,7 +89738,7 @@
       [
        1780272000000,
        1790899200000,
-       -0.338
+       -0.345
       ]
      ],
      "ultimos": [
@@ -89472,8 +89792,8 @@
        "lado": 1,
        "entrada": 25086.066,
        "stop": 23067.7234,
-       "salida": 25001.6617,
-       "r": -0.3381,
+       "salida": 24987.6704,
+       "r": -0.345,
        "motivo": "stop de protección",
        "noches": 123
       }
@@ -89494,8 +89814,8 @@
       "operaciones": 24,
       "aciertos_pct": 33.3,
       "profit_factor": 0.665,
-      "resultado_r": -3.87,
-      "media_r": -0.161,
+      "resultado_r": -3.88,
+      "media_r": -0.162,
       "max_caida_r": -6.52
      },
      "despues_de_publicada": {
@@ -89503,23 +89823,23 @@
       "operaciones": 24,
       "aciertos_pct": 33.3,
       "profit_factor": 0.665,
-      "resultado_r": -3.87,
-      "media_r": -0.161,
+      "resultado_r": -3.88,
+      "media_r": -0.162,
       "max_caida_r": -6.52
      },
      "fuera_de_muestra": {
       "operaciones": 16,
       "aciertos_pct": 43.8,
-      "profit_factor": 0.971,
-      "resultado_r": -0.17,
+      "profit_factor": 0.97,
+      "resultado_r": -0.18,
       "media_r": -0.011,
       "max_caida_r": -2.14
      },
      "clasica_sin_swap": {
       "operaciones": 24,
       "aciertos_pct": 41.7,
-      "profit_factor": 1.341,
-      "resultado_r": 3.2,
+      "profit_factor": 1.34,
+      "resultado_r": 3.19,
       "media_r": 0.133,
       "max_caida_r": -3.02
      },
@@ -89552,9 +89872,9 @@
        "anio": 2025,
        "operaciones": 3,
        "aciertos_pct": 33.3,
-       "profit_factor": 0.136,
-       "resultado_r": -1.11,
-       "media_r": -0.37,
+       "profit_factor": 0.135,
+       "resultado_r": -1.12,
+       "media_r": -0.372,
        "max_caida_r": -1.29
       }
      ],
@@ -89660,7 +89980,7 @@
        "aciertos_pct": 0.0,
        "profit_factor": 0.0,
        "resultado_r": -1.29,
-       "media_r": -0.643,
+       "media_r": -0.646,
        "max_caida_r": -1.29
       },
       {
@@ -89763,7 +90083,7 @@
       [
        1780272000000,
        1790899200000,
-       -0.338
+       -0.345
       ]
      ],
      "ultimos": [
@@ -89817,8 +90137,8 @@
        "lado": 1,
        "entrada": 25086.066,
        "stop": 23067.7234,
-       "salida": 25001.6617,
-       "r": -0.3381,
+       "salida": 24987.6704,
+       "r": -0.345,
        "motivo": "stop de protección",
        "noches": 123
       }
@@ -89828,12 +90148,12 @@
    "canasta": true,
    "diario": {
     "fuente": "Dukascopy",
-    "velas": 3849,
+    "velas": 3828,
     "desde": "2013-09-30",
-    "hasta": "2026-12-18"
+    "hasta": "2026-12-24"
    },
    "comprar_y_mantener": {
-    "anual_pct": 8.57,
+    "anual_pct": 8.88,
     "max_caida_pct": -40.0,
     "desde": "2013-09-30"
    }
@@ -89855,20 +90175,20 @@
      },
      "anios": 14.8,
      "clasica": {
-      "operaciones": 72,
-      "aciertos_pct": 23.6,
-      "profit_factor": 0.753,
-      "resultado_r": -13.74,
-      "media_r": -0.191,
+      "operaciones": 73,
+      "aciertos_pct": 23.3,
+      "profit_factor": 0.769,
+      "resultado_r": -12.83,
+      "media_r": -0.176,
       "max_caida_r": -20.78
      },
      "despues_de_publicada": {
       "desde": 1984,
-      "operaciones": 72,
-      "aciertos_pct": 23.6,
-      "profit_factor": 0.753,
-      "resultado_r": -13.74,
-      "media_r": -0.191,
+      "operaciones": 73,
+      "aciertos_pct": 23.3,
+      "profit_factor": 0.769,
+      "resultado_r": -12.83,
+      "media_r": -0.176,
       "max_caida_r": -20.78
      },
      "fuera_de_muestra": {
@@ -89880,11 +90200,11 @@
       "max_caida_r": -17.2
      },
      "clasica_sin_swap": {
-      "operaciones": 72,
-      "aciertos_pct": 25.0,
-      "profit_factor": 0.898,
-      "resultado_r": -5.31,
-      "media_r": -0.074,
+      "operaciones": 73,
+      "aciertos_pct": 26.0,
+      "profit_factor": 0.92,
+      "resultado_r": -4.14,
+      "media_r": -0.057,
       "max_caida_r": -18.1
      },
      "anios_fuera_de_muestra": 9.7,
@@ -90123,7 +90443,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 46 operaciones, profit factor 0.64, -12.2 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.75 en 72 operaciones; solo 4 de 10 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 46 operaciones, profit factor 0.64, -12.2 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.77 en 73 operaciones; solo 4 de 10 años en positivo.",
      "oos": [
       [
        1500336000000,
@@ -90426,20 +90746,20 @@
      },
      "anios": 14.8,
      "clasica": {
-      "operaciones": 195,
-      "aciertos_pct": 64.6,
-      "profit_factor": 0.945,
-      "resultado_r": -1.8,
-      "media_r": -0.009,
+      "operaciones": 199,
+      "aciertos_pct": 63.3,
+      "profit_factor": 0.996,
+      "resultado_r": -0.14,
+      "media_r": -0.001,
       "max_caida_r": -8.03
      },
      "despues_de_publicada": {
       "desde": 2009,
-      "operaciones": 195,
-      "aciertos_pct": 64.6,
-      "profit_factor": 0.945,
-      "resultado_r": -1.8,
-      "media_r": -0.009,
+      "operaciones": 199,
+      "aciertos_pct": 63.3,
+      "profit_factor": 0.996,
+      "resultado_r": -0.14,
+      "media_r": -0.001,
       "max_caida_r": -8.03
      },
      "fuera_de_muestra": {
@@ -90451,11 +90771,11 @@
       "max_caida_r": -7.05
      },
      "clasica_sin_swap": {
-      "operaciones": 195,
-      "aciertos_pct": 65.1,
-      "profit_factor": 1.006,
-      "resultado_r": 0.19,
-      "media_r": 0.001,
+      "operaciones": 199,
+      "aciertos_pct": 63.8,
+      "profit_factor": 1.058,
+      "resultado_r": 1.75,
+      "media_r": 0.009,
       "max_caida_r": -7.49
      },
      "anios_fuera_de_muestra": 9.7,
@@ -90694,7 +91014,7 @@
       "anios": true
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 161 operaciones, profit factor 1.13, +3.0 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.94 en 195 operaciones.",
+     "veredicto": "No sirve: fuera de muestra 161 operaciones, profit factor 1.13, +3.0 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 1.00 en 199 operaciones.",
      "oos": [
       [
        1491264000000,
@@ -91573,20 +91893,20 @@
      },
      "anios": 14.8,
      "clasica": {
-      "operaciones": 38,
-      "aciertos_pct": 44.7,
-      "profit_factor": 1.327,
-      "resultado_r": 4.7,
-      "media_r": 0.124,
+      "operaciones": 41,
+      "aciertos_pct": 41.5,
+      "profit_factor": 1.121,
+      "resultado_r": 2.12,
+      "media_r": 0.052,
       "max_caida_r": -8.0
      },
      "despues_de_publicada": {
       "desde": 2013,
-      "operaciones": 38,
-      "aciertos_pct": 44.7,
-      "profit_factor": 1.327,
-      "resultado_r": 4.7,
-      "media_r": 0.124,
+      "operaciones": 41,
+      "aciertos_pct": 41.5,
+      "profit_factor": 1.121,
+      "resultado_r": 2.12,
+      "media_r": 0.052,
       "max_caida_r": -8.0
      },
      "fuera_de_muestra": {
@@ -91598,11 +91918,11 @@
       "max_caida_r": -4.3
      },
      "clasica_sin_swap": {
-      "operaciones": 38,
-      "aciertos_pct": 47.4,
-      "profit_factor": 1.821,
-      "resultado_r": 10.56,
-      "media_r": 0.278,
+      "operaciones": 41,
+      "aciertos_pct": 43.9,
+      "profit_factor": 1.499,
+      "resultado_r": 7.96,
+      "media_r": 0.194,
       "max_caida_r": -6.36
      },
      "anios_fuera_de_muestra": 9.7,
@@ -92011,21 +92331,21 @@
      },
      "anios": 14.8,
      "clasica": {
-      "operaciones": 25,
-      "aciertos_pct": 24.0,
-      "profit_factor": 1.071,
-      "resultado_r": 0.75,
-      "media_r": 0.03,
-      "max_caida_r": -4.47
+      "operaciones": 27,
+      "aciertos_pct": 22.2,
+      "profit_factor": 0.974,
+      "resultado_r": -0.3,
+      "media_r": -0.011,
+      "max_caida_r": -4.81
      },
      "despues_de_publicada": {
       "desde": 2008,
-      "operaciones": 25,
-      "aciertos_pct": 24.0,
-      "profit_factor": 1.071,
-      "resultado_r": 0.75,
-      "media_r": 0.03,
-      "max_caida_r": -4.47
+      "operaciones": 27,
+      "aciertos_pct": 22.2,
+      "profit_factor": 0.974,
+      "resultado_r": -0.3,
+      "media_r": -0.011,
+      "max_caida_r": -4.81
      },
      "fuera_de_muestra": {
       "operaciones": 19,
@@ -92036,12 +92356,12 @@
       "max_caida_r": -3.5
      },
      "clasica_sin_swap": {
-      "operaciones": 25,
-      "aciertos_pct": 24.0,
-      "profit_factor": 1.619,
-      "resultado_r": 5.51,
-      "media_r": 0.22,
-      "max_caida_r": -3.62
+      "operaciones": 27,
+      "aciertos_pct": 22.2,
+      "profit_factor": 1.505,
+      "resultado_r": 4.84,
+      "media_r": 0.179,
+      "max_caida_r": -4.03
      },
      "anios_fuera_de_muestra": 9.7,
      "anual_pct_oos": 0.04,
@@ -92225,7 +92545,7 @@
       "anios": true
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 19 operaciones, profit factor 1.12, +0.8 R (se exige ≥ 10 y ≥ 1.3); con los parámetros del estudio da profit factor 1.07 en 25 operaciones.",
+     "veredicto": "No sirve: fuera de muestra 19 operaciones, profit factor 1.12, +0.8 R (se exige ≥ 10 y ≥ 1.3); con los parámetros del estudio da profit factor 0.97 en 27 operaciones.",
      "oos": [
       [
        1506729600000,
@@ -92385,12 +92705,12 @@
    "canasta": true,
    "diario": {
     "fuente": "Dukascopy",
-    "velas": 4463,
+    "velas": 4597,
     "desde": "2012-03-02",
-    "hasta": "2026-12-18"
+    "hasta": "2026-12-24"
    },
    "comprar_y_mantener": {
-    "anual_pct": 2.29,
+    "anual_pct": 2.35,
     "max_caida_pct": -50.4,
     "desde": "2012-03-02"
    }
@@ -92412,40 +92732,40 @@
      },
      "anios": 14.3,
      "clasica": {
-      "operaciones": 88,
-      "aciertos_pct": 26.1,
-      "profit_factor": 0.583,
-      "resultado_r": -25.72,
-      "media_r": -0.292,
-      "max_caida_r": -25.72
+      "operaciones": 89,
+      "aciertos_pct": 24.7,
+      "profit_factor": 0.554,
+      "resultado_r": -28.42,
+      "media_r": -0.319,
+      "max_caida_r": -28.42
      },
      "despues_de_publicada": {
       "desde": 1984,
-      "operaciones": 88,
-      "aciertos_pct": 26.1,
-      "profit_factor": 0.583,
-      "resultado_r": -25.72,
-      "media_r": -0.292,
-      "max_caida_r": -25.72
+      "operaciones": 89,
+      "aciertos_pct": 24.7,
+      "profit_factor": 0.554,
+      "resultado_r": -28.42,
+      "media_r": -0.319,
+      "max_caida_r": -28.42
      },
      "fuera_de_muestra": {
-      "operaciones": 35,
-      "aciertos_pct": 25.7,
-      "profit_factor": 0.473,
-      "resultado_r": -12.41,
-      "media_r": -0.355,
-      "max_caida_r": -13.02
+      "operaciones": 37,
+      "aciertos_pct": 21.6,
+      "profit_factor": 0.408,
+      "resultado_r": -15.57,
+      "media_r": -0.421,
+      "max_caida_r": -16.18
      },
      "clasica_sin_swap": {
-      "operaciones": 88,
-      "aciertos_pct": 28.4,
-      "profit_factor": 0.637,
-      "resultado_r": -21.85,
-      "media_r": -0.248,
-      "max_caida_r": -21.85
+      "operaciones": 89,
+      "aciertos_pct": 27.0,
+      "profit_factor": 0.606,
+      "resultado_r": -24.52,
+      "media_r": -0.275,
+      "max_caida_r": -24.52
      },
      "anios_fuera_de_muestra": 9.2,
-     "anual_pct_oos": -0.67,
+     "anual_pct_oos": -0.84,
      "parametros_vivo": {
       "canal": 55,
       "atr_mult": 3.0
@@ -92534,12 +92854,12 @@
       },
       {
        "anio": 2026,
-       "operaciones": 5,
-       "aciertos_pct": 20.0,
-       "profit_factor": 0.16,
-       "resultado_r": -2.17,
-       "media_r": -0.434,
-       "max_caida_r": -2.58
+       "operaciones": 7,
+       "aciertos_pct": 0.0,
+       "profit_factor": 0.0,
+       "resultado_r": -5.33,
+       "media_r": -0.761,
+       "max_caida_r": -5.33
       }
      ],
      "ventanas": [
@@ -92653,12 +92973,12 @@
         "canal": 55,
         "atr_mult": 3.0
        },
-       "operaciones": 4,
-       "aciertos_pct": 25.0,
-       "profit_factor": 0.266,
-       "resultado_r": -1.14,
-       "media_r": -0.285,
-       "max_caida_r": -1.55
+       "operaciones": 6,
+       "aciertos_pct": 0.0,
+       "profit_factor": 0.0,
+       "resultado_r": -4.28,
+       "media_r": -0.713,
+       "max_caida_r": -4.28
       },
       {
        "desde": "2026-10",
@@ -92669,9 +92989,9 @@
        "operaciones": 1,
        "aciertos_pct": 0.0,
        "profit_factor": 0.0,
-       "resultado_r": -1.03,
-       "media_r": -1.029,
-       "max_caida_r": -1.03
+       "resultado_r": -1.05,
+       "media_r": -1.049,
+       "max_caida_r": -1.05
       }
      ],
      "pruebas": {
@@ -92680,7 +93000,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 35 operaciones, profit factor 0.47, -12.4 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.58 en 88 operaciones; solo 2 de 10 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 37 operaciones, profit factor 0.41, -15.6 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.55 en 89 operaciones; solo 2 de 10 años en positivo.",
      "oos": [
       [
        1510272000000,
@@ -92834,28 +93154,38 @@
       ],
       [
        1767225600000,
+       1768996800000,
+       -1.02
+      ],
+      [
+       1771977600000,
        1773014400000,
-       0.413
+       -0.74
       ],
       [
        1775692800000,
        1777852800000,
-       -0.237
+       -0.223
       ],
       [
        1780012800000,
        1783641600000,
-       -0.818
+       -0.811
       ],
       [
        1785196800000,
        1787788800000,
-       -0.498
+       -0.497
       ],
       [
-       1791936000000,
-       1792497600000,
-       -1.029
+       1790121600000,
+       1792627200000,
+       -0.99
+      ],
+      [
+       1795132800000,
+       1797940800000,
+       -1.049
       ]
      ],
      "ultimos": [
@@ -92864,9 +93194,9 @@
        "t_out": 1781265600000,
        "lado": 1,
        "entrada": 3.2849,
-       "stop": 3.0404,
-       "salida": 3.0404,
-       "r": -1.051,
+       "stop": 3.0382,
+       "salida": 3.0382,
+       "r": -1.0505,
        "motivo": "stop",
        "noches": 14
       },
@@ -92875,31 +93205,31 @@
        "t_out": 1787788800000,
        "lado": -1,
        "entrada": 2.7674,
-       "stop": 2.9677,
+       "stop": 2.9678,
        "salida": 2.9049,
-       "r": -0.7466,
+       "r": -0.746,
        "motivo": "cierre sobre el máximo de 20 días",
        "noches": 30
       },
       {
-       "t_in": 1791936000000,
-       "t_out": 1792152000000,
+       "t_in": 1790121600000,
+       "t_out": 1792584000000,
        "lado": 1,
-       "entrada": 3.3133,
-       "stop": 3.1096,
-       "salida": 3.1096,
-       "r": -1.035,
+       "entrada": 3.0291,
+       "stop": 2.8471,
+       "salida": 2.8471,
+       "r": -1.095,
        "motivo": "stop",
-       "noches": 2
+       "noches": 28
       },
       {
        "t_in": 1795132800000,
        "t_out": 1796040000000,
        "lado": 1,
        "entrada": 3.6624,
-       "stop": 3.3575,
-       "salida": 3.3575,
-       "r": -1.039,
+       "stop": 3.3533,
+       "salida": 3.3533,
+       "r": -1.0385,
        "motivo": "stop",
        "noches": 10
       },
@@ -92908,9 +93238,9 @@
        "t_out": 1797508800000,
        "lado": 1,
        "entrada": 4.0132,
-       "stop": 3.6737,
-       "salida": 3.6737,
-       "r": -1.0319,
+       "stop": 3.672,
+       "salida": 3.672,
+       "r": -1.0317,
        "motivo": "stop",
        "noches": 6
       }
@@ -92928,40 +93258,40 @@
      },
      "anios": 14.3,
      "clasica": {
-      "operaciones": 196,
-      "aciertos_pct": 62.8,
-      "profit_factor": 1.04,
-      "resultado_r": 1.13,
-      "media_r": 0.006,
-      "max_caida_r": -7.04
+      "operaciones": 198,
+      "aciertos_pct": 63.6,
+      "profit_factor": 1.095,
+      "resultado_r": 2.64,
+      "media_r": 0.013,
+      "max_caida_r": -6.16
      },
      "despues_de_publicada": {
       "desde": 2009,
-      "operaciones": 196,
-      "aciertos_pct": 62.8,
-      "profit_factor": 1.04,
-      "resultado_r": 1.13,
-      "media_r": 0.006,
-      "max_caida_r": -7.04
+      "operaciones": 198,
+      "aciertos_pct": 63.6,
+      "profit_factor": 1.095,
+      "resultado_r": 2.64,
+      "media_r": 0.013,
+      "max_caida_r": -6.16
      },
      "fuera_de_muestra": {
       "operaciones": 87,
-      "aciertos_pct": 62.1,
-      "profit_factor": 1.065,
-      "resultado_r": 0.82,
-      "media_r": 0.009,
+      "aciertos_pct": 63.2,
+      "profit_factor": 1.149,
+      "resultado_r": 1.81,
+      "media_r": 0.021,
       "max_caida_r": -4.59
      },
      "clasica_sin_swap": {
-      "operaciones": 196,
-      "aciertos_pct": 62.8,
-      "profit_factor": 1.07,
-      "resultado_r": 1.97,
-      "media_r": 0.01,
-      "max_caida_r": -6.78
+      "operaciones": 198,
+      "aciertos_pct": 63.6,
+      "profit_factor": 1.126,
+      "resultado_r": 3.46,
+      "media_r": 0.017,
+      "max_caida_r": -6.02
      },
      "anios_fuera_de_muestra": 9.2,
-     "anual_pct_oos": 0.04,
+     "anual_pct_oos": 0.1,
      "parametros_vivo": {
       "umbral": 5,
       "lados": "ambos"
@@ -93051,11 +93381,11 @@
       {
        "anio": 2026,
        "operaciones": 1,
-       "aciertos_pct": 0.0,
-       "profit_factor": 0.0,
-       "resultado_r": -0.52,
-       "media_r": -0.522,
-       "max_caida_r": -0.52
+       "aciertos_pct": 100.0,
+       "profit_factor": 9.99,
+       "resultado_r": 0.47,
+       "media_r": 0.473,
+       "max_caida_r": 0.0
       }
      ],
      "ventanas": [
@@ -93183,11 +93513,11 @@
         "lados": "ambos"
        },
        "operaciones": 1,
-       "aciertos_pct": 0.0,
-       "profit_factor": 0.0,
-       "resultado_r": -0.52,
-       "media_r": -0.522,
-       "max_caida_r": -0.52
+       "aciertos_pct": 100.0,
+       "profit_factor": 9.99,
+       "resultado_r": 0.47,
+       "media_r": 0.473,
+       "max_caida_r": 0.0
       }
      ],
      "pruebas": {
@@ -93196,7 +93526,7 @@
       "anios": true
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 87 operaciones, profit factor 1.06, +0.8 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 1.04 en 196 operaciones.",
+     "veredicto": "No sirve: fuera de muestra 87 operaciones, profit factor 1.15, +1.8 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 1.09 en 198 operaciones.",
      "oos": [
       [
        1507852800000,
@@ -93629,54 +93959,43 @@
        0.021
       ],
       [
-       1790985600000,
-       1791763200000,
-       -0.522
+       1792540800000,
+       1792713600000,
+       0.473
       ]
      ],
      "ultimos": [
       {
-       "t_in": 1786406400000,
-       "t_out": 1786665600000,
+       "t_in": 1788393600000,
+       "t_out": 1788480000000,
        "lado": -1,
-       "entrada": 2.7673,
-       "stop": 3.0455,
-       "salida": 2.7299,
-       "r": 0.1133,
+       "entrada": 3.0012,
+       "stop": 3.2705,
+       "salida": 2.9219,
+       "r": 0.2727,
        "motivo": "volvió a la media de 5 días",
-       "noches": 3
+       "noches": 1
       },
       {
-       "t_in": 1787702400000,
-       "t_out": 1788134400000,
+       "t_in": 1789516800000,
+       "t_out": 1789689600000,
        "lado": -1,
-       "entrada": 2.8452,
-       "stop": 3.1083,
-       "salida": 2.8493,
-       "r": -0.0403,
+       "entrada": 2.9389,
+       "stop": 3.1997,
+       "salida": 2.86,
+       "r": 0.2796,
        "motivo": "volvió a la media de 5 días",
-       "noches": 5
-      },
-      {
-       "t_in": 1790985600000,
-       "t_out": 1791763200000,
-       "lado": -1,
-       "entrada": 3.0324,
-       "stop": 3.3061,
-       "salida": 3.1673,
-       "r": -0.5218,
-       "motivo": "volvió a la media de 5 días",
-       "noches": 9
+       "noches": 2
       },
       {
        "t_in": 1792368000000,
-       "t_out": 1792670400000,
+       "t_out": 1792713600000,
        "lado": 1,
        "entrada": 3.0443,
-       "stop": 2.7217,
-       "salida": 2.7217,
-       "r": -1.0229,
-       "motivo": "stop",
+       "stop": 2.6953,
+       "salida": 3.1492,
+       "r": 0.2794,
+       "motivo": "volvió a la media de 5 días",
        "noches": 4
       },
       {
@@ -93684,11 +94003,22 @@
        "t_out": 1796169600000,
        "lado": 1,
        "entrada": 3.4254,
-       "stop": 2.9596,
+       "stop": 2.9554,
        "salida": 3.5112,
-       "r": 0.1684,
+       "r": 0.1669,
        "motivo": "volvió a la media de 5 días",
        "noches": 2
+      },
+      {
+       "t_in": 1797552000000,
+       "t_out": 1798113600000,
+       "lado": 1,
+       "entrada": 3.6193,
+       "stop": 3.0757,
+       "salida": 3.0757,
+       "r": -1.018,
+       "motivo": "stop",
+       "noches": 6
       }
      ]
     },
@@ -93705,21 +94035,21 @@
      },
      "anios": 14.3,
      "clasica": {
-      "operaciones": 46,
-      "aciertos_pct": 39.1,
-      "profit_factor": 0.743,
-      "resultado_r": -4.32,
-      "media_r": -0.094,
-      "max_caida_r": -8.41
+      "operaciones": 48,
+      "aciertos_pct": 35.4,
+      "profit_factor": 0.639,
+      "resultado_r": -6.91,
+      "media_r": -0.144,
+      "max_caida_r": -10.99
      },
      "despues_de_publicada": {
       "desde": 2013,
-      "operaciones": 46,
-      "aciertos_pct": 39.1,
-      "profit_factor": 0.743,
-      "resultado_r": -4.32,
-      "media_r": -0.094,
-      "max_caida_r": -8.41
+      "operaciones": 48,
+      "aciertos_pct": 35.4,
+      "profit_factor": 0.639,
+      "resultado_r": -6.91,
+      "media_r": -0.144,
+      "max_caida_r": -10.99
      },
      "fuera_de_muestra": {
       "operaciones": 27,
@@ -93730,12 +94060,12 @@
       "max_caida_r": -5.46
      },
      "clasica_sin_swap": {
-      "operaciones": 46,
-      "aciertos_pct": 45.7,
-      "profit_factor": 0.886,
-      "resultado_r": -1.83,
-      "media_r": -0.04,
-      "max_caida_r": -8.0
+      "operaciones": 48,
+      "aciertos_pct": 41.7,
+      "profit_factor": 0.759,
+      "resultado_r": -4.41,
+      "media_r": -0.092,
+      "max_caida_r": -10.58
      },
      "anios_fuera_de_muestra": 9.2,
      "anual_pct_oos": -0.2,
@@ -93930,7 +94260,7 @@
       "anios": true
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 27 operaciones, profit factor 0.68, -3.6 R (se exige ≥ 10 y ≥ 1.3); con los parámetros del estudio da profit factor 0.74 en 46 operaciones.",
+     "veredicto": "No sirve: fuera de muestra 27 operaciones, profit factor 0.68, -3.6 R (se exige ≥ 10 y ≥ 1.3); con los parámetros del estudio da profit factor 0.64 en 48 operaciones.",
      "oos": [
       [
        1509494400000,
@@ -94065,64 +94395,64 @@
       [
        1780272000000,
        1785283200000,
-       -1.055
+       -1.054
       ]
      ],
      "ultimos": [
       {
-       "t_in": 1746057600000,
-       "t_out": 1765929600000,
+       "t_in": 1769817600000,
+       "t_out": 1772236800000,
        "lado": 1,
-       "entrada": 3.3462,
-       "stop": 2.367,
-       "salida": 3.8954,
-       "r": 0.4468,
-       "motivo": "stop de protección",
-       "noches": 230
+       "entrada": 4.4114,
+       "stop": 2.5432,
+       "salida": 2.8524,
+       "r": -0.848,
+       "motivo": "cambió la señal de fin de mes",
+       "noches": 28
       },
       {
-       "t_in": 1767225600000,
+       "t_in": 1772236800000,
        "t_out": 1780099200000,
        "lado": -1,
-       "entrada": 3.7064,
-       "stop": 4.8205,
-       "salida": 3.3321,
-       "r": 0.289,
+       "entrada": 2.8524,
+       "stop": 4.0296,
+       "salida": 3.351,
+       "r": -0.4462,
        "motivo": "stop de protección",
-       "noches": 149
+       "noches": 91
       },
       {
        "t_in": 1780272000000,
        "t_out": 1785283200000,
        "lado": 1,
        "entrada": 3.3371,
-       "stop": 2.7364,
-       "salida": 2.7364,
-       "r": -1.0546,
+       "stop": 2.7314,
+       "salida": 2.7314,
+       "r": -1.0541,
        "motivo": "stop de protección",
        "noches": 58
       },
       {
        "t_in": 1785542400000,
-       "t_out": 1791504000000,
+       "t_out": 1790294400000,
        "lado": -1,
        "entrada": 2.7863,
-       "stop": 3.2795,
-       "salida": 3.2795,
-       "r": -1.0426,
+       "stop": 3.2798,
+       "salida": 3.2798,
+       "r": -1.0361,
        "motivo": "stop de protección",
-       "noches": 69
+       "noches": 55
       },
       {
-       "t_in": 1793404800000,
+       "t_in": 1790812800000,
        "t_out": 1795132800000,
        "lado": -1,
-       "entrada": 2.8774,
-       "stop": 3.5005,
-       "salida": 3.5005,
-       "r": -1.0163,
+       "entrada": 2.9963,
+       "stop": 3.5375,
+       "salida": 3.5256,
+       "r": -1.0111,
        "motivo": "stop de protección",
-       "noches": 20
+       "noches": 50
       }
      ]
     },
@@ -94138,40 +94468,40 @@
      },
      "anios": 14.3,
      "clasica": {
-      "operaciones": 25,
-      "aciertos_pct": 44.0,
-      "profit_factor": 0.887,
-      "resultado_r": -1.12,
-      "media_r": -0.045,
-      "max_caida_r": -3.41
+      "operaciones": 26,
+      "aciertos_pct": 42.3,
+      "profit_factor": 0.865,
+      "resultado_r": -1.37,
+      "media_r": -0.053,
+      "max_caida_r": -3.66
      },
      "despues_de_publicada": {
       "desde": 2008,
-      "operaciones": 25,
-      "aciertos_pct": 44.0,
-      "profit_factor": 0.887,
-      "resultado_r": -1.12,
-      "media_r": -0.045,
-      "max_caida_r": -3.41
+      "operaciones": 26,
+      "aciertos_pct": 42.3,
+      "profit_factor": 0.865,
+      "resultado_r": -1.37,
+      "media_r": -0.053,
+      "max_caida_r": -3.66
      },
      "fuera_de_muestra": {
-      "operaciones": 19,
-      "aciertos_pct": 36.8,
-      "profit_factor": 0.639,
-      "resultado_r": -2.97,
-      "media_r": -0.156,
-      "max_caida_r": -3.92
+      "operaciones": 20,
+      "aciertos_pct": 35.0,
+      "profit_factor": 0.62,
+      "resultado_r": -3.22,
+      "media_r": -0.161,
+      "max_caida_r": -4.17
      },
      "clasica_sin_swap": {
-      "operaciones": 25,
-      "aciertos_pct": 44.0,
-      "profit_factor": 1.048,
-      "resultado_r": 0.46,
-      "media_r": 0.018,
-      "max_caida_r": -3.02
+      "operaciones": 26,
+      "aciertos_pct": 42.3,
+      "profit_factor": 1.024,
+      "resultado_r": 0.23,
+      "media_r": 0.009,
+      "max_caida_r": -3.25
      },
      "anios_fuera_de_muestra": 9.2,
-     "anual_pct_oos": -0.16,
+     "anual_pct_oos": -0.17,
      "parametros_vivo": {
       "media": 210,
       "atr_mult": 5.0
@@ -94206,12 +94536,12 @@
       },
       {
        "anio": 2025,
-       "operaciones": 2,
+       "operaciones": 3,
        "aciertos_pct": 0.0,
        "profit_factor": 0.0,
-       "resultado_r": -1.08,
-       "media_r": -0.538,
-       "max_caida_r": -1.08
+       "resultado_r": -1.33,
+       "media_r": -0.443,
+       "max_caida_r": -1.33
       }
      ],
      "ventanas": [
@@ -94338,12 +94668,12 @@
         "media": 210,
         "atr_mult": 5.0
        },
-       "operaciones": 0,
+       "operaciones": 1,
        "aciertos_pct": 0.0,
        "profit_factor": 0.0,
-       "resultado_r": 0,
-       "media_r": 0.0,
-       "max_caida_r": 0.0
+       "resultado_r": -0.25,
+       "media_r": -0.253,
+       "max_caida_r": -0.25
       }
      ],
      "pruebas": {
@@ -94352,7 +94682,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 19 operaciones, profit factor 0.64, -3.0 R (se exige ≥ 10 y ≥ 1.3); con los parámetros del estudio da profit factor 0.89 en 25 operaciones; solo 1 de 4 bloques de 3 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 20 operaciones, profit factor 0.62, -3.2 R (se exige ≥ 10 y ≥ 1.3); con los parámetros del estudio da profit factor 0.86 en 26 operaciones; solo 1 de 4 bloques de 3 años en positivo.",
      "oos": [
       [
        1512086400000,
@@ -94448,20 +94778,14 @@
        1767225600000,
        1772236800000,
        -0.799
+      ],
+      [
+       1790812800000,
+       1793404800000,
+       -0.253
       ]
      ],
      "ultimos": [
-      {
-       "t_in": 1727740800000,
-       "t_out": 1729296000000,
-       "lado": 1,
-       "entrada": 2.8911,
-       "stop": 2.2929,
-       "salida": 2.2929,
-       "r": -1.021,
-       "motivo": "stop de protección",
-       "noches": 18
-      },
       {
        "t_in": 1730419200000,
        "t_out": 1745280000000,
@@ -94505,6 +94829,17 @@
        "r": -0.7992,
        "motivo": "cambió la señal de fin de mes",
        "noches": 58
+      },
+      {
+       "t_in": 1790812800000,
+       "t_out": 1793404800000,
+       "lado": 1,
+       "entrada": 2.9963,
+       "stop": 2.4551,
+       "salida": 2.8774,
+       "r": -0.2528,
+       "motivo": "cambió la señal de fin de mes",
+       "noches": 30
       }
      ]
     }
@@ -94512,12 +94847,12 @@
    "canasta": true,
    "diario": {
     "fuente": "Dukascopy",
-    "velas": 4386,
+    "velas": 4443,
     "desde": "2012-09-02",
-    "hasta": "2026-12-18"
+    "hasta": "2026-12-24"
    },
    "comprar_y_mantener": {
-    "anual_pct": 1.7,
+    "anual_pct": 0.76,
     "max_caida_pct": -84.3,
     "desde": "2012-09-02"
    }
@@ -94539,40 +94874,40 @@
      },
      "anios": 9.0,
      "clasica": {
-      "operaciones": 38,
-      "aciertos_pct": 28.9,
-      "profit_factor": 0.965,
-      "resultado_r": -0.95,
-      "media_r": -0.025,
-      "max_caida_r": -11.29
+      "operaciones": 37,
+      "aciertos_pct": 27.0,
+      "profit_factor": 0.993,
+      "resultado_r": -0.2,
+      "media_r": -0.005,
+      "max_caida_r": -10.16
      },
      "despues_de_publicada": {
       "desde": 1984,
-      "operaciones": 38,
-      "aciertos_pct": 28.9,
-      "profit_factor": 0.965,
-      "resultado_r": -0.95,
-      "media_r": -0.025,
-      "max_caida_r": -11.29
+      "operaciones": 37,
+      "aciertos_pct": 27.0,
+      "profit_factor": 0.993,
+      "resultado_r": -0.2,
+      "media_r": -0.005,
+      "max_caida_r": -10.16
      },
      "fuera_de_muestra": {
-      "operaciones": 18,
-      "aciertos_pct": 33.3,
-      "profit_factor": 0.432,
-      "resultado_r": -6.02,
-      "media_r": -0.334,
-      "max_caida_r": -8.89
+      "operaciones": 16,
+      "aciertos_pct": 31.2,
+      "profit_factor": 0.617,
+      "resultado_r": -3.6,
+      "media_r": -0.225,
+      "max_caida_r": -7.68
      },
      "clasica_sin_swap": {
-      "operaciones": 38,
-      "aciertos_pct": 31.6,
-      "profit_factor": 1.375,
-      "resultado_r": 8.75,
-      "media_r": 0.23,
-      "max_caida_r": -8.14
+      "operaciones": 37,
+      "aciertos_pct": 29.7,
+      "profit_factor": 1.422,
+      "resultado_r": 9.86,
+      "media_r": 0.267,
+      "max_caida_r": -7.18
      },
      "anios_fuera_de_muestra": 4.0,
-     "anual_pct_oos": -0.76,
+     "anual_pct_oos": -0.45,
      "parametros_vivo": {
       "canal": 55,
       "atr_mult": 2.0
@@ -94582,9 +94917,9 @@
        "anio": 2023,
        "operaciones": 3,
        "aciertos_pct": 66.7,
-       "profit_factor": 3.407,
-       "resultado_r": 2.51,
-       "media_r": 0.835,
+       "profit_factor": 2.951,
+       "resultado_r": 2.03,
+       "media_r": 0.677,
        "max_caida_r": -1.04
       },
       {
@@ -94592,7 +94927,7 @@
        "operaciones": 6,
        "aciertos_pct": 33.3,
        "profit_factor": 0.226,
-       "resultado_r": -2.32,
+       "resultado_r": -2.31,
        "media_r": -0.386,
        "max_caida_r": -2.44
       },
@@ -94601,18 +94936,18 @@
        "operaciones": 5,
        "aciertos_pct": 0.0,
        "profit_factor": 0.0,
-       "resultado_r": -4.17,
-       "media_r": -0.835,
-       "max_caida_r": -4.17
+       "resultado_r": -4.3,
+       "media_r": -0.861,
+       "max_caida_r": -4.3
       },
       {
        "anio": 2026,
-       "operaciones": 4,
+       "operaciones": 2,
        "aciertos_pct": 50.0,
-       "profit_factor": 0.15,
-       "resultado_r": -2.04,
-       "media_r": -0.509,
-       "max_caida_r": -2.4
+       "profit_factor": 1.923,
+       "resultado_r": 0.98,
+       "media_r": 0.491,
+       "max_caida_r": -1.06
       }
      ],
      "ventanas": [
@@ -94624,9 +94959,9 @@
        },
        "operaciones": 3,
        "aciertos_pct": 66.7,
-       "profit_factor": 3.407,
-       "resultado_r": 2.51,
-       "media_r": 0.835,
+       "profit_factor": 2.951,
+       "resultado_r": 2.03,
+       "media_r": 0.677,
        "max_caida_r": -1.04
       },
       {
@@ -94638,7 +94973,7 @@
        "operaciones": 6,
        "aciertos_pct": 33.3,
        "profit_factor": 0.226,
-       "resultado_r": -2.32,
+       "resultado_r": -2.31,
        "media_r": -0.386,
        "max_caida_r": -2.44
       },
@@ -94651,9 +94986,9 @@
        "operaciones": 5,
        "aciertos_pct": 0.0,
        "profit_factor": 0.0,
-       "resultado_r": -4.17,
-       "media_r": -0.835,
-       "max_caida_r": -4.17
+       "resultado_r": -4.3,
+       "media_r": -0.861,
+       "max_caida_r": -4.3
       },
       {
        "desde": "2026-01",
@@ -94661,21 +94996,21 @@
         "canal": 55,
         "atr_mult": 2.0
        },
-       "operaciones": 4,
+       "operaciones": 2,
        "aciertos_pct": 50.0,
-       "profit_factor": 0.15,
-       "resultado_r": -2.04,
-       "media_r": -0.509,
-       "max_caida_r": -2.4
+       "profit_factor": 1.923,
+       "resultado_r": 0.98,
+       "media_r": 0.491,
+       "max_caida_r": -1.06
       }
      ],
      "pruebas": {
       "fuera_de_muestra": false,
       "clasica": false,
-      "anios": false
+      "anios": true
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 18 operaciones, profit factor 0.43, -6.0 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.96 en 38 operaciones; solo 1 de 4 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 16 operaciones, profit factor 0.62, -3.6 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.99 en 37 operaciones.",
      "oos": [
       [
        1677024000000,
@@ -94688,14 +95023,14 @@
        2.898
       ],
       [
-       1701302400000,
+       1701820800000,
        1705449600000,
-       0.648
+       0.174
       ],
       [
        1707868800000,
        1709683200000,
-       -0.817
+       -0.816
       ],
       [
        1712793600000,
@@ -94744,85 +95079,75 @@
       ],
       [
        1764979200000,
-       1768435200000,
-       -0.52
+       1770768000000,
+       -0.649
       ],
       [
-       1768953600000,
-       1769169600000,
-       -1.043
-      ],
-      [
-       1770940800000,
-       1772798400000,
-       -1.352
+       1772236800000,
+       1772452800000,
+       -1.065
       ],
       [
        1773446400000,
-       1781481600000,
-       0.071
-      ],
-      [
-       1785715200000,
-       1792713600000,
-       0.288
+       1793923200000,
+       2.048
       ]
      ],
      "ultimos": [
       {
+       "t_in": 1747872000000,
+       "t_out": 1749038400000,
+       "lado": -1,
+       "entrada": 110.551,
+       "stop": 113.1557,
+       "salida": 113.1557,
+       "r": -1.0485,
+       "motivo": "stop",
+       "noches": 14
+      },
+      {
+       "t_in": 1757116800000,
+       "t_out": 1762387200000,
+       "lado": 1,
+       "entrada": 116.589,
+       "stop": 114.8506,
+       "salida": 116.429,
+       "r": -0.9018,
+       "motivo": "cierre bajo el mínimo de 20 días",
+       "noches": 61
+      },
+      {
        "t_in": 1764979200000,
-       "t_out": 1768435200000,
+       "t_out": 1770768000000,
        "lado": -1,
        "entrada": 115.583,
        "stop": 116.9658,
-       "salida": 116.365,
-       "r": -0.7801,
+       "salida": 116.462,
+       "r": -0.9739,
        "motivo": "cierre sobre el máximo de 20 días",
-       "noches": 40
+       "noches": 67
       },
       {
-       "t_in": 1768953600000,
-       "t_out": 1769169600000,
-       "lado": -1,
-       "entrada": 114.277,
-       "stop": 115.5564,
-       "salida": 115.5564,
-       "r": -1.0433,
+       "t_in": 1772236800000,
+       "t_out": 1772452800000,
+       "lado": 1,
+       "entrada": 118.649,
+       "stop": 117.2621,
+       "salida": 117.2621,
+       "r": -1.0649,
        "motivo": "stop",
        "noches": 2
       },
       {
-       "t_in": 1770940800000,
-       "t_out": 1772798400000,
-       "lado": 1,
-       "entrada": 117.274,
-       "stop": 115.7448,
-       "salida": 115.7448,
-       "r": -1.3523,
-       "motivo": "stop",
-       "noches": 22
-      },
-      {
        "t_in": 1773446400000,
-       "t_out": 1781481600000,
+       "t_out": 1793923200000,
        "lado": -1,
        "entrada": 113.739,
-       "stop": 115.4917,
-       "salida": 112.992,
-       "r": 0.0712,
+       "stop": 115.483,
+       "salida": 108.648,
+       "r": 2.0478,
        "motivo": "cierre sobre el máximo de 20 días",
-       "noches": 93
-      },
-      {
-       "t_in": 1785715200000,
-       "t_out": 1792713600000,
-       "lado": -1,
-       "entrada": 108.805,
-       "stop": 110.6852,
-       "salida": 107.739,
-       "r": 0.2884,
-       "motivo": "cierre sobre el máximo de 20 días",
-       "noches": 81
+       "noches": 237
       }
      ]
     },
@@ -94838,40 +95163,40 @@
      },
      "anios": 9.0,
      "clasica": {
-      "operaciones": 103,
-      "aciertos_pct": 57.3,
-      "profit_factor": 0.731,
-      "resultado_r": -4.87,
-      "media_r": -0.047,
-      "max_caida_r": -7.69
+      "operaciones": 99,
+      "aciertos_pct": 55.6,
+      "profit_factor": 0.592,
+      "resultado_r": -7.93,
+      "media_r": -0.08,
+      "max_caida_r": -8.39
      },
      "despues_de_publicada": {
       "desde": 2009,
-      "operaciones": 103,
-      "aciertos_pct": 57.3,
-      "profit_factor": 0.731,
-      "resultado_r": -4.87,
-      "media_r": -0.047,
-      "max_caida_r": -7.69
+      "operaciones": 99,
+      "aciertos_pct": 55.6,
+      "profit_factor": 0.592,
+      "resultado_r": -7.93,
+      "media_r": -0.08,
+      "max_caida_r": -8.39
      },
      "fuera_de_muestra": {
-      "operaciones": 31,
-      "aciertos_pct": 54.8,
-      "profit_factor": 0.873,
-      "resultado_r": -0.55,
-      "media_r": -0.018,
-      "max_caida_r": -2.19
+      "operaciones": 27,
+      "aciertos_pct": 51.9,
+      "profit_factor": 0.603,
+      "resultado_r": -1.77,
+      "media_r": -0.066,
+      "max_caida_r": -2.66
      },
      "clasica_sin_swap": {
-      "operaciones": 103,
-      "aciertos_pct": 58.3,
-      "profit_factor": 0.828,
-      "resultado_r": -2.9,
-      "media_r": -0.028,
-      "max_caida_r": -6.71
+      "operaciones": 99,
+      "aciertos_pct": 56.6,
+      "profit_factor": 0.667,
+      "resultado_r": -6.07,
+      "media_r": -0.061,
+      "max_caida_r": -7.49
      },
      "anios_fuera_de_muestra": 4.0,
-     "anual_pct_oos": -0.07,
+     "anual_pct_oos": -0.22,
      "parametros_vivo": {
       "umbral": 5,
       "lados": "ambos"
@@ -94879,21 +95204,21 @@
      "por_bloque": [
       {
        "anio": 2023,
-       "operaciones": 8,
-       "aciertos_pct": 50.0,
-       "profit_factor": 0.358,
-       "resultado_r": -1.24,
-       "media_r": -0.155,
-       "max_caida_r": -1.46
+       "operaciones": 7,
+       "aciertos_pct": 28.6,
+       "profit_factor": 0.104,
+       "resultado_r": -2.15,
+       "media_r": -0.307,
+       "max_caida_r": -2.34
       },
       {
        "anio": 2024,
-       "operaciones": 8,
-       "aciertos_pct": 37.5,
-       "profit_factor": 0.372,
-       "resultado_r": -0.76,
-       "media_r": -0.095,
-       "max_caida_r": -0.96
+       "operaciones": 7,
+       "aciertos_pct": 57.1,
+       "profit_factor": 0.659,
+       "resultado_r": -0.32,
+       "media_r": -0.046,
+       "max_caida_r": -0.94
       },
       {
        "anio": 2025,
@@ -94906,12 +95231,12 @@
       },
       {
        "anio": 2026,
-       "operaciones": 6,
-       "aciertos_pct": 83.3,
-       "profit_factor": 3.229,
-       "resultado_r": 0.98,
-       "media_r": 0.164,
-       "max_caida_r": -0.44
+       "operaciones": 4,
+       "aciertos_pct": 75.0,
+       "profit_factor": 1.562,
+       "resultado_r": 0.23,
+       "media_r": 0.056,
+       "max_caida_r": -0.4
       }
      ],
      "ventanas": [
@@ -94921,12 +95246,12 @@
         "umbral": 5,
         "lados": "ambos"
        },
-       "operaciones": 8,
-       "aciertos_pct": 50.0,
-       "profit_factor": 0.358,
-       "resultado_r": -1.24,
-       "media_r": -0.155,
-       "max_caida_r": -1.46
+       "operaciones": 7,
+       "aciertos_pct": 28.6,
+       "profit_factor": 0.104,
+       "resultado_r": -2.15,
+       "media_r": -0.307,
+       "max_caida_r": -2.34
       },
       {
        "desde": "2024-01",
@@ -94934,12 +95259,12 @@
         "umbral": 5,
         "lados": "ambos"
        },
-       "operaciones": 8,
-       "aciertos_pct": 37.5,
-       "profit_factor": 0.372,
-       "resultado_r": -0.76,
-       "media_r": -0.095,
-       "max_caida_r": -0.96
+       "operaciones": 7,
+       "aciertos_pct": 57.1,
+       "profit_factor": 0.659,
+       "resultado_r": -0.32,
+       "media_r": -0.046,
+       "max_caida_r": -0.94
       },
       {
        "desde": "2025-01",
@@ -94960,12 +95285,12 @@
         "umbral": 5,
         "lados": "ambos"
        },
-       "operaciones": 6,
-       "aciertos_pct": 83.3,
-       "profit_factor": 3.229,
-       "resultado_r": 0.98,
-       "media_r": 0.164,
-       "max_caida_r": -0.44
+       "operaciones": 4,
+       "aciertos_pct": 75.0,
+       "profit_factor": 1.562,
+       "resultado_r": 0.23,
+       "media_r": 0.056,
+       "max_caida_r": -0.4
       }
      ],
      "pruebas": {
@@ -94974,7 +95299,7 @@
       "anios": true
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 31 operaciones, profit factor 0.87, -0.6 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.73 en 103 operaciones.",
+     "veredicto": "No sirve: fuera de muestra 27 operaciones, profit factor 0.60, -1.8 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.59 en 99 operaciones.",
      "oos": [
       [
        1673049600000,
@@ -94997,39 +95322,29 @@
        -0.351
       ],
       [
-       1689292800000,
-       1689897600000,
-       0.128
-      ],
-      [
-       1693526400000,
-       1693612800000,
-       0.309
-      ],
-      [
        1699056000000,
        1699574400000,
-       0.067
+       0.061
       ],
       [
        1701302400000,
        1702080000000,
-       -0.479
+       -0.459
       ],
       [
-       1704672000000,
-       1704844800000,
-       0.197
+       1702512000000,
+       1703030400000,
+       -0.482
       ],
       [
-       1705449600000,
-       1705968000000,
-       -0.2
+       1706745600000,
+       1706918400000,
+       0.224
       ],
       [
-       1710460800000,
-       1710892800000,
-       -0.07
+       1711152000000,
+       1711411200000,
+       0.144
       ],
       [
        1715126400000,
@@ -95107,51 +95422,41 @@
        0.079
       ],
       [
-       1779753600000,
-       1779926400000,
-       0.227
-      ],
-      [
-       1782345600000,
-       1782864000000,
-       0.563
-      ],
-      [
        1791936000000,
        1792454400000,
-       -0.44
+       -0.402
       ],
       [
        1795219200000,
        1795824000000,
-       0.125
+       0.123
       ],
       [
        1797292800000,
        1797465600000,
-       0.429
+       0.426
       ]
      ],
      "ultimos": [
       {
-       "t_in": 1789689600000,
-       "t_out": 1790208000000,
+       "t_in": 1787702400000,
+       "t_out": 1787875200000,
        "lado": -1,
-       "entrada": 107.646,
-       "stop": 110.2573,
-       "salida": 105.881,
-       "r": 0.6469,
+       "entrada": 110.272,
+       "stop": 112.9688,
+       "salida": 109.464,
+       "r": 0.2798,
        "motivo": "volvió a la media de 5 días",
-       "noches": 6
+       "noches": 2
       },
       {
        "t_in": 1791936000000,
        "t_out": 1792454400000,
        "lado": -1,
        "entrada": 103.676,
-       "stop": 106.6137,
+       "stop": 106.8966,
        "salida": 104.897,
-       "r": -0.4405,
+       "r": -0.4018,
        "motivo": "volvió a la media de 5 días",
        "noches": 6
       },
@@ -95160,9 +95465,9 @@
        "t_out": 1793232000000,
        "lado": -1,
        "entrada": 107.739,
-       "stop": 110.95,
+       "stop": 111.1377,
        "salida": 107.087,
-       "r": 0.1794,
+       "r": 0.1695,
        "motivo": "volvió a la media de 5 días",
        "noches": 6
       },
@@ -95171,9 +95476,9 @@
        "t_out": 1795824000000,
        "lado": -1,
        "entrada": 106.426,
-       "stop": 109.2234,
+       "stop": 109.2782,
        "salida": 106.832,
-       "r": -0.1761,
+       "r": -0.1727,
        "motivo": "volvió a la media de 5 días",
        "noches": 8
       },
@@ -95182,9 +95487,9 @@
        "t_out": 1797465600000,
        "lado": -1,
        "entrada": 107.707,
-       "stop": 110.4821,
+       "stop": 110.5038,
        "salida": 107.21,
-       "r": 0.1518,
+       "r": 0.1506,
        "motivo": "volvió a la media de 5 días",
        "noches": 6
       }
@@ -95203,40 +95508,40 @@
      },
      "anios": 9.0,
      "clasica": {
-      "operaciones": 26,
-      "aciertos_pct": 30.8,
-      "profit_factor": 0.866,
-      "resultado_r": -1.71,
-      "media_r": -0.066,
-      "max_caida_r": -7.35
+      "operaciones": 22,
+      "aciertos_pct": 27.3,
+      "profit_factor": 0.75,
+      "resultado_r": -3.21,
+      "media_r": -0.146,
+      "max_caida_r": -7.23
      },
      "despues_de_publicada": {
       "desde": 2013,
-      "operaciones": 26,
-      "aciertos_pct": 30.8,
-      "profit_factor": 0.866,
-      "resultado_r": -1.71,
-      "media_r": -0.066,
-      "max_caida_r": -7.35
+      "operaciones": 22,
+      "aciertos_pct": 27.3,
+      "profit_factor": 0.75,
+      "resultado_r": -3.21,
+      "media_r": -0.146,
+      "max_caida_r": -7.23
      },
      "fuera_de_muestra": {
-      "operaciones": 17,
-      "aciertos_pct": 23.5,
-      "profit_factor": 0.333,
-      "resultado_r": -5.37,
-      "media_r": -0.316,
-      "max_caida_r": -7.08
+      "operaciones": 13,
+      "aciertos_pct": 15.4,
+      "profit_factor": 0.257,
+      "resultado_r": -6.07,
+      "media_r": -0.467,
+      "max_caida_r": -7.23
      },
      "clasica_sin_swap": {
-      "operaciones": 26,
-      "aciertos_pct": 34.6,
-      "profit_factor": 1.386,
-      "resultado_r": 3.95,
-      "media_r": 0.152,
-      "max_caida_r": -5.11
+      "operaciones": 22,
+      "aciertos_pct": 27.3,
+      "profit_factor": 1.163,
+      "resultado_r": 1.74,
+      "media_r": 0.079,
+      "max_caida_r": -5.6
      },
      "anios_fuera_de_muestra": 4.0,
-     "anual_pct_oos": -0.68,
+     "anual_pct_oos": -0.76,
      "parametros_vivo": {
       "meses": 12,
       "atr_mult": 5.0,
@@ -95245,21 +95550,21 @@
      "por_bloque": [
       {
        "anio": 2022,
-       "operaciones": 9,
-       "aciertos_pct": 22.2,
-       "profit_factor": 0.366,
-       "resultado_r": -2.97,
-       "media_r": -0.33,
-       "max_caida_r": -3.72
+       "operaciones": 7,
+       "aciertos_pct": 28.6,
+       "profit_factor": 0.675,
+       "resultado_r": -1.01,
+       "media_r": -0.145,
+       "max_caida_r": -2.17
       },
       {
        "anio": 2025,
-       "operaciones": 8,
-       "aciertos_pct": 25.0,
-       "profit_factor": 0.286,
-       "resultado_r": -2.4,
-       "media_r": -0.3,
-       "max_caida_r": -3.36
+       "operaciones": 6,
+       "aciertos_pct": 0.0,
+       "profit_factor": 0.0,
+       "resultado_r": -5.06,
+       "media_r": -0.843,
+       "max_caida_r": -5.06
       }
      ],
      "ventanas": [
@@ -95270,12 +95575,12 @@
         "atr_mult": 5.0,
         "lados": "ambos"
        },
-       "operaciones": 6,
-       "aciertos_pct": 33.3,
-       "profit_factor": 0.603,
-       "resultado_r": -1.13,
-       "media_r": -0.188,
-       "max_caida_r": -2.58
+       "operaciones": 4,
+       "aciertos_pct": 50.0,
+       "profit_factor": 1.65,
+       "resultado_r": 0.83,
+       "media_r": 0.207,
+       "max_caida_r": -1.02
       },
       {
        "desde": "2024-01",
@@ -95312,12 +95617,12 @@
         "atr_mult": 5.0,
         "lados": "ambos"
        },
-       "operaciones": 4,
-       "aciertos_pct": 50.0,
-       "profit_factor": 1.871,
-       "resultado_r": 0.45,
-       "media_r": 0.112,
-       "max_caida_r": -0.52
+       "operaciones": 2,
+       "aciertos_pct": 0.0,
+       "profit_factor": 0.0,
+       "resultado_r": -2.21,
+       "media_r": -1.105,
+       "max_caida_r": -2.21
       }
      ],
      "pruebas": {
@@ -95326,7 +95631,7 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 17 operaciones, profit factor 0.33, -5.4 R (se exige ≥ 10 y ≥ 1.3); con los parámetros del estudio da profit factor 0.87 en 26 operaciones; solo 0 de 2 bloques de 3 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 13 operaciones, profit factor 0.26, -6.1 R (se exige ≥ 10 y ≥ 1.3); con los parámetros del estudio da profit factor 0.75 en 22 operaciones; solo 0 de 2 bloques de 3 años en positivo.",
      "oos": [
       [
        1675209600000,
@@ -95335,28 +95640,18 @@
       ],
       [
        1680307200000,
-       1693526400000,
-       1.012
-      ],
-      [
-       1693526400000,
-       1695686400000,
-       -1.111
-      ],
-      [
-       1696032000000,
-       1700611200000,
-       -0.451
+       1701302400000,
+       1.413
       ],
       [
        1701388800000,
        1702598400000,
-       -1.02
+       -1.019
       ],
       [
        1703894400000,
        1717632000000,
-       0.701
+       0.692
       ],
       [
        1719792000000,
@@ -95395,26 +95690,38 @@
       ],
       [
        1767225600000,
-       1769817600000,
-       0.005
+       1772236800000,
+       -1.132
       ],
       [
-       1769817600000,
+       1772236800000,
        1773100800000,
-       -0.221
-      ],
-      [
-       1775001600000,
-       1777593600000,
-       -0.294
-      ],
-      [
-       1777593600000,
-       1792713600000,
-       0.959
+       -1.078
       ]
      ],
      "ultimos": [
+      {
+       "t_in": 1746057600000,
+       "t_out": 1757635200000,
+       "lado": -1,
+       "entrada": 116.366,
+       "stop": 123.5017,
+       "salida": 118.0593,
+       "r": -0.3632,
+       "motivo": "stop de protección",
+       "noches": 134
+      },
+      {
+       "t_in": 1759276800000,
+       "t_out": 1761955200000,
+       "lado": -1,
+       "entrada": 116.427,
+       "stop": 120.345,
+       "salida": 117.525,
+       "r": -0.3419,
+       "motivo": "cambió la señal de fin de mes",
+       "noches": 31
+      },
       {
        "t_in": 1761955200000,
        "t_out": 1767225600000,
@@ -95428,47 +95735,25 @@
       },
       {
        "t_in": 1767225600000,
-       "t_out": 1769817600000,
+       "t_out": 1772236800000,
        "lado": -1,
        "entrada": 115.241,
        "stop": 118.347,
-       "salida": 114.992,
-       "r": 0.0053,
-       "motivo": "cambió la señal de fin de mes",
-       "noches": 30
+       "salida": 118.347,
+       "r": -1.1318,
+       "motivo": "stop de protección",
+       "noches": 58
       },
       {
-       "t_in": 1769817600000,
+       "t_in": 1772236800000,
        "t_out": 1773100800000,
        "lado": 1,
-       "entrada": 114.992,
-       "stop": 111.6822,
-       "salida": 115.1415,
-       "r": -0.2211,
+       "entrada": 118.649,
+       "stop": 115.1819,
+       "salida": 115.1819,
+       "r": -1.0785,
        "motivo": "stop de protección",
-       "noches": 38
-      },
-      {
-       "t_in": 1775001600000,
-       "t_out": 1777593600000,
-       "lado": 1,
-       "entrada": 113.68,
-       "stop": 108.7637,
-       "salida": 112.931,
-       "r": -0.2941,
-       "motivo": "cambió la señal de fin de mes",
-       "noches": 30
-      },
-      {
-       "t_in": 1777593600000,
-       "t_out": 1792713600000,
-       "lado": -1,
-       "entrada": 112.931,
-       "stop": 117.321,
-       "salida": 107.5978,
-       "r": 0.9585,
-       "motivo": "stop de protección",
-       "noches": 175
+       "noches": 10
       }
      ]
     },
@@ -95486,38 +95771,38 @@
      "clasica": {
       "operaciones": 13,
       "aciertos_pct": 7.7,
-      "profit_factor": 0.116,
-      "resultado_r": -8.39,
-      "media_r": -0.645,
-      "max_caida_r": -8.39
+      "profit_factor": 0.126,
+      "resultado_r": -7.6,
+      "media_r": -0.584,
+      "max_caida_r": -7.6
      },
      "despues_de_publicada": {
       "desde": 2008,
       "operaciones": 13,
       "aciertos_pct": 7.7,
-      "profit_factor": 0.116,
-      "resultado_r": -8.39,
-      "media_r": -0.645,
-      "max_caida_r": -8.39
+      "profit_factor": 0.126,
+      "resultado_r": -7.6,
+      "media_r": -0.584,
+      "max_caida_r": -7.6
      },
      "fuera_de_muestra": {
-      "operaciones": 6,
+      "operaciones": 4,
       "aciertos_pct": 0.0,
       "profit_factor": 0.0,
-      "resultado_r": -5.51,
-      "media_r": -0.918,
-      "max_caida_r": -5.51
+      "resultado_r": -3.5,
+      "media_r": -0.875,
+      "max_caida_r": -3.5
      },
      "clasica_sin_swap": {
       "operaciones": 13,
       "aciertos_pct": 15.4,
-      "profit_factor": 0.348,
-      "resultado_r": -4.37,
-      "media_r": -0.336,
-      "max_caida_r": -5.76
+      "profit_factor": 0.384,
+      "resultado_r": -3.75,
+      "media_r": -0.288,
+      "max_caida_r": -4.4
      },
      "anios_fuera_de_muestra": 4.0,
-     "anual_pct_oos": -0.7,
+     "anual_pct_oos": -0.44,
      "parametros_vivo": {
       "media": 250,
       "atr_mult": 5.0
@@ -95525,12 +95810,12 @@
      "por_bloque": [
       {
        "anio": 2022,
-       "operaciones": 4,
+       "operaciones": 2,
        "aciertos_pct": 0.0,
        "profit_factor": 0.0,
-       "resultado_r": -3.59,
-       "media_r": -0.898,
-       "max_caida_r": -3.59
+       "resultado_r": -1.58,
+       "media_r": -0.792,
+       "max_caida_r": -1.58
       },
       {
        "anio": 2025,
@@ -95549,25 +95834,25 @@
         "media": 250,
         "atr_mult": 5.0
        },
-       "operaciones": 2,
+       "operaciones": 1,
        "aciertos_pct": 0.0,
        "profit_factor": 0.0,
-       "resultado_r": -2.09,
-       "media_r": -1.045,
-       "max_caida_r": -2.09
+       "resultado_r": -0.9,
+       "media_r": -0.896,
+       "max_caida_r": -0.9
       },
       {
        "desde": "2024-01",
        "parametros": {
-        "media": 150,
+        "media": 250,
         "atr_mult": 5.0
        },
-       "operaciones": 2,
+       "operaciones": 1,
        "aciertos_pct": 0.0,
        "profit_factor": 0.0,
-       "resultado_r": -1.5,
-       "media_r": -0.752,
-       "max_caida_r": -1.5
+       "resultado_r": -0.69,
+       "media_r": -0.688,
+       "max_caida_r": -0.69
       },
       {
        "desde": "2025-01",
@@ -95602,22 +95887,12 @@
       "anios": false
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 6 operaciones, profit factor 0.00, -5.5 R (se exige ≥ 10 y ≥ 1.3); con los parámetros del estudio da profit factor 0.12 en 13 operaciones; solo 0 de 2 bloques de 3 años en positivo.",
+     "veredicto": "No sirve: fuera de muestra 4 operaciones, profit factor 0.00, -3.5 R (se exige ≥ 10 y ≥ 1.3); con los parámetros del estudio da profit factor 0.13 en 13 operaciones; solo 0 de 2 bloques de 3 años en positivo.",
      "oos": [
       [
        1680307200000,
        1685145600000,
        -0.896
-      ],
-      [
-       1703894400000,
-       1707868800000,
-       -1.194
-      ],
-      [
-       1709251200000,
-       1712793600000,
-       -0.816
       ],
       [
        1722470400000,
@@ -95637,15 +95912,15 @@
      ],
      "ultimos": [
       {
-       "t_in": 1709251200000,
-       "t_out": 1712793600000,
+       "t_in": 1703894400000,
+       "t_out": 1706745600000,
        "lado": 1,
-       "entrada": 119.083,
-       "stop": 113.8309,
-       "salida": 115.7777,
-       "r": -0.8161,
-       "motivo": "stop de protección",
-       "noches": 41
+       "entrada": 124.457,
+       "stop": 118.4686,
+       "salida": 122.803,
+       "r": -0.4155,
+       "motivo": "cambió la señal de fin de mes",
+       "noches": 33
       },
       {
        "t_in": 1722470400000,
@@ -95685,9 +95960,9 @@
        "t_out": 1773100800000,
        "lado": 1,
        "entrada": 118.649,
-       "stop": 115.1415,
-       "salida": 115.1415,
-       "r": -1.0776,
+       "stop": 115.1819,
+       "salida": 115.1819,
+       "r": -1.0785,
        "motivo": "stop de protección",
        "noches": 10
       }
@@ -95697,14 +95972,14 @@
    "canasta": true,
    "diario": {
     "fuente": "Dukascopy",
-    "velas": 2431,
-    "desde": "2017-12-20",
-    "hasta": "2026-12-18"
+    "velas": 2287,
+    "desde": "2017-12-18",
+    "hasta": "2026-12-24"
    },
    "comprar_y_mantener": {
-    "anual_pct": -3.57,
+    "anual_pct": -3.88,
     "max_caida_pct": -44.9,
-    "desde": "2017-12-20"
+    "desde": "2017-12-18"
    }
   },
   "ETH": {
@@ -95722,7 +95997,7 @@
       "canal": 55,
       "atr_mult": 2.0
      },
-     "anios": 9.3,
+     "anios": 9.4,
      "clasica": {
       "operaciones": 41,
       "aciertos_pct": 46.3,
@@ -96023,22 +96298,22 @@
       "umbral": 10,
       "lados": "ambos"
      },
-     "anios": 9.3,
+     "anios": 9.4,
      "clasica": {
-      "operaciones": 138,
-      "aciertos_pct": 61.6,
-      "profit_factor": 0.754,
-      "resultado_r": -6.2,
-      "media_r": -0.045,
+      "operaciones": 139,
+      "aciertos_pct": 61.9,
+      "profit_factor": 0.756,
+      "resultado_r": -6.13,
+      "media_r": -0.044,
       "max_caida_r": -7.25
      },
      "despues_de_publicada": {
       "desde": 2009,
-      "operaciones": 138,
-      "aciertos_pct": 61.6,
-      "profit_factor": 0.754,
-      "resultado_r": -6.2,
-      "media_r": -0.045,
+      "operaciones": 139,
+      "aciertos_pct": 61.9,
+      "profit_factor": 0.756,
+      "resultado_r": -6.13,
+      "media_r": -0.044,
       "max_caida_r": -7.25
      },
      "fuera_de_muestra": {
@@ -96050,10 +96325,10 @@
       "max_caida_r": -3.33
      },
      "clasica_sin_swap": {
-      "operaciones": 138,
-      "aciertos_pct": 63.0,
-      "profit_factor": 0.811,
-      "resultado_r": -4.61,
+      "operaciones": 139,
+      "aciertos_pct": 63.3,
+      "profit_factor": 0.814,
+      "resultado_r": -4.53,
       "media_r": -0.033,
       "max_caida_r": -6.32
      },
@@ -96174,7 +96449,7 @@
       "anios": true
      },
      "adoptada": false,
-     "veredicto": "No sirve: fuera de muestra 40 operaciones, profit factor 0.73, -1.6 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.75 en 138 operaciones.",
+     "veredicto": "No sirve: fuera de muestra 40 operaciones, profit factor 0.73, -1.6 R (se exige ≥ 30 y ≥ 1.2); con los parámetros del estudio da profit factor 0.76 en 139 operaciones.",
      "oos": [
       [
        1674604800000,
@@ -96379,17 +96654,6 @@
      ],
      "ultimos": [
       {
-       "t_in": 1787011200000,
-       "t_out": 1787140800000,
-       "lado": -1,
-       "entrada": 1913.6,
-       "stop": 2070.1828,
-       "salida": 2070.1828,
-       "r": -1.0439,
-       "motivo": "stop",
-       "noches": 2
-      },
-      {
        "t_in": 1789084800000,
        "t_out": 1789171200000,
        "lado": 1,
@@ -96432,6 +96696,17 @@
        "r": 0.0357,
        "motivo": "volvió a la media de 5 días",
        "noches": 5
+      },
+      {
+       "t_in": 1797638400000,
+       "t_out": 1797897600000,
+       "lado": -1,
+       "entrada": 1515.79,
+       "stop": 1833.4432,
+       "salida": 1487.46,
+       "r": 0.0694,
+       "motivo": "volvió a la media de 5 días",
+       "noches": 3
       }
      ]
     },
@@ -96446,7 +96721,7 @@
       "atr_mult": 5.0,
       "lados": "ambos"
      },
-     "anios": 9.3,
+     "anios": 9.4,
      "clasica": {
       "operaciones": 31,
       "aciertos_pct": 32.3,
@@ -96711,7 +96986,7 @@
       "media": 210,
       "atr_mult": 5.0
      },
-     "anios": 9.3,
+     "anios": 9.4,
      "clasica": {
       "operaciones": 13,
       "aciertos_pct": 38.5,
@@ -96944,18 +97219,18 @@
    "canasta": true,
    "diario": {
     "fuente": "Binance",
-    "velas": 3412,
+    "velas": 3419,
     "desde": "2017-08-17",
-    "hasta": "2026-12-19"
+    "hasta": "2026-12-26"
    },
    "comprar_y_mantener": {
-    "anual_pct": 19.26,
+    "anual_pct": 19.34,
     "max_caida_pct": -94.0,
     "desde": "2017-08-17"
    }
   }
  },
- "generado_ms": 1797792288646,
+ "generado_ms": 1798398260810,
  "reglas": {
   "horizontes": {
    "intradia": {
@@ -97153,25 +97428,25 @@
     "USDJPY"
    ],
    "horizonte": "intradia",
-   "operaciones": 5227,
+   "operaciones": 5254,
    "aciertos_pct": 36.7,
-   "profit_factor": 0.773,
-   "resultado_r": -723.59,
-   "media_r": -0.138,
-   "max_caida_r": -745.75,
+   "profit_factor": 0.771,
+   "resultado_r": -735.5,
+   "media_r": -0.14,
+   "max_caida_r": -749.35,
    "anios": 3.9,
-   "anual_pct": -93.31,
-   "max_caida_pct": -372.9,
+   "anual_pct": -94.39,
+   "max_caida_pct": -374.7,
    "anios_positivos": 0,
    "anios_total": 4,
    "por_anio": {
     "2023": -9.1,
     "2024": -243.1,
     "2025": -156.2,
-    "2026": -315.1
+    "2026": -327.0
    },
    "max_posiciones_juntas": 7,
-   "texto": "8 activos, 5227 operaciones, PF 0.77, -724 R ≈ -93.3% al año con 0.5% por operación, peor caída -372.9%, 0/4 años positivos, hasta 7 posiciones juntas"
+   "texto": "8 activos, 5254 operaciones, PF 0.77, -736 R ≈ -94.4% al año con 0.5% por operación, peor caída -374.7%, 0/4 años positivos, hasta 7 posiciones juntas"
   },
   "momdia": {
    "activos": [
@@ -97185,25 +97460,25 @@
     "USDJPY"
    ],
    "horizonte": "intradia",
-   "operaciones": 5833,
-   "aciertos_pct": 38.9,
-   "profit_factor": 0.521,
-   "resultado_r": -850.7,
-   "media_r": -0.146,
-   "max_caida_r": -854.47,
+   "operaciones": 5865,
+   "aciertos_pct": 39.0,
+   "profit_factor": 0.525,
+   "resultado_r": -848.25,
+   "media_r": -0.145,
+   "max_caida_r": -854.66,
    "anios": 3.9,
-   "anual_pct": -109.63,
-   "max_caida_pct": -427.2,
+   "anual_pct": -108.72,
+   "max_caida_pct": -427.3,
    "anios_positivos": 0,
    "anios_total": 4,
    "por_anio": {
     "2023": -23.7,
     "2024": -210.1,
     "2025": -314.6,
-    "2026": -302.3
+    "2026": -299.8
    },
    "max_posiciones_juntas": 5,
-   "texto": "8 activos, 5833 operaciones, PF 0.52, -851 R ≈ -109.6% al año con 0.5% por operación, peor caída -427.2%, 0/4 años positivos, hasta 5 posiciones juntas"
+   "texto": "8 activos, 5865 operaciones, PF 0.53, -848 R ≈ -108.7% al año con 0.5% por operación, peor caída -427.3%, 0/4 años positivos, hasta 5 posiciones juntas"
   },
   "donchian": {
    "activos": [
@@ -97223,14 +97498,14 @@
     "ETH"
    ],
    "horizonte": "mediano",
-   "operaciones": 880,
-   "aciertos_pct": 29.9,
-   "profit_factor": 0.908,
-   "resultado_r": -47.74,
-   "media_r": -0.054,
-   "max_caida_r": -89.78,
+   "operaciones": 883,
+   "aciertos_pct": 29.7,
+   "profit_factor": 0.916,
+   "resultado_r": -43.75,
+   "media_r": -0.05,
+   "max_caida_r": -89.71,
    "anios": 14.9,
-   "anual_pct": -1.6,
+   "anual_pct": -1.47,
    "max_caida_pct": -44.9,
    "anios_positivos": 6,
    "anios_total": 15,
@@ -97247,12 +97522,12 @@
     "2021": 2.0,
     "2022": -5.9,
     "2023": -23.2,
-    "2024": -6.4,
+    "2024": -6.9,
     "2025": -24.2,
-    "2026": 10.9
+    "2026": 15.4
    },
-   "max_posiciones_juntas": 13,
-   "texto": "14 activos, 880 operaciones, PF 0.91, -48 R ≈ -1.6% al año con 0.5% por operación, peor caída -44.9%, 6/15 años positivos, hasta 13 posiciones juntas"
+   "max_posiciones_juntas": 14,
+   "texto": "14 activos, 883 operaciones, PF 0.92, -44 R ≈ -1.5% al año con 0.5% por operación, peor caída -44.9%, 6/15 años positivos, hasta 14 posiciones juntas"
   },
   "rsi2": {
    "activos": [
@@ -97272,10 +97547,10 @@
     "ETH"
    ],
    "horizonte": "mediano",
-   "operaciones": 2078,
+   "operaciones": 2076,
    "aciertos_pct": 66.0,
    "profit_factor": 1.068,
-   "resultado_r": 22.79,
+   "resultado_r": 22.8,
    "media_r": 0.011,
    "max_caida_r": -16.17,
    "anios": 14.9,
@@ -97295,13 +97570,13 @@
     "2020": -0.6,
     "2021": 4.7,
     "2022": 3.4,
-    "2023": -4.1,
-    "2024": 1.5,
+    "2023": -5.0,
+    "2024": 2.0,
     "2025": 13.1,
-    "2026": -0.7
+    "2026": -0.2
    },
    "max_posiciones_juntas": 8,
-   "texto": "14 activos, 2078 operaciones, PF 1.07, +23 R ≈ +0.8% al año con 0.5% por operación, peor caída -8.1%, 8/15 años positivos, hasta 8 posiciones juntas"
+   "texto": "14 activos, 2076 operaciones, PF 1.07, +23 R ≈ +0.8% al año con 0.5% por operación, peor caída -8.1%, 8/15 años positivos, hasta 8 posiciones juntas"
   },
   "tsmom": {
    "activos": [
@@ -97321,14 +97596,14 @@
     "ETH"
    ],
    "horizonte": "largo",
-   "operaciones": 434,
-   "aciertos_pct": 33.4,
-   "profit_factor": 0.804,
-   "resultado_r": -39.03,
-   "media_r": -0.09,
+   "operaciones": 430,
+   "aciertos_pct": 33.3,
+   "profit_factor": 0.801,
+   "resultado_r": -39.74,
+   "media_r": -0.092,
    "max_caida_r": -49.13,
    "anios": 14.8,
-   "anual_pct": -1.32,
+   "anual_pct": -1.34,
    "max_caida_pct": -24.6,
    "anios_positivos": 4,
    "anios_total": 15,
@@ -97344,13 +97619,13 @@
     "2020": -4.5,
     "2021": 16.1,
     "2022": -1.1,
-    "2023": -12.2,
+    "2023": -10.3,
     "2024": 10.8,
     "2025": -5.0,
-    "2026": -0.7
+    "2026": -3.4
    },
    "max_posiciones_juntas": 15,
-   "texto": "14 activos, 434 operaciones, PF 0.80, -39 R ≈ -1.3% al año con 0.5% por operación, peor caída -24.6%, 4/15 años positivos, hasta 15 posiciones juntas"
+   "texto": "14 activos, 430 operaciones, PF 0.80, -40 R ≈ -1.3% al año con 0.5% por operación, peor caída -24.6%, 4/15 años positivos, hasta 15 posiciones juntas"
   },
   "faber": {
    "activos": [
@@ -97370,14 +97645,14 @@
     "ETH"
    ],
    "horizonte": "largo",
-   "operaciones": 302,
-   "aciertos_pct": 34.8,
-   "profit_factor": 0.985,
-   "resultado_r": -2.01,
-   "media_r": -0.007,
+   "operaciones": 301,
+   "aciertos_pct": 34.9,
+   "profit_factor": 0.998,
+   "resultado_r": -0.26,
+   "media_r": -0.001,
    "max_caida_r": -32.44,
    "anios": 14.8,
-   "anual_pct": -0.07,
+   "anual_pct": -0.01,
    "max_caida_pct": -16.2,
    "anios_positivos": 6,
    "anios_total": 15,
@@ -97394,12 +97669,12 @@
     "2021": 15.3,
     "2022": 6.8,
     "2023": -6.1,
-    "2024": 7.8,
+    "2024": 9.8,
     "2025": 4.3,
-    "2026": 2.4
+    "2026": 2.1
    },
    "max_posiciones_juntas": 13,
-   "texto": "14 activos, 302 operaciones, PF 0.98, -2 R ≈ -0.1% al año con 0.5% por operación, peor caída -16.2%, 6/15 años positivos, hasta 13 posiciones juntas"
+   "texto": "14 activos, 301 operaciones, PF 1.00, -0 R ≈ -0.0% al año con 0.5% por operación, peor caída -16.2%, 6/15 años positivos, hasta 13 posiciones juntas"
   }
  }
 }
