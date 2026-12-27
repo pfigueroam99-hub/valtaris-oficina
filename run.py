@@ -21,8 +21,8 @@ import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
 
-from valtaris import (backtest, calendario, comite, cot, data, estrategias, horizontes, jefe, markets, mesas, news, notify, registro,
-                      reporte, revision, risk, sesiones, store)
+from valtaris import (backtest, calendario, comite, cot, data, estrategias, horizontes, ibkr, jefe, markets, mesas, news, notify, registro,
+                      reporte, revision, sesiones, store)
 from valtaris.agents import Market, build
 from valtaris.consensus import decide
 from valtaris.risk import evaluate
@@ -85,7 +85,7 @@ def get_backtests(cfg: dict, now_ms: int, demo: bool, ses: dict | None = None) -
 
 def analyze_asset(asset: dict, account: dict, now_ms: int, demo: bool, macro: dict | None = None,
                   headlines: list | None = None, validation: dict | None = None, sentiment: dict | None = None, candles_out: dict | None = None,
-                  ctx_out: dict | None = None) -> dict:
+                  ctx_out: dict | None = None, broker: dict | None = None) -> dict:
     tf, ctx = asset.get("temporalidad", "15m"), asset.get("contexto", "1h")
     if demo:
         src, candles = "Demo", {tf: demo_candles(tf, 500, now_ms, True), ctx: demo_candles(ctx, 300, now_ms, False)}
@@ -99,7 +99,7 @@ def analyze_asset(asset: dict, account: dict, now_ms: int, demo: bool, macro: di
     if principal is None:
         raise ValueError(f"{asset['id']}: hace falta un agente principal (por ejemplo 'bollinger').")
     others = [o for o in ops if o is not principal]
-    risk = evaluate(principal, [o for o in others if o.kind == "filtro"], account, asset)
+    risk = evaluate(principal, [o for o in others if o.kind == "filtro"], account, asset, broker)
     last = m.main[-1]
     if candles_out is not None:
         candles_out[asset["id"]] = m.main   # para el registro de la demo
@@ -156,55 +156,73 @@ def apply_review(validation: dict | None, rev: dict | None, asset_id: str) -> di
     return validation
 
 
-def live_strategies(asset: dict, res: dict, k1h: list, adopted: dict, account: dict, log: list,
-                    rev: dict | None = None) -> list[dict]:
+def _evento(e: dict, ev: dict, name: str, texto: str, asset: dict, kind: str, log: list, rev: dict | None,
+            veto: dict | None, broker: dict | None, now_ms: int, max_min: float) -> dict:
+    """Convierte lo que pasó en la última vela en una decisión de la mesa: operar o no operar."""
+    aid = asset["id"]
+    simulada = not estrategias.operada(log, aid, kind, ev.get("t_in"))
+    if ev["evento"] == "entrada":
+        d = "COMPRAR" if ev["lado"] == 1 else "VENDER"
+        e.update(decision=d, entry=ev["entrada"], sl=ev["stop"], tp=None, direction=ev["lado"], confianza="media")
+        sz, motivo = ibkr.dimensionar(aid, ev["entrada"], ev["stop"], broker)
+        edad = (now_ms - e["vela_ms"]) / 60_000
+        no = None
+        if revision.apagada(rev, aid, kind):
+            no = f"la revisión semanal apagó esta estrategia en {aid} (no rindió en la demo). Solo observación."
+        elif veto:
+            no = f"{veto['name']} la vetó: {veto['why']}"
+        elif motivo:
+            no = motivo
+        elif simulada and edad > max_min:
+            no = f"la vela cerró hace {edad:.0f} min y ya es tarde para entrar (máximo {max_min:.0f} min)."
+        if no:
+            e.update(decision="NO OPERAR", observacion=d, why=f"{name}: señal de {d.lower()}, pero {no}")
+        else:
+            if sz:
+                e["size"] = sz
+            e["why"] = f"{name}: {texto} Stop {store_n(ev['stop'])}. Sin take profit fijo: la salida la da la regla."
+    elif ev["evento"] == "salida" and not simulada:
+        e.update(decision="CERRAR", why=f"{name}: {ev['motivo']}. Se cierra la posición.")
+    elif ev["evento"] == "salida":
+        e.update(decision="NADA", why=f"{name}: terminó una operación simulada que la mesa no abrió ({ev['motivo']}). Nada que cerrar.")
+    elif ev["evento"] == "mantener":
+        lado = "compradora" if ev["lado"] == 1 else "vendedora"
+        e.update(decision="MANTENER", entry=ev["entrada"], sl=ev["stop"], direction=ev["lado"],
+                 why=f"{name}: posición {lado} {'simulada (la mesa no la abrió)' if simulada else 'abierta'} desde "
+                     f"{store_n(ev['entrada'])} con stop en {store_n(ev['stop'])}.")
+    else:
+        e.update(decision="NADA", why=f"{name}: sin señal.")
+    return e
+
+
+def _veto(res: dict) -> dict | None:
+    return next((o for o in res["agentes"] if o["kind"] == "filtro" and o["rec"] == "VETO"), None)
+
+
+def live_strategies(asset: dict, res: dict, k1h: list, adopted: dict, log: list, rev: dict | None, broker: dict | None,
+                    now_ms: int) -> list[dict]:
     """Señales de las estrategias nuevas que pasaron las pruebas en este activo (ver valtaris/estrategias.py)."""
     out = []
     # Solo las que pasaron también el walk-forward por etapas (estrategias.operable); las demás quedan en observación.
     lab = adopted.get(asset["id"]) or {}
-    kinds = [k for k, e in lab.items() if estrategias.operable(e)]
-    veto = next((o for o in res["agentes"] if o["kind"] == "filtro" and o["rec"] == "VETO"), None)
-    for kind in kinds:
+    reglas = broker["reglas"] if broker else ibkr.Reglas()
+    for kind in [k for k, e in lab.items() if estrategias.operable(e)]:
         cost = asset.get("coste_pct", 0.1)
         params = lab[kind].get("parametros_vivo")
         estrategias.seguir(log, asset["id"], kind, k1h, cost, params)
         ev = estrategias.en_vivo(k1h, kind, cost, params)
         name = estrategias.ESTRATEGIAS[kind]["nombre"]
         e = {"estrategia": kind, "nombre": name, "evento": ev["evento"], "vela_ms": k1h[-1].t + 3_600_000 if k1h else 0}
-        if ev["evento"] == "entrada":
-            d = "COMPRAR" if ev["lado"] == 1 else "VENDER"
-            e.update(decision=d, entry=ev["entrada"], sl=ev["stop"], tp=None, direction=ev["lado"], confianza="media")
-            if revision.apagada(rev, asset["id"], kind):
-                e.update(decision="NO OPERAR", observacion=d,
-                         why=f"{name}: señal de {d.lower()}, pero la revisión semanal apagó esta estrategia en {asset['id']} "
-                             "(no rindió en la demo). Solo observación.")
-            elif veto:
-                e.update(decision="NO OPERAR", observacion=d, why=f"{name}: señal de {d.lower()}, pero {veto['name']} la vetó: {veto['why']}")
-            elif account.get("capital_usd", 0) > 0:
-                sz = risk.size(ev["entrada"], ev["stop"], account, asset)
-                if sz["lotes"] < asset.get("lote_min", 0.01):
-                    e.update(decision="NO OPERAR", observacion=d,
-                             why=f"{name}: señal de {d.lower()}, pero el tamaño correcto queda bajo el lote mínimo de XTB.")
-                else:
-                    e["size"] = sz
-            e.setdefault("why", f"{name}: {ESTR_TXT[kind]} Stop {store_n(ev['stop'])}. Sin take profit fijo: la salida la da la regla.")
-        elif ev["evento"] == "salida":
-            e.update(decision="CERRAR", why=f"{name}: {ev['motivo']}. Si tienes la posición abierta en XTB, ciérrala.")
-        elif ev["evento"] == "mantener":
-            e.update(decision="MANTENER", entry=ev["entrada"], sl=ev["stop"], direction=ev["lado"],
-                     why=f"{name}: posición {'compradora' if ev['lado'] == 1 else 'vendedora'} abierta desde {store_n(ev['entrada'])}.")
-        else:
-            e.update(decision="NADA", why=f"{name}: sin señal.")
-        out.append(e)
+        out.append(_evento(e, ev, name, ESTR_TXT[kind], asset, kind, log, rev, _veto(res), broker, now_ms, reglas.max_edad_min))
     return out
 
 
-def live_horizontes(asset: dict, res: dict, k15: list, diarias: list, horiz: dict, account: dict, log: list,
-                    rev: dict | None, now_ms: int) -> list[dict]:
+def live_horizontes(asset: dict, res: dict, k15: list, diarias: list, horiz: dict, log: list, rev: dict | None,
+                    broker: dict | None, now_ms: int) -> list[dict]:
     """Señales de las estrategias por perfil (intradía, mediano y largo plazo) que pasaron sus pruebas
     fuera de muestra en este activo (ver valtaris/horizontes.py y docs/data/horizontes.json)."""
     out = []
-    veto = next((o for o in res["agentes"] if o["kind"] == "filtro" and o["rec"] == "VETO"), None)
+    reglas = broker["reglas"] if broker else ibkr.Reglas()
     cost, perfil = asset.get("coste_pct", 0.1), asset.get("perfil", "indice")
     for kind, r in horizontes.adoptadas(horiz, asset["id"]):
         e0 = horizontes.ESTRATEGIAS[kind]
@@ -220,32 +238,23 @@ def live_horizontes(asset: dict, res: dict, k15: list, diarias: list, horiz: dic
         step = horizontes.DAY_MS if diario else 900_000
         e = {"estrategia": kind, "nombre": name, "horizonte": e0["horizonte"], "evento": ev["evento"],
              "vela_ms": velas[-1].t + step}
-        if ev["evento"] == "entrada":
-            d = "COMPRAR" if ev["lado"] == 1 else "VENDER"
-            e.update(decision=d, entry=ev["entrada"], sl=ev["stop"], tp=None, direction=ev["lado"], confianza="media")
-            if revision.apagada(rev, asset["id"], kind):
-                e.update(decision="NO OPERAR", observacion=d,
-                         why=f"{name}: señal de {d.lower()}, pero la revisión semanal la apagó en {asset['id']}. Solo observación.")
-            elif veto and not diario:
-                e.update(decision="NO OPERAR", observacion=d, why=f"{name}: señal de {d.lower()}, pero {veto['name']} la vetó: {veto['why']}")
-            elif account.get("capital_usd", 0) > 0:
-                sz = risk.size(ev["entrada"], ev["stop"], account, asset)
-                if sz["lotes"] < asset.get("lote_min", 0.01):
-                    e.update(decision="NO OPERAR", observacion=d,
-                             why=f"{name}: señal de {d.lower()}, pero el tamaño correcto queda bajo el lote mínimo de XTB.")
-                else:
-                    e["size"] = sz
-            e.setdefault("why", f"{name}: {e0['descripcion']} Stop {store_n(ev['stop'])}. Sin take profit fijo: la salida la da la regla.")
-        elif ev["evento"] == "salida":
-            e.update(decision="CERRAR", why=f"{name}: {ev['motivo']}. Si tienes la posición abierta en XTB, ciérrala.")
-        elif ev["evento"] == "mantener":
-            e.update(decision="MANTENER", entry=ev["entrada"], sl=ev["stop"], direction=ev["lado"],
-                     why=f"{name}: posición {'compradora' if ev['lado'] == 1 else 'vendedora'} abierta desde {store_n(ev['entrada'])}"
-                         f" con stop en {store_n(ev['stop'])}.")
-        else:
-            e.update(decision="NADA", why=f"{name}: sin señal.")
-        out.append(e)
+        out.append(_evento(e, ev, name, e0["descripcion"], asset, kind, log, rev, None if diario else _veto(res), broker, now_ms,
+                           reglas.max_edad_diaria_h * 60 if diario else reglas.max_edad_min))
     return out
+
+
+def conectar_broker(cfg: dict, demo: bool) -> dict:
+    """Contratos, reglas y capital de referencia de IBKR, para que la mesa decida con los mínimos de donde se opera."""
+    contratos = ibkr.contratos_desde_config(cfg)
+    etf = sorted({c.simbolo for c in contratos.values() if c.tipo == "STK"})
+    precios = {}
+    if etf and not demo:
+        try:
+            precios = {k: q.get("precio") for k, q in markets.quotes(etf).items()}
+        except Exception as e:
+            print(f"[aviso] precios de los ETF: {type(e).__name__}; el tamaño lo calcula el ejecutor", file=sys.stderr)
+    return {"contratos": contratos, "reglas": ibkr.reglas_desde_config(cfg), "precios": precios,
+            "capital": float(cfg.get("ibkr", {}).get("capital_referencia_usd", 10_000))}
 
 
 def velas_diarias(guardadas: dict, asset_id: str, k1h: list) -> list:
@@ -275,12 +284,11 @@ def store_n(x):
 
 def strategy_message(asset: dict, e: dict, panel_url: str | None, usdclp: float | None = None) -> str:
     if e["decision"] in ("COMPRAR", "VENDER"):
-        lines = notify.orden(asset["activo_xtb"], asset.get("nombre", asset["activo_xtb"]), e["decision"], e["entry"], e["sl"], None,
+        lines = notify.orden(asset.get("nombre", asset["id"]), e["decision"], e["entry"], e["sl"], None,
                              e.get("size"), usdclp, "no tiene fijo: la estrategia sale por regla y te aviso CERRAR")
         lines.insert(1, f"Estrategia: {e['nombre']}" + ("" if e.get("horizonte") else " (velas de 1 h)"))
-        lines.append("Anótala en la bitácora del panel (Mesa).")
     else:
-        lines = [f"{e['decision']} {asset['activo_xtb']} · {e['nombre']}" + ("" if e.get("horizonte") else " (1 h)")]
+        lines = [f"{e['decision']} {asset.get('nombre', asset['id'])} · {e['nombre']}" + ("" if e.get("horizonte") else " (1 h)")]
     lines.append(e["why"])
     if panel_url:
         lines.append(panel_url + "mesa.html")
@@ -303,8 +311,6 @@ def main() -> int:
     for err in mesas.validar(cfg):
         print(f"[aviso] mesas: {err}", file=sys.stderr)
     account = dict(cfg["cuenta"])
-    if os.environ.get("VALTARIS_CAPITAL"):
-        account["capital"] = float(os.environ["VALTARIS_CAPITAL"])
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     panel_url = os.environ.get("PANEL_URL") or (
         f"https://{repo.split('/')[0]}.github.io/{repo.split('/')[1]}/" if "/" in repo else None)
@@ -313,9 +319,7 @@ def main() -> int:
     now_ms = int(time.time() * 1000)
     mercado = demo_market(cfg.get("mercado", {})) if args.demo else markets.snapshot(cfg.get("mercado", {}))
     usdclp = ((mercado.get("macro") or {}).get("usdclp") or {}).get("precio") or 950.0
-    if "capital_usd" not in account:
-        cap = float(account.get("capital", 0))
-        account["capital_usd"] = cap / usdclp if account.get("moneda", "USD") == "CLP" else cap
+    broker = conectar_broker(cfg, args.demo)
     ses = store.read(OUT / "sesiones.json", {})
     tests = get_backtests(cfg, now_ms, args.demo, ses)
     sentiment = store.read(OUT / "cot.json", {})
@@ -345,12 +349,12 @@ def main() -> int:
                 print(f"[aviso] noticias {asset['id']}: {type(e).__name__}", file=sys.stderr)
         try:
             res = analyze_asset(asset, account, now_ms, args.demo, mercado.get("macro"), heads,
-                                apply_reversion_off(apply_review(apply_long(tests.get(asset["id"]), long_eval, asset["id"]), rev, asset["id"]), asset), sentiment.get(asset["id"]), velas, velas_1h)
-            res["estrategias"] = live_strategies(asset, res, velas_1h.get(asset["id"]) or [], adopted, account, estr_log, rev)
+                                apply_reversion_off(apply_review(apply_long(tests.get(asset["id"]), long_eval, asset["id"]), rev, asset["id"]), asset), sentiment.get(asset["id"]), velas, velas_1h, broker)
+            res["estrategias"] = live_strategies(asset, res, velas_1h.get(asset["id"]) or [], adopted, estr_log, rev, broker, now_ms)
             if horizontes.adoptadas(horiz, asset["id"]):
                 res["estrategias"] += live_horizontes(
                     asset, res, velas.get(asset["id"]) or [], velas_diarias(diarias, asset["id"], velas_1h.get(asset["id"]) or []),
-                    horiz, account, horiz_log, rev, now_ms)
+                    horiz, horiz_log, rev, broker, now_ms)
         except Exception as e:
             errors.append({"id": asset["id"], "error": str(e)[:200]})
             print(f"[error] {asset['id']}: {e}", file=sys.stderr)
@@ -379,6 +383,8 @@ def main() -> int:
         principal = next(o for o in res["agentes"] if o["kind"] == "principal")
         registro.record(signals, res, principal, asset.get("coste_pct", 0.1))
         c = res["consenso"]
+        if c["decision"] == "CERRAR" and not registro.operada(signals, res["id"], res["vela_cerrada_ms"]):
+            c.update(decision="NO OPERAR", why=f"{c['why']} Era una posición simulada que la mesa no abrió: nada que cerrar.")
         print(f"{res['id']}: {c['decision']} · {res['precio_fuente']:,.2f} ({res['fuente']})")
 
         # Un aviso por vela y decisión: si GitHub repite la ejecución no se duplica.
@@ -388,7 +394,7 @@ def main() -> int:
                 "fecha": datetime.fromtimestamp(res["vela_cerrada_ms"] / 1000, timezone.utc).isoformat(),
                 "activo": res["id"], "decision": c["decision"], "precio": res["precio_fuente"],
                 "entry": c.get("entry"), "sl": c.get("sl"), "tp": c.get("tp"),
-                "lotes": (c.get("size") or {}).get("lotes"), "confianza": c.get("confianza"), "motivo": c["why"]}))
+                "cantidad": (c.get("size") or {}).get("cantidad"), "simbolo": (c.get("size") or {}).get("simbolo"), "confianza": c.get("confianza"), "motivo": c["why"]}))
             if send:
                 notify.telegram(firmado(res["id"], notify.message(asset, res, panel_url, usdclp)))
             state[res["id"]] = key
@@ -402,7 +408,7 @@ def main() -> int:
                 history.append(store.clean({
                     "fecha": datetime.fromtimestamp(e["vela_ms"] / 1000, timezone.utc).isoformat(), "activo": res["id"],
                     "estrategia": e["estrategia"], "decision": e["decision"], "precio": res["precio_fuente"], "entry": e.get("entry"),
-                    "sl": e.get("sl"), "lotes": (e.get("size") or {}).get("lotes"), "confianza": e.get("confianza"), "motivo": e["why"]}))
+                    "sl": e.get("sl"), "cantidad": (e.get("size") or {}).get("cantidad"), "simbolo": (e.get("size") or {}).get("simbolo"), "confianza": e.get("confianza"), "motivo": e["why"]}))
                 if send:
                     notify.telegram(firmado(res["id"], strategy_message(asset, e, panel_url, usdclp)))
                 state[skey] = k2
@@ -418,7 +424,7 @@ def main() -> int:
 
     ultimo = store.clean({
         "generado_ms": now_ms, "usdclp": usdclp,
-        "cuenta": {k: v for k, v in account.items() if k not in ("capital_usd", "capital")},
+        "cuenta": {k: v for k, v in account.items() if k != "capital"},
         "jefe": jefe.resumen(results, mercado, desks), "mesas": desks, "mercado": mercado, "activos": results, "errores": errors,
         "comite": {k: com[k] for k in ("estado", "texto", "bloqueos")}})
     signals = signals[-registro.MAX_SENALES:]

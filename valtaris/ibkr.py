@@ -85,6 +85,32 @@ def tamano(precio: float, dist_stop: float, patrimonio_usd: float, c: Contrato, 
     return math.floor(q / c.minimo + 1e-9) * c.minimo
 
 
+def dimensionar(activo: str, entrada: float, stop: float, broker: dict | None) -> tuple[dict | None, str | None]:
+    """Tamaño de una señal en el bróker conectado, para que la mesa decida con lo que de verdad se puede ejecutar.
+    `broker`: {"contratos", "reglas", "capital", "precios"} (precios: símbolo del ETF → último).
+    Devuelve (tamaño, None), (None, motivo por el que no se puede operar) o (None, None) si falta el precio del ETF:
+    en ese caso decide el ejecutor, que sí ve el precio de IBKR."""
+    if broker is None:
+        return None, None
+    c, r = broker["contratos"].get(activo), broker["reglas"]
+    if c is None:
+        return None, f"{activo} no está habilitado para operar en el bróker conectado (IBKR)."
+    px = (broker.get("precios") or {}).get(c.simbolo) if c.tipo == "STK" else entrada   # los ETF van en otra escala
+    if not px:
+        return None, None
+    dist = px * abs(entrada - stop) / entrada
+    capital = broker["capital"]
+    q = tamano(px, dist, capital, c, r)
+    riesgo_min, riesgo_max = c.minimo * dist * c.multiplicador, capital * r.riesgo_pct / 100
+    if q < c.minimo:
+        por = (f"arriesga {riesgo_min:,.0f} USD y el máximo por operación es {riesgo_max:,.0f} USD" if riesgo_min > riesgo_max
+               else f"supera el tope de {r.tope_pct:.0f}% del capital")
+        return None, f"el tamaño mínimo en IBKR ({c.minimo:g} {c.simbolo}) {por}."
+    riesgo = q * dist * c.multiplicador
+    return {"cantidad": q, "simbolo": c.simbolo, "nocional_usd": q * px * c.multiplicador, "riesgo_usd": riesgo,
+            "riesgo_pct_real": 100 * riesgo / capital}, None
+
+
 def _senales(ultimo: dict) -> list[dict]:
     """Decisiones de la mesa, ya filtradas por el comité: reversión Bollinger y estrategias adoptadas."""
     out = []
@@ -313,6 +339,17 @@ def contratos_desde_config(cfg: dict) -> dict[str, Contrato]:
                                 multiplicador=float(v.get("multiplicador", 1)), minimo=float(v.get("minimo", 1)),
                                 tick=float(v.get("tick", 0.01)), primaria=v.get("primaria", ""))
     return out
+
+
+def reglas_desde_config(cfg: dict) -> Reglas:
+    c, r = cfg.get("ibkr", {}), Reglas()
+    for k in ("riesgo_pct", "tope_pct", "posiciones_max", "perdida_diaria_max_pct", "max_edad_min", "max_edad_diaria_h",
+              "max_desvio_stop"):
+        if k in c:
+            setattr(r, k, type(getattr(r, k))(c[k]))
+    if r.riesgo_pct > 1:
+        raise SystemExit("riesgo_pct en [ibkr] supera el 1%: bájalo en config.toml.")
+    return r
 
 
 def leer_estado(path) -> dict:

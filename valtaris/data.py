@@ -6,6 +6,7 @@ primero se usa el espejo público data-api.binance.vision y luego Coinbase.
 from __future__ import annotations
 
 import json
+import math
 import time
 import urllib.parse
 import urllib.request
@@ -49,10 +50,12 @@ CNBC_BARS = "https://ts-api.cnbc.com/harmony/app/bars/{sym}/{iv}/{start}/{end}/a
 def _cnbc_raw(symbol: str, iv: str, days: float) -> list[Candle]:
     """Velas de CNBC (gratis, sin clave). iv: 5M o 1H. Devuelve velas con hora de apertura en ms."""
     import datetime as dt
-    now = dt.datetime.now(dt.timezone.utc)
+    # CNBC corta las velas desde el minuto de la consulta: pedidas a las 14:31, las de 1 h van de :31 a :31. Con la
+    # consulta redondeada a la hora, todas las pasadas ven las mismas velas (en punto), igual que el backtest.
+    now = dt.datetime.now(dt.timezone.utc).replace(minute=0, second=0, microsecond=0) + dt.timedelta(hours=1)
     fmt = "%Y%m%d%H%M%S"
     url = CNBC_BARS.format(sym=urllib.parse.quote(symbol), iv=iv,
-                           start=(now - dt.timedelta(days=days)).strftime(fmt), end=(now + dt.timedelta(hours=1)).strftime(fmt))
+                           start=(now - dt.timedelta(hours=math.ceil(days * 24))).strftime(fmt), end=(now + dt.timedelta(hours=1)).strftime(fmt))
     bars = _get(url)["barData"]["priceBars"]
     step = {"5M": 300_000, "1H": 3_600_000}[iv]
     out = []
@@ -78,7 +81,11 @@ def resample(candles: list[Candle], minutes: int) -> list[Candle]:
 
 def _cnbc(symbol: str, tf: str, limit: int) -> list[Candle]:
     if tf == "1h":
-        return _cnbc_raw(symbol, "1H", max(limit / 20, 10))[-limit:]
+        velas = _cnbc_raw(symbol, "1H", max(limit / 20, 10))
+        fuera = sum(1 for k in velas if k.t % 3_600_000)
+        if fuera > len(velas) * 0.05:   # mejor sin datos que con velas corridas: darían señales falsas
+            raise RuntimeError(f"velas de 1 h de {symbol} fuera de la hora en punto ({fuera} de {len(velas)})")
+        return [k for k in velas if k.t % 3_600_000 == 0][-limit:]
     minutes = TF_SECONDS[tf] // 60
     # Los mercados de futuros cierran fines de semana: pide días de sobra.
     days = max(limit * minutes / 1440 * 1.6, 4)

@@ -276,7 +276,7 @@ footer{color:var(--mute);font-size:13px;margin:22px 0 14px}
     <div id="cal"></div>
   </div>
   <div class="card">
-    <h2 style="margin-bottom:10px">Tu cuenta XTB</h2>
+    <h2 style="margin-bottom:10px">Tu bitácora personal</h2>
     <form id="cfg">
       <label>Moneda de la cuenta<select id="moneda"><option value="CLP">Pesos chilenos (CLP)</option><option value="USD">Dólares (USD)</option></select></label>
       <label>Capital<input id="capital" type="number" min="0" step="1" placeholder="escribe tu saldo"></label>
@@ -288,11 +288,10 @@ footer{color:var(--mute);font-size:13px;margin:22px 0 14px}
     <p class="sub" style="margin:8px 0 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" id="demoBtn">Usar cuenta demo (10.000.000 CLP)</button><span>Para practicar sin dinero real. Tus datos quedan solo en este dispositivo.</span></p>
     <h3 style="margin:14px 0 8px" id="assetCfgT">Ajustes del activo</h3>
     <form id="acfg">
-      <label>Precio en XTB ahora<input id="xtb" type="number" min="0" step="0.01" placeholder="vacío = sin ajuste"></label>
       <label>Unidades por lote<input id="upl" type="number" min="0.0001" step="any"></label>
       <label>Lote mínimo<input id="lmin" type="number" min="0" step="0.001"></label>
     </form>
-    <p class="sub">Se guarda solo en este equipo. Revisa en el ticket de xStation cuántas unidades tiene 1 lote y el mínimo. El precio de XTB desplaza entrada, stop y take profit por la diferencia con la fuente.</p>
+    <p class="sub">Se guarda solo en este equipo. Solo sirve para tu bitácora: no cambia lo que decide la mesa ni lo que se envía a IBKR.</p>
   </div>
 </section>
 
@@ -301,7 +300,7 @@ footer{color:var(--mute);font-size:13px;margin:22px 0 14px}
   <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Activo</th><th>Decisión</th><th>Entrada</th><th>Stop</th><th>TP</th><th>Motivo</th></tr></thead><tbody id="hist"></tbody></table></div>
 </section>
 
-<footer>Valtaris Trading Group · Valtaris Group SpA · Uso interno. Las decisiones salen de reglas fijas y verificables: solo la estrategia con backtest validado en cada activo puede pedir COMPRAR o VENDER; tendencia, momentum, volatilidad, fundamental y noticias son contexto. No hay IA decidiendo ni órdenes automáticas: la ejecución es manual en XTB. Fuentes: CNBC (futuros, divisas e índices, con algunos minutos de retraso), Binance, Banco Central de Chile vía mindicador.cl, Google Noticias y widgets de TradingView. Los CFD de XTB pueden cotizar distinto. No es asesoramiento financiero.</footer>
+<footer>Valtaris Trading Group · Valtaris Group SpA · Uso interno. Las decisiones salen de reglas fijas y verificables: solo la estrategia con backtest validado en cada activo puede pedir COMPRAR o VENDER; tendencia, momentum, volatilidad, fundamental y noticias son contexto. No hay IA decidiendo eligiendo órdenes: el ejecutor envía las entradas aprobadas a Interactive Brokers, solo en la cuenta de práctica. Fuentes: CNBC (futuros, divisas e índices, con algunos minutos de retraso), Binance, Banco Central de Chile vía mindicador.cl, Google Noticias y widgets de TradingView. IBKR puede cotizar distinto. No es asesoramiento financiero.</footer>
 </main>
 
 <script>
@@ -325,13 +324,13 @@ const G=['moneda','capital','riesgo','tope','pnlHoy','abiertas'];
 const g0=load('valtarisCfg2',{capital:'10000000',moneda:'CLP'});G.forEach(id=>{if(g0[id]!==undefined&&g0[id]!=='')$(id).value=g0[id]});if(g0.moneda)$('moneda').value=g0.moneda;
 $('demoBtn').addEventListener('click',()=>{$('moneda').value='CLP';$('capital').value='10000000';$('cfg').dispatchEvent(new Event('input'))});
 $('cfg').addEventListener('input',()=>{const o={};G.forEach(id=>o[id]=$(id).value);save('valtarisCfg2',o);render()});
-$('acfg').addEventListener('input',()=>{const all=load('valtarisAsset',{});all[sel]={xtb:$('xtb').value,upl:$('upl').value,lmin:$('lmin').value};save('valtarisAsset',all);render()});
+$('acfg').addEventListener('input',()=>{const all=load('valtarisAsset',{});all[sel]={upl:$('upl').value,lmin:$('lmin').value};save('valtarisAsset',all);render()});
 ['cfg','acfg'].forEach(id=>$(id).addEventListener('submit',e=>e.preventDefault()));
 function rate(){const r=(data?.mercado?.divisas||[]).find(x=>x.id==='usdclp');return r?.precio||data?.usdclp||950}
 const money=(usd,c)=>c.moneda==='CLP'?f(usd*rate(),0)+' CLP':f(usd)+' USD';
 function cfg(a){const o={};G.forEach(id=>o[id]=parseFloat($(id).value)||0);o.moneda=$('moneda').value;o.capUsd=o.moneda==='CLP'?o.capital/rate():o.capital;const s=load('valtarisAsset',{})[a.id]||{};
-  o.xtb=parseFloat(s.xtb)||0;o.upl=parseFloat(s.upl)||a.unidades_por_lote;o.lmin=isNaN(parseFloat(s.lmin))?a.lote_min:parseFloat(s.lmin);return o}
-function fillAssetCfg(a){const s=load('valtarisAsset',{})[a.id]||{};$('xtb').value=s.xtb||'';$('upl').value=s.upl||a.unidades_por_lote;$('lmin').value=s.lmin||a.lote_min;$('assetCfgT').textContent=`Ajustes de ${a.nombre} (${a.activo_xtb})`}
+  o.upl=parseFloat(s.upl)||a.unidades_por_lote;o.lmin=isNaN(parseFloat(s.lmin))?a.lote_min:parseFloat(s.lmin);return o}
+function fillAssetCfg(a){const s=load('valtarisAsset',{})[a.id]||{};$('upl').value=s.upl||a.unidades_por_lote;$('lmin').value=s.lmin||a.lote_min;$('assetCfgT').textContent=`Ajustes de ${a.nombre} (${a.activo_xtb})`}
 
 /* ---------- Datos ---------- */
 async function getJSON(u){const r=await fetch(u+(u.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
@@ -364,19 +363,10 @@ async function refresh(){
   renderAll();minute()}
 
 /* ---------- Riesgo con la cuenta local ---------- */
-function sizeLocal(entry,sl,c,a){const dist=Math.abs(entry-sl),cv=a&&a.moneda_precio&&a.moneda_precio!=='USD'?1/entry:1;
-  const q=Math.min(c.capUsd*c.riesgo/100/(dist*cv),c.capUsd*c.tope/100/(entry*cv));
-  const lots=Math.floor(q/c.upl*100)/100,u=lots*c.upl;
-  const capMin=Math.max(c.lmin*c.upl*dist*cv/(c.riesgo/100),c.lmin*c.upl*entry*cv/(c.tope/100));
-  return {lots,usd:u*entry*cv,risk:u*dist*cv,capMin,minRisk:c.lmin*c.upl*dist*cv}}
-
-function riskText(a,c,sz){
-  const per=money(c.capUsd*c.riesgo/100,c);
-  let t=`Con tu capital de ${money(c.capUsd,c)} y riesgo de ${f(c.riesgo,1)}%, lo máximo que puedes perder por operación es ${per}.`;
-  if(sz){t+=sz.lots>=c.lmin?` Para estos niveles: ${sz.lots.toFixed(2)} lotes de ${a.activo_xtb}, riesgo ${money(sz.risk,c)}.`:` Para estos niveles el lote mínimo (${c.lmin}) ya arriesga ${money(sz.minRisk,c)}, más de lo que permiten tus reglas. Necesitarías unos ${money(sz.capMin,c)}.`}
-  else{const bb=a.agentes.find(o=>o.agent==='bollinger'),m=bb?.metrics||{},p=live[a.id]??a.precio_fuente;
-    if(m.atr){const z=sizeLocal(p,p-1.5*m.atr,c,a);t+=z.lots>=c.lmin?` Hoy una operación típica en ${a.activo_xtb} sería de ${z.lots.toFixed(2)} lotes.`:` Hoy una operación típica en ${a.activo_xtb} con el lote mínimo arriesga ${money(z.minRisk,c)}: no alcanza con tus reglas. Necesitarías unos ${money(z.capMin,c)}.`}}
-  return t}
+/* El tamaño lo calcula la mesa con los mínimos de IBKR (valtaris/ibkr.py); aquí solo se muestra. */
+function sizeBroker(cs){const z=cs.size;return z&&z.cantidad!=null?{txt:`${f(z.cantidad,0)} ${z.simbolo}`,risk:z.riesgo_usd}:null}
+function riskText(a,sz){const o=a.agentes.find(x=>x.agent==='riesgo');
+  return sz?`Tamaño en IBKR: ${sz.txt}, riesgo ${f(sz.risk)} USD hasta el stop.`:(o?.why||'Reglas en orden.')}
 /* ---------- Jefe ---------- */
 function dirTxt(d){return d>0?'<span class="up2">alcista</span>':d<0?'<span class="dn2">bajista</span>':'lateral'}
 /* Qué tendría que pasar para que la reversión dé entrada en este activo (nivel gatillo y distancia). */
@@ -451,23 +441,17 @@ function render(){
   if(!data)return;const a=data.activos.find(x=>x.id===sel);
   $('tabs').innerHTML=data.activos.map(x=>`<button type="button" data-id="${esc(x.id)}" aria-pressed="${x.id===sel}">${esc(x.nombre)} · ${esc(x.consenso.decision)}</button>`).join('');
   if(!a)return;
-  const c=cfg(a),cs=a.consenso,price=live[a.id]??a.precio_fuente,off=c.xtb>0?c.xtb-price:0,adj=x=>x==null?x:x+off;
-  let dec=cs.decision,why=cs.why,blocks=[],sz=null;
-  if(cs.entry!=null)sz=sizeLocal(adj(cs.entry),adj(cs.sl),c,a);
-  if((dec==='COMPRAR'||dec==='VENDER')&&sz){
-    if(c.pnlHoy<=-3)blocks.push(`Hoy llevas ${c.pnlHoy}%: límite diario de −3% alcanzado.`);
-    {const pm=data.cuenta?.posiciones_max||1;if(c.abiertas>=pm)blocks.push(`Ya tienes ${c.abiertas} posición${c.abiertas>1?'es':''} abierta${c.abiertas>1?'s':''} (máximo ${pm}).`)}
-    if(sz.lots<c.lmin)blocks.push(`Con tu capital el tamaño (${sz.lots.toFixed(2)} lotes) queda bajo el mínimo (${c.lmin}). Con tus reglas necesitas unos ${money(sz.capMin,c)}.`);
-    if(blocks.length){why=`Había señal de ${dec.toLowerCase()}, pero tus reglas la bloquean: ${blocks.join(' ')}`;dec='NO OPERAR'}}
+  const c=cfg(a),cs=a.consenso,price=live[a.id]??a.precio_fuente,adj=x=>x;
+  let dec=cs.decision,why=cs.why,blocks=[],sz=sizeBroker(cs);
   $('verdict').className='card verdict '+dec.replace(' ','_');
-  $('vLbl').textContent=`Consenso · ${a.activo_xtb} en XTB · fuente ${a.fuente}`;
+  $('vLbl').textContent=`Consenso · ${a.nombre} · fuente ${a.fuente}`;
   $('vTitle').textContent=`${dec} ${a.nombre}`;
   const showLv=cs.entry!=null&&(dec!=='NO OPERAR'||cs.observacion||blocks.length);
-  $('vLevels').innerHTML=showLv?[['Entrada',adj(cs.entry)],['Stop loss',adj(cs.sl)],['Take profit*',adj(cs.tp)]].map(([n,v])=>`<div><span>${n}</span><b>${esc(f(v))}</b></div>`).join('')+(sz?`<div><span>Lotes XTB</span><b>${sz.lots.toFixed(2)}</b></div><div><span>Riesgo</span><b>${esc(money(sz.risk,c))}</b></div><div><span>Ajuste XTB</span><b>${off?esc((off>0?'+':'')+f(off)):'ninguno'}</b></div>`:''):'';
+  $('vLevels').innerHTML=showLv?[['Entrada',adj(cs.entry)],['Stop loss',adj(cs.sl)],['Take profit*',adj(cs.tp)]].map(([n,v])=>`<div><span>${n}</span><b>${esc(f(v))}</b></div>`).join('')+(sz?`<div><span>Tamaño IBKR</span><b>${esc(sz.txt)}</b></div><div><span>Riesgo</span><b>${esc(money(sz.risk,c))}</b></div>`:''):'';
   $('vWhy').innerHTML=esc(why)+(showLv?' <span style="opacity:.85">*El take profit es la media de Bollinger y se mueve: llegará CERRAR cuando el precio vuelva a ella.</span>':'')+(showLv&&dec==='NO OPERAR'?`<br><span class="obs">Niveles solo de observación: no ejecutar</span>`:'');
   // Técnico
   const tech=a.agentes.filter(o=>o.agent!=='fundamental'&&o.agent!=='sentimiento').map(o=>{
-    if(o.agent==='riesgo'){const t=`<p>${esc(riskText(a,c,sz))}</p>`;return agentCard({...o,why:''},adj,t)}
+    if(o.agent==='riesgo'){const t=`<p>${esc(riskText(a,sz))}</p>`;return agentCard({...o,why:''},adj,t)}
     return agentCard(o,adj)}).join('');
   const bt=a.backtest;
   const btCard=bt?`<article class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3>Backtest de la estrategia</h3><span class="tag ${bt.validada?'OK':'VETO'}">${bt.validada?'VALIDADA':'NO VALIDADA'}</span></div><p style="margin:8px 0 0;font-size:15px">${esc(bt.veredicto)}</p>${bt.operaciones!=null?`<div class="bt"><div>Operaciones<b>${bt.operaciones}</b></div><div>Aciertos<b>${f(bt.aciertos_pct,0)}%</b></div><div>Profit factor<b>${f(bt.profit_factor)}</b></div><div>Resultado<b>${f(bt.resultado_r,1)} R</b></div><div>Caída máx.<b>${f(bt.max_caida_r,1)} R</b></div><div>Días<b>${f(bt.dias,0)}</b></div></div><p class="sub" style="margin:8px 0 0">1 R = lo que arriesgas hasta el stop. Incluye un coste de ${f(bt.coste_pct)}% por operación.</p>`:''}</article>`:'';
@@ -546,7 +530,7 @@ function shortMsg(o,sz,a){const m=o.metrics||{},r=o.rec,nv=a&&a.backtest&&!a.bac
     case 'momentum':return `RSI ${f(m.rsi,0)}: `+(r==='COMPRAR'?'sobreventa girando al alza.':r==='VENDER'?'sobrecompra girando a la baja.':'sin extremo.');
     case 'volatilidad':return r==='OK'?'Volatilidad normal.':r==='PRECAUCION'?'Volatilidad alta: revisa el spread.':(o.why.split('.')[0]+'.');
     case 'fundamental':return `Sesgo ${o.direction>0?'alcista':o.direction<0?'bajista':'neutral'} (puntaje ${m.puntaje>0?'+':''}${m.puntaje??0}).`;
-    case 'riesgo':return r==='BLOQUEADO'?(/mínimo/.test(o.why)?'Bloqueado: no alcanza el lote mínimo.':/vetó/.test(o.why)?'Bloqueado por volatilidad.':'Bloqueado por las reglas de riesgo.'):sz?(sz.lots>0?`${sz.lots.toFixed(2)} lotes, riesgo ${f(sz.risk)} USD.`:'Con tu capital y tope no alcanza el lote mínimo.'):'Reglas en orden.';
+    case 'riesgo':return r==='BLOQUEADO'?(/No se puede operar/.test(o.why)?'Bloqueado: no cabe en el bróker con estas reglas.':/vetó/.test(o.why)?'Bloqueado por volatilidad.':'Bloqueado por las reglas de riesgo.'):sz?`${sz.txt}, riesgo ${f(sz.risk)} USD.`:'Reglas en orden.';
   }return o.why.split('.')[0]+'.'}
 
 /* ---------- Oficina (imágenes de Pato, compuestas sobre su sala) ---------- */
@@ -580,7 +564,7 @@ function scene(a){
 function renderOffice(){
   if(!data)return;const a=data.activos.find(x=>x.id===sel);if(!a)return;
   $('otabs').innerHTML=data.activos.map(x=>`<button type="button" data-id="${esc(x.id)}" aria-pressed="${x.id===sel}">${esc(x.nombre)}</button>`).join('');
-  const c=cfg(a),cs=a.consenso,sz=cs.entry!=null?sizeLocal(cs.entry,cs.sl,c,a):null;
+  const c=cfg(a),cs=a.consenso,sz=sizeBroker(cs);
   const {svg,pos}=scene(a);$('olayer').innerHTML=svg;
   const ag=Object.fromEntries(a.agentes.map(o=>[o.agent,o]));
   const at=([X,Y],w)=>`left:${(X/VW*100).toFixed(2)}%;top:${(Y/VH*100).toFixed(2)}%;width:${w}%`;
@@ -629,7 +613,7 @@ function detailMsg(k,a,c,sz){
     case 'momentum':return `RSI de 14 periodos en ${f(m.rsi,1)}: bajo 35 es sobreventa y sobre 65 sobrecompra. El histograma del MACD está en ${f(m.macd_hist)} y antes estaba en ${f(m.macd_hist_prev)}, así que el impulso ${m.macd_hist>m.macd_hist_prev?'mejora':'empeora'}. ${o.why} Doy señal solo cuando hay extremo de RSI y además el MACD gira.`;
     case 'volatilidad':return `El rango medio de cada vela (ATR) es ${f(m.atr_pct)}% del precio, contra ${f(m.atr_pct_habitual)}% habitual: ${f(m.ratio,1)} veces lo normal. Sobre 1,6 veces pido precaución y sobre 2,2 veto la entrada, porque el spread se abre y los stops saltan. Los datos tienen ${f(m.antiguedad_min,0)} minutos. ${o.why}`;
     case 'fundamental':return `${o.why} Esto mide el contexto macro y el tono de las noticias de las últimas 48 horas. No abre operaciones: solo me dice si el viento sopla a favor o en contra.`;
-    case 'riesgo':return riskText(a,c,sz)+` Reglas de la casa: stop puesto siempre antes de confirmar, máximo ${f(c.riesgo,1)}% de riesgo por operación, máximo ${data.cuenta?.posiciones_max||1} posiciones abiertas (nunca dos que se muevan juntos) y se deja de operar si el día va −3%.`;
+    case 'riesgo':return riskText(a,sz)+` Reglas de la casa: stop siempre en la misma orden, máximo ${f(data.cuenta?.riesgo_pct??0.5,1)}% de riesgo por operación, máximo ${data.cuenta?.posiciones_max||1} posiciones abiertas (nunca dos que se muevan juntos) y se deja de operar si el día va −3%.`;
   }return o.why||''}
 function detailFull(k,a,c,sz){const o=a.agentes.find(x=>x.agent===k);return detailMsg(k,a,c,sz)+(k==='jefe'||k==='riesgo'?'':tesisTxt(o))}
 function renderDetail(a,c,sz){

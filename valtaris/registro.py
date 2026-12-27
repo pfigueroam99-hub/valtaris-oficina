@@ -8,7 +8,7 @@ Cada pasada (cada 15 min):
   3. Se resume todo por semana y por activo, en R y en % de la cuenta (R × riesgo por operación).
 
 Así se compara lo que dijo el backtest con lo que pasa de verdad, sin tocar nada a mano.
-Los precios son los de la fuente (CNBC/Binance); en XTB pueden diferir un poco por el spread.
+Los precios son los de la fuente (CNBC/Binance); en el bróker pueden diferir un poco por el spread.
 """
 from __future__ import annotations
 
@@ -36,6 +36,12 @@ def record(signals: list[dict], res: dict, principal: dict, cost_pct: float) -> 
         "estado": "abierta",
     })
     return True
+
+
+def operada(signals: list[dict], asset_id: str, salida_ms: int) -> bool:
+    """¿La salida de esta vela es de una entrada que la mesa aprobó? (update() ya la cerró en esta pasada.)"""
+    return any(s["activo"] == asset_id and s.get("validada") and (s["estado"] == "abierta" or s.get("salida_ms", 0) >= salida_ms)
+               for s in signals)
 
 
 def update(signals: list[dict], asset_id: str, candles, bb_len: int = 20) -> None:

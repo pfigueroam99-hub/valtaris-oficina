@@ -27,7 +27,6 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          VALTARIS_CAPITAL: ${{ vars.VALTARIS_CAPITAL }}
         run: python run.py --reporte revision
       - name: Guardar resultados para el panel
         run: |

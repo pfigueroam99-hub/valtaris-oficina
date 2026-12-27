@@ -13,7 +13,7 @@ Veredicto (reglas fijas, sin IA):
   - "vigilar": rinde menos de lo esperado, pero todavía no para apagarla.
   - "mantener": rinde como se esperaba o mejor.
 
-Tu bitácora real (lo que ejecutaste en XTB) se guarda solo en tu teléfono, así que esa comparación la hace el panel
+Tu bitácora real (lo que anotaste) se guarda solo en tu teléfono, así que esa comparación la hace el panel
 (página Mesa → Revisión semanal), junto a esta.
 """
 from __future__ import annotations
@@ -201,7 +201,7 @@ def texto(rev: dict, panel_url: str | None) -> str:
         L.append("🟢 Vuelven a operar: " + ", ".join(map(bonito, rev["reactivadas"])) + ".")
     if not rev["nuevas_apagadas"] and not rev["reactivadas"]:
         L.append("Sin cambios: no apago ni reactivo nada esta semana.")
-    L += ["", "Tu parte: abre la página Mesa → Revisión semanal. Ahí se suma tu bitácora de XTB y ves si ejecutas igual que la demo."]
+    L += ["", "Tu parte: abre la página Mesa → Revisión semanal. Ahí se suma tu bitácora y ves si ejecutas igual que la demo."]
     if panel_url:
         L.append(panel_url + "mesa.html#revision")
     return "\n".join(L)

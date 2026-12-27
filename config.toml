@@ -4,14 +4,8 @@
 # ==========================================================
 
 [cuenta]
-# Tu cuenta XTB es en pesos chilenos. El servidor la convierte a dólares con el USD/CLP del momento.
-# El monto NO va aquí (el repositorio es público): créalo como variable VALTARIS_CAPITAL en GitHub
-# (Settings → Secrets and variables → Actions → Variables). Si no existe, los avisos no calculan lotes
-# y el panel los calcula con el capital que escribas en tu equipo.
-moneda = "CLP"
-capital = 0
+# El tamaño de cada orden sale de la sección [ibkr] (capital de referencia, mínimos y tope del bróker conectado).
 riesgo_pct = 0.5          # riesgo máximo por operación (0,5% a 1%)
-tope_pct = 20             # tamaño máximo de la posición, % del capital
 perdida_diaria_max_pct = 3
 posiciones_max = 2       # máximo de posiciones a la vez en toda la cartera (nunca dos del mismo grupo correlacionado)
 

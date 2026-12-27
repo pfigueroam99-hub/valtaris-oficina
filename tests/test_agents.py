@@ -8,11 +8,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import run  # noqa: E402
-from valtaris import indicators as ta, notify, store  # noqa: E402
+from valtaris import ibkr, indicators as ta, notify, store  # noqa: E402
 
 ASSET = {"id": "ETH", "nombre": "Ethereum", "activo_xtb": "ETHEREUM", "unidades_por_lote": 1, "lote_min": 0.01,
          "temporalidad": "15m", "contexto": "1h", "agentes": ["bollinger", "tendencia", "momentum", "volatilidad"]}
-ACCOUNT = {"capital_usd": 500, "capital": 500, "moneda": "USD", "riesgo_pct": 0.5, "tope_pct": 20, "perdida_diaria_max_pct": 3, "posiciones_max": 1}
+BROKER = {"contratos": {"ETH": ibkr.Contrato("ETH", "CRYPTO", "ETH", "PAXOS", minimo=0.001)}, "reglas": ibkr.Reglas(),
+          "capital": 500, "precios": {}}
+ACCOUNT = {"riesgo_pct": 0.5, "perdida_diaria_max_pct": 3, "posiciones_max": 1}
 
 
 class Indicadores(unittest.TestCase):
@@ -26,7 +28,7 @@ class Indicadores(unittest.TestCase):
 
 class Agentes(unittest.TestCase):
     def setUp(self):
-        self.res = run.analyze_asset(ASSET, ACCOUNT, int(time.time() * 1000), demo=True)
+        self.res = run.analyze_asset(ASSET, ACCOUNT, int(time.time() * 1000), demo=True, broker=BROKER)
 
     def test_senal_de_compra_con_stop_y_tamano(self):
         c = self.res["consenso"]
@@ -38,8 +40,8 @@ class Agentes(unittest.TestCase):
         self.assertLessEqual(s["nocional_usd"], 500 * 0.20 + 1e-9)       # nunca más del 20%
 
     def test_veto_bloquea(self):
-        acc = {**ACCOUNT, "capital_usd": 10}  # tan poco capital que no llega al lote mínimo
-        res = run.analyze_asset(ASSET, acc, int(time.time() * 1000), demo=True)
+        poco = {**BROKER, "capital": 1}  # tan poco capital que no llega al mínimo del bróker
+        res = run.analyze_asset(ASSET, ACCOUNT, int(time.time() * 1000), demo=True, broker=poco)
         self.assertEqual(res["consenso"]["decision"], "NO OPERAR")
 
     def test_datos_viejos_vetan(self):
@@ -54,7 +56,9 @@ class Agentes(unittest.TestCase):
         json.dumps(store.clean(self.res), allow_nan=False)
         msg = notify.message(ASSET, self.res, "https://ejemplo.github.io/valtaris/")
         self.assertIn("Stop", msg)
-        self.assertIn("ETHEREUM", msg)
+        self.assertIn("Ethereum", msg)
+        self.assertIn("IBKR", msg)
+        self.assertNotIn("XTB", msg)
 
 
 if __name__ == "__main__":
@@ -81,11 +85,3 @@ class Validacion(unittest.TestCase):
         r = backtest.run(k, 0.1)
         self.assertIn("validada", r)
 
-
-class Pesos(unittest.TestCase):
-    def test_usdclp_en_pesos(self):
-        from valtaris.risk import size
-        s = size(1000.0, 990.0, {"capital_usd": 10000, "riesgo_pct": 0.5, "tope_pct": 2000}, {"moneda_precio": "CLP", "unidades_por_lote": 100000})
-        # 0,5% de 10.000 USD = 50 USD de riesgo; 10 pesos de stop sobre 1000 = 1% -> 5.000 USD de nocional
-        self.assertAlmostEqual(s["riesgo_usd"], 50, delta=5)
-        self.assertAlmostEqual(s["nocional_usd"], 5000, delta=500)

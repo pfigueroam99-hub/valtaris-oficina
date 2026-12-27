@@ -62,9 +62,9 @@ class Bollinger(Agent):
                 f"con ADX {X:.1f} < {p['adx_max']:.0f}: mercado en rango, se espera vuelta a la media.",
                 entry=C, sl=stop, tp=M, direction=side, signal=True, **kw)
         if event == "salida":
-            return self.opinion(CERRAR, f"El precio volvió a la media ({n(M)}). Si tienes la posición abierta en XTB, ciérrala.", **kw)
+            return self.opinion(CERRAR, f"El precio volvió a la media ({n(M)}).", **kw)
         if event == "stop":
-            return self.opinion(CERRAR, "El stop teórico se tocó en la última vela. Comprueba en XTB que la posición se cerró.", **kw)
+            return self.opinion(CERRAR, "El stop teórico se tocó en la última vela.", **kw)
         if side != 0:
             return self.opinion(
                 MANTENER,

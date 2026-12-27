@@ -46,7 +46,7 @@ def diario(ultimo: dict, comite: dict, cal: dict, sesiones: dict, forward: dict,
             s = (sesiones.get(a["id"]) or {})
             mejor = next((x for x in s.get("sesiones", []) if x["id"] in s.get("conviene", [])), None)
             hora = f" · mejor horario {mejor['chile']}" if mejor else ""
-            L.append(f"• {a['activo_xtb']}: reversión Bollinger validada{hora}. Ahora: {a['consenso']['decision'].lower()}.")
+            L.append(f"• {a['nombre']}: reversión Bollinger validada{hora}. Ahora: {a['consenso']['decision'].lower()}.")
     else:
         L.append("• Ningún activo tiene la reversión validada en los últimos 90 días: hoy solo observación.")
     adopt = [(aid, k) for aid, v in (estrategias.get("activos") or {}).items() for k, e in v.items()
@@ -75,7 +75,7 @@ def diario(ultimo: dict, comite: dict, cal: dict, sesiones: dict, forward: dict,
     v = forward.get("validadas") or {}
     if v.get("operaciones"):
         L.append(f"Demo acumulada (señales operables): {v['operaciones']} operaciones, {_r(v['resultado_r'])} ({_pct(v.get('cuenta_pct'))} de la cuenta).")
-    L += ["", "Regla de la casa: stop puesto antes de confirmar y anota cada orden en la bitácora del panel."]
+    L += ["", "Las entradas aprobadas las envía el ejecutor a IBKR paper, siempre con stop."]
     if panel_url:
         L.append(panel_url + "mesa.html")
     return "\n".join(x for x in L if x is not None)

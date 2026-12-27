@@ -100,6 +100,8 @@ def evaluar(results: list[dict], abiertas: list[dict], eventos: list[dict], vela
     pnl = resultado_cartera(log_cerradas, riesgo, now_ms)
     libro = [{"activo": s["activo"], "lado": s["lado"], "origen": s.get("estrategia", "bollinger"), "riesgo_pct": riesgo}
              for s in abiertas if s.get("validada")]
+    # Una vela de 1 h (o diaria) se ve en varias pasadas: la entrada que ya se aprobó no compite consigo misma.
+    aprobadas = {(s["activo"], s.get("estrategia"), s.get("fecha_ms")) for s in abiertas if s.get("validada")}
     bloqueos = []
 
     def motivo(activo: str) -> str | None:
@@ -134,6 +136,8 @@ def evaluar(results: list[dict], abiertas: list[dict], eventos: list[dict], vela
                 candidatas.append((res, e, e["estrategia"]))
     candidatas.sort(key=lambda x: orden.get(x[1].get("confianza"), 3))
     for res, cons, origen in candidatas:
+        if (res["id"], origen, cons.get("vela_ms")) in aprobadas:
+            continue
         m = motivo(res["id"])
         if m:
             bloqueos.append({"activo": res["id"], "origen": origen, "decision": cons["decision"], "motivo": m})

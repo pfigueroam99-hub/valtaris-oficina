@@ -83,18 +83,6 @@ def descargar(url: str) -> dict:
         return json.loads(r.read().decode("utf-8"))
 
 
-def reglas_desde(cfg: dict) -> ibkr.Reglas:
-    c = cfg.get("ibkr", {})
-    r = ibkr.Reglas()
-    for k in ("riesgo_pct", "tope_pct", "posiciones_max", "perdida_diaria_max_pct", "max_edad_min", "max_edad_diaria_h",
-              "max_desvio_stop"):
-        if k in c:
-            setattr(r, k, type(getattr(r, k))(c[k]))
-    if r.riesgo_pct > 1:
-        raise SystemExit("riesgo_pct en [ibkr] supera el 1%: bájalo en config.toml.")
-    return r
-
-
 def aviso(txt: str) -> None:
     if os.environ.get("TELEGRAM_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID"):
         notify.telegram(txt)
@@ -216,7 +204,7 @@ def main() -> int:
     preparar_logs()
     cfg = tomllib.loads((ROOT / "config.toml").read_text())
     contratos = ibkr.contratos_desde_config(cfg)
-    reglas = reglas_desde(cfg)
+    reglas = ibkr.reglas_desde_config(cfg)
     url = os.environ.get("VALTARIS_SENALES_URL") or cfg.get("ibkr", {}).get("url_senales")
     cada = int(cfg.get("ibkr", {}).get("cada_segundos", 60))
     host = os.environ.get("IBKR_HOST", "127.0.0.1")
