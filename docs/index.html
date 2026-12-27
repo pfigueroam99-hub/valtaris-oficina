@@ -441,10 +441,10 @@ function render(){
   if(!data)return;const a=data.activos.find(x=>x.id===sel);
   $('tabs').innerHTML=data.activos.map(x=>`<button type="button" data-id="${esc(x.id)}" aria-pressed="${x.id===sel}">${esc(x.nombre)} · ${esc(x.consenso.decision)}</button>`).join('');
   if(!a)return;
-  const c=cfg(a),cs=a.consenso,adj=x=>x;
+  const c=cfg(a),cs=a.consenso,price=live[a.id]??a.precio_fuente,adj=x=>x;
   let dec=cs.decision,why=cs.why,blocks=[],sz=sizeBroker(cs);
   $('verdict').className='card verdict '+dec.replace(' ','_');
-  $('vLbl').textContent=`Consenso · ${a.nombre} · se opera en IBKR paper · fuente ${a.fuente}`;
+  $('vLbl').textContent=`Consenso · ${a.nombre} · fuente ${a.fuente}`;
   $('vTitle').textContent=`${dec} ${a.nombre}`;
   const showLv=cs.entry!=null&&(dec!=='NO OPERAR'||cs.observacion||blocks.length);
   $('vLevels').innerHTML=showLv?[['Entrada',adj(cs.entry)],['Stop loss',adj(cs.sl)],['Take profit*',adj(cs.tp)]].map(([n,v])=>`<div><span>${n}</span><b>${esc(f(v))}</b></div>`).join('')+(sz?`<div><span>Tamaño IBKR</span><b>${esc(sz.txt)}</b></div><div><span>Riesgo</span><b>${esc(money(sz.risk,c))}</b></div>`:''):'';
