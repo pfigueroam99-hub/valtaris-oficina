@@ -1,6 +1,6 @@
 {
- "generado_ms": 1798232460481,
- "semana_desde": "2026-12-21",
+ "generado_ms": 1798837260485,
+ "semana_desde": "2026-12-28",
  "riesgo_pct": 0.5,
  "reglas": {
   "min_operaciones": 10,
@@ -9,22 +9,22 @@
  },
  "cartera": {
   "total": {
-   "operaciones": 0,
-   "ganadas": 0,
-   "aciertos_pct": null,
-   "profit_factor": null,
-   "media_r": null,
-   "resultado_r": 0,
-   "desv_r": null
+   "operaciones": 6,
+   "ganadas": 1,
+   "aciertos_pct": 16.666667,
+   "profit_factor": 0.278235,
+   "media_r": -0.483237,
+   "resultado_r": -2.899425,
+   "desv_r": 0.852779
   },
   "semana": {
-   "operaciones": 0,
-   "ganadas": 0,
-   "aciertos_pct": null,
-   "profit_factor": null,
-   "media_r": null,
-   "resultado_r": 0,
-   "desv_r": null
+   "operaciones": 5,
+   "ganadas": 1,
+   "aciertos_pct": 20.0,
+   "profit_factor": 0.379778,
+   "media_r": -0.365069,
+   "resultado_r": -1.825344,
+   "desv_r": 0.896834
   }
  },
  "filas": [
@@ -34,104 +34,34 @@
    "estrategia": "reversion",
    "nombre": "Reversión Bollinger (15 m)",
    "real": {
-    "operaciones": 9,
-    "ganadas": 3,
-    "aciertos_pct": 33.333333,
-    "profit_factor": 0.354404,
-    "media_r": -0.541332,
-    "resultado_r": -4.87199,
-    "desv_r": 1.0754
-   },
-   "semana": {
-    "operaciones": 4,
-    "ganadas": 0,
-    "aciertos_pct": 0.0,
-    "profit_factor": 0.0,
-    "media_r": -1.257861,
-    "resultado_r": -5.031446,
-    "desv_r": 0.056411
-   },
-   "esperado": {
-    "fuente": "backtest 90 días",
-    "operaciones": 57,
-    "aciertos_pct": 33.333333,
-    "profit_factor": 0.452278,
-    "media_r": -0.497357
-   },
-   "desviacion_r": -0.043975,
-   "abiertas": 0,
-   "veredicto": "falta muestra",
-   "motivo": "Solo 9 de 10 operaciones cerradas: todavía no se puede juzgar."
-  },
-  {
-   "clave": "NASDAQ:reversion",
-   "activo": "NASDAQ",
-   "estrategia": "reversion",
-   "nombre": "Reversión Bollinger (15 m)",
-   "real": {
-    "operaciones": 8,
-    "ganadas": 5,
-    "aciertos_pct": 62.5,
-    "profit_factor": 1.970837,
-    "media_r": 0.38893,
-    "resultado_r": 3.111441,
-    "desv_r": 1.327516
+    "operaciones": 18,
+    "ganadas": 7,
+    "aciertos_pct": 38.888889,
+    "profit_factor": 0.526903,
+    "media_r": -0.371913,
+    "resultado_r": -6.694425,
+    "desv_r": 1.20592
    },
    "semana": {
     "operaciones": 6,
-    "ganadas": 5,
-    "aciertos_pct": 83.333333,
-    "profit_factor": 5.732102,
-    "media_r": 0.86907,
-    "resultado_r": 5.214421,
-    "desv_r": 1.166434
-   },
-   "esperado": {
-    "fuente": "backtest 90 días",
-    "operaciones": 49,
-    "aciertos_pct": 48.979592,
-    "profit_factor": 1.749159,
-    "media_r": 0.412793
-   },
-   "desviacion_r": -0.023863,
-   "abiertas": 0,
-   "veredicto": "falta muestra",
-   "motivo": "Solo 8 de 10 operaciones cerradas: todavía no se puede juzgar."
-  },
-  {
-   "clave": "WTI:reversion",
-   "activo": "WTI",
-   "estrategia": "reversion",
-   "nombre": "Reversión Bollinger (15 m)",
-   "real": {
-    "operaciones": 8,
-    "ganadas": 4,
+    "ganadas": 3,
     "aciertos_pct": 50.0,
-    "profit_factor": 1.548147,
-    "media_r": 0.317102,
-    "resultado_r": 2.53682,
-    "desv_r": 1.709968
-   },
-   "semana": {
-    "operaciones": 3,
-    "ganadas": 2,
-    "aciertos_pct": 66.666667,
-    "profit_factor": 4.503706,
-    "media_r": 1.355842,
-    "resultado_r": 4.067526,
-    "desv_r": 2.220422
+    "profit_factor": 1.109677,
+    "media_r": 0.069705,
+    "resultado_r": 0.418228,
+    "desv_r": 1.488705
    },
    "esperado": {
     "fuente": "backtest 90 días",
-    "operaciones": 34,
-    "aciertos_pct": 26.470588,
-    "profit_factor": 0.430373,
-    "media_r": -0.48524
+    "operaciones": 62,
+    "aciertos_pct": 35.483871,
+    "profit_factor": 0.493486,
+    "media_r": -0.441433
    },
-   "desviacion_r": 0.802342,
+   "desviacion_r": 0.06952,
    "abiertas": 0,
-   "veredicto": "falta muestra",
-   "motivo": "Solo 8 de 10 operaciones cerradas: todavía no se puede juzgar."
+   "veredicto": "apagar",
+   "motivo": "No rinde: profit factor 0,53, se esperaba -0,44 R por operación y dio -0,37 R. Pasa a solo observación hasta que se recupere."
   },
   {
    "clave": "ORO:tendencia",
@@ -139,69 +69,104 @@
    "estrategia": "tendencia",
    "nombre": "Tendencia (1 h)",
    "real": {
-    "operaciones": 7,
-    "ganadas": 2,
-    "aciertos_pct": 28.571429,
-    "profit_factor": 0.959405,
-    "media_r": -0.019724,
-    "resultado_r": -0.138068,
-    "desv_r": 1.149726
+    "operaciones": 11,
+    "ganadas": 3,
+    "aciertos_pct": 27.272727,
+    "profit_factor": 0.82795,
+    "media_r": -0.082758,
+    "resultado_r": -0.910337,
+    "desv_r": 1.031177
    },
    "semana": {
-    "operaciones": 7,
-    "ganadas": 2,
-    "aciertos_pct": 28.571429,
-    "profit_factor": 0.959405,
-    "media_r": -0.019724,
-    "resultado_r": -0.138068,
-    "desv_r": 1.149726
+    "operaciones": 4,
+    "ganadas": 1,
+    "aciertos_pct": 25.0,
+    "profit_factor": 0.591387,
+    "media_r": -0.193067,
+    "resultado_r": -0.772269,
+    "desv_r": 0.935513
    },
    "esperado": {
     "fuente": "laboratorio 5 años",
-    "operaciones": 493,
-    "aciertos_pct": 25.963489,
-    "profit_factor": 1.207772,
-    "media_r": 0.09665
+    "operaciones": 494,
+    "aciertos_pct": 26.11336,
+    "profit_factor": 1.212776,
+    "media_r": 0.098416
    },
-   "desviacion_r": -0.116374,
+   "desviacion_r": -0.181174,
    "abiertas": 0,
-   "veredicto": "falta muestra",
-   "motivo": "Solo 7 de 10 operaciones cerradas: todavía no se puede juzgar."
+   "veredicto": "vigilar",
+   "motivo": "Rinde menos de lo esperado (profit factor 0,83, se esperaba +0,10 R por operación y dio -0,08 R). Se mantiene, pero se mira la próxima semana."
   },
   {
-   "clave": "SP500:reversion",
-   "activo": "SP500",
+   "clave": "WTI:reversion",
+   "activo": "WTI",
    "estrategia": "reversion",
    "nombre": "Reversión Bollinger (15 m)",
    "real": {
-    "operaciones": 7,
-    "ganadas": 4,
-    "aciertos_pct": 57.142857,
-    "profit_factor": 2.779322,
-    "media_r": 0.606693,
-    "resultado_r": 4.246854,
-    "desv_r": 1.458761
+    "operaciones": 13,
+    "ganadas": 6,
+    "aciertos_pct": 46.153846,
+    "profit_factor": 1.153204,
+    "media_r": 0.094665,
+    "resultado_r": 1.230641,
+    "desv_r": 1.516692
    },
    "semana": {
-    "operaciones": 2,
-    "ganadas": 1,
-    "aciertos_pct": 50.0,
-    "profit_factor": 12.283915,
-    "media_r": 1.225704,
-    "resultado_r": 2.451408,
-    "desv_r": 2.040642
+    "operaciones": 5,
+    "ganadas": 2,
+    "aciertos_pct": 40.0,
+    "profit_factor": 0.616358,
+    "media_r": -0.261236,
+    "resultado_r": -1.306179,
+    "desv_r": 1.235636
    },
    "esperado": {
     "fuente": "backtest 90 días",
-    "operaciones": 30,
-    "aciertos_pct": 36.666667,
-    "profit_factor": 0.879706,
-    "media_r": -0.086338
+    "operaciones": 38,
+    "aciertos_pct": 26.315789,
+    "profit_factor": 0.397683,
+    "media_r": -0.513044
    },
-   "desviacion_r": 0.693031,
+   "desviacion_r": 0.607709,
+   "abiertas": 0,
+   "veredicto": "mantener",
+   "motivo": "Rinde como se esperaba (profit factor 1,15, se esperaba -0,51 R por operación y dio +0,09 R)."
+  },
+  {
+   "clave": "NASDAQ:reversion",
+   "activo": "NASDAQ",
+   "estrategia": "reversion",
+   "nombre": "Reversión Bollinger (15 m)",
+   "real": {
+    "operaciones": 9,
+    "ganadas": 5,
+    "aciertos_pct": 55.555556,
+    "profit_factor": 1.461962,
+    "media_r": 0.221765,
+    "resultado_r": 1.995888,
+    "desv_r": 1.339219
+   },
+   "semana": {
+    "operaciones": 1,
+    "ganadas": 0,
+    "aciertos_pct": 0.0,
+    "profit_factor": 0.0,
+    "media_r": -1.115553,
+    "resultado_r": -1.115553,
+    "desv_r": null
+   },
+   "esperado": {
+    "fuente": "backtest 90 días",
+    "operaciones": 50,
+    "aciertos_pct": 48.0,
+    "profit_factor": 1.679755,
+    "media_r": 0.382226
+   },
+   "desviacion_r": -0.160461,
    "abiertas": 0,
    "veredicto": "falta muestra",
-   "motivo": "Solo 7 de 10 operaciones cerradas: todavía no se puede juzgar."
+   "motivo": "Solo 9 de 10 operaciones cerradas: todavía no se puede juzgar."
   },
   {
    "clave": "ORO:reversion",
@@ -209,69 +174,34 @@
    "estrategia": "reversion",
    "nombre": "Reversión Bollinger (15 m)",
    "real": {
-    "operaciones": 6,
-    "ganadas": 1,
-    "aciertos_pct": 16.666667,
-    "profit_factor": 0.303914,
-    "media_r": -0.647087,
-    "resultado_r": -3.88252,
-    "desv_r": 1.147596
+    "operaciones": 9,
+    "ganadas": 2,
+    "aciertos_pct": 22.222222,
+    "profit_factor": 0.236873,
+    "media_r": -0.665395,
+    "resultado_r": -5.988553,
+    "desv_r": 0.982162
    },
    "semana": {
-    "operaciones": 2,
-    "ganadas": 0,
-    "aciertos_pct": 0.0,
-    "profit_factor": 0.0,
-    "media_r": -1.104623,
-    "resultado_r": -2.209246,
-    "desv_r": 0.004583
+    "operaciones": 3,
+    "ganadas": 1,
+    "aciertos_pct": 33.333333,
+    "profit_factor": 0.072127,
+    "media_r": -0.702011,
+    "resultado_r": -2.106033,
+    "desv_r": 0.75041
    },
    "esperado": {
     "fuente": "backtest 90 días",
     "operaciones": 52,
     "aciertos_pct": 44.230769,
-    "profit_factor": 1.379546,
-    "media_r": 0.236131
+    "profit_factor": 1.37286,
+    "media_r": 0.232057
    },
-   "desviacion_r": -0.883218,
+   "desviacion_r": -0.897452,
    "abiertas": 0,
    "veredicto": "falta muestra",
-   "motivo": "Solo 6 de 10 operaciones cerradas: todavía no se puede juzgar."
-  },
-  {
-   "clave": "USDJPY:reversion",
-   "activo": "USDJPY",
-   "estrategia": "reversion",
-   "nombre": "Reversión Bollinger (15 m)",
-   "real": {
-    "operaciones": 5,
-    "ganadas": 2,
-    "aciertos_pct": 40.0,
-    "profit_factor": 0.504132,
-    "media_r": -0.357293,
-    "resultado_r": -1.786464,
-    "desv_r": 1.158362
-   },
-   "semana": {
-    "operaciones": 2,
-    "ganadas": 1,
-    "aciertos_pct": 50.0,
-    "profit_factor": 0.811461,
-    "media_r": -0.117776,
-    "resultado_r": -0.235551,
-    "desv_r": 1.600291
-   },
-   "esperado": {
-    "fuente": "backtest 90 días",
-    "operaciones": 56,
-    "aciertos_pct": 51.785714,
-    "profit_factor": 1.182729,
-    "media_r": 0.09968
-   },
-   "desviacion_r": -0.456973,
-   "abiertas": 0,
-   "veredicto": "falta muestra",
-   "motivo": "Solo 5 de 10 operaciones cerradas: todavía no se puede juzgar."
+   "motivo": "Solo 9 de 10 operaciones cerradas: todavía no se puede juzgar."
   },
   {
    "clave": "ORO:ruptura",
@@ -279,34 +209,104 @@
    "estrategia": "ruptura",
    "nombre": "Ruptura (1 h)",
    "real": {
-    "operaciones": 4,
-    "ganadas": 4,
-    "aciertos_pct": 100.0,
-    "profit_factor": null,
-    "media_r": 0.864734,
-    "resultado_r": 3.458934,
-    "desv_r": 0.585566
+    "operaciones": 9,
+    "ganadas": 5,
+    "aciertos_pct": 55.555556,
+    "profit_factor": 0.935256,
+    "media_r": -0.030492,
+    "resultado_r": -0.274427,
+    "desv_r": 1.046334
    },
    "semana": {
     "operaciones": 4,
-    "ganadas": 4,
-    "aciertos_pct": 100.0,
-    "profit_factor": null,
-    "media_r": 0.864734,
-    "resultado_r": 3.458934,
-    "desv_r": 0.585566
+    "ganadas": 1,
+    "aciertos_pct": 25.0,
+    "profit_factor": 0.159669,
+    "media_r": -0.66482,
+    "resultado_r": -2.65928,
+    "desv_r": 0.78008
    },
    "esperado": {
     "fuente": "laboratorio 5 años",
-    "operaciones": 698,
-    "aciertos_pct": 33.954155,
-    "profit_factor": 1.172683,
-    "media_r": 0.097863
+    "operaciones": 697,
+    "aciertos_pct": 34.002869,
+    "profit_factor": 1.172135,
+    "media_r": 0.097603
    },
-   "desviacion_r": 0.766871,
+   "desviacion_r": -0.128095,
    "abiertas": 0,
    "veredicto": "falta muestra",
-   "motivo": "Solo 4 de 10 operaciones cerradas: todavía no se puede juzgar."
+   "motivo": "Solo 9 de 10 operaciones cerradas: todavía no se puede juzgar."
+  },
+  {
+   "clave": "SP500:reversion",
+   "activo": "SP500",
+   "estrategia": "reversion",
+   "nombre": "Reversión Bollinger (15 m)",
+   "real": {
+    "operaciones": 9,
+    "ganadas": 5,
+    "aciertos_pct": 55.555556,
+    "profit_factor": 2.259975,
+    "media_r": 0.496977,
+    "resultado_r": 4.472794,
+    "desv_r": 1.431953
+   },
+   "semana": {
+    "operaciones": 2,
+    "ganadas": 1,
+    "aciertos_pct": 50.0,
+    "profit_factor": 1.194253,
+    "media_r": 0.11297,
+    "resultado_r": 0.22594,
+    "desv_r": 1.804669
+   },
+   "esperado": {
+    "fuente": "backtest 90 días",
+    "operaciones": 30,
+    "aciertos_pct": 40.0,
+    "profit_factor": 1.014478,
+    "media_r": 0.009671
+   },
+   "desviacion_r": 0.487306,
+   "abiertas": 0,
+   "veredicto": "falta muestra",
+   "motivo": "Solo 9 de 10 operaciones cerradas: todavía no se puede juzgar."
+  },
+  {
+   "clave": "USDJPY:reversion",
+   "activo": "USDJPY",
+   "estrategia": "reversion",
+   "nombre": "Reversión Bollinger (15 m)",
+   "real": {
+    "operaciones": 8,
+    "ganadas": 3,
+    "aciertos_pct": 37.5,
+    "profit_factor": 0.441174,
+    "media_r": -0.415472,
+    "resultado_r": -3.323776,
+    "desv_r": 1.070903
+   },
+   "semana": {
+    "operaciones": 3,
+    "ganadas": 1,
+    "aciertos_pct": 33.333333,
+    "profit_factor": 0.344451,
+    "media_r": -0.512437,
+    "resultado_r": -1.537312,
+    "desv_r": 1.143568
+   },
+   "esperado": {
+    "fuente": "backtest 90 días",
+    "operaciones": 53,
+    "aciertos_pct": 54.716981,
+    "profit_factor": 1.313926,
+    "media_r": 0.162312
+   },
+   "desviacion_r": -0.577784,
+   "abiertas": 0,
+   "veredicto": "falta muestra",
+   "motivo": "Solo 8 de 10 operaciones cerradas: todavía no se puede juzgar."
   },
   {
    "clave": "PLATA:reversion",
@@ -314,34 +314,34 @@
    "estrategia": "reversion",
    "nombre": "Reversión Bollinger (15 m)",
    "real": {
-    "operaciones": 4,
+    "operaciones": 7,
     "ganadas": 2,
-    "aciertos_pct": 50.0,
-    "profit_factor": 1.140016,
-    "media_r": 0.079907,
-    "resultado_r": 0.319627,
-    "desv_r": 1.455476
+    "aciertos_pct": 28.571429,
+    "profit_factor": 0.468727,
+    "media_r": -0.421382,
+    "resultado_r": -2.949676,
+    "desv_r": 1.204233
    },
    "semana": {
-    "operaciones": 2,
-    "ganadas": 1,
-    "aciertos_pct": 50.0,
-    "profit_factor": 1.533054,
-    "media_r": 0.302879,
-    "resultado_r": 0.605759,
-    "desv_r": 2.035439
+    "operaciones": 3,
+    "ganadas": 0,
+    "aciertos_pct": 0.0,
+    "profit_factor": 0.0,
+    "media_r": -1.089768,
+    "resultado_r": -3.269303,
+    "desv_r": 0.015131
    },
    "esperado": {
     "fuente": "backtest 90 días",
-    "operaciones": 54,
-    "aciertos_pct": 44.444444,
-    "profit_factor": 1.401263,
-    "media_r": 0.253713
+    "operaciones": 51,
+    "aciertos_pct": 43.137255,
+    "profit_factor": 1.323085,
+    "media_r": 0.208929
    },
-   "desviacion_r": -0.173806,
+   "desviacion_r": -0.630311,
    "abiertas": 0,
    "veredicto": "falta muestra",
-   "motivo": "Solo 4 de 10 operaciones cerradas: todavía no se puede juzgar."
+   "motivo": "Solo 7 de 10 operaciones cerradas: todavía no se puede juzgar."
   },
   {
    "clave": "BRENT:reversion",
@@ -349,34 +349,34 @@
    "estrategia": "reversion",
    "nombre": "Reversión Bollinger (15 m)",
    "real": {
-    "operaciones": 2,
-    "ganadas": 0,
-    "aciertos_pct": 0.0,
-    "profit_factor": 0.0,
-    "media_r": -1.145622,
-    "resultado_r": -2.291245,
-    "desv_r": 0.023628
+    "operaciones": 4,
+    "ganadas": 1,
+    "aciertos_pct": 25.0,
+    "profit_factor": 0.226054,
+    "media_r": -0.667602,
+    "resultado_r": -2.670408,
+    "desv_r": 0.965168
    },
    "semana": {
-    "operaciones": 1,
-    "ganadas": 0,
-    "aciertos_pct": 0.0,
-    "profit_factor": 0.0,
-    "media_r": -1.16233,
-    "resultado_r": -1.16233,
-    "desv_r": null
+    "operaciones": 2,
+    "ganadas": 1,
+    "aciertos_pct": 50.0,
+    "profit_factor": 0.672892,
+    "media_r": -0.189582,
+    "resultado_r": -0.379163,
+    "desv_r": 1.371159
    },
    "esperado": {
     "fuente": "backtest 90 días",
-    "operaciones": 31,
-    "aciertos_pct": 29.032258,
-    "profit_factor": 0.580925,
-    "media_r": -0.33732
+    "operaciones": 32,
+    "aciertos_pct": 40.625,
+    "profit_factor": 0.980879,
+    "media_r": -0.013018
    },
-   "desviacion_r": -0.808302,
+   "desviacion_r": -0.654584,
    "abiertas": 0,
    "veredicto": "falta muestra",
-   "motivo": "Solo 2 de 10 operaciones cerradas: todavía no se puede juzgar."
+   "motivo": "Solo 4 de 10 operaciones cerradas: todavía no se puede juzgar."
   },
   {
    "clave": "USDCLP:reversion",
@@ -384,40 +384,71 @@
    "estrategia": "reversion",
    "nombre": "Reversión Bollinger (15 m)",
    "real": {
-    "operaciones": 2,
+    "operaciones": 4,
     "ganadas": 2,
-    "aciertos_pct": 100.0,
-    "profit_factor": null,
-    "media_r": 1.258662,
-    "resultado_r": 2.517324,
-    "desv_r": 0.262112
+    "aciertos_pct": 50.0,
+    "profit_factor": 0.954585,
+    "media_r": -0.029941,
+    "resultado_r": -0.119763,
+    "desv_r": 1.495845
    },
    "semana": {
-    "operaciones": 0,
+    "operaciones": 2,
     "ganadas": 0,
-    "aciertos_pct": null,
-    "profit_factor": null,
-    "media_r": null,
-    "resultado_r": 0,
-    "desv_r": null
+    "aciertos_pct": 0.0,
+    "profit_factor": 0.0,
+    "media_r": -1.318544,
+    "resultado_r": -2.637087,
+    "desv_r": 0.044367
    },
    "esperado": {
     "fuente": "backtest 90 días",
-    "operaciones": 29,
-    "aciertos_pct": 34.482759,
-    "profit_factor": 0.743516,
-    "media_r": -0.2048
+    "operaciones": 27,
+    "aciertos_pct": 37.037037,
+    "profit_factor": 0.825536,
+    "media_r": -0.134761
    },
-   "desviacion_r": 1.463462,
+   "desviacion_r": 0.10482,
    "abiertas": 0,
    "veredicto": "falta muestra",
-   "motivo": "Solo 2 de 10 operaciones cerradas: todavía no se puede juzgar."
+   "motivo": "Solo 4 de 10 operaciones cerradas: todavía no se puede juzgar."
   }
  ],
- "apagadas": [],
- "nuevas_apagadas": [],
+ "apagadas": [
+  "BTC:reversion"
+ ],
+ "nuevas_apagadas": [
+  "BTC:reversion"
+ ],
  "reactivadas": [],
  "historial": [
+  {
+   "generado_ms": 1798837260485,
+   "semana_desde": "2026-12-28",
+   "cartera": {
+    "total": {
+     "operaciones": 6,
+     "ganadas": 1,
+     "aciertos_pct": 16.666667,
+     "profit_factor": 0.278235,
+     "media_r": -0.483237,
+     "resultado_r": -2.899425,
+     "desv_r": 0.852779
+    },
+    "semana": {
+     "operaciones": 5,
+     "ganadas": 1,
+     "aciertos_pct": 20.0,
+     "profit_factor": 0.379778,
+     "media_r": -0.365069,
+     "resultado_r": -1.825344,
+     "desv_r": 0.896834
+    }
+   },
+   "apagadas": [
+    "BTC:reversion"
+   ]
+  },
   {
    "generado_ms": 1798232460481,
    "semana_desde": "2026-12-21",
