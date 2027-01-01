@@ -1,5 +1,5 @@
 {
- "generado_ms": 1798800360559,
+ "generado_ms": 1798801260403,
  "usdclp": 1022.55,
  "cuenta": {
   "riesgo_pct": 0.5,
@@ -15,7 +15,7 @@
    "Petróleo Brent: 90,15 (+6,91% en el día), tendencia alcista, sesgo fundamental neutral. Niveles: resistencia 91,55, soporte 89,62. Decisión: no operar.",
    "Petróleo WTI: 80,64 (+5,61% en el día), tendencia alcista, sesgo fundamental neutral. Niveles: resistencia 81,41, soporte 79,87. Decisión: no operar.",
    "Dólar / peso chileno: 1.022,55 (+0,00% en el día), tendencia lateral, sesgo fundamental neutral. Decisión: no operar.",
-   "Bitcoin: 49.520,88 (s/d en el día), tendencia alcista, sesgo fundamental neutral. Niveles: resistencia 49.731,47, soporte 49.418,99. Decisión: no operar.",
+   "Bitcoin: 49.581,47 (s/d en el día), tendencia alcista, sesgo fundamental neutral. Niveles: resistencia 49.731,47, soporte 49.418,99. Decisión: no operar.",
    "S&P 500: 7.306,00 (-0,90% en el día), tendencia lateral, sesgo fundamental neutral. Niveles: resistencia 7.323,42, soporte 7.276,75. Decisión: no operar.",
    "Nasdaq 100: 27.471,00 (s/d en el día), tendencia lateral, sesgo fundamental neutral. Niveles: resistencia 27.537,21, soporte 27.371,00. Decisión: no operar.",
    "Dólar / yen: 162,97 (+0,33% en el día), tendencia alcista, sesgo fundamental neutral. Niveles: soporte 162,90. Decisión: no operar."
@@ -280,7 +280,9 @@
   }
  ],
  "mercado": {
-  "errores": [],
+  "errores": [
+   "mindicador: TimeoutError"
+  ],
   "divisas": [
    {
     "id": "usdclp",
@@ -289,7 +291,7 @@
     "precio": 1022.55,
     "cambio": 0.0,
     "cambio_pct": 0.0,
-    "hora": "2026-12-31T17:00:00.000-0500",
+    "hora": "2027-01-01T05:58:00.000-0500",
     "estado": "REG_MKT"
    },
    {
@@ -682,69 +684,14 @@
     "estado": "REG_MKT"
    }
   ],
-  "chile": {
-   "dolar": {
-    "nombre": "Dólar observado",
-    "valor": 1021.95,
-    "unidad": "Pesos",
-    "fecha": "2026-12-30T03:00:00.000Z"
-   },
-   "euro": {
-    "nombre": "Euro",
-    "valor": 1086.83,
-    "unidad": "Pesos",
-    "fecha": "2026-12-30T03:00:00.000Z"
-   },
-   "uf": {
-    "nombre": "UF",
-    "valor": 41686.55,
-    "unidad": "Pesos",
-    "fecha": "2027-01-01T03:00:00.000Z"
-   },
-   "utm": {
-    "nombre": "UTM",
-    "valor": 73239,
-    "unidad": "Pesos",
-    "fecha": "2027-01-01T03:00:00.000Z"
-   },
-   "tpm": {
-    "nombre": "Tasa de política monetaria",
-    "valor": 4.75,
-    "unidad": "Porcentaje",
-    "fecha": "2026-12-30T03:00:00.000Z"
-   },
-   "ipc": {
-    "nombre": "IPC mensual",
-    "valor": -0.2,
-    "unidad": "Porcentaje",
-    "fecha": "2025-12-01T03:00:00.000Z"
-   },
-   "imacec": {
-    "nombre": "Imacec",
-    "valor": -1.7,
-    "unidad": "Porcentaje",
-    "fecha": "2026-10-01T03:00:00.000Z"
-   },
-   "libra_cobre": {
-    "nombre": "Cobre (USD/lb)",
-    "valor": 5.45,
-    "unidad": "Dólar",
-    "fecha": "2026-12-30T03:00:00.000Z"
-   },
-   "tasa_desempleo": {
-    "nombre": "Desempleo",
-    "valor": 9.66,
-    "unidad": "Porcentaje",
-    "fecha": "2026-11-01T03:00:00.000Z"
-   }
-  },
+  "chile": {},
   "macro": {
    "usdclp": {
     "nombre": "US Dollar/Chilean Peso FX Spot Rate",
     "precio": 1022.55,
     "cambio": 0.0,
     "cambio_pct": 0.0,
-    "hora": "2026-12-31T17:00:00.000-0500",
+    "hora": "2027-01-01T05:58:00.000-0500",
     "estado": "REG_MKT"
    },
    "dxy": {
@@ -1478,14 +1425,14 @@
      "direction": 0,
      "signal": false,
      "metrics": {
-      "ema50": 3575.960383,
-      "ema200": 3613.725278,
+      "ema50": 3575.96036,
+      "ema200": 3613.724817,
       "adx": 24.074018,
       "temporalidad": "1h",
       "alineacion_4h": 0,
       "alineacion_15m": 1,
-      "pendiente_ema50_atr": 0.502309,
-      "distancia_ema50_atr": 1.109864,
+      "pendiente_ema50_atr": 0.50231,
+      "distancia_ema50_atr": 1.109866,
       "di_mas": 24.697308,
       "di_menos": 14.374165
      },
@@ -1510,11 +1457,11 @@
         },
         {
          "nombre": "EMA 50 1h",
-         "precio": 3575.960383
+         "precio": 3575.96036
         },
         {
          "nombre": "EMA 200 1h",
-         "precio": 3613.725278
+         "precio": 3613.724817
         }
        ],
        "escenarios": [
@@ -1562,7 +1509,7 @@
       },
       "divergencia": {
        "tipo": "bajista",
-       "i": 418,
+       "i": 414,
        "osc_prev": 54.93387,
        "osc": 52.864242,
        "velas_atras": 3
@@ -1575,7 +1522,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 616 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 631 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -1585,7 +1532,7 @@
       "atr_pct": 0.132082,
       "atr_pct_habitual": 0.186037,
       "ratio": 0.709975,
-      "antiguedad_min": 616.009333,
+      "antiguedad_min": 631.006733,
       "rango_diario_medio": 49.91,
       "rango_consumido_pct": 0.0,
       "atr_percentil": 6.0,
@@ -1892,7 +1839,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 616 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 631 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -2507,7 +2454,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 616 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 631 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -2517,7 +2464,7 @@
       "atr_pct": 0.270467,
       "atr_pct_habitual": 0.376619,
       "ratio": 0.718146,
-      "antiguedad_min": 616.009333,
+      "antiguedad_min": 631.006733,
       "rango_diario_medio": 1.311,
       "rango_consumido_pct": 0.0,
       "atr_percentil": 8.0,
@@ -2824,7 +2771,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 616 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 631 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -3422,7 +3369,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 646 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 661 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -3432,7 +3379,7 @@
       "atr_pct": 0.314653,
       "atr_pct_habitual": 0.325753,
       "ratio": 0.965925,
-      "antiguedad_min": 646.009333,
+      "antiguedad_min": 661.006733,
       "rango_diario_medio": 2.142,
       "rango_consumido_pct": 226.890756,
       "atr_percentil": 37.0,
@@ -3739,7 +3686,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 646 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 661 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -4341,7 +4288,7 @@
       },
       "divergencia": {
        "tipo": "alcista",
-       "i": 417,
+       "i": 413,
        "osc_prev": 45.491542,
        "osc": 47.633326,
        "velas_atras": 3
@@ -4354,7 +4301,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 616 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 631 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -4364,7 +4311,7 @@
       "atr_pct": 0.240457,
       "atr_pct_habitual": 0.332662,
       "ratio": 0.722826,
-      "antiguedad_min": 616.009333,
+      "antiguedad_min": 631.006733,
       "rango_diario_medio": 2.224,
       "rango_consumido_pct": 0.0,
       "atr_percentil": 13.5,
@@ -4671,7 +4618,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 616 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 631 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -5236,7 +5183,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 2341 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 2356 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -5246,7 +5193,7 @@
       "atr_pct": 0.168548,
       "atr_pct_habitual": 0.153148,
       "ratio": 1.100557,
-      "antiguedad_min": 2341.009333,
+      "antiguedad_min": 2356.006733,
       "rango_diario_medio": 7.161,
       "rango_consumido_pct": 136.99204,
       "atr_percentil": 62.318841,
@@ -5322,7 +5269,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 2341 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 2356 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -5364,11 +5311,11 @@
    "lote_min": 0.01,
    "fuente": "Binance",
    "temporalidad": "15m",
-   "precio_fuente": 49520.88,
-   "vela_cerrada_ms": 1798800300000,
+   "precio_fuente": 49581.47,
+   "vela_cerrada_ms": 1798801200000,
    "consenso": {
     "decision": "NO OPERAR",
-    "why": "La estrategia principal no tiene señal. ADX 28.7 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal.",
+    "why": "La estrategia principal no tiene señal. ADX 28.8 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal.",
     "confianza": null
    },
    "agentes": [
@@ -5378,24 +5325,23 @@
      "role": "Estrategia principal · con backtest",
      "kind": "principal",
      "rec": "NADA",
-     "why": "ADX 28.7 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal.",
+     "why": "ADX 28.8 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "banda_sup": 49714.026768,
-      "media": 49406.7875,
-      "banda_inf": 49099.548232,
-      "adx": 28.67696,
-      "atr": 97.693862
+      "banda_sup": 49706.033837,
+      "media": 49427.706,
+      "banda_inf": 49149.378163,
+      "adx": 28.775657,
+      "atr": 96.914301
      },
      "extra": {
-      "atr": 97.693862,
+      "atr": 96.914301,
       "bands": {
        "up": [
-        51529.167081,
         51476.568995,
         51453.910983,
         51440.244442,
@@ -5490,10 +5436,10 @@
         49724.743643,
         49748.316775,
         49732.001721,
-        49714.026768
+        49714.026768,
+        49706.033837
        ],
        "mid": [
-        51048.8195,
         51037.0665,
         51028.917,
         51024.9055,
@@ -5588,10 +5534,10 @@
         49353.998,
         49372.2275,
         49387.427,
-        49406.7875
+        49406.7875,
+        49427.706
        ],
        "lo": [
-        50568.471919,
         50597.564005,
         50603.923017,
         50609.566558,
@@ -5686,10 +5632,10 @@
         48983.252357,
         48996.138225,
         49042.852279,
-        49099.548232
+        49099.548232,
+        49149.378163
        ],
        "close": [
-        50904.54,
         51103.01,
         51037.0,
         51099.16,
@@ -5784,34 +5730,35 @@
         49508.89,
         49557.57,
         49448.81,
-        49520.88
+        49520.88,
+        49581.47
        ]
       },
       "tesis": {
        "sesgo": "En espera de gatillo",
        "lectura": [
         "ADX 29: mercado en tendencia (la reversión pierde ventaja).",
-        "Precio en 49.520,88: a 2.0 ATR de la banda superior (49.714,03) y a 4.3 ATR de la inferior (49.099,55).",
+        "Precio en 49.581,47: a 1.3 ATR de la banda superior (49.706,03) y a 4.5 ATR de la inferior (49.149,38).",
         "La banda inferior coincide con soporte en 49.008,10 (giro mínimo, mínimo de ayer, giro máximo): confluencia para una compra.",
         "La banda superior coincide con resistencia en 49.731,47 (giro máximo): confluencia para una venta."
        ],
        "niveles": [
         {
          "nombre": "Banda superior",
-         "precio": 49714.026768
+         "precio": 49706.033837
         },
         {
          "nombre": "Media",
-         "precio": 49406.7875
+         "precio": 49427.706
         },
         {
          "nombre": "Banda inferior",
-         "precio": 49099.548232
+         "precio": 49149.378163
         }
        ],
        "escenarios": [
-        "Compra si una vela de 15m cierra bajo 49.099,55 con ADX bajo 25; stop 1.5 ATR (≈146,54) y salida en la media.",
-        "Venta si cierra sobre 49.714,03 con ADX bajo 25, mismo stop."
+        "Compra si una vela de 15m cierra bajo 49.149,38 con ADX bajo 25; stop 1.5 ATR (≈145,37) y salida en la media.",
+        "Venta si cierra sobre 49.706,03 con ADX bajo 25, mismo stop."
        ],
        "invalidacion": "Si el ADX supera 25, la estrategia se aparta: no se pelea una tendencia."
       }
@@ -5823,32 +5770,32 @@
      "role": "Contexto · tendencia multi-temporalidad, estructura y niveles",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sesgo alcista pero débil (ADX 19.8 < 20). Estructura de 1h en compresión (triángulo: máximos más bajos y mínimos más altos). Alineación: 4 h alcista, 1h alcista, 15m neutral.",
+     "why": "Sesgo alcista pero débil (ADX 18.7 < 20). Estructura de 1h en compresión (triángulo: máximos más bajos y mínimos más altos). Todas las temporalidades (4 h, 1h, 15m) están alineadas alcistas.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 1,
      "signal": false,
      "metrics": {
-      "ema50": 49518.388452,
-      "ema200": 48777.418872,
-      "adx": 19.781368,
+      "ema50": 49520.862204,
+      "ema200": 48784.702913,
+      "adx": 18.671425,
       "temporalidad": "1h",
       "alineacion_4h": 1,
-      "alineacion_15m": 0,
-      "pendiente_ema50_atr": -0.327542,
-      "distancia_ema50_atr": 0.008094,
-      "di_mas": 23.199938,
-      "di_menos": 21.311677
+      "alineacion_15m": 1,
+      "pendiente_ema50_atr": -0.287337,
+      "distancia_ema50_atr": 0.204823,
+      "di_mas": 22.40974,
+      "di_menos": 20.585794
      },
      "extra": {
       "tesis": {
        "sesgo": "Alcista débil",
        "lectura": [
         "Estructura de 1h en compresión (triángulo: máximos más bajos y mínimos más altos).",
-        "Alineación: 4 h alcista, 1h alcista, 15m neutral.",
-        "EMA 50 con pendiente -0.3 ATR en 10 velas; dominan los compradores (+DI 23 / −DI 21), ADX 20.",
-        "Precio a +0.0 ATR de la EMA 50: en zona de valor.",
+        "Todas las temporalidades (4 h, 1h, 15m) están alineadas alcistas.",
+        "EMA 50 con pendiente -0.3 ATR en 10 velas; dominan los compradores (+DI 22 / −DI 21), ADX 19.",
+        "Precio a +0.2 ATR de la EMA 50: en zona de valor.",
         "Resistencia 49.731,47 (giro máximo); soporte 49.418,99 (giro máximo, giro mínimo, apertura del día)."
        ],
        "niveles": [
@@ -5862,18 +5809,18 @@
         },
         {
          "nombre": "EMA 50 1h",
-         "precio": 49518.388452
+         "precio": 49520.862204
         },
         {
          "nombre": "EMA 200 1h",
-         "precio": 48777.418872
+         "precio": 48784.702913
         }
        ],
        "escenarios": [
-        "A favor: comprar retrocesos hacia 49.418,99 o la EMA 50 (49.518,39) con vela de rechazo; objetivo 49.731,47.",
+        "A favor: comprar retrocesos hacia 49.418,99 o la EMA 50 (49.520,86) con vela de rechazo; objetivo 49.731,47.",
         "Alerta: un cierre de 1h bajo 49.080,65 (último mínimo de giro) rompe la estructura alcista."
        ],
-       "invalidacion": "Cierre de 1h bajo la EMA 200 (48.777,42)."
+       "invalidacion": "Cierre de 1h bajo la EMA 200 (48.784,70)."
       }
      }
     },
@@ -5883,27 +5830,27 @@
      "role": "Contexto · RSI 14, MACD, divergencias y régimen",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "RSI 59.6 sin extremo confirmado por el MACD; régimen mixto: el RSI osciló entre 37 y 66.",
+     "why": "RSI 63.3 sin extremo confirmado por el MACD; régimen mixto: el RSI osciló entre 37 y 66.",
      "entry": null,
      "sl": null,
      "tp": null,
-     "direction": -1,
+     "direction": 0,
      "signal": false,
      "metrics": {
-      "rsi": 59.629644,
-      "macd_hist": 12.013815,
-      "macd_hist_prev": 13.882615,
+      "rsi": 63.278272,
+      "macd_hist": 13.655826,
+      "macd_hist_prev": 12.013815,
       "rsi_min_regimen": 37.020184,
       "rsi_max_regimen": 66.065179,
-      "racha_histograma": -5
+      "racha_histograma": 1
      },
      "extra": {
       "tesis": {
        "sesgo": "Impulso neutral",
        "lectura": [
-        "RSI 59.6: régimen mixto: el RSI osciló entre 37 y 66.",
+        "RSI 63.3: régimen mixto: el RSI osciló entre 37 y 66.",
         "Sin divergencias en los últimos giros.",
-        "MACD sobre cero (impulso de fondo de los compradores); el histograma lleva 5 velas frenando."
+        "MACD sobre cero (impulso de fondo de los compradores); el histograma lleva 1 vela acelerando."
        ],
        "niveles": [],
        "escenarios": [],
@@ -5925,14 +5872,14 @@
      "direction": 0,
      "signal": false,
      "metrics": {
-      "atr_pct": 0.197278,
+      "atr_pct": 0.195465,
       "atr_pct_habitual": 0.398368,
-      "ratio": 0.495216,
-      "antiguedad_min": 1.009333,
+      "ratio": 0.490664,
+      "antiguedad_min": 1.006733,
       "rango_diario_medio": 2319.588,
       "rango_consumido_pct": 22.862681,
-      "atr_percentil": 6.0,
-      "ancho_bb_percentil": 25.5
+      "atr_percentil": 5.5,
+      "ancho_bb_percentil": 19.0
      },
      "extra": {
       "tesis": {
@@ -5940,7 +5887,7 @@
        "lectura": [
         "ATR en el percentil 6 de las últimas 200 velas de 15m.",
         "El día ya recorrió 23% de su rango diario medio de 10 días (2.319,59). Hay espacio para moverse.",
-        "Movimiento esperado en la próxima vela de 1h: ±307,81 (0.62%)."
+        "Movimiento esperado en la próxima vela de 1h: ±295,90 (0.60%)."
        ],
        "niveles": [],
        "escenarios": [],
@@ -6740,14 +6687,14 @@
      "direction": 0,
      "signal": false,
      "metrics": {
-      "ema50": 7371.507537,
-      "ema200": 7359.794566,
+      "ema50": 7371.507592,
+      "ema200": 7359.591604,
       "adx": 51.019873,
       "temporalidad": "1h",
       "alineacion_4h": 0,
       "alineacion_15m": -1,
-      "pendiente_ema50_atr": -2.300211,
-      "distancia_ema50_atr": -4.511028,
+      "pendiente_ema50_atr": -2.300213,
+      "distancia_ema50_atr": -4.511032,
       "di_mas": 10.676423,
       "di_menos": 27.500062
      },
@@ -6772,11 +6719,11 @@
         },
         {
          "nombre": "EMA 50 1h",
-         "precio": 7371.507537
+         "precio": 7371.507592
         },
         {
          "nombre": "EMA 200 1h",
-         "precio": 7359.794566
+         "precio": 7359.591604
         }
        ],
        "escenarios": [
@@ -6830,7 +6777,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 496 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 511 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -6840,7 +6787,7 @@
       "atr_pct": 0.111597,
       "atr_pct_habitual": 0.079392,
       "ratio": 1.405656,
-      "antiguedad_min": 496.009333,
+      "antiguedad_min": 511.006733,
       "rango_diario_medio": 61.225,
       "rango_consumido_pct": 0.0,
       "atr_percentil": 70.0,
@@ -7143,7 +7090,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 496 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 511 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -7670,14 +7617,14 @@
      "direction": 0,
      "signal": false,
      "metrics": {
-      "ema50": 27731.62602,
-      "ema200": 27719.586283,
+      "ema50": 27731.626193,
+      "ema200": 27719.199959,
       "adx": 26.732913,
       "temporalidad": "1h",
       "alineacion_4h": 0,
       "alineacion_15m": 0,
-      "pendiente_ema50_atr": -1.811523,
-      "distancia_ema50_atr": -3.304171,
+      "pendiente_ema50_atr": -1.811524,
+      "distancia_ema50_atr": -3.304173,
       "di_mas": 16.788569,
       "di_menos": 25.005508
      },
@@ -7702,11 +7649,11 @@
         },
         {
          "nombre": "EMA 50 1h",
-         "precio": 27731.62602
+         "precio": 27731.626193
         },
         {
          "nombre": "EMA 200 1h",
-         "precio": 27719.586283
+         "precio": 27719.199959
         }
        ],
        "escenarios": [
@@ -7760,7 +7707,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 496 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 511 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -7770,7 +7717,7 @@
       "atr_pct": 0.15302,
       "atr_pct_habitual": 0.134347,
       "ratio": 1.13899,
-      "antiguedad_min": 496.009333,
+      "antiguedad_min": 511.006733,
       "rango_diario_medio": 374.975,
       "rango_consumido_pct": 0.0,
       "atr_percentil": 64.5,
@@ -7830,7 +7777,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 496 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 511 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -8443,7 +8390,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 766 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 781 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -8453,7 +8400,7 @@
       "atr_pct": 0.032894,
       "atr_pct_habitual": 0.040583,
       "ratio": 0.810546,
-      "antiguedad_min": 766.009333,
+      "antiguedad_min": 781.006733,
       "rango_diario_medio": 0.441,
       "rango_consumido_pct": 179.138322,
       "atr_percentil": 20.5,
@@ -8514,7 +8461,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 766 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 781 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
