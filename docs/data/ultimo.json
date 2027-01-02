@@ -1,5 +1,5 @@
 {
- "generado_ms": 1798902060574,
+ "generado_ms": 1798902960775,
  "usdclp": 1022.55,
  "cuenta": {
   "riesgo_pct": 0.5,
@@ -15,7 +15,7 @@
    "Petróleo Brent: 90,15 (+0,00% en el día), tendencia alcista, sesgo fundamental neutral. Niveles: resistencia 91,55, soporte 89,62. Decisión: no operar.",
    "Petróleo WTI: 80,64 (s/d en el día), tendencia alcista, sesgo fundamental neutral. Niveles: resistencia 81,41, soporte 79,87. Decisión: no operar.",
    "Dólar / peso chileno: 1.022,55 (+0,00% en el día), tendencia lateral, sesgo fundamental neutral. Decisión: no operar.",
-   "Bitcoin: 46.686,82 (s/d en el día), tendencia bajista, sesgo fundamental neutral. Niveles: resistencia 47.021,51, soporte 46.411,19. Decisión: no operar.",
+   "Bitcoin: 46.728,88 (s/d en el día), tendencia bajista, sesgo fundamental neutral. Niveles: resistencia 47.021,51, soporte 46.411,19. Decisión: no operar.",
    "S&P 500: 7.306,00 (-0,90% en el día), tendencia lateral, sesgo fundamental neutral. Niveles: resistencia 7.323,42, soporte 7.276,75. Decisión: no operar.",
    "Nasdaq 100: 27.471,00 (s/d en el día), tendencia lateral, sesgo fundamental neutral. Niveles: resistencia 27.537,21, soporte 27.371,00. Decisión: no operar.",
    "Dólar / yen: 162,97 (+0,33% en el día), tendencia alcista, sesgo fundamental neutral. Niveles: soporte 162,90. Decisión: no operar."
@@ -1527,7 +1527,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 2311 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 2326 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -1537,7 +1537,7 @@
       "atr_pct": 0.132082,
       "atr_pct_habitual": 0.186037,
       "ratio": 0.709975,
-      "antiguedad_min": 2311.009583,
+      "antiguedad_min": 2326.012933,
       "rango_diario_medio": 49.91,
       "rango_consumido_pct": 0.0,
       "atr_percentil": 6.0,
@@ -1566,26 +1566,24 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje +0): dólar estable (+0.00%); la tasa a 10 años sube +14 pb (resta atractivo al oro); titulares mayormente alcistas (+2).",
+     "why": "Sin sesgo fundamental claro (puntaje -1): dólar estable (+0.00%); la tasa a 10 años sube +14 pb (resta atractivo al oro).",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "puntaje": 0,
-      "tono_noticias": 2
+      "puntaje": -1,
+      "tono_noticias": 0
      },
      "extra": {
       "factores": [
        "• dólar estable (+0.00%)",
-       "▼ la tasa a 10 años sube +14 pb (resta atractivo al oro)",
-       "▲ titulares mayormente alcistas (+2)"
+       "▼ la tasa a 10 años sube +14 pb (resta atractivo al oro)"
       ],
       "tesis": {
-       "sesgo": "Macro neutral (puntaje +0)",
+       "sesgo": "Macro neutral (puntaje -1)",
        "lectura": [
-        "Empujan al alza: titulares mayormente alcistas (+2).",
         "Empujan a la baja: la tasa a 10 años sube +14 pb (resta atractivo al oro)."
        ],
        "niveles": [],
@@ -1846,7 +1844,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 2311 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 2326 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -1870,64 +1868,7 @@
     "calculado_ms": 1798841761176,
     "bloqueada_por_backtest_largo": true
    },
-   "noticias": [
-    {
-     "titulo": "El oro podría volver a repuntar en 2027, pero probablemente no alcanzará máximos históricos",
-     "fuente": "Forbes México",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQSDFFNGhKdjZVQzZoMXI0R0VlSVZYQVlweEtzYmNEbDlPMVBseHNNbHhmYzJibmhIRFdEeEVTelJCaEVpa185SnhpVE5DRmxNeGFrVFlXazFObGE1dkR1d0NOaEY2eV8xY0VHeFY4TFhYUENZbFhuaElHRWtRdGtZSVdxQ1BvTkF6cTNyNjQzSDZTdi1BR0pSZFlVSWRucFhEeFFGb0tkTmFUdjVFU2lTbEhGaw?oc=5",
-     "ms": 1798895580000,
-     "tono": 1
-    },
-    {
-     "titulo": "Desde superhumanos hasta la inmortalidad: las inquietantes predicciones de Baba Vanga para 2027",
-     "fuente": "Red Uno",
-     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPTzk0V2lkMVl4SkkyS3QxLWxnbFRFZUxrMmlsakJiLVBGejdLdGx1dEFzeG9CSmpSNGU4NFEzcF9SeGtyN1lZVmJuSi1FSmtJNU8zSXpTV1hPQTFJS190UHI3X0s4WVFqT1o3MHZzZ0lzVGNTMV8wbVBfYmFVanI1UUtaTWRXLW5DbENmanQ5Q3VKYjZJMTM1ZTEzYjd2a0RyLWFqRGRsS083WE9lcng3N19HUDlFMEZIMFZSSEQwMGhwbUNOQTI4dHdrZTNuaS11dGg0cFFNX0ZrTndKQW1n?oc=5",
-     "ms": 1798895013000,
-     "tono": 0
-    },
-    {
-     "titulo": "Precios del oro hoy, 2 de enero de 2027: Los precios del oro en SJC aumentan.",
-     "fuente": "Vietnam.vn",
-     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE10UEdRODR6MmtTa0ctVVQ4eTQyeklHZVNBMzBRYjI5SjRKMzNjcEpya2ZUdW1QbGc2Zmx4cklQall3WUF1QnVpdXVDNjA1cWtfVy1BN0xRN2tGRU9TR29CNC1mS0plSUloWUh1WkoyU1E3YTJvQ3ZYUQ?oc=5",
-     "ms": 1798886767000,
-     "tono": 0
-    },
-    {
-     "titulo": "Precio del oro hoy 3.579 dólares: Ataques de Irán antes de la apertura del domingo",
-     "fuente": "FinanceFeeds",
-     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOcGpEWFluclRlWEV3VENNODZIWm5sQnlnN24wODRpaVFmX2YwX3VzY3d2OHBQbTFEc0s0d1BZcU5WenlfcEhPXzhpRWpLMkRsNFZhUlZoMDRydWk0TnkxNklIWnkzUTlFemc5MkVNS0tnSVJkRFJIRGVUWmVPVVQwR2hpUHA?oc=5",
-     "ms": 1798883702000,
-     "tono": 0
-    },
-    {
-     "titulo": "El precio del oro en SJC aumentó en 400.000 VND por onza.",
-     "fuente": "Vietnam.vn",
-     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5PWUdLRGpTREI4T090VGk3MzVLY1hUY3ZMdUVPa1RCM3phLW00aUtnelpLekVxZ2hBbndEeWhOaGZURDBST1dGZDBXRGcta2NHU1FMQldrNzQ2a3dBRG1oT0xCUmUtdVRicm9TVHBzcw?oc=5",
-     "ms": 1798875249000,
-     "tono": 0
-    },
-    {
-     "titulo": "Precios del oro hoy, 2 de enero de 2027: El oro en SJC sube a entre 129,5 y 133,5 millones de VND por onza.",
-     "fuente": "Vietnam.vn",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQzlheGhuQTdvTGJ3VjY1ZFE3ZW5nR1pacVBrRTI1cFJybHd0SmtsdUtyMjB5UVFWTXN0SnI4VXNrWi1xekFRV0pVb2VZeVRHRDN0a1Z4eTR6SXlOYTVOZmltZWRfQ2l0RHlJQ21CajhFLXdhTWVJdS1lSTFveVZvWWx2OXpkb25MWGk1UEJ6eFNtYm9kaWR2ODVIOA?oc=5",
-     "ms": 1798871444000,
-     "tono": 1
-    },
-    {
-     "titulo": "Precios del oro hoy (2 de enero): Temporalmente tranquilos durante el feriado.",
-     "fuente": "Vietnam.vn",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9NUzhLREdKRW1iRUNDNFh4RXgtS1RBM3BLc0lNeGNzQm5QV3RGSzJPNnI2OVkzTlpHZFdtRWd0bFI4bTl6OU56dHI0MWVEQTV3S2RSdDBVeURhcnZPWHI4aURZazc0Nl9qQXVmNGdzaS14V2JaOEE?oc=5",
-     "ms": 1798869318000,
-     "tono": 0
-    },
-    {
-     "titulo": "Los analistas coinciden: el oro y el petróleo se preparan para un cambio de ciclo en 2027",
-     "fuente": "Líder Actual",
-     "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOYThHODhhVk1tbFhtaURJWWx1LU0xMXZjUktpak5HQjZXQ3YyS1QwZU1STEdDNWdlY2FuNTdkOFhDcHVHYXA2YkpmMHdMM2haNm51UDUxbnkxWXRxYmhiakRzaGNKbE9HaTR0TXFRVG1PYkZFM1RoaVcwOEVMbnhiRFctekhURjZQUmxUZC15cTBYQ25JTVdiODhSaWZqRE5sZzZkZ0pSRWpwX0FIUmpHb191V1ozdGpKLWVOOGNNNThQMzR0Tlp4MEc1X3N4Z3M4TzQzNUdFTEJEZw?oc=5",
-     "ms": 1798867800000,
-     "tono": 0
-    }
-   ],
+   "noticias": [],
    "estrategias": [
     {
      "estrategia": "ruptura",
@@ -2518,7 +2459,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 391 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 406 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -2528,7 +2469,7 @@
       "atr_pct": 0.251148,
       "atr_pct_habitual": 0.376619,
       "ratio": 0.66685,
-      "antiguedad_min": 391.009583,
+      "antiguedad_min": 406.012933,
       "rango_diario_medio": 1.1485,
       "rango_consumido_pct": 0.0,
       "atr_percentil": 6.5,
@@ -2833,7 +2774,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 391 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 406 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -3488,7 +3429,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 2341 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 2356 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -3498,7 +3439,7 @@
       "atr_pct": 0.314653,
       "atr_pct_habitual": 0.325753,
       "ratio": 0.965925,
-      "antiguedad_min": 2341.009583,
+      "antiguedad_min": 2356.012933,
       "rango_diario_medio": 2.142,
       "rango_consumido_pct": 226.890756,
       "atr_percentil": 37.0,
@@ -3527,7 +3468,7 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje -1): dólar estable (+0.00%); aversión al riesgo: S&P 500 -0.90%.",
+     "why": "Sin sesgo fundamental claro (puntaje -1): dólar estable (+0.00%); aversión al riesgo: S&P 500 -0.90%; titulares mixtos (+0).",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -3540,7 +3481,8 @@
      "extra": {
       "factores": [
        "• dólar estable (+0.00%)",
-       "▼ aversión al riesgo: S&P 500 -0.90%"
+       "▼ aversión al riesgo: S&P 500 -0.90%",
+       "• titulares mixtos (+0)"
       ],
       "tesis": {
        "sesgo": "Macro neutral (puntaje -1)",
@@ -3805,7 +3747,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 2341 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 2356 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -3829,7 +3771,57 @@
     "calculado_ms": 1798841761176,
     "bloqueada_por_backtest_largo": true
    },
-   "noticias": [],
+   "noticias": [
+    {
+     "titulo": "Precio del Crudo Brent Hoy. Cotización en Tiempo Real",
+     "fuente": "Mundo Petróleo",
+     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5IejJ2R0M5aHlXTmtLZzhZZTh6UkRWRkVWRTFFeUVOckhmQUo3dXQ1ZVZXRmxvWlE3YW5WOGJOX0R4cE5HUE8tV01xVG5RZUlFQ01lLUc3Y1ZWbHV0SGZmUGpMYw?oc=5",
+     "ms": 1798894610000,
+     "tono": 0
+    },
+    {
+     "titulo": "¿Qué es el Brent? Precio y referencia en 2026 | GOS",
+     "fuente": "globaloilshock.com",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFA5UXFHS1pPQmtmVXQ0ZjBUdmtxUjdpODZPcFdENjgzTjg1aTJiVnVqMktlUk9BWEF5dktJSGlRX3YwM3V4V08zMm1QZlFmSFJYbmtwSVBLd1U?oc=5",
+     "ms": 1798889729000,
+     "tono": 0
+    },
+    {
+     "titulo": "¡SUENAN LAS ALARMAS! La guerra regresa a Ucrania tras la frágil tregua de Año Nuevo - Noticia al Minuto",
+     "fuente": "Howl.link",
+     "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1rTEJQRlNoWm4yTzlLNFBEbFpUNzhLVjlJbUpGTkhoMXBzY2F0aWR3RDVoUk5pVWtxUkdZ?oc=5",
+     "ms": 1798888383000,
+     "tono": 0
+    },
+    {
+     "titulo": "¡TITULARES AL MINUTO! Recorra las primeras páginas que publican este lunes los principales diarios de circulación nacional",
+     "fuente": "Howl.link",
+     "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1XdDY5ZjkzbXBBQnc0Sm5lS09VemNEZGJPNEd6UHd3M29WUjU2a1RaX3lnaWprREJTd01F?oc=5",
+     "ms": 1798887640000,
+     "tono": 0
+    },
+    {
+     "titulo": "Las tres claves que marcarán la evolución del precio del petróleo en un incierto 2027",
+     "fuente": "Expansión",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNYWxTVGdmMzJIeUZwU2ZIdmVTUGQ5eG0tU3hISEVDMk5JckJ4MXJTVUlrRDc4RndIOEpuRmYxVHl6U20wQkJ1R19MQnBpaHRUZUJUWHcxQmNkVENyTENKRWxRX1Fpc2sxaUd0OWk5RGN5b3M3TmNXZlAyWVlLUnVIcDI3Wk5oVVZaekdHTC1QcklBUGEzYVpfa1hFemFLOTVUVlNxbmFGa0ZjdUROUWV6TNIBsAFBVV95cUxOU0RQdF9YRFllZ2o3UW1kOTRVcWdFbGhUOWN5MklZRnF5OTVLWkl5dlhFVzhVOUYxbFFyYTlHNzhrWDBuSnVVeHdWZTkwNTlsR3F1T0xtOWxpM2hHU1VhcGFPQzVHTF9wd2E3VDlSX0tQWTR6VDN6ajRVcHkzbU8zNUNoeXdRdF81dkd6ekZBSTA3Tk5tTFk5TlhJMjZjS0hzSTlkdHoyVFR0TkV2djQ2bA?oc=5",
+     "ms": 1798844460000,
+     "tono": 0
+    },
+    {
+     "titulo": "Petróleo en 2027: guerra, oferta y menor consumo presionan el precio",
+     "fuente": "Columna Digital",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQQ25lSm93bHZfWHNpTTh0Y0FSVGVyLUdTR3pJU3puTW9PV0pidmZkMFN3d284c0pTZEhQX0dVNmxqM3NmZHczR1V5dHJ1TDFyRHNnRmhQRDhjUGVWcXpjLXRXN3hlOVB4NmZGVWxfd1Z2NHBiclRFWHpFVm9lQTNSbmg2T2tZaHRCUWozQVZtMA?oc=5",
+     "ms": 1798841799000,
+     "tono": 0
+    },
+    {
+     "titulo": "Brent salta más de 6% al cierre de 2026 tras año marcado por la volatilidad geopolítica",
+     "fuente": "LaRepublica.co",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPQV8yaFZtbnluM0trNzhwZ1NDYVZYaFdKNkVDcXBpemhLdHk3enlRSnpLX2Q5UDBHWmlfeUNQMzRUdDJXRk5kUFlYMTdOSW1SR05IcXQtT0x5NGloTHBRVHBMQlc1TFRkWkVVMm9Hbk9PRGFmVVNVX1B5UjVhZndDVHpsbERybm9PMnhvZ0Y2cWVCcWRjNEpIMUplTzRKZHEzekE4ci1UamdyLUR3YjZOekQ5YVJvNWFST0t1cG1oOUFPd3FaRVJBTWdB0gHKAUFVX3lxTE1DcmNzNzBMN2RBZGI3TjBaLUVRQjF1U0dCa2tDOGlIWS1CMmpnZTg0TXEySXVsbGRfWjlmZXpJSURlS0lXaFFSLTdJaUZvWTRSdXp2b1RHeXhITUVCUXRydHNrbmpUVUxHbGd4RF9kUVNsMzJaUzJobG5OMTZKMUROUkhxTnBYSGVsa2QtblFqTDluSGFIRUtFcjFJSmhnS1FWZ0ZjeTZGd3ozUTI0LURUUTJ0LWRJOUJyVGNRNk5iM1Z1aUNyLXEwWFE?oc=5",
+     "ms": 1798735791000,
+     "tono": 0
+    }
+   ],
    "estrategias": [
     {
      "estrategia": "donchian",
@@ -4420,7 +4412,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 2311 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 2326 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -4430,7 +4422,7 @@
       "atr_pct": 0.240457,
       "atr_pct_habitual": 0.332662,
       "ratio": 0.722826,
-      "antiguedad_min": 2311.009583,
+      "antiguedad_min": 2326.012933,
       "rango_diario_medio": 2.224,
       "rango_consumido_pct": 0.0,
       "atr_percentil": 13.5,
@@ -4739,7 +4731,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 2311 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 2326 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -4786,6 +4778,13 @@
      "tono": 1
     },
     {
+     "titulo": "Petróleo en alza: el Brent podría llegar a US$100 por la guerra",
+     "fuente": "Impacto Castex",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPQkVacEk4b3ZwQjk3Nmk2WjBnTC0xbDR3SElzT2s5T0pUYXdfQ0RUTkpPb0YzYVdXTFlFNUt5M3pXY2RoQkFWNDhpeVZQLWN6QjQ1NFF0YklBUGczZG9aQzBadkQzT2I0Zmo4b1oxRjJTTVByVkU3SC1wSndUR1gxdUhpdGFiVXFrSVBVRVIxYk5PeU5DV3dBOTBXVENPcEdDNDB3Rm9yb3FpaHlZ?oc=5",
+     "ms": 1798897501000,
+     "tono": 1
+    },
+    {
      "titulo": "Giá dầu đối mặt kịch bản 100 USD/thùng sau căng thẳng mới tại Iran",
      "fuente": "Vietnam.vn",
      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNN3F2eHFhTGJVUm1pM1FFNFAyWGtqZkl1RFYyanFFWGdtTjhkemlqTlAxTmxKU1BYNHRTbEl3ZUJtTzdGNEJtSzJpU3l3aXllLWdEd0RpczJOdVp0eFFoNmxOQmRWcGlwZVJuYkN1cXF1NzRjZGp3WWJzU2pVMmNBbW9ZaEpBQXNoS2hwY3JWSXJzdGpGMGNr?oc=5",
@@ -4812,13 +4811,6 @@
      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBRcWIwRGM2aHc1b3B4RkR4dl8yRmVSNGFiZ2p6SmRva2ZQSHA3SFlMMHM2NmxmMHFyemF6MmpUY2hDeWJYenVoZnFTcDdPZ0VYMUF4cU81QUJ2cUs4YW5NSEVR?oc=5",
      "ms": 1798882212000,
      "tono": -1
-    },
-    {
-     "titulo": "Precio del petróleo hoy: Brent a 90,33 dólares, ataques de Irán antes de la reapertura",
-     "fuente": "FinanceFeeds",
-     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPelV3MEZwdy1zTTJCNURrbzIxRDF0SWhhZkNMOXY5ak9fM3VTcTRodTRYelVXUEtzenVoT251ZDBjMDdrMmo0Szc2emt6dXBXVDlIRXF6QVJoLW14M3NKX3lJMjhnSWpad2FRbnc3b0pORUl1Z3dxeG5Na1N2SERGNHlMaw?oc=5",
-     "ms": 1798881015000,
-     "tono": 1
     }
    ],
    "estrategias": [],
@@ -5361,7 +5353,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 4036 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 4051 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -5371,7 +5363,7 @@
       "atr_pct": 0.168556,
       "atr_pct_habitual": 0.144123,
       "ratio": 1.169531,
-      "antiguedad_min": 4036.009583,
+      "antiguedad_min": 4051.012933,
       "rango_diario_medio": 7.161,
       "rango_consumido_pct": 136.99204,
       "atr_percentil": 77.227723,
@@ -5397,7 +5389,7 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje +0): dólar global estable (+0.00%); titulares mixtos (+0).",
+     "why": "Sin sesgo fundamental claro (puntaje +0): dólar global estable (+0.00%).",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -5409,8 +5401,7 @@
      },
      "extra": {
       "factores": [
-       "• dólar global estable (+0.00%)",
-       "• titulares mixtos (+0)"
+       "• dólar global estable (+0.00%)"
       ],
       "tesis": {
        "sesgo": "Macro neutral (puntaje +0)",
@@ -5447,7 +5438,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 4036 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 4051 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -5471,64 +5462,7 @@
     "calculado_ms": 1798841761176,
     "bloqueada_por_backtest_largo": true
    },
-   "noticias": [
-    {
-     "titulo": "Peso chileno hoy: a cuánto cotiza este viernes 1 de enero para viajar a Chile desde Neuquén",
-     "fuente": "Lmneuquen.com",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdXVDYlZMUlRZcWZRLW9JQktmUUptaUV6b2U0YURRUlpaUkhITUdUM0xjN1NWZ3hEZGhQWm5NdDhJcTlNWmNyUWxHb3lxNWc0NkQyejJFOWFUWXVfaXVubDFxYzc3Nm5aYlRHYXVYRFFCZk40ZDRwYjh4dllxM3JkYnNRT053VTRNVTRJM3h5a3hzREczVlJ6T0FIZHFCU2g0NVVDM0Vhd1BhdW9mTWZuaVBFNC1XQdIBuwFBVV95cUxNZGdHb3RGcU1qVkI2WjZha2std25Jenl6ams1UUxjSmpWVTg3VWxCWHZpOGhyU3RnY1E1WXR1T3NDRElweGFQOUE3Yy0xVkhTallIWlZTdTRxblJkeEtGOGVYQkNwUDh1YldLZzk4Q1RuRHNSWFpkNmJKbnQ1QWUtamx0VzI5dFAyRlZIRkhlSXhNQ3BpakNYc3lTSk1VR1pjRUgzU0dxRGx2RHo1c0ROTnFrMkRlTlo3TW93?oc=5",
-     "ms": 1798838159000,
-     "tono": 0
-    },
-    {
-     "titulo": "Dólar hoy en Chile: cotización de cierre del 1 de enero",
-     "fuente": "Infobae",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNUFlSSlhES1I3MGxpMUdSR0Y2a3dvUVJDQl9rcTBCUndZbFlEci1hdnh2djJTbGhhOXgwWDNlTHc1ZTc2NFZ4ZFJHcm5FN1pSbExPM05OM0hrWmVWd0wxTGZKSlNSNXdqZHpkdWEyV0NhLUlEMXdDNzJTRE5Qekk1S2hXaHNyOHdieDd4RV9IWnBibGpKb1UydVFxeVkyd3ZE0gG7AUFVX3lxTE9BVHBsUnJFaWtOU3JWeldfMEtWVFd4Vld5bEpWTFVOT1BlVzlGMGR4clNYdkF3VE50bFBVLXhuMnlybUNPVFltZnF3eXVnZFlac2RPbGUzcXhEa0sxUmJiYmhrVmdhRDFMLVBBakEzUFk5a1lrMW5Lb19vYmstYmRjNFg3cHBWRmphakhKLXQ5bU5iMUtZNVlZVFNweVhkNnZheEh0Q1pNakNPQ3FCS1VEeklIVV9MX1djYk0?oc=5",
-     "ms": 1798827360000,
-     "tono": 0
-    },
-    {
-     "titulo": "Peso chileno HOY: a cuánto cotiza para viajar a Chile desde Neuquén",
-     "fuente": "Lmneuquen.com",
-     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPQ09kWEgyQ3plcWRKTmd2dnpRd3FfVkJDakZQYU04YmYwbk1Qazc5djM2a05DN1RTN2R1RjU0d2lvZWp6RW1fWTRVZG1XTWxWQzV1NkxoVElRVGRQLXhTckpLQkhSU0dIMFBwR1lzY2pOaGlZLXNWZUpnajhacGhIVjV3anM2NG9ocWfSAY8BQVVfeXFMT0F5OVgtWWZ5alhacVFjbG0zUHltSXpxUTNNRlVnU1RrS1lfWjJjek13Y1lYUExVSUx4NUxHUEFFdEZGYXd0bVlGalZnc2gwMjJ0Ykt0RnRMWmp6TE5ISWZLZU9FM2Y2bTF1LTNIeElNSnE4YzlMWHFjbVhhRFlKaGNvUnRFbnFLUGtILUxVTjg?oc=5",
-     "ms": 1798801200000,
-     "tono": 0
-    },
-    {
-     "titulo": "Convertir 1 CLP (Peso chileno) a USDT (Tether USDT)",
-     "fuente": "Bybit",
-     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5RaVVZRXZfZXduOVNfdmRXcFFuVVYxMTRjb1daa3VZd2Jmdml6OXVab3lfYm9HUXN1RDJaZTVIYUtFS2lHeU91ZVNVaFdZdEtQVkVYUWFkVUZNbnM2?oc=5",
-     "ms": 1798793315000,
-     "tono": 0
-    },
-    {
-     "titulo": "El peso colombiano fue la única moneda de América Latina que se fortaleció frente al dólar en 2026: así cerró y lo que viene para 2027",
-     "fuente": "Infobae",
-     "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNa2Z6TFFORVdKd19MRWlfU2lxYkhDR21EMWs0NUVMRHdJbHZ0bkF1OThLU0h4UU8wd1IyVUNsbng1dmZPZ2YzdFYzSUwxSXoxTngtV0xFT1FlWWlTXzZqczVYaWFZREY1LTd5aWJTbDJxU2Z5eW5qaDRZRFgtUENvNm5DX05ncTFFU1NtOUpwVTJHNVpDdm5kMkhTa2NIZzU2MWtNeldPTERtUVhCd2hkWFRuWVhneXRWbjBTVVBUX2QzZ2YxQmg4YmJPSHp2NHJ2ZTRlQ3d2MW5MVkRINERIVU5ubzY3TEJYdWRrQ0dZMlR3Wk5jSlUtYXhfXzcwdmlUZ2VwM1FmbkpVam8zQTJSSHZyZ3BiVVBpNmx3UzFpOU1UVkph0gGkAkFVX3lxTE1rZnpMUU5FV0p3X0xFaV9TaXFiSENHbUQxazQ1RUxEd0lsdnRuQXU5OEtTSHhRTzB3UjJVQ2xueDV2Zk9nZjN0VjNJTDFJejFOeC1XTEVPUWVZaVNfNmpzNVhpYVlERjUtN3lpYlNsMnFTZnl5bmpoNFlEWC1QQ282bkNfTmdxMUVTU205SnBVMkc1WkN2bmQySFNrY0hnNTYxa016V09MRG1RWEJ3aGRYVG5ZWGd5dFZuMFNVUFRfZDNnZjFCaDhiYk9IenY0cnZlNGVDd3YxbkxWREg0REhVTm5vNjdMQlh1ZGtDR1kyVHdaTmNKVS1heF9fNzB2aVRnZXAzUWZuSlVqbzNBMlJIdnJncGJVUGk2bHdTMWk5TVRWSmE?oc=5",
-     "ms": 1798763220000,
-     "tono": 0
-    },
-    {
-     "titulo": "Revierte el peso ganancias frente al dólar en 2026",
-     "fuente": "Reforma",
-     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOY2hxSWhzWlMydXVvSnhnOHJyT1JjdUphRGtac0ZaWWNxV1lSQU5tLXREajJ1N2hfcGdnRC1NMERReHNObVhqWmxlY0xlVFdFdkV6NlZ2NVBldzZhTjJrakwzblhoMnExZDRaNGxoeklyOXRfMHE2WG9rdHZrdEJuT0JOOHRNSi1lUDRoUg?oc=5",
-     "ms": 1798755324000,
-     "tono": 0
-    },
-    {
-     "titulo": "Las monedas más fuertes de América Latina en 2026 pese al mayor avance del dólar desde 2014",
-     "fuente": "Bloomberg Línea",
-     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQU2ROeDJka0loLURXN1FJQ3VGNG5yeWVISWktOFowdW9IYzl3VG5vVXZtemZzaTY3Ul9yOC1fWXl2Y01weTRwR2kyTThKTmU3NGNkM2pTNm8tQ1VOaTJmbmROcFNfblhhTHE1NFQwQ3dOYlJfSF9Ednd4QUJKTFVFaW01ZDRLdHNZOGg5bFM5amJuUjg2SXZBMHF1TjBhUUF2RXBfQWxRc3VVdjBWdmRNekFqdVdnQTlmR2xacEtqUVRpSFNfRU9pQU5FUUlyXzB3eVHSAeYBQVVfeXFMTU5kRFJweXhmMzFIZmtYRVNQR0ZaM1VfZVpidThLOVQtdUlzMXkyVG5CdzRQYVd6RllManFaRjRIN0RIOGlFQmFPRHVOQ05NdVozVkoySVBUTnFweWpxYWRuLTVpLXFKamVndEczTFBwNl9zYXJTRzhOOGg1TzlybzY4b011TUNCWGxESjVwUS1Vd2Q5WDlxRFJfSDZSNEdVOS1hQ3pwbXRlTEFIMWpGcFB6Q2l5UkdXV3dBcWszRGdQbzNCRmM0T25PN3hrd2VPTGhEb2l6UWR1cktoTU41ZXdtVERQVVE?oc=5",
-     "ms": 1798755123000,
-     "tono": 0
-    },
-    {
-     "titulo": "Peso chileno hoy: a cuánto cotiza este jueves 31 de diciembre para viajar a Chile desde Neuquén",
-     "fuente": "Lmneuquen.com",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbnZzeFNqT3AtUThQVWp5WG9fS0ZDWkN3czdLcl95Q3VfMGs5dUtfb0dKS3BVNXJiNlprVjd3azhsZjdFSWZrbzNiZ0puVWtheXF3Q1o5TEFVMlU2Y1VRV2doeVI4andDY1VBcWsxbW45Z2lHZGYwc2RQNTBqVzEwcTY4YXNBbnNNcjVXWWFnRUt6M0lKM195TC1namRMSkdVV3A2YVVMNmM3SGNEV2tfV3FzSGpGQThmdjdz0gHAAUFVX3lxTE1FWnJ5a2RRLXk4bW8xTURLM1YxeDBkbUFLWjFMOEpxM2RhMU9GWF8xN0pWd0lNWDFQdHpWZWxfUERXOGdPNVhzRXR4dDhwbHYtYXNGc2JlZmtfeTVRZnllemJSTEVVRWpzWnBqclgzQm5fVjdzYVJDQmp3SU1CbFFzQmc2VzhiYXNaMkFIb09Jd091TnhIZUw1eldRUVZfd2wtVXdhQ24wNnZUVzl2N0pSV3hYVnhyU0x1UGM1b3AwSQ?oc=5",
-     "ms": 1798751490000,
-     "tono": 0
-    }
-   ],
+   "noticias": [],
    "estrategias": [],
    "sesiones": "Todavía no hay una sesión con resultado positivo y operaciones suficientes. Evitar: Londres (04:00–09:00), Londres + Nueva York (09:00–13:00). Más movimiento: Londres + Nueva York (09:00–13:00)."
   },
@@ -5546,11 +5480,11 @@
    "lote_min": 0.01,
    "fuente": "Binance",
    "temporalidad": "15m",
-   "precio_fuente": 46686.82,
-   "vela_cerrada_ms": 1798902000000,
+   "precio_fuente": 46728.88,
+   "vela_cerrada_ms": 1798902900000,
    "consenso": {
     "decision": "NO OPERAR",
-    "why": "La estrategia principal no tiene señal. El precio está dentro de las bandas: a 4.8 ATR de la superior y 0.9 ATR de la inferior. Sin señal. (Tendencia dice vender: solo contexto, sin backtest, no abre operaciones.)",
+    "why": "La estrategia principal no tiene señal. ADX 26.1 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal. (Tendencia dice vender: solo contexto, sin backtest, no abre operaciones.)",
     "confianza": null
    },
    "agentes": [
@@ -5560,24 +5494,23 @@
      "role": "Estrategia principal · con backtest",
      "kind": "principal",
      "rec": "NADA",
-     "why": "El precio está dentro de las bandas: a 4.8 ATR de la superior y 0.9 ATR de la inferior. Sin señal.",
+     "why": "ADX 26.1 ≥ 25: hay tendencia fuerte y la reversión es peligrosa. Sin señal.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "banda_sup": 47522.490189,
-      "media": 47030.067,
-      "banda_inf": 46537.643811,
-      "adx": 24.858162,
-      "atr": 172.429381
+      "banda_sup": 47545.37514,
+      "media": 47015.0295,
+      "banda_inf": 46484.68386,
+      "adx": 26.125733,
+      "atr": 174.107996
      },
      "extra": {
-      "atr": 172.429381,
+      "atr": 174.107996,
       "bands": {
        "up": [
-        50005.084874,
         50055.276515,
         50064.698358,
         50041.434336,
@@ -5672,10 +5605,10 @@
         47431.656325,
         47456.361239,
         47480.624281,
-        47522.490189
+        47522.490189,
+        47545.37514
        ],
        "mid": [
-        49407.8585,
         49381.8025,
         49356.116,
         49332.1525,
@@ -5770,10 +5703,10 @@
         47065.8975,
         47054.604,
         47042.6405,
-        47030.067
+        47030.067,
+        47015.0295
        ],
        "lo": [
-        48810.632126,
         48708.328485,
         48647.533642,
         48622.870664,
@@ -5868,10 +5801,10 @@
         46700.138675,
         46652.846761,
         46604.656719,
-        46537.643811
+        46537.643811,
+        46484.68386
        ],
        "close": [
-        49039.02,
         48927.69,
         49007.15,
         49102.2,
@@ -5966,34 +5899,35 @@
         46723.69,
         46811.4,
         46787.72,
-        46686.82
+        46686.82,
+        46728.88
        ]
       },
       "tesis": {
        "sesgo": "En espera de gatillo",
        "lectura": [
-        "ADX 25: mercado en rango (la reversión tiene ventaja).",
-        "Precio en 46.686,82: a 4.8 ATR de la banda superior (47.522,49) y a 0.9 ATR de la inferior (46.537,64).",
+        "ADX 26: mercado en tendencia (la reversión pierde ventaja).",
+        "Precio en 46.728,88: a 4.7 ATR de la banda superior (47.545,38) y a 1.4 ATR de la inferior (46.484,68).",
         "La banda inferior coincide con soporte en 46.411,19 (giro mínimo): confluencia para una compra.",
-        "La banda superior coincide con resistencia en 47.356,41 (giro máximo, apertura del día): confluencia para una venta."
+        "La banda superior coincide con resistencia en 47.705,97 (giro mínimo): confluencia para una venta."
        ],
        "niveles": [
         {
          "nombre": "Banda superior",
-         "precio": 47522.490189
+         "precio": 47545.37514
         },
         {
          "nombre": "Media",
-         "precio": 47030.067
+         "precio": 47015.0295
         },
         {
          "nombre": "Banda inferior",
-         "precio": 46537.643811
+         "precio": 46484.68386
         }
        ],
        "escenarios": [
-        "Compra si una vela de 15m cierra bajo 46.537,64 con ADX bajo 25; stop 1.5 ATR (≈258,64) y salida en la media.",
-        "Venta si cierra sobre 47.522,49 con ADX bajo 25, mismo stop."
+        "Compra si una vela de 15m cierra bajo 46.484,68 con ADX bajo 25; stop 1.5 ATR (≈261,16) y salida en la media.",
+        "Venta si cierra sobre 47.545,38 con ADX bajo 25, mismo stop."
        ],
        "invalidacion": "Si el ADX supera 25, la estrategia se aparta: no se pelea una tendencia."
       }
@@ -6006,9 +5940,9 @@
      "kind": "contexto",
      "rec": "VENDER",
      "why": "Tendencia bajista en 1h: precio bajo EMA50 y EMA50 bajo EMA200, ADX 52.5. Estructura de 1h en compresión (triángulo: máximos más bajos y mínimos más altos); última vela con ruptura bajista de estructura. Todas las temporalidades (4 h, 1h, 15m) están alineadas bajistas.",
-     "entry": 46686.82,
-     "sl": 47418.771291,
-     "tp": 45222.917417,
+     "entry": 46728.88,
+     "sl": 47460.831291,
+     "tp": 45264.977417,
      "direction": -1,
      "signal": false,
      "metrics": {
@@ -6019,7 +5953,7 @@
       "alineacion_4h": -1,
       "alineacion_15m": -1,
       "pendiente_ema50_atr": -1.693209,
-      "distancia_ema50_atr": -4.133086,
+      "distancia_ema50_atr": -4.01816,
       "di_mas": 8.392733,
       "di_menos": 38.302859
      },
@@ -6030,7 +5964,7 @@
         "Estructura de 1h en compresión (triángulo: máximos más bajos y mínimos más altos); última vela con ruptura bajista de estructura.",
         "Todas las temporalidades (4 h, 1h, 15m) están alineadas bajistas.",
         "EMA 50 con pendiente -1.7 ATR en 10 velas; dominan los vendedores (+DI 8 / −DI 38), ADX 52.",
-        "Precio a -4.1 ATR de la EMA 50: estirado, no se persigue; mejor esperar retroceso.",
+        "Precio a -4.0 ATR de la EMA 50: estirado, no se persigue; mejor esperar retroceso.",
         "Resistencia 47.021,51 (mínimo de 5 días, mínimo de ayer); soporte 46.411,19 (giro mínimo)."
        ],
        "niveles": [
@@ -6065,27 +5999,27 @@
      "role": "Contexto · RSI 14, MACD, divergencias y régimen",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "RSI 35.8 sin extremo confirmado por el MACD; régimen bajista: en 50 velas el RSI no superó 59 (los rebotes se venden).",
+     "why": "RSI 38.3 sin extremo confirmado por el MACD; régimen bajista: en 50 velas el RSI no superó 59 (los rebotes se venden).",
      "entry": null,
      "sl": null,
      "tp": null,
-     "direction": 0,
+     "direction": 1,
      "signal": false,
      "metrics": {
-      "rsi": 35.824433,
-      "macd_hist": -39.671666,
-      "macd_hist_prev": -34.039159,
+      "rsi": 38.284884,
+      "macd_hist": -38.076567,
+      "macd_hist_prev": -39.671666,
       "rsi_min_regimen": 32.108576,
       "rsi_max_regimen": 59.021613,
-      "racha_histograma": -5
+      "racha_histograma": 1
      },
      "extra": {
       "tesis": {
        "sesgo": "Impulso bajista",
        "lectura": [
-        "RSI 35.8: régimen bajista: en 50 velas el RSI no superó 59 (los rebotes se venden).",
+        "RSI 38.3: régimen bajista: en 50 velas el RSI no superó 59 (los rebotes se venden).",
         "Sin divergencias en los últimos giros.",
-        "MACD bajo cero (impulso de fondo de los vendedores); el histograma lleva 5 velas frenando."
+        "MACD bajo cero (impulso de fondo de los vendedores); el histograma lleva 1 vela acelerando."
        ],
        "niveles": [],
        "escenarios": [
@@ -6102,27 +6036,27 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "OK",
-     "why": "Volatilidad normal (1.1 veces la habitual). ATR en el percentil 61 de las últimas 200 velas de 15m.",
+     "why": "Volatilidad normal (1.1 veces la habitual). ATR en el percentil 62 de las últimas 200 velas de 15m.",
      "entry": null,
      "sl": null,
      "tp": null,
      "direction": 0,
      "signal": false,
      "metrics": {
-      "atr_pct": 0.369332,
+      "atr_pct": 0.372592,
       "atr_pct_habitual": 0.345505,
-      "ratio": 1.068964,
-      "antiguedad_min": 1.009583,
+      "ratio": 1.078399,
+      "antiguedad_min": 1.012933,
       "rango_diario_medio": 2088.352,
       "rango_consumido_pct": 47.61793,
-      "atr_percentil": 61.0,
-      "ancho_bb_percentil": 65.0
+      "atr_percentil": 62.5,
+      "ancho_bb_percentil": 67.0
      },
      "extra": {
       "tesis": {
        "sesgo": "Volatilidad normal",
        "lectura": [
-        "ATR en el percentil 61 de las últimas 200 velas de 15m.",
+        "ATR en el percentil 62 de las últimas 200 velas de 15m.",
         "El día ya recorrió 48% de su rango diario medio de 10 días (2.088,35). Hay espacio para moverse.",
         "Movimiento esperado en la próxima vela de 1h: ±365,98 (0.78%)."
        ],
@@ -6138,7 +6072,7 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje -1): dólar estable (+0.00%); aversión al riesgo: Nasdaq -0.96%; titulares mixtos (+0).",
+     "why": "Sin sesgo fundamental claro (puntaje -1): dólar estable (+0.00%); aversión al riesgo: Nasdaq -0.96%.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -6151,8 +6085,7 @@
      "extra": {
       "factores": [
        "• dólar estable (+0.00%)",
-       "▼ aversión al riesgo: Nasdaq -0.96%",
-       "• titulares mixtos (+0)"
+       "▼ aversión al riesgo: Nasdaq -0.96%"
       ],
       "tesis": {
        "sesgo": "Macro neutral (puntaje -1)",
@@ -6441,64 +6374,7 @@
     "calculado_ms": 1798841761176,
     "bloqueada_por_backtest_largo": true
    },
-   "noticias": [
-    {
-     "titulo": "Por primera vez desde 2009, la dificultad de minar Bitcoin terminó un año en baja",
-     "fuente": "Cripto247",
-     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNR0V2Z1IxbEZra0RsX2pWaV9zcURTOUxZYi1mOElWWmdnY1dRX1JOLW5HeVVRb1dGeFJQdHB0bFhrcU5kYVlQNkpfMmNOSU5GOFB3Q19QSk5kTDhXbEEtTkVGajRMcnlha2cyRnM5ZTl4dFFPaFBuNEVyblRkVHFiaXgzU0Juc2g2akx0UzJ1aDI4VFBNaUJQZU9LT2hwYXpHZTQ2UnpPRl91ZU02b0xoc0t2a0FNa2lMS1BUX0hSYVo?oc=5",
-     "ms": 1798901247000,
-     "tono": 0
-    },
-    {
-     "titulo": "El bitcoin fue la primera moneda virtual creada en el mundo y ha llegado a superar las 68 mil unidades de dólar",
-     "fuente": "Facebook",
-     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOWjVEQUh0MVd3S2dLMnJ4VGhycDhBVkh1REJhd3IxLTVoTTJxLVNGQ1pJa1VVMFZQRGRYOGh1UVJLcWlNTXVZQWxZSDhvZGpuUVFOd0t0RFhXcHc4ajhxTkZmUGdjMC15aHFlM25OaWNuSUFqYnprM19sN1Nma0sycEItRjQ3Mm9IMVRTZTdmVTRSV0E0NUtkNGVCQk9YR1piQk5fQ1NyenlyY3Z4VVBXblFKN3U3MldiRkVPcXZPUUpuRDUzNjJRa1RJdjdKTW9GZWVtZnBkOHVmMGM1?oc=5",
-     "ms": 1798901081000,
-     "tono": 0
-    },
-    {
-     "titulo": "Bitcoin perdió el 43% de su valor en 2026, pero casi 2 millones de direcciones con saldo se sumaron a la red",
-     "fuente": "Cripto247",
-     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPSTRoUnhhS09mZVh3TmV0NFNVR0xFd0ptbVFvOFMxME1JU3FwZFZ6a0JMUDBFMlRCS0N0Q19GN3RMd3Z4VWVDOU5pZm9XUDQwa214aDcwSXNvTGkzejhGRlVTZmVXbmFzTjBxWjEySS1LdTJUaTRJekN0Nkg2aW5OMFBJQmREWklFSWl0UFljdTlYVGRiamI2LW02c2lnNlJPbHlYU1JUMjZjY2RlNUxtM1pJTFN5TENoX0U4ZFVOV3ZrV0I2dnd3VHNhcTNLckhJMFVhN21QcWRpSFQ5S1BzZm1VYw?oc=5",
-     "ms": 1798901033000,
-     "tono": 0
-    },
-    {
-     "titulo": "Arthur Hayes vende su cartera: 57 millones en USDC",
-     "fuente": "CryptoTicker.io",
-     "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE53N3AxVllpclFubkNqblhsRUVTSm9wQXBRc3otVHUzRTN0enE1Y1h4QnFNZWllaF9pWjlqMWdEY2Jmak95SVJrMXIyTnZLeVBfcjBXaGhYS3I4U0FxU3JxSno1al8zQ1U2aV9n?oc=5",
-     "ms": 1798900039000,
-     "tono": 0
-    },
-    {
-     "titulo": "Anthony Scaramucci, fundador de SkyBridge Capital: el patrón de ciclos de cuatro años de Bitcoin ya no se aplica, pero la tesis de inversión a largo plazo sigue siendo válida",
-     "fuente": "WEEX",
-     "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxPU2QyUGRtaWtvUDQxWXVWcm40bFFHZ1dNSUR2cFRMekV0ZnNZMzFpQkRKWFdDc1hEMmM3al9wV29lUl9ib2lubHAyM2tUUjJPUm9SbHl0dFBoT2ZxSXhqdU8tVncwbnRuanZEc0pCdXhHSGZwdUM0amVjaWZrZHJ6ZWFpOUZJVTZkcFRpVFFRVHd1V1JlY2w2V0g2TlYyaFdDQzM0bm5Ha2N0SkVKSXdjRWhmOXh3YW5CVThSekFxZENGVkllWEtReGlWNHo0NUNPSXpqcmZDVW13cUI0d3NPVUF5TWtIeGlfcEtfUEQxckR3YndLNGJibzRlM3FMZ3JTUHM5VEhfUTJtNllnNUU0S0F5RFJJSzNuRjQxZjU3b19QV0p4akhVYmQ4YlQ?oc=5",
-     "ms": 1798900030000,
-     "tono": 0
-    },
-    {
-     "titulo": "Cuál es el valor en el mercado de la criptomoneda Bitcoin este sábado",
-     "fuente": "Infobae",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTUFaY2pzczNqUmRabkZCc1BfVGxBcXlqT3VnM1h1WDZUbXItN0JTMUNwR3hDdElObHRpLUpMVkphQU9iYXBJaTR5bGRid2lLRHFlVGdOTnJyYUsxSEQ5MzM1UzZ1eWExcGZrcExtYkY4MnhSd0JXZUZxaTlNMExmYUtOVXBwazV1WTg0MEFXWC1ZSWlHdjFoNUQ2SnZ3WGk4Sm5XeFJua0xBd3k5RHVTcNIBywFBVV95cUxNLXZEdDRZV2NPU2FzcVFVOTRkbkxQUDlQb245OHhKcnZvWndzdDl2VzNocFQ3VExQSHdhZWdsQzJaNHMtaU9PalQ4VTl3WTRRSHpVNmhXZU5GVnlhQ253UjFDZ0t5bi10OVc3QU5SNHZSWUI5WkdQbGhmMWRGRGFVZm02dkpyZGNwejFNTzRQbHFtMEFEbFNzUTNKaHZ5QTFEaFM3OXZzTjhVMG8xX21rUTM4SHpCVTM5TTZ2X3lwRnBZWGZULUFyY0t4Zw?oc=5",
-     "ms": 1798899360000,
-     "tono": 0
-    },
-    {
-     "titulo": "Ethereum: cuál es su precio este día",
-     "fuente": "Infobae",
-     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPMVNYdkxlLTVSeFBUeW9aZENOQWxtWGl3a0N2eENBSDFBZzQtWGRNR2Y0eER5SmxUMDhNaDMycmFkbnBjdU9nVzdycTZRSjd4bUhxSm85MDJjelVULXBMMWl2dUxOSHAyT0poY085ZXNKSDYtZnQyWGM2Umluai1ycWxEc9IBngFBVV95cUxNSkxNLS10eFlfQTQzcUVEX1JLalMzNTlEQXFWMkZPY3JFRl9keWcxaC1kd2s1OTR3TzhNV0hpVFVXM0I2b1ZDZXZydHd2cjRna3I1cm8xYmc4R0xvVkt5bTB6MHYwcE1reG9peDVrUzVySXBWN1lwYTJ4X3k3c1JDOG9SU2NhQkNaOENDeVRiQ2xLanNHTWRzXzBHanozZw?oc=5",
-     "ms": 1798899360000,
-     "tono": 0
-    },
-    {
-     "titulo": "Bitcoin en Colombia: alerta por app en sitio oficial",
-     "fuente": "Criptotendencias",
-     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9WcV9TNjUtMFp2TjQ2NzNlZkU2OTFhYXFITUM2UGFybDRuN2dteDBXUjkzTE9nQnJWMVpQcmNlNkExaFB1d1MyTGx5aElyRnBZOGU4UUZGSGhPOGxDOHhZWUM3T05OZV9ZTksyODlIWWxnUHhySGZj?oc=5",
-     "ms": 1798898735000,
-     "tono": 0
-    }
-   ],
+   "noticias": [],
    "estrategias": [],
    "sesiones": "Todavía no hay una sesión con resultado positivo y operaciones suficientes. Evitar: Asia (21:00–04:00), Londres (04:00–09:00), Londres + Nueva York (09:00–13:00), Nueva York (13:00–18:00), Cierre / pausa (18:00–21:00). Más movimiento: Londres + Nueva York (09:00–13:00)."
   },
@@ -7072,7 +6948,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 961 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 976 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -7082,7 +6958,7 @@
       "atr_pct": 0.103626,
       "atr_pct_habitual": 0.079392,
       "ratio": 1.305252,
-      "antiguedad_min": 961.009583,
+      "antiguedad_min": 976.012933,
       "rango_diario_medio": 61.225,
       "rango_consumido_pct": 0.0,
       "atr_percentil": 67.5,
@@ -7108,7 +6984,7 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje -1): la tasa a 10 años sube +14 pb, presiona a las acciones.",
+     "why": "Sin sesgo fundamental claro (puntaje -1): la tasa a 10 años sube +14 pb, presiona a las acciones; titulares mixtos (+0).",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -7120,7 +6996,8 @@
      },
      "extra": {
       "factores": [
-       "▼ la tasa a 10 años sube +14 pb, presiona a las acciones"
+       "▼ la tasa a 10 años sube +14 pb, presiona a las acciones",
+       "• titulares mixtos (+0)"
       ],
       "tesis": {
        "sesgo": "Macro neutral (puntaje -1)",
@@ -7385,7 +7262,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 961 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 976 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -7409,7 +7286,64 @@
     "calculado_ms": 1798841761176,
     "bloqueada_por_backtest_largo": true
    },
-   "noticias": [],
+   "noticias": [
+    {
+     "titulo": "WALL STREET CIERRA 2026 CON PÉRDIDAS EN SU ÚLTIMA JORNADA, PERO CONSERVA GANANCIAS ANUALES",
+     "fuente": "El Heraldo de San Luis Potosí.",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPQ2dMVUwwbzU3SUp1S1JydHNORVB2TjZ5SWk0QkVDcGVrbW93R2JEYTRjUHVweWY0ZWZZYXlZbEFlMW54Skc5MFFuUVBocFEyakl5N1RZb0lvTGg1QU9KTGc3YWgxVVJVWFNXMnJ3WjdNR1FTck5hcTRhMlRIYkppMzBndnlGREUtc1VhT1JxNkVVR3JOaElsbHp1NzF1OElpWE5DX2IyczUycEVBbWM2LUlqSmhJV1hkVU15WnhkMHlQd3BjSVNiQnh2eEowUQ?oc=5",
+     "ms": 1798900035000,
+     "tono": 0
+    },
+    {
+     "titulo": "S&P 500: cuánto subiría Wall Street en 2027",
+     "fuente": "iProfesional",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNd0xndW5pVnctRU0wQ0laTEJ2QkJkYWJBRS1yOFhnR2NGQmhCV2NJalRWUnlGbERBNHpwV2E2bHVsZUZtUGdJNEtsdmV3ck40Z2hUZ1dTcjZGblRNUDhWNXVnOUlOZjY3b2xqOHdPMk5WdUFRZFdfcjJNTVowNndyOUE0bWgtNWtCWVhhcHJrVdIBlAFBVV95cUxONjBnY1FnU0VlajZRcmFkV0M4Z1RvU3BjM2NWbW1vTnJYaEt3U01kUUlaNTRPTFUyTk5DNFBxTUt2anVUdmpUcnBqQkQweFBoQU1kRkxyUGo4MVFJNWxQazBVRnB2Q2tpVUtGYnEzeDRHVlV1MGpNYVhhR01rb05idmNvOURXWEMzZmVYUWFCMTVpdUdx?oc=5",
+     "ms": 1798885140000,
+     "tono": 0
+    },
+    {
+     "titulo": "Wall Street ends 2026 with its weakest gain since 2022 as S&P 500 rises 6.14% and Nvidia falls 28%",
+     "fuente": "International Business Times",
+     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9RTk5lcURBaEdRV2taQkZwOU9mcTdLTk16V1NtN0pDaWlaV2g4MWRPREJtUThCZW82elBRc01QYUdHTWN2MFVvUVVuMDg4cjU5NjQ0aGJTNmJlcHlvTnlBNVpsTHppZDZzaWUzWWluZVBRYzQ?oc=5",
+     "ms": 1798845109000,
+     "tono": -1
+    },
+    {
+     "titulo": "Calendario bursátil 2027: festivos Bolsa España (BME), Wall Street y Europa",
+     "fuente": "Euribor.com.es",
+     "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1TUWk4VVIzWWVwOHdXQ05xNHpLd1FZSzRaTXBaeXE5eTNmVWhtYTljRUJ6ZkduNmU4cFQ0VWx2Q3ZwWmZKdDh4ZVJwU3ZEcUVGaWpSQllwTQ?oc=5",
+     "ms": 1798822687000,
+     "tono": 0
+    },
+    {
+     "titulo": "Wall Street cierra 2026 con ganancias pese a guerras e IA",
+     "fuente": "El Horizonte",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQzk5QUhneFFGUXh0QlFDYXkzbXdPc3cydzRIR0k0dlV6dXNaVjh6SnI4WGhCOEdBNC1GTVpuNG1JQ2MtZm9ELThmZkMwVmJaQTZlaUEtVHIyVmNGUUlqS25JSUhQSWVlNUJZZlJwWnBGWnk5Y3pSVjFCVGY5bUt1SWdGMUhZZDBYMExBdk1VZkVTUHJtZ2piakFsYnZwSDNaZVlSS1V1QQ?oc=5",
+     "ms": 1798816594000,
+     "tono": 0
+    },
+    {
+     "titulo": "S&P 500 en 2026: Sube un 6,1% pese a cuatro meses de pérdidas",
+     "fuente": "FinanceFeeds",
+     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE4wS01PcjItellUMVdCU2ZkSlo4bU5oWXJJNFY2WkU0NFAxdUZEZlhUeGdjWGViQ3NTU3ZQaVdEaXNKRnpmT1V3eWRoRWg3SV9LSVJ4aW5GcGQ4ekgyWlhveUx3NHc5YkhWb3QwZ0lxb0Etdw?oc=5",
+     "ms": 1798813586000,
+     "tono": 1
+    },
+    {
+     "titulo": "Los Cedears ganadores de 2026: qué acciones subieron hasta 765% en dólares y superaron al S&P 500",
+     "fuente": "El Cronista",
+     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQTER1aDlSMHZqX24wUE10UjBKT2tQQVE2dXFKREc0NldzeFdWcC13RC1lM1R2MEY2SkpxbWowRGdEZFNlcVNrcTctdzQwaklhOFdrS1lNcnFvMWJjaVNLVVNPSDVrYWgxeWhEMWlhX3lONGZpejBYbFZnV3I3aE8xWnFVN21OLVhwMlpRNnk4RmRxZWlhU1dYSV9Vd19XMjhLZDVhTmVtSzhfeW1GY21sX3U3VG5MeWNYb0lJZzBPS1lUZmJiR3BYdmlDR05wNFHSAeoBQVVfeXFMT29EOGRHRTFRaDBxS1FVempUNEZYalZmMzNiVmlnS29ZUUNQLXc5dW80MlU1ZVp2UGFBYnh4Rm1QOFVETnJ2ZXprM1J0enpSaTEwdU5Ed1NSRXU1M2Vna1lOV1hFLUFmN25JZmxKOTBaQ1NjaFBhbnFNMjdaUlp6dDZTY0R1OWhZNHJrVkNLeTNXcWtjVk1JTUhkWUxoOER2Y2ktZUFmN2NVMlZBdUowd1RNd2ZwSnZvaGVCeTlNSFBIcUZ4SmNpRkF4STFDVkRkOEUycXd6blh6eVM1MV9JY2pvZU1oa29VaTdR?oc=5",
+     "ms": 1798812318000,
+     "tono": 0
+    },
+    {
+     "titulo": "Para invertir en 2027: cuatro CEDEARs que recomiendan los expertos de Wall Street",
+     "fuente": "Forbes Argentina",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNT0ZhakdIV2U3Q3FYZHhrOHZhUFV4Sk1tUHh3aHh5QlJZeGFhSHAwc1hnd2J3a21GTTdoRFpKY2hzTklISkFPaWdKekk5REVCZTN5RmJ3cDNhZVJreEpWUDNoTkFEZV91cUh1T2tZSTdmRlBHVXJWWlBTQ1I5UWNkUW1PbEo3RDFybVZxUUJGUE9hN052R0FGVVNfQl9fcGl1bTZCMUdPM280Sm1ZREExQ05B0gG3AUFVX3lxTE51Zmd3d1haM1RVM3pBTDRvbTdiRGxUNnpOWlBWUGR3MjFuR1Jka2x2ajNFNnBKOEJ4VUNMZGhmYVJEUFg2dnFfWklpUUZYak9FbmpNTmJuR3pid2NTM3hmR3VzX3hLSjdjODZrUHZiVDl0YzhweWFrMFhyamFVWlJ0Qy1ObDk5eVhOa3RZT01KODZyOWplUWZldXRYZXRjeEVvMzJ1WGNlQTRxQmhPUENCSlNkT0FNTQ?oc=5",
+     "ms": 1798797600000,
+     "tono": 0
+    }
+   ],
    "estrategias": [
     {
      "estrategia": "rsi2",
@@ -8002,7 +7936,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 961 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 976 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -8012,7 +7946,7 @@
       "atr_pct": 0.14209,
       "atr_pct_habitual": 0.134347,
       "ratio": 1.057633,
-      "antiguedad_min": 961.009583,
+      "antiguedad_min": 976.012933,
       "rango_diario_medio": 374.975,
       "rango_consumido_pct": 0.0,
       "atr_percentil": 56.5,
@@ -8073,7 +8007,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 961 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 976 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -8743,7 +8677,7 @@
      "role": "Filtro · régimen de volatilidad, rango diario y datos al día",
      "kind": "filtro",
      "rec": "VETO",
-     "why": "Los datos tienen 2461 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Los datos tienen 2476 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -8753,7 +8687,7 @@
       "atr_pct": 0.032894,
       "atr_pct_habitual": 0.040583,
       "ratio": 0.810546,
-      "antiguedad_min": 2461.009583,
+      "antiguedad_min": 2476.012933,
       "rango_diario_medio": 0.441,
       "rango_consumido_pct": 179.138322,
       "atr_percentil": 20.5,
@@ -8779,7 +8713,7 @@
      "role": "Contexto · dólar, tasas, riesgo y noticias",
      "kind": "contexto",
      "rec": "NADA",
-     "why": "Sin sesgo fundamental claro (puntaje +0): dólar global estable (+0.00%).",
+     "why": "Sin sesgo fundamental claro (puntaje +0): dólar global estable (+0.00%); titulares mixtos (+0).",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -8791,7 +8725,8 @@
      },
      "extra": {
       "factores": [
-       "• dólar global estable (+0.00%)"
+       "• dólar global estable (+0.00%)",
+       "• titulares mixtos (+0)"
       ],
       "tesis": {
        "sesgo": "Macro neutral (puntaje +0)",
@@ -8813,7 +8748,7 @@
      "role": "Reglas de la cuenta · tamaño",
      "kind": "riesgo",
      "rec": "BLOQUEADO",
-     "why": "Volatilidad vetó la entrada: Los datos tienen 2461 minutos: están desfasados. No operes hasta que se actualicen.",
+     "why": "Volatilidad vetó la entrada: Los datos tienen 2476 minutos: están desfasados. No operes hasta que se actualicen.",
      "entry": null,
      "sl": null,
      "tp": null,
@@ -8837,7 +8772,64 @@
     "calculado_ms": 1798898461066,
     "bloqueada_por_backtest_largo": true
    },
-   "noticias": [],
+   "noticias": [
+    {
+     "titulo": "El yen cierra 2026 en su mínimo de 40 años frente al dólar y golpea la competitividad de las exportaciones europeas",
+     "fuente": "Merca2.es",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5kTmtPN2JYOGZ4dC14eF9UdWhjdFRNRXdVdWNQNUJpUmc4M0pod0U3TjdkbVl6VGRiX0Vwb2o5bEdFRFhiUTJzTkdzZ3NNU291d1BnM3NuSG5qQmFDVnpZNFNYZ0w4NnVORllMNklqbUpYRkxw?oc=5",
+     "ms": 1798870008000,
+     "tono": 0
+    },
+    {
+     "titulo": "Tipo de cambio del USD hoy, 2 de enero: El dólar estadounidense continúa manteniendo su fortaleza en los primeros días de 2027.",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZG5RU2RqNnh1T3MtU0pWWURzRHJRMG54RHJzbW1hOXowOHBVZ3hRcU1EZjJQWTlUOFFuWWplRkV1VGJySUd3T0pxTWhGak1JRnVYY3F1cW8zZjZQUlRGNU1OSF9TcFdaOWlpdnNMZlkyemFUaUkzOUZXVHIySGNRbUhmMEZlZk03dzZvU0JxbC1wRjRtMVlrWjdoSVhOLXFVUXZCRkFyRmUwNGZ4RWpiamNRNA?oc=5",
+     "ms": 1798854520000,
+     "tono": 0
+    },
+    {
+     "titulo": "Tipo de cambio del USD hoy (2 de enero de 2027): El dólar estadounidense continúa manteniendo su fortaleza en los primeros días de 2027.",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPSk9oUW50dHd0U0FDQk9zdWhJTlMyOVRuLWxKSXhkZnZDLXJSUTltTzlHRlltQTUtaHVkZjVXOHVJRklVVUpZYlFWNm15M2NNdjlBdmhSa1VIcU9tb19OOGtLNzlUZnUtNzAxS05pbmx2bUlucjJxcUhTTHV0aUNfTTZBVTlhRUVPWGxCWWdkYnQ0U3YyZHNtVDNLZ2IyWDAwc0NpeGVTT0NCSXhWUVlkWlpmUnZsVFdCYnc?oc=5",
+     "ms": 1798848104000,
+     "tono": 0
+    },
+    {
+     "titulo": "Previsión del dólar en 2027: el DXY apunta a 110,15 y el EUR/USD rompe su línea de tendencia",
+     "fuente": "Merca2.es",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBCX2QtanotZUl0Sy1pMnhjVVBiR3Bma2xQRkZXX3hPbVFBZHljRWUtdHdjeS1MbTNCa1VURE5TUV95OFh3ZVVOdVFMb3NONDNILVA4eEREQXAtOWhobHRYT3V0YmpCZjdJTEZ1ZFhIOU9VVDNSVlhuY3dKVy11dw?oc=5",
+     "ms": 1798835348000,
+     "tono": 0
+    },
+    {
+     "titulo": "10 previsiones disparatadas para 2027",
+     "fuente": "CoinDesk",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPZjlhVzJERW45aXIzbmhVNWZudTM4M3BnRE0teUZUVnktU2trVzlCbjM2N2c5MWxvaGZORTQ3aWw4a2RwSGtHMHhxVEFjY2lUT195a09MLUg4RTAyb21JTGhkSGI4TWMwUy1BZGpVTkdIYUg4REY0RTlPZUJNRkE5YjFwcVFYUQ?oc=5",
+     "ms": 1798818413000,
+     "tono": 0
+    },
+    {
+     "titulo": "¿Podrá el yen japonés romper su racha de pérdidas en 2027?",
+     "fuente": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPWk5IdWFFQy1xZExxR21zV3M4bzVGa01iSklHMzBGRFhfWmtDWmVnQnh2UmJ1X0YxUF9wbUpXbTdmdU1KREdHS2paVE1sYTRjWjRPLW42aWNuV2MxOTM4SVJTdUZCRWM1eXJEMjh6TmJKdFNQenBIdF9lZzFoQlVlblR5LXh0RnU2Z0JRYzBrTWV1NUVVWHc?oc=5",
+     "ms": 1798800310000,
+     "tono": 0
+    },
+    {
+     "titulo": "Previsión de divisas para 2027: El DXY apunta a 110,15 mientras el EUR/USD rompe su línea de tendencia y el USD/JPY pone a prueba 164,12",
+     "fuente": "Yahoo Finanzas",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQWTJDNEVMMjBVUkNuSnhDX2FmU216aGRkMXB0aEZlS1IybWt0M3RiNjVkUHlwVkJ0b0RtYmNGd2l3anlIRFNOOG04OVJEdXptSEE5cl8zbjNsLWtxT1VSNWFlRGZlYlRjOUVaQUxiV3pJUW1oU1Y1MmhrZE0tRG42NUd4NkNSMVVhXzlvaWFrMW9oZ0lHM1ZXOV93UQ?oc=5",
+     "ms": 1798794200000,
+     "tono": 0
+    },
+    {
+     "titulo": "Balance final: 2026 — El año en que la inflación regresó, los rendimientos se dispararon y el comercio de IA perdió su impulso",
+     "fuente": "investingLive",
+     "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQQXJLYnBsVzBzRGxJV0VsTW5YMnlVWU92UDNFSExiTXZSUHM0eElONXNlanluQV9zX0tZTFNtNmVMa21CNDFtQmJ4UWJaZzZxM3paXzZyUjBKSXpUX0pTZ2IycW1xYVIzMGRLTlk1VjNwbi1YTHNmcXAxdUdjbU9GMXpOalZaOGFTb1AtbFA0TTFOend6Z3B0andXRTZpZmg4VkF0ZW5MMHpKd3otRUZPNXJpOXNNNDluNG5IN0I5MHZWZmRuZXFaMWQzdGhBUk9CYWdJQUs2c1NTdHdJZXAwNm93cUZfcnF0UllkRFg2QmhFeHM?oc=5",
+     "ms": 1798754537000,
+     "tono": 0
+    }
+   ],
    "estrategias": [
     {
      "estrategia": "tsmom",
